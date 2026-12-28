@@ -1,11 +1,13 @@
-"""Hộp nylon (SLS/MJF) cho board ngoài (nhánh Cuprio "Cam bo kit DevKitC-1") + màn 4" MSP4031: đế (base) + nắp trước (lid).
+"""Hộp nylon (SLS/MJF) cho board ngoài (nhánh Cuprio "Cam bo kit DevKitC-1") + màn 4" MSP4031: tấm gá tường (plate) + đế (base) + nắp trước (lid).
 
 Chạy: python enclosure.py  (cần: pip install manifold3d numpy matplotlib)
-Ra: base.stl, lid.stl, preview.png, box_on_U1.wrl cùng thư mục. Dừng nếu có linh kiện va vào vỏ.
+Ra: base.stl, lid.stl, plate.stl, preview.png, box_on_U1.wrl cùng thư mục. Dừng nếu có linh kiện va vào vỏ.
 
 Toạ độ hộp: x sang phải, y từ mép trên (phía anten) xuống, z từ mặt lưng ra ngoài.
 Board toạ độ KiCad (bx, by) -> hộp: x = bx - 100 + OFF_X, y = by - 50 + OFF_Y.
 Nắp: móc 2 ngàm ở mép trên, siết 2 vít M3 ở cạnh dưới; mặt trước không có vít.
+Tấm gá nằm lọt trong viền lưng đế (z âm), bắt tường bằng vít M4. Đế móc vào 2 móc trên, ngả vào, siết 2 vít M3 ở cạnh dưới.
+Hai công tắc tamper D2F-01L: J6 tì vào miếng rời của tấm gá, J7 bị chốt trên nắp đè.
 """
 import os
 from itertools import combinations
@@ -75,7 +77,28 @@ LCD_HOLES = [(CX + sx * LCD_HOLE[0] / 2, LCD_TOP + LCD_L / 2 + sy * LCD_HOLE[1] 
 TAB_X = (26.0, W - 26.0)    # ngàm mép trên
 SCREW_X = (18.0, W - 18.0)  # vít cạnh dưới
 SCREW_DZ = 5.5              # tâm vít cạnh dưới, tính từ mặt trong nắp
-WALL_HOLES = [(CX, 16.0), (16.0, 125.0), (W - 16.0, 125.0)]
+
+# ---- Tấm gá tường ----
+PLATE_T = 4.0               # viền lưng đế sâu bằng đây, che kín tấm gá
+PLATE_FIT = 0.8             # khe quanh tấm gá, đủ để ngả hộp khi treo
+HOOK_X = (20.0, W - 20.0)
+HOOK_Y = (3.3, 5.8, 9.4)    # đỉnh lưỡi móc, mặt trên và mặt dưới cổ móc
+LOCK_Z, LOCK_Y = 5.0, (136.5, 145.8)    # vít M3 khoá đế vào tấm gá, ngay dưới 2 vít nắp
+WALL_HOLES = [(13.0, 30.0), (W - 13.0, 30.0), (13.0, 128.0), (W - 13.0, 128.0)]
+BOX_C, BOX_PITCH = 66.0, 83.5   # đế âm chữ nhật: tâm y, khoảng cách 2 lỗ vít (đo lại theo đế âm thật)
+CABLE = (sum(J4_X) / 2 - 100 + OFF_X, 108.0)    # cáp từ tường vào, thẳng dưới J4, trong lòng đế âm
+CABLE_HOLE = 9.5            # lỗ lắp gioăng cao su cho cáp CAT5e tròn khoảng 5.5 (đo lại theo cáp thật)
+
+# ---- Công tắc tamper Omron D2F-01L (datasheet tr. 3, 4): gốc ở giữa hai lỗ vít, cần gạt hướng lên ----
+SW_L, SW_W = 12.8, 5.8      # dài, dày
+SW_UP, SW_DOWN = 5.0, 1.5   # thân phía trên, phía dưới tâm lỗ
+SW_PIN, SW_PITCH = 3.5, 6.5 # chân dài thêm, khoảng cách lỗ M2
+SW_TIP = 5.4                # tâm công tắc -> đầu cần gạt
+SW_SET = (5.0, 8.0)         # tâm lỗ -> mặt tì: điểm tác động 6.8 +-1.5 trừ 0.3, nên lỗ vít phải là rãnh
+J6_C, J6_PAD = (47.0, 128.0), 3.5       # tâm công tắc tường, mặt tì cao hơn lưng đế
+J7_C, J7_PAD = (28.4, 138.8), 22.0      # tâm công tắc nắp (nằm dọc y), mặt tì = đầu chốt trên nắp
+TAB = (33.0, 121.0, 57.5, 135.0)        # miếng rời của tấm gá: có vít tường riêng, chỉ dính bằng cầu mỏng
+TAB_HOLE = (40.0, 128.0)
 
 
 def b2e(bx, by):
@@ -100,26 +123,120 @@ def rounded(inset, z0, z1):
     return core.offset(R - inset, quality=96).extrude(z1 - z0).translate([0, 0, z0])
 
 
+def rib(x0, x1, yz):
+    """Tấm dày từ x0 tới x1, mặt cắt là đa giác lồi (y, z)."""
+    return Manifold.hull_points(np.array([(x, y, z) for x in (x0, x1) for y, z in yz], float))
+
+
+def j6_mount():
+    """Vách bắt công tắc tường: mặt vách vuông góc trục y, vít M2 từ phía mép dưới hộp."""
+    (x, y), y0 = J6_C, J6_C[1] + SW_W / 2 + 0.2
+    zs = [J6_PAD + h for h in SW_SET]
+    m = box(x - 7.5, y0, BACK - 0.1, x + 7.5, y0 + 3, zs[1] + 3)
+    for x0 in (x - 7.5, x + 5.5):
+        m += rib(x0, x0 + 2, [(y0 + 1, BACK - 0.1), (y0 + 5, BACK - 0.1), (y0 + 1, zs[1] + 3)])
+    for s in (-1, 1):
+        m -= Manifold.batch_hull([ycyl(x + s * SW_PITCH / 2, z, y0 - 1, y0 + 4, 2.4) for z in zs])
+    return m
+
+
+def j7_mount():
+    """Vách bắt công tắc nắp: mặt vách vuông góc trục x, nằm giữa công tắc và khe gió để chắn que chọc."""
+    (x, y), x0 = J7_C, J7_C[0] + SW_W / 2 + 0.2
+    zs = [J7_PAD - h for h in SW_SET[::-1]]
+    m = box(x0, y - 8, BACK - 0.1, x0 + 3, L - WALL + 0.1, zs[1] + 3)
+    for y0 in (y - 8, y + 6):
+        m += Manifold.hull_points(np.array([(a, b, c) for b in (y0, y0 + 2) for a, c in
+                                            ((x0 + 1, BACK - 0.1), (x0 + 6.5, BACK - 0.1), (x0 + 1, zs[1] + 3))], float))
+    for s in (-1, 1):
+        m -= Manifold.batch_hull([Manifold.cylinder(5, 1.2, 1.2, 64).rotate([0, 90, 0]).translate([x0 - 1, y + s * SW_PITCH / 2, z]) for z in zs])
+    return m
+
+
+def cable_post():
+    """Cột giữ cáp: cáp đứng thẳng trong rãnh, siết bằng dây rút luồn qua hai khe."""
+    x, y = CABLE
+    y0, top = y + 1.8, 19.0
+    m = box(x - 6, y0, BACK - 0.1, x + 6, y0 + 5, top) - cyl(x, y, 0, top + 1, 5.6)
+    m += rib(x - 1.5, x + 1.5, [(y0 + 4, BACK - 0.1), (y0 + 9, BACK - 0.1), (y0 + 4, top - 7)])
+    for s in (-1, 1):
+        m -= box(x + s * 4.2 - 0.8, y0 - 1, top - 6, x + s * 4.2 + 0.8, y0 + 6, top - 2)
+    return m
+
+
 def make_base():
-    m = rounded(0, 0, H) - rounded(WALL, BACK, H + 1)
+    m = rounded(0, -PLATE_T, H) - rounded(WALL, BACK, H + 1) - rounded(WALL, -PLATE_T - 1, 0)
     for bx, by in HOLES:
         x, y = b2e(bx, by)
         m += cyl(x, y, BACK - 0.1, PCB_Z, 6.0) - cyl(x, y, BACK, PCB_Z + 1, PILOT)
     m += cyl(*b2e(*REST), BACK - 0.1, PCB_Z, 5.0)
-    # dây khoá + dây nguồn qua mặt lưng, ngay dưới cầu đấu J4
-    x0, x1 = b2e(J4_X[0], 0)[0], b2e(J4_X[1], 0)[0]
-    m -= box(x0, OFF_Y + PCB_L + 3, -1, x1, OFF_Y + PCB_L + 13, BACK + 1)
-    for x, y in WALL_HOLES:     # vít M4 đầu bằng vào tường; lỗ trên phải bắt trước khi lắp board
-        m -= cyl(x, y, -1, BACK + 1, 4.5) + cyl(x, y, BACK - 1.9, BACK + 0.01, 4.5, 8.5)
+    m += j6_mount() + j7_mount() + cable_post()
+    m -= cyl(*CABLE, -1, BACK + 1, CABLE_HOLE)
+    for x in HOOK_X:            # khe nhận móc của tấm gá
+        m -= box(x - 6.5, HOOK_Y[1] - 0.3, -1, x + 6.5, 13.0, BACK + 1)
+    (x, y), t = J6_C, SW_TIP    # cửa cho mặt tì của J6
+    m -= box(x + t - 4.5, y - 2.7, -1, x + t + 3.5, y + 2.7, BACK + 1)
     for x in TAB_X:             # hốc ngàm, không thủng ra ngoài
         m -= box(x - 6.5, WALL - 1.5, H - 4.4, x + 6.5, WALL + 1, H - 2.0)
-    for x in SCREW_X:           # vít M3 đầu bằng ở cạnh dưới
-        m -= ycyl(x, H - SCREW_DZ, L - WALL - 1, L + 1, 3.4)
-        m -= ycyl(x, H - SCREW_DZ, L - 1.7, L + 0.01, 3.4, 6.6)
+    for x in SCREW_X:           # cạnh dưới, vít M3 đầu bằng: trên siết nắp, dưới khoá vào tấm gá
+        m -= box(x - 6, LOCK_Y[0] - 0.5, -1, x + 6, LOCK_Y[1] + 0.6, BACK + 1)
+        m += box(x - 6.5, LOCK_Y[1] + 0.7, 0, x + 6.5, L - WALL + 0.1, 11)      # thành dày thêm chỗ vít khoá
+        for z in (H - SCREW_DZ, LOCK_Z):
+            m -= ycyl(x, z, L - WALL - 3, L + 1, 3.4)
+            m -= ycyl(x, z, L - 1.7, L + 0.01, 3.4, 6.6)
     for i in range(-2, 3):      # khe thoát nhiệt: gió vào cạnh dưới, ra cạnh trên
-        m -= box(CX + i * 5 - 1, L - WALL - 1, 8, CX + i * 5 + 1, L + 1, 22)
+        m -= box(46.5 + i * 4 - 1, L - WALL - 1, 13, 46.5 + i * 4 + 1, L + 1, 27)
         m -= box(58 + i * 4 - 1, -1, 14, 58 + i * 4 + 1, WALL + 1, 24)
     return m
+
+
+def csk(x, y, dy=0.0):
+    """Lỗ vít M4 đầu bằng trên tấm gá; dy > 0 thì là lỗ dài theo chiều dọc."""
+    top = -0.2
+    at = (y - dy, y + dy)
+    return Manifold.batch_hull([cyl(x, v, -PLATE_T - 1, 1, 4.5) for v in at]) \
+        + Manifold.batch_hull([cyl(x, v, top - 1.9, top + 0.01, 4.5, 8.5) for v in at])
+
+
+def make_plate():
+    top = -0.2                  # hở 0.2 với lưng đế
+    m = rounded(WALL + PLATE_FIT, -PLATE_T, top)
+    # miếng rời của J6: rãnh 1 mm quanh, giữ bằng 4 cầu mỏng. Cạy tấm gá thì miếng này ở lại tường, công tắc nhả
+    x0, y0, x1, y1 = TAB
+    ring = box(x0 - 1, y0 - 1, -PLATE_T - 1, x1 + 1, y1 + 1, 1) - box(x0, y0, -PLATE_T - 1, x1, y1, 1)
+    for y in (y0 - 1.1, y1 - 0.1):
+        for x in (x0 + 5, x1 - 5):
+            ring -= box(x - 0.8, y, -PLATE_T, x + 0.8, y + 1.2, -PLATE_T + 1.2)
+    m -= ring
+    (x, y), t = J6_C, SW_TIP
+    m += box(x + t - 4, y - 2.2, top - 0.1, x + t + 3, y + 2.2, J6_PAD)
+    for p in WALL_HOLES + [TAB_HOLE]:
+        m -= csk(*p)
+    for s in (-1, 1):
+        m -= csk(CX, BOX_C + s * BOX_PITCH / 2, 2.0)
+    m -= cyl(*CABLE, -PLATE_T - 1, 1, 14.0)
+    for x in HOOK_X:
+        a, b, c = HOOK_Y
+        m += box(x - 6, b, top - 0.1, x + 6, c, BACK + 2.9) + box(x - 6, a, BACK + 0.3, x + 6, c, BACK + 2.9)
+    for x in SCREW_X:           # trụ nhận vít khoá
+        m += box(x - 5.5, LOCK_Y[0], top - 0.1, x + 5.5, LOCK_Y[1], 9.2)
+        m -= ycyl(x, LOCK_Z, LOCK_Y[0] + 1.0, LOCK_Y[1] + 1, PILOT)
+    return m
+
+
+def lid_pin():
+    """Chốt trên nắp đè cần gạt J7, theo toạ độ hộp đã đóng."""
+    x, y = J7_C[0], J7_C[1] + SW_TIP
+    root = Manifold.batch_hull([box(x - 5, y - 2, H, x + 4, y + 2, H + 0.1), box(x - 2.5, y - 2, H - 5, x + 2.5, y + 2, H)])
+    return box(x - 2.5, y - 2, J7_PAD, x + 2.5, y + 2, H + 0.1) + root
+
+
+def switch(name, h):
+    """Khối bao công tắc khi tâm lỗ cách mặt tì h; gồm cả chân hàn."""
+    body = box(-SW_L / 2, -SW_W / 2, -SW_DOWN, SW_L / 2, SW_W / 2, SW_UP) + box(-5.6, -0.3, -SW_DOWN - SW_PIN, 5.6, 0.3, 0)
+    if name == "J6":            # úp mặt vào tường
+        return body.rotate([180, 0, 0]).translate([*J6_C, J6_PAD + h])
+    return body.rotate([0, 0, 90]).translate([*J7_C, J7_PAD - h])
 
 
 def make_lid():
@@ -157,7 +274,7 @@ def make_lid():
     for x in SCREW_X:
         m += box(x - 4.5, y1 - 6.2, inn, x + 4.5, y1, t + 10)
         m -= ycyl(x, t + SCREW_DZ, y1 - 7, y1 + 1, PILOT)
-    return m
+    return m + close(lid_pin())     # lật hai lần về đúng chỗ
 
 
 def fpc(c, w0=(0, 1, 0), w1=(0, 1, 0), th=0.3, neck=CAM_NECK, tail=CAM_TAIL):
@@ -255,13 +372,35 @@ def mocks():
         "chân cắm màn": box(pins[0] - 1.27, pins[1] - 1.27, back - 8.34, pins[0] + 34.29, pins[1] + 1.27, back - 0.01),
         "cáp màn": ffc, "camera": box(cx - CAM_BODY / 2 + 0.01, cy - CAM_BODY / 2, H - CAM_DEEP, cx + CAM_BODY / 2 - 0.01, cy + CAM_BODY / 2, H - 0.01),
         "tản nhiệt camera": box(cx - sx / 2, cy - sy / 2, H - CAM_DEEP - sz, cx + sx / 2, cy + sy / 2, H - CAM_DEEP - 0.01),
+        "công tắc J6": switch("J6", 6.3), "công tắc J7": switch("J7", 6.3),
+        "cáp vào": cyl(*CABLE, -PLATE_T, 22.0, 5.5), "phích J4": part(J4_X[0], 130.05, J4_X[1], 143.0, 12.0),     # phích chưa đo
     }
 
 
+def check_motion(base, plate):
+    """Treo hộp: móc trên vào trước khi đang nghiêng, hạ xuống, rồi ngả đáy vào tường. Mở nắp: chốt J7 không quẹt đế."""
+    y0 = HOOK_Y[1]
+    key = [(7.5, -2.5, 12), (7.5, -2.5, 1), (7, -2.25, 0.5), (6.5, -1.75, 0.25), (3, 0, 0.25), (2.5, 0, 0), (0, 0, 0)]   # góc, lên, ra
+    path = [q for a, b in zip(key, key[1:]) for q in np.linspace(a, b, 12)]
+    for a, dy, dz in path:
+        v = (base.translate([0, -y0, 0]).rotate([a, 0, 0]).translate([0, y0 + dy, dz]) ^ plate).volume()
+        assert v < 0.05, f"treo hộp kẹt ở góc {a:.2f}, dy {dy:.1f}, dz {dz:.2f}: {v:.2f} mm3"
+    for a in np.linspace(0, 45, 91):
+        v = (lid_pin().translate([0, -WALL, -H]).rotate([a, 0, 0]).translate([0, WALL, H]) ^ base).volume()
+        assert v < 0.05, f"chốt J7 quẹt đế khi mở nắp {a:.1f} độ: {v:.2f} mm3"
+
+
 def check(base, lid, parts):
-    for name, m in (("đế", base), ("nắp", lid)):
+    plate = make_plate()
+    check_motion(base, plate)
+    assert abs(close(lid).bounding_box()[2] - J7_PAD) < 1e-3, "chốt trên nắp không tới mặt tì J7"
+    for name in ("J6", "J7"):   # công tắc phải vừa ở cả hai đầu rãnh chỉnh
+        for h in SW_SET:
+            for k, m in (("đế", base), ("nắp", close(lid)), ("tấm gá", plate), *((k, v) for k, v in parts.items() if name not in k)):
+                assert (switch(name, h) ^ m).volume() < 0.05, f"công tắc {name} chỉnh {h} va {k}"
+    for name, m in (("đế", base), ("nắp", lid), ("tấm gá", plate)):
         assert m.status().name == "NoError" and len(m.decompose()) == 1, f"{name}: khối lỗi hoặc rời mảnh"
-    every = {"đế": base, "nắp": close(lid), **parts}
+    every = {"đế": base, "nắp": close(lid), "tấm gá": plate, **parts}
     hits = [(a, b, round((every[a] ^ every[b]).volume(), 2)) for a, b in combinations(every, 2)]
     hits = [h for h in hits if h[2] > 0.05]
     assert not hits, f"va chạm (mm3): {hits}"
@@ -298,7 +437,7 @@ def write_kicad_wrl(parts, anchor, path):
                     f"geometry IndexedFaceSet {{ solid FALSE coord Coordinate {{ point [{pts}] }} coordIndex [{idx}] }} }}\n")
 
 
-def preview(base, lid, parts, path):
+def preview(base, lid, plate, parts, path):
     """Bản vẽ cắt theo khối thật (không phải ảnh render)."""
     import matplotlib
     matplotlib.use("Agg")
@@ -314,12 +453,13 @@ def preview(base, lid, parts, path):
             codes += [Path.MOVETO] + [Path.LINETO] * (len(pts) - 2) + [Path.CLOSEPOLY]
         if verts:
             ax.add_patch(PathPatch(Path(verts, codes), facecolor=color, edgecolor="#333", lw=0.6))
-    fig, axs = plt.subplots(1, 4, figsize=(17, 8.5))
+    fig, axs = plt.subplots(1, 5, figsize=(21, 8.5))
     for ax, m, z, title in [(axs[0], lid, 1.9, "Nắp nhìn từ ngoài"), (axs[1], base, PCB_Z - 1, "Đế, mạch và màn"),
-                            (axs[2], base, 1.0, "Mặt lưng: 3 lỗ tường, lỗ dây")]:
+                            (axs[2], base, 1.0, "Lưng đế: khe móc, lỗ dây, cửa J6"), (axs[3], plate, -3.0, "Tấm gá, nhìn từ phía hộp")]:
         draw(ax, m, z, "#b0b8c1")
         ax.set_title(title, fontsize=11)
         ax.set_xlim(-3, W + 3)
+    draw(axs[3], plate, 1.0, "#455a64")   # móc, trụ khoá, mặt tì J6
     for name, m in parts.items():
         x0, y0, _, x1, y1, _ = m.bounding_box()
         c = "#1565c0" if "màn" in name else "#2e7d32" if name == "PCB" else "#c62828"
@@ -327,10 +467,10 @@ def preview(base, lid, parts, path):
         ty = {"màn 4 inch": y1 - 12, "PCB": y0 + 38, "cáp màn": y1 - 5}.get(name, (y0 + y1) / 2)
         axs[1].text((x0 + x1) / 2, -ty, name, ha="center", va="center", fontsize=7, color=c)
     cut = CX        # mặt phẳng x cắt qua bo kit và cáp màn
-    for m, c in [(base, "#b0b8c1"), (close(lid), "#78909c")] + [(p, "#ffcc80") for p in parts.values()]:
-        draw(axs[3], m.translate([-cut, 0, 0]).rotate([0, 90, 0]), 0, c)
-    axs[3].set_title("Cắt dọc qua bo kit (tường bên trái)", fontsize=11)
-    axs[3].set_xlim(-3, H + LID_T + 3)
+    for m, c in [(base, "#b0b8c1"), (close(lid), "#78909c"), (plate, "#455a64")] + [(p, "#ffcc80") for p in parts.values()]:
+        draw(axs[4], m.translate([-cut, 0, 0]).rotate([0, 90, 0]), 0, c)
+    axs[4].set_title("Cắt dọc qua bo kit (tường bên trái)", fontsize=11)
+    axs[4].set_xlim(-PLATE_T - 3, H + LID_T + 3)
     for ax in axs:
         ax.set_ylim(-L - 3, 3)
         ax.set_aspect("equal")
@@ -340,11 +480,12 @@ def preview(base, lid, parts, path):
 
 
 if __name__ == "__main__":
-    base, lid, parts = make_base(), make_lid(), mocks()
+    base, lid, plate, parts = make_base(), make_lid(), make_plate(), mocks()
     check(base, lid, parts)
     write_stl(base, os.path.join(HERE, "base.stl"))
     write_stl(lid, os.path.join(HERE, "lid.stl"))
-    preview(base, lid, parts, os.path.join(HERE, "preview.png"))
+    write_stl(plate, os.path.join(HERE, "plate.stl"))
+    preview(base, lid, plate, parts, os.path.join(HERE, "preview.png"))
     write_kicad_wrl([(base, "0.6 0.65 0.7", 0.0), (close(lid), "0.85 0.87 0.9", 0.6)], (130.0, 60.0),
                     os.path.join(HERE, "box_on_U1.wrl"))
-    print(f"Hộp ngoài: {W:.1f} x {L:.1f} x {H + LID_T:.1f} mm, nhựa {(base.volume() + lid.volume()) / 1000:.0f} cm3")
+    print(f"Hộp ngoài: {W:.1f} x {L:.1f} x {PLATE_T + H + LID_T:.1f} mm, nhựa {(base.volume() + lid.volume() + plate.volume()) / 1000:.0f} cm3")

@@ -16,7 +16,7 @@ Run commands from the project root.
 2. Export the XML netlist, JSON check reports, bill of materials and placement CSVs to `fab/`. Export Gerbers and drill files to `fab/gerber/`. Preserve the existing filenames.
 3. Run `python3 tests/check_design.py`. This standalone Python script reads the exports, so stale files can hide design changes. It checks pin assignments, boot configuration, relay wiring, component lists, rule reports and required fabrication files. Resolve failures before submitting.
 
-For enclosure work, run `python3 -m pip install manifold3d numpy matplotlib` in a virtual environment. Run `python3 enclosure/enclosure.py` to check geometry and regenerate both STL files, the preview and the KiCad 3D model. Inspect `enclosure/preview.png` for fit.
+For enclosure work, run `python3 -m pip install manifold3d numpy matplotlib` in a virtual environment. Run `python3 enclosure/enclosure.py` to check geometry and regenerate the three STL files, the preview and the KiCad 3D model. Inspect `enclosure/preview.png` for fit.
 
 ## Coding Style and Naming
 

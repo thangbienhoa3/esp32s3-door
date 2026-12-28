@@ -27,7 +27,9 @@ def at(q):
     return np.array([x, y * np.cos(a) - z * np.sin(a) + e.WALL, y * np.sin(a) + z * np.cos(a) + e.H])
 
 
-opened = [(base, SH)] + [(p[k], c) for k, c in {
+CT = (40, 120, 80)
+ga = e.make_plate()
+opened = [(base, SH), (p["công tắc J6"], CT), (p["công tắc J7"], CT), (p["cáp vào"], (90, 100, 115)), (p["phích J4"], (60, 170, 80))] + [(p[k], c) for k, c in {
     "PCB": (30, 110, 60), "rào cắm": (25, 25, 25), "bo kit": (40, 70, 130), "L1": (90, 90, 95), "J4": (60, 170, 80),
     "J3": (220, 215, 200), "J6 J7 + dây": (230, 225, 205), "J2": (220, 215, 200)}.items()] + \
     [(swing(m), c) for m, c in closed[1:]] + [(swing(p[k]), c) for k, c in {"cổng P2": (220, 215, 200), "chân cắm màn": (25, 25, 25), "camera": (15, 15, 18), "tản nhiệt camera": (40, 40, 44)}.items()]
@@ -75,7 +77,7 @@ print(f"cáp camera mở nắp {A} độ: {cam_len:.1f} mm, đúng bằng cáp t
 hit = (cam ^ base).volume()
 print(f"cáp camera chạm đế khi mở nắp: {hit:.3f} mm3"); assert hit < 0.01
 opened.append((cam, FPC))
-inside = opened[:9] + [(p["cáp camera"], FPC), (p["camera"], (15, 15, 18)), (p["tản nhiệt camera"], (40, 40, 44)), (p["cổng P2"], (220, 215, 200)), (p["cáp màn"], FFC)]
+inside = opened[:13] + [(p["cáp camera"], FPC), (p["camera"], (15, 15, 18)), (p["tản nhiệt camera"], (40, 40, 44)), (p["cổng P2"], (220, 215, 200)), (p["cáp màn"], FFC)]
 
 
 def render(parts, yaw, pitch, scale, path, size):
@@ -118,7 +120,9 @@ def render(parts, yaw, pitch, scale, path, size):
 
 VIEWS = {"product": (closed, 28, -12, 5, (700, 950)), "product-open": (opened, 48, -14, 4.6, (900, 900)),
          "product-open-right": (opened, -48, -14, 4.6, (900, 900)), "product-bottom": (closed, 20, 40, 5, (700, 900)),
-         "product-cable": (inside, 0, 0, 5.6, (560, 900))}
+         "product-cable": (inside, 0, 0, 5.6, (560, 900)),
+         "product-back": ([(base, SH), (ga.translate([0, 0, -45]), (170, 175, 182))], 145, -14, 4.6, (900, 900)),
+         "product-plate": ([(ga, (170, 175, 182))], 30, -20, 5, (700, 900))}
 if __name__ == "__main__":
     for name in sys.argv[1:] or VIEWS:
         parts, yaw, pitch, scale, size = VIEWS[name]

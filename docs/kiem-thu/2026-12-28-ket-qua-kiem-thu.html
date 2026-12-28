@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kết quả kiểm thử board khoá cửa</title>
+<style>
+  /* Token: thay bằng token design system của dự án nếu có. */
+  :root {
+    --bg: #f7f7f5; --card: #fff; --ink: #1d1f21; --muted: #5f6368; --line: #e3e3df; --soft: #f0f0ec;
+    --ok: #2f7d4f; --ok-soft: #dcefe3; --bad: #b3261e; --bad-soft: #f7dedb;
+    --warn: #9a6400; --warn-soft: #f6ead2; --accent: #1f5f8b; --accent-soft: #dbe8f2; --gray: #9aa0a6;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--ink);
+    font: 15px/1.6 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; }
+  main { max-width: 1120px; margin: 0 auto; padding: 40px 24px 64px; }
+  h1 { font-size: 30px; line-height: 1.25; margin: 0 0 8px; }
+  h2 { font-size: 21px; margin: 48px 0 6px; padding-top: 8px; border-top: 1px solid var(--line); }
+  h3 { font-size: 16px; margin: 0 0 10px; }
+  p { margin: 0 0 12px; max-width: 75ch; }
+  .meta { color: var(--muted); font-size: 14px; }
+  .lead { font-size: 16px; }
+  .kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px; margin: 24px 0 0; }
+  .kpi { background: var(--card); border: 1px solid var(--line); border-radius: 8px; padding: 14px 16px; }
+  .kpi b { display: block; font-size: 28px; line-height: 1.2; font-variant-numeric: tabular-nums; }
+  .kpi span { color: var(--muted); font-size: 13px; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 8px; padding: 18px; margin-top: 16px; }
+  .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .chart { width: 100%; overflow-x: auto; }
+  .chart svg { display: block; width: 100%; height: auto; min-width: 520px; }
+  .chart.small svg { min-width: 0; }
+  .legend { display: flex; flex-wrap: wrap; gap: 16px; font-size: 13px; color: var(--muted); margin-top: 8px; }
+  .legend i { display: inline-block; width: 10px; height: 10px; border-radius: 2px; margin-right: 6px; vertical-align: -1px; }
+  .caption { font-size: 13px; color: var(--muted); margin-top: 8px; }
+  .table-wrap { overflow-x: auto; }
+  table { width: 100%; border-collapse: collapse; font-size: 14px; }
+  th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  th { font-weight: 600; color: var(--muted); font-size: 13px; background: #fafaf8; }
+  td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  code { font: 13px ui-monospace, SFMono-Regular, Menlo, monospace; background: var(--soft); padding: 1px 5px; border-radius: 4px; }
+  .tag { display: inline-block; font-size: 12px; font-weight: 600; padding: 1px 8px; border-radius: 10px; white-space: nowrap; }
+  .tag.ok { background: var(--ok-soft); color: var(--ok); }
+  .tag.bad { background: var(--bad-soft); color: var(--bad); }
+  .tag.warn { background: var(--warn-soft); color: var(--warn); }
+  .tag.info { background: var(--accent-soft); color: var(--accent); }
+  .callout { border-left: 3px solid var(--accent); background: var(--accent-soft); padding: 12px 16px; border-radius: 0 8px 8px 0; margin-top: 16px; }
+  .callout.warn { border-color: var(--warn); background: var(--warn-soft); }
+  .timeline { list-style: none; margin: 0; padding: 0; }
+  /* Gộp nhầm class="timeline card" thì padding: 0 ở trên đè mất lề của thẻ: giữ lại lề. */
+  .timeline.card { padding: 4px 18px; }
+  .timeline li { display: grid; grid-template-columns: 128px 1fr; gap: 16px; padding: 14px 0; border-bottom: 1px solid var(--line); }
+  .timeline li:last-child { border-bottom: 0; }
+  .timeline time { font-weight: 600; font-variant-numeric: tabular-nums; }
+  .timeline p { margin: 4px 0 0; color: var(--muted); font-size: 14px; }
+  .gauge { margin-bottom: 18px; }
+  .gauge .row { display: flex; justify-content: space-between; gap: 12px; font-size: 14px; }
+  .bar { position: relative; height: 12px; background: #eeeeea; border-radius: 6px; margin-top: 6px; }
+  .bar > div { height: 100%; border-radius: 6px; }
+  .bar > em { position: absolute; top: -4px; width: 2px; height: 20px; background: var(--ink); }
+  ul.plain { margin: 0; padding-left: 20px; }
+  ul.plain li { margin-bottom: 6px; }
+  footer { margin-top: 48px; color: var(--muted); font-size: 13px; }
+  @media (max-width: 760px) {
+    main { padding: 24px 16px 48px; }
+    h1 { font-size: 24px; }
+    .kpis { grid-template-columns: repeat(2, 1fr); }
+    .grid2 { grid-template-columns: 1fr; gap: 0; }
+    .timeline li { grid-template-columns: 1fr; gap: 2px; }
+  }
+  @media print {
+    body { background: #fff; }
+    main { max-width: none; padding: 0; }
+    .card, .kpi { break-inside: avoid; }
+    .chart svg { min-width: 0; }
+  }
+  code { white-space: nowrap; }
+  @media (max-width: 760px) { table { min-width: 560px; } }
+</style>
+</head>
+<body>
+<main>
+  <h1>Kết quả kiểm thử board khoá cửa</h1>
+  <p class="meta">Mạch KiCad <code>devkit/Door_face_terminal</code> · Kiểm ngày 28/12/2026</p>
+  <p class="lead"><b>Mạch hiện không có lỗi mức Chặn nào.</b> Agent độc lập tìm ra 6 lỗi trong script kiểm, và cả 6 đã sửa xong. Vẫn chưa nên đặt board: script chưa so được hình Gerber với mạch, và bạn còn phải đo kit thật.</p>
+  <div class="kpis">
+    <div class="kpi"><b>38/40</b><span>mã kiểm đạt, 0 lỗi, 2 cảnh báo</span></div>
+    <div class="kpi"><b>27/27</b><span>bài test của script đạt</span></div>
+    <div class="kpi"><b>22 → 10</b><span>ca lỗi bị lọt, trên 105 ca cài thử</span></div>
+    <div class="kpi"><b>32 → 0</b><span>chỗ hỏng của script mà bộ test bỏ sót</span></div>
+  </div>
+
+  <h2>1. Cần bạn làm hoặc quyết định</h2>
+  <div class="card table-wrap"><table>
+    <thead><tr><th>Việc</th><th>Vì sao</th><th>Khi nào</th></tr></thead><tbody>
+    <tr><td><b>Duyệt thêm hai phép kiểm:</b> chập hai net, và so hình Gerber, file khoan với PCB</td><td>8 trong 10 ca còn lọt nằm ở đây. Mình đề xuất làm cả hai trước khi đặt.</td><td><span class="tag bad">Trước khi đặt</span></td></tr>
+    <tr><td><b>Đo kit DevKitC-1 thật:</b> khoảng cách hai hàng chân, chữ trên module, vị trí anten</td><td>22,86 mm thì dùng J11, 25,4 mm thì dùng J12. Module phải là <code>N16R8</code>.</td><td><span class="tag bad">Trước khi đặt</span></td></tr>
+    <tr><td><b>Xem kit là bản nào</b></td><td>Kit V1.1 có đèn RGB ở GPIO38, trùng chân <code>LCD_RES</code> của màn.</td><td><span class="tag bad">Trước khi đặt</span></td></tr>
+    <tr><td><b>Bật “Exclude from position files”</b> cho R22, C23, J12 trong KiCad</td><td>Nếu không, lần đồng bộ sau sẽ đưa ba linh kiện không lắp này vào file vị trí. File hiện tại vẫn đúng.</td><td><span class="tag warn">Trước lần sửa mạch sau</span></td></tr>
+    <tr><td><b>Cấp 12 V trước khi cắm USB</b> vào kit</td><td>Cắm USB khi chưa có 12 V thì dòng có thể chạy ngược vào camera, màn và U6. Đây là suy luận, chưa đo.</td><td><span class="tag info">Khi có board</span></td></tr>
+    </tbody></table></div>
+
+  <h2>2. Tình trạng mạch</h2>
+  <p>Script đọc các file đã xuất từ KiCad và so với bảng yêu cầu bạn đã duyệt. Hai cảnh báo dưới đây không chặn việc đặt board.</p>
+  <div class="card table-wrap"><table>
+    <thead><tr><th>Mã</th><th>Cảnh báo</th><th>Cách xử lý</th></tr></thead><tbody>
+    <tr><td><code>DR-03</code></td><td>Footprint của R22 và C23 lệch với thư viện. Cả hai đều không lắp.</td><td>Cập nhật footprint từ thư viện.</td></tr>
+    <tr><td><code>TT-08</code></td><td>Mức cao từ camera thấp nhất 2,470 V, ESP32 cần 2,475 V. Số này tính cho trường hợp xấu nhất.</td><td>Đo khi có camera.</td></tr>
+    </tbody></table></div>
+
+  <h2>3. Sáu lỗi script đã sửa</h2>
+  <p>Với các lỗi này, script có thể báo đạt dù file hỏng. Mỗi lỗi nay đều có bài test riêng.</p>
+  <div class="card table-wrap"><table>
+    <thead><tr><th>Mã</th><th>Trước đây bị lọt</th><th>Bây giờ</th></tr></thead><tbody>
+    <tr><td><code>SX-08</code></td><td>Nội dung mặt dưới nằm trong file Gerber mặt trên</td><td>Đọc tên lớp ghi bên trong cả 8 file</td></tr>
+    <tr><td><code>SX-08</code></td><td>File khoan ghi đơn vị inch, lỗ to gấp 25,4 lần</td><td>File khoan và Gerber đều phải tính bằng mm</td></tr>
+    <tr><td><code>DR-01</code></td><td>Báo cáo ERC thiếu một trang sơ đồ</td><td>So với đủ 7 trang trong netlist</td></tr>
+    <tr><td><code>DR-02</code></td><td>Lỗi lệch giữa sơ đồ và PCB trong báo cáo DRC bị bỏ qua</td><td>Tính như mọi lỗi DRC khác</td></tr>
+    <tr><td><code>DR-05</code>, <code>DR-06</code></td><td>Đồng không thuộc net nào bị bỏ qua</td><td>Báo lỗi, và vẫn đo bề rộng</td></tr>
+    <tr><td><code>GT-05</code></td><td>Không hiểu tên <code>VCC_5V0</code>, <code>VBAT_4V2</code>; báo nhầm <code>VCC_2.8V</code></td><td>Đọc đúng số vôn trong tên</td></tr>
+    </tbody></table></div>
+  <p style="margin-top:16px">Mình sửa thêm hai điểm nhẹ: U6 phải nằm trên footprint SOIC-8 thân hẹp, và BOM có dòng thừa hoặc thiếu cột thì báo lỗi.</p>
+
+  <h2>4. Script bắt lỗi tốt lên bao nhiêu</h2>
+  <p>Agent cài 105 lỗi vào bản sao. Biểu đồ là số ca bị lọt ở mỗi nhóm, càng thấp càng tốt. Các nhóm không có tên ở đây đều không lọt ca nào.</p>
+  <div class="card"><h3>Số ca bị lọt theo nhóm</h3><div class="chart" id="c-lot"></div></div>
+  <p style="margin-top:16px">Cả 16 thay đổi hợp lệ đều không bị báo oan, trước và sau khi sửa.</p>
+  <div class="card table-wrap"><h3>Mười ca còn lọt</h3><table>
+    <thead><tr><th>Ca</th><th class="num">Số ca</th><th>Hiện được che bằng gì</th></tr></thead><tbody>
+    <tr><td>Hai net chạm nhau, ví dụ 12 V với GND</td><td class="num">4</td><td>DRC của KiCad. Script chưa tự kiểm.</td></tr>
+    <tr><td>Hình trong Gerber hoặc file khoan lệch với PCB: dời lỗ, lỗ mất lớp mạ, mất dây, mất cạnh viền</td><td class="num">4</td><td>Chưa có phép kiểm. Mã SHA-256 chỉ báo khi file bị đổi sau lúc xuất.</td></tr>
+    <tr><td>DRC cảnh báo sơ đồ lệch PCB</td><td class="num">1</td><td>Có in ra, nhưng là cảnh báo <code>DR-03</code>, vì bảng yêu cầu xếp cảnh báo DRC vào mã này.</td></tr>
+    <tr><td>Mất file job, đồng thời danh sách mã bị sửa tay</td><td class="num">1</td><td>Lệnh <code>--ghi-ma</code> từ chối ghi khi thiếu file.</td></tr>
+    </tbody></table></div>
+  <div class="callout">Agent đã tự so các file xưởng hiện tại với PCB: 290/290 lỗ đúng vị trí, đường kính và kiểu mạ; dây ở hai mặt trùng hết; không có chỗ chập. Viền board, mặt nạ hàn, kem hàn và in lụa thì chưa so. Lần xuất sau vẫn chưa có script canh các chỗ này.</div>
+
+  <h2>5. Kiểm chính bộ test</h2>
+  <p>Mình cố ý làm hỏng script ở 71 chỗ, để xem bộ test có phát hiện không. Bộ test bắt được 69 chỗ. Hai chỗ còn lại không làm đổi kết quả, vì một phép kiểm khác đã bao trùm.</p>
+  <div class="card"><h3>Chỗ hỏng bị bộ test bỏ sót</h3><div class="chart small" id="c-db" style="max-width:560px"></div>
+  <p class="caption">Lần đầu có 67 chỗ, bỏ sót 33, trong đó agent xếp 1 chỗ là vô hại. Lần này chạy lại đủ, thêm 4 chỗ mới.</p></div>
+
+  <h2>6. Chưa kiểm được</h2>
+  <div class="card"><ul class="plain">
+    <li>Chưa có phép đo nào trên mạch thật. Điện áp trong báo cáo là số tính.</li>
+    <li>Agent kiểm bản script trước khi sửa. Sau khi sửa, mình chạy lại các ca của agent, chưa có agent mới kiểm lại.</li>
+    <li>Chiều chân 1, chiều cáp dẹt và góc xoay theo quy ước của xưởng phải soát bằng mắt trên hình xem trước.</li>
+    <li>Mã LCSC chưa tra ngược với nguồn bên ngoài.</li>
+    <li>Chưa kiểm nhóm 6 (quy tắc Espressif) và nhóm 9–11. Firmware đọc tamper cũng chưa viết.</li>
+  </ul></div>
+  <footer>Nguồn: <code>docs/yeu-cau-kiem-thu.md</code>, <code>docs/loi-can-sua.md</code>, kết quả <code>tests/check_devkit.py</code> và <code>tests/test_checkers.py</code>, báo cáo của agent độc lập. Chưa commit gì lên git.</footer>
+</main>
+<script>
+/*
+ * Hàm vẽ có sẵn (SVG thuần, không thư viện). Mỗi hàm nhận id phần tử chứa.
+ * bars/scatter/gantt/flow có khung rộng 900px: đặt trong thẻ rộng toàn trang. Thẻ nửa trang dùng hbars/gauges.
+ *
+ * bars(id, { labels: [...], series: [{ name, color, values: [...] }], stacked: true, unit: "" })
+ *   Cột theo nhóm; stacked=true thì chồng lên nhau. Nhãn tổng ở đỉnh cột.
+ * hbars(id, [[nhãn, giá trị, màu?], ...], { unit: "" })
+ *   Thanh ngang, hợp với so sánh vài mục.
+ * scatter(id, [{ x: Date|số, y: số, color, title }], { yMax, yLabel, xTicks: [[giá trị, nhãn], ...] })
+ * gantt(id, [{ name, start: "YYYY-MM-DD", end: "YYYY-MM-DD", color?, done?: true }])
+ * flow(id, cột, cạnh)
+ *   cột: [[{ id, title, sub: [..], tone: "info"|"ok"|"warn"|"bad" }], ...] (mỗi cột là một tầng, trái sang phải)
+ *   cạnh: [["idA", "idB"], ...]
+ * gauges(id, [{ name, value, limit, kind: "max"|"min", scale, unit: "B" }])
+ *   Thanh đo so với ngưỡng, tự gắn PASS/FAIL, vàng nâu khi dư dưới 3%.
+ */
+const NS = "http://www.w3.org/2000/svg";
+const css = n => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+const C = { ok: css("--ok"), bad: css("--bad"), warn: css("--warn"), accent: css("--accent"), gray: css("--gray"),
+  line: css("--line"), muted: css("--muted"), ink: css("--ink") };
+const TONE = { info: ["--accent-soft", "--accent"], ok: ["--ok-soft", "--ok"], warn: ["--warn-soft", "--warn"], bad: ["--bad-soft", "--bad"] };
+
+function svg(w, h, label) {
+  const s = document.createElementNS(NS, "svg");
+  s.setAttribute("viewBox", `0 0 ${w} ${h}`);
+  s.setAttribute("role", "img");
+  s.setAttribute("aria-label", label);
+  return s;
+}
+function el(p, tag, attrs, text) {
+  const e = document.createElementNS(NS, tag);
+  for (const k in attrs) e.setAttribute(k, attrs[k]);
+  if (text != null) e.textContent = text;
+  p.appendChild(e);
+  return e;
+}
+const txt = (p, x, y, t, o = {}) => el(p, "text", { x, y, "font-size": 12, fill: C.muted, ...o }, t);
+const niceMax = v => { const m = Math.pow(10, Math.floor(Math.log10(v || 1))); return Math.ceil(v / m) * m; };
+function grid(s, L, R, W, top, Y, steps = 4) {
+  for (let i = 0; i <= steps; i++) {
+    const v = top / steps * i, y = Y(v);
+    el(s, "line", { x1: L, x2: W - R, y1: y, y2: y, stroke: C.line });
+    txt(s, L - 8, y + 4, +v.toFixed(2), { "text-anchor": "end" });
+  }
+}
+
+function bars(id, { labels, series, stacked = false, unit = "" }) {
+  const W = 900, H = 280, L = 44, R = 10, B = 36, T = 18;
+  const totals = labels.map((_, i) => stacked ? series.reduce((a, s) => a + s.values[i], 0) : Math.max(...series.map(s => s.values[i])));
+  const top = 10, Y = v => H - B - v / top * (H - B - T);
+  const s = svg(W, H, "Biểu đồ cột");
+  grid(s, L, R, W, top, Y, 5);
+  const bw = (W - L - R) / labels.length;
+  labels.forEach((lab, i) => {
+    const gw = Math.min(bw * 0.7, 28 * series.length + 40), gx = L + i * bw + (bw - gw) / 2;
+    let base = 0;
+    series.forEach((se, j) => {
+      const v = se.values[i]; if (!v) return;
+      const w = stacked ? gw : gw / series.length, x = stacked ? gx : gx + j * w;
+      const y0 = stacked ? base : 0;
+      const r = el(s, "rect", { x, y: Y(y0 + v), width: Math.max(w - (stacked ? 0 : 2), 1), height: Y(y0) - Y(y0 + v), fill: se.color });
+      el(r, "title", {}, `${lab} · ${se.name}: ${v}${unit}`);
+      if (stacked) base += v;
+    });
+    series.forEach((se, j) => txt(s, gx + (j + .5) * gw / series.length - 1, Y(se.values[i]) - 4, se.values[i], { "text-anchor": "middle", fill: C.ink }));
+    txt(s, gx + gw / 2, H - B + 18, lab, { "text-anchor": "middle" });
+  });
+  document.getElementById(id).appendChild(s);
+  legend(id, series);
+}
+
+function legend(id, items) {
+  document.getElementById(id).insertAdjacentHTML("afterend",
+    `<div class="legend">${items.map(i => `<span><i style="background:${i.color}"></i>${i.name}</span>`).join("")}</div>`);
+}
+
+function hbars(id, rows, { unit = "" } = {}) {
+  const W = 420, L = 130, R = 70, rowH = 34, H = rows.length * rowH + 8;
+  const max = Math.max(...rows.map(r => r[1]));
+  const s = svg(W, H, "Biểu đồ thanh ngang");
+  rows.forEach(([n, v, col], i) => {
+    const y = 4 + i * rowH, w = (W - L - R) * v / max;
+    txt(s, 0, y + 17, n, { fill: C.ink, "font-size": 13 });
+    el(s, "rect", { x: L, y: y + 4, width: Math.max(w, 2), height: 18, rx: 3, fill: col || C.accent });
+    txt(s, L + w + 6, y + 17, v + unit, { fill: C.ink });
+  });
+  document.getElementById(id).appendChild(s);
+}
+
+function scatter(id, pts, { yMax, yLabel = "", xTicks = [] } = {}) {
+  const W = 900, H = 280, L = 44, R = 10, B = 36, T = 18;
+  const xs = pts.map(p => +p.x), x0 = Math.min(...xs), x1 = Math.max(...xs) || x0 + 1;
+  const top = yMax || niceMax(Math.max(...pts.map(p => p.y)));
+  const X = v => L + (v - x0) / ((x1 - x0) || 1) * (W - L - R - 10) + 5, Y = v => H - B - Math.min(v, top) / top * (H - B - T);
+  const s = svg(W, H, "Biểu đồ điểm");
+  grid(s, L, R, W, top, Y);
+  if (yLabel) txt(s, L, 12, yLabel);
+  xTicks.forEach(([v, lab]) => txt(s, X(+v), H - B + 18, lab, { "text-anchor": "middle" }));
+  pts.forEach(p => {
+    const c = el(s, "circle", { cx: X(+p.x), cy: Y(p.y), r: 5, fill: p.color || C.accent, "fill-opacity": 0.85, stroke: "#fff" });
+    if (p.title) el(c, "title", {}, p.title);
+  });
+  document.getElementById(id).appendChild(s);
+}
+
+function gantt(id, tasks) {
+  const day = 864e5, d = s => new Date(s + "T00:00:00").getTime();
+  const t0 = Math.min(...tasks.map(t => d(t.start))), t1 = Math.max(...tasks.map(t => d(t.end))) + day;
+  const W = 900, L = 200, R = 10, rowH = 30, T = 24, H = T + tasks.length * rowH + 6;
+  const X = v => L + (v - t0) / (t1 - t0) * (W - L - R);
+  const s = svg(W, H, "Biểu đồ Gantt");
+  const span = (t1 - t0) / day, step = span > 60 ? 7 : span > 14 ? 2 : 1;
+  for (let v = t0; X(v) < W - R - 30; v += day * step) {
+    el(s, "line", { x1: X(v), x2: X(v), y1: T - 4, y2: H, stroke: C.line });
+    const dt = new Date(v);
+    txt(s, X(v) + 3, 14, `${dt.getDate()}/${dt.getMonth() + 1}`);
+  }
+  tasks.forEach((t, i) => {
+    const y = T + i * rowH;
+    txt(s, 0, y + 18, t.name, { fill: C.ink, "font-size": 13 });
+    const r = el(s, "rect", { x: X(d(t.start)), y: y + 6, width: Math.max(X(d(t.end) + day) - X(d(t.start)), 4), height: 18, rx: 3,
+      fill: t.color || (t.done ? C.ok : C.accent), "fill-opacity": t.done ? 0.6 : 1 });
+    el(r, "title", {}, `${t.name}: ${t.start} → ${t.end}`);
+  });
+  document.getElementById(id).appendChild(s);
+}
+
+function flow(id, cols, edges) {
+  const W = 900, bw = Math.min(220, (W - 40) / cols.length - 40), bh = 64, gap = 14;
+  const H = Math.max(...cols.map(c => c.length)) * (bh + gap) + 10;
+  const s = svg(W, H, "Sơ đồ khối");
+  const pos = {}, fit = [], colX = i => 10 + i * ((W - 20 - bw) / Math.max(cols.length - 1, 1));
+  cols.forEach((col, i) => {
+    const y0 = (H - col.length * (bh + gap) + gap) / 2;
+    col.forEach((n, j) => {
+      const x = colX(i), y = y0 + j * (bh + gap), [bg, fg] = TONE[n.tone] || [null, null];
+      pos[n.id] = { x, y };
+      el(s, "rect", { x, y, width: bw, height: bh, rx: 6, fill: bg ? css(bg) : "#fff", stroke: fg ? css(fg) : C.line });
+      fit.push(txt(s, x + 10, y + 22, n.title, { fill: C.ink, "font-size": 14, "font-weight": 600 }));
+      (n.sub || []).forEach((t, k) => fit.push(txt(s, x + 10, y + 40 + k * 15, t)));
+    });
+  });
+  edges.forEach(([a, b]) => {
+    const p = pos[a], q = pos[b]; if (!p || !q) return;
+    // Cạnh ngược (đích nằm bên trái nguồn) đi từ mép trái nguồn sang mép phải đích, không cắt qua hộp.
+    const d = q.x < p.x ? -1 : 1, x1 = d > 0 ? p.x + bw : p.x, x2 = d > 0 ? q.x : q.x + bw;
+    const y1 = p.y + bh / 2, y2 = q.y + bh / 2, mx = (x1 + x2) / 2, a6 = x2 - 6 * d;
+    el(s, "path", { d: `M${x1},${y1} C${mx},${y1} ${mx},${y2} ${a6},${y2}`, fill: "none", stroke: C.muted, "stroke-width": 1.5 });
+    el(s, "path", { d: `M${a6},${y2 - 4} L${x2},${y2} L${a6},${y2 + 4}`, fill: C.muted });
+  });
+  document.getElementById(id).appendChild(s);
+  // Chữ dài hơn hộp thì thu nhỏ cỡ chữ cho vừa (đo được sau khi SVG đã vào trang).
+  fit.forEach(t => {
+    const w = t.getComputedTextLength(), max = bw - 20, fs = +t.getAttribute("font-size");
+    if (w > max) t.setAttribute("font-size", Math.max(9, Math.floor(fs * max / w * 10) / 10));
+  });
+}
+
+function gauges(id, list) {
+  const f = n => n.toLocaleString("vi-VN");
+  document.getElementById(id).innerHTML = list.map(g => {
+    const pass = g.kind === "max" ? g.value <= g.limit : g.value >= g.limit;
+    const margin = Math.abs(g.limit - g.value), u = g.unit ? " " + g.unit : "";
+    const col = !pass ? "var(--bad)" : margin / g.limit < 0.03 ? "var(--warn)" : "var(--ok)";
+    return `<div class="gauge"><div class="row"><b>${g.name}</b><span class="tag ${pass ? "ok" : "bad"}">${pass ? "PASS" : "FAIL"}</span></div>
+      <div class="bar"><div style="width:${Math.min(g.value / g.scale, 1) * 100}%;background:${col}"></div><em style="left:${g.limit / g.scale * 100}%"></em></div>
+      <div class="row meta"><span>Đo được ${f(g.value)}${u}</span><span>Ngưỡng ${g.kind === "max" ? "≤" : "≥"} ${f(g.limit)}${u} · dư ${f(margin)}${u}</span></div></div>`;
+  }).join("");
+}
+
+bars("c-lot", { labels: ["ERC, DRC", "Nối đồng", "Bề rộng dây", "BOM", "Footprint", "Gerber, khoan", "Ca tổng hợp"],
+  series: [{ name: "Trước khi sửa", color: C.gray, values: [4, 4, 1, 1, 1, 9, 2] }, { name: "Sau khi sửa", color: C.accent, values: [1, 4, 0, 0, 0, 5, 0] }] });
+hbars("c-db", [["Trước khi sửa", 32, C.gray], ["Sau khi sửa", 0, C.accent]], { unit: " chỗ" });
+</script>
+</body>
+</html>

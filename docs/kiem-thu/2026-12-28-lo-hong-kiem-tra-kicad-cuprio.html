@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lỗ hổng kiểm tra KiCad và Cuprio</title>
+<style>
+  /* Token: thay bằng token design system của dự án nếu có. */
+  :root {
+    --bg: #f7f7f5; --card: #fff; --ink: #1d1f21; --muted: #5f6368; --line: #e3e3df; --soft: #f0f0ec;
+    --ok: #2f7d4f; --ok-soft: #dcefe3; --bad: #b3261e; --bad-soft: #f7dedb;
+    --warn: #9a6400; --warn-soft: #f6ead2; --accent: #1f5f8b; --accent-soft: #dbe8f2; --gray: #9aa0a6;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--ink);
+    font: 15px/1.6 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; }
+  main { max-width: 1120px; margin: 0 auto; padding: 40px 24px 64px; }
+  h1 { font-size: 30px; line-height: 1.25; margin: 0 0 8px; }
+  h2 { font-size: 21px; margin: 48px 0 6px; padding-top: 8px; border-top: 1px solid var(--line); }
+  h3 { font-size: 16px; margin: 0 0 10px; }
+  p { margin: 0 0 12px; max-width: 75ch; }
+  .meta { color: var(--muted); font-size: 14px; }
+  .lead { font-size: 16px; }
+  .kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px; margin: 24px 0 0; }
+  .kpi { background: var(--card); border: 1px solid var(--line); border-radius: 8px; padding: 14px 16px; }
+  .kpi b { display: block; font-size: 28px; line-height: 1.2; font-variant-numeric: tabular-nums; }
+  .kpi span { color: var(--muted); font-size: 13px; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 8px; padding: 18px; margin-top: 16px; }
+  .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .chart { width: 100%; overflow-x: auto; }
+  .chart svg { display: block; width: 100%; height: auto; min-width: 520px; }
+  .chart.small svg { min-width: 0; }
+  .legend { display: flex; flex-wrap: wrap; gap: 16px; font-size: 13px; color: var(--muted); margin-top: 8px; }
+  .legend i { display: inline-block; width: 10px; height: 10px; border-radius: 2px; margin-right: 6px; vertical-align: -1px; }
+  .caption { font-size: 13px; color: var(--muted); margin-top: 8px; }
+  .table-wrap { overflow-x: auto; }
+  table { width: 100%; border-collapse: collapse; font-size: 14px; }
+  th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  th { font-weight: 600; color: var(--muted); font-size: 13px; background: #fafaf8; }
+  td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  code { font: 13px ui-monospace, SFMono-Regular, Menlo, monospace; background: var(--soft); padding: 1px 5px; border-radius: 4px; }
+  .tag { display: inline-block; font-size: 12px; font-weight: 600; padding: 1px 8px; border-radius: 10px; white-space: nowrap; }
+  .tag.ok { background: var(--ok-soft); color: var(--ok); }
+  .tag.bad { background: var(--bad-soft); color: var(--bad); }
+  .tag.warn { background: var(--warn-soft); color: var(--warn); }
+  .tag.info { background: var(--accent-soft); color: var(--accent); }
+  .callout { border-left: 3px solid var(--accent); background: var(--accent-soft); padding: 12px 16px; border-radius: 0 8px 8px 0; margin-top: 16px; }
+  .callout.warn { border-color: var(--warn); background: var(--warn-soft); }
+  .timeline { list-style: none; margin: 0; padding: 0; }
+  /* Gộp nhầm class="timeline card" thì padding: 0 ở trên đè mất lề của thẻ: giữ lại lề. */
+  .timeline.card { padding: 4px 18px; }
+  .timeline li { display: grid; grid-template-columns: 128px 1fr; gap: 16px; padding: 14px 0; border-bottom: 1px solid var(--line); }
+  .timeline li:last-child { border-bottom: 0; }
+  .timeline time { font-weight: 600; font-variant-numeric: tabular-nums; }
+  .timeline p { margin: 4px 0 0; color: var(--muted); font-size: 14px; }
+  .gauge { margin-bottom: 18px; }
+  .gauge .row { display: flex; justify-content: space-between; gap: 12px; font-size: 14px; }
+  .bar { position: relative; height: 12px; background: #eeeeea; border-radius: 6px; margin-top: 6px; }
+  .bar > div { height: 100%; border-radius: 6px; }
+  .bar > em { position: absolute; top: -4px; width: 2px; height: 20px; background: var(--ink); }
+  ul.plain { margin: 0; padding-left: 20px; }
+  ul.plain li { margin-bottom: 6px; }
+  footer { margin-top: 48px; color: var(--muted); font-size: 13px; }
+  @media (max-width: 760px) {
+    main { padding: 24px 16px 48px; }
+    h1 { font-size: 24px; }
+    .kpis { grid-template-columns: repeat(2, 1fr); }
+    .grid2 { grid-template-columns: 1fr; gap: 0; }
+    .timeline li { grid-template-columns: 1fr; gap: 2px; }
+  }
+  @media print {
+    body { background: #fff; }
+    main { max-width: none; padding: 0; }
+    .card, .kpi { break-inside: avoid; }
+    .chart svg { min-width: 0; }
+  }
+</style>
+</head>
+<body>
+<main>
+  <h1>Kiểm tra KiCad và Cuprio đang để lọt những gì</h1>
+  <p class="meta">esp32s3-door · bản <code>devkit/</code> và Cuprio r61 · chạy ngày 28/12/2026</p>
+  <p class="lead"><b>"0 lỗi" hiện nay chủ yếu nói rằng bản vẽ gia công được, chưa nói mạch chạy đúng.</b> Cài 7 lỗi vào bản sao của <code>devkit/</code>, ERC và DRC chỉ bắt được 1. Nguy hiểm nhất: sơ đồ và PCB có thể khác nhau mà không công cụ nào báo.</p>
+  <div class="kpis">
+    <div class="kpi"><b>1 / 7</b><span>lỗi cài thử bị ERC hoặc DRC bắt</span></div>
+    <div class="kpi"><b>209 / 209</b><span>chân có nối dây đều khai là "passive"</span></div>
+    <div class="kpi"><b>9</b><span>phép kiểm DRC đang tắt</span></div>
+    <div class="kpi"><b>0</b><span>kiểm tra tự động riêng cho <code>devkit/</code></span></div>
+  </div>
+
+  <h2>1. Cài thử 7 lỗi</h2>
+  <p>Mỗi lỗi nằm trên một bản sao riêng. Bản gốc không bị sửa, đã đối chiếu mã băm.</p>
+  <div class="card table-wrap"><table>
+    <tr><th>Lỗi cài vào</th><th>Hậu quả nếu xảy ra thật</th><th>Công cụ</th><th>Kết quả</th></tr>
+    <tr><td>U3 ghi thành bản 5 V</td><td>Cả đường 3,3 V nhận khoảng 5 V</td><td>ERC</td><td><span class="tag bad">Lọt</span></td></tr>
+    <tr><td>Trở kéo I²C R14 nối lên +5V</td><td>Chân ESP32-S3 có thể vượt 3,6 V</td><td>ERC</td><td><span class="tag bad">Lọt</span></td></tr>
+    <tr><td>Xoay ngược diode D2 ở đầu vào 12 V</td><td>Board không có điện</td><td>ERC</td><td><span class="tag bad">Lọt</span></td></tr>
+    <tr><td>Đầu ra U3 nối vào +5V</td><td>Mất nguồn 3,3 V</td><td>ERC</td><td><span class="tag ok">Bắt được</span></td></tr>
+    <tr><td>Sửa sơ đồ (R14) nhưng không cập nhật PCB</td><td>Board làm ra khác sơ đồ</td><td>DRC</td><td><span class="tag bad">Lọt</span></td></tr>
+    <tr><td>Xoá hẳn tụ lọc C17 của U6 khỏi PCB</td><td>RS-485 kém ổn định</td><td>DRC</td><td><span class="tag bad">Lọt</span></td></tr>
+    <tr><td>Bóp toàn bộ dây +5V từ 0,8 xuống 0,2 mm</td><td>Dây nóng, sụt áp</td><td>DRC</td><td><span class="tag bad">Lọt</span></td></tr>
+  </table></div>
+  <p class="caption">Lỗi thứ tư bị bắt nhờ cờ nguồn PWR_FLAG, không phải nhờ loại chân. Bảy lỗi do mình chọn, nên 1/7 cho thấy chỗ hổng, không phải tỷ lệ bắt lỗi chung. Chưa cài lỗi trên Cuprio, vì sửa board đã Sign off sẽ phải ký lại.</p>
+
+  <h2>2. Vì sao KiCad để lọt</h2>
+  <div class="card table-wrap"><table>
+    <tr><th>Chỗ hổng</th><th>Bằng chứng</th><th>Cách bịt</th></tr>
+    <tr><td><b>Không so sơ đồ với PCB</b></td><td>Báo cáo ghi <code>schematic_parity: 0</code> cả khi R14 đã lệch. Bước so này không thật sự chạy khi gọi DRC qua MCP</td><td>Script so netlist sơ đồ với netlist xuất từ PCB, từng chân</td></tr>
+    <tr><td><b>ERC không biết chân nào là nguồn, chân nào là đầu ra</b></td><td>Mọi chân có nối dây đều là passive, do thư viện chuyển từ Cuprio</td><td>Khai loại chân cho U3–U6, J10, J11. Giá trị và cực tính vẫn cần script</td></tr>
+    <tr><td><b>Không có bề rộng tối thiểu theo từng net nguồn</b></td><td>File luật riêng chỉ có 4 quy tắc về đổ đồng. Cuprio thì có: +5V 0,8 mm, 12 V 1,0 mm</td><td>Chép bề rộng của Cuprio vào net class và luật DRC</td></tr>
+    <tr><td><b>9 phép kiểm bị tắt</b></td><td>Gồm chồng lấn vùng chiếm chỗ của linh kiện và lỗ nằm trong vùng đó</td><td>Bật lại, chỉ miễn cho cặp J11/J12 vốn cố ý chồng nhau</td></tr>
+  </table></div>
+
+  <h2>3. Vì sao Cuprio để lọt</h2>
+  <div class="card table-wrap"><table>
+    <tr><th>Chỗ hổng</th><th>Bằng chứng</th><th>Hệ quả</th></tr>
+    <tr><td><b>Kiểm một bản khác</b></td><td>Cuprio giữ r61, còn bản gốc nay là KiCad. Hai bên mới được so một lần</td><td>Sửa KiCad xong, Cuprio vẫn báo đạt cho bản cũ</td></tr>
+    <tr><td><b>Mô phỏng nguồn bỏ qua tải</b></td><td>Đặt tải 0,5 A hay không đặt gì, +3V3 vẫn ra 3,29549 V và 6 mA</td><td>Không dùng được để kết luận nguồn đủ khoẻ</td></tr>
+    <tr><td><b>Không mô phỏng được lúc bật nguồn</b></td><td>Công cụ tự dừng vì quá thời gian. 10 trên 58 linh kiện không có mô hình</td><td>Chưa biết điện áp vọt hay thứ tự nguồn lên</td></tr>
+    <tr><td><b>Không giả lập firmware được nữa</b></td><td>"This board has no processor": trên bản DevKit, kit chỉ là hai hàng chân cắm</td><td>Các bài thử trong <code>docs/cuprio-tests-r37.md</code> không áp dụng cho bản này</td></tr>
+    <tr><td><b>Chỉ cảnh báo, không chặn</b></td><td>D5 chưa có tên chân, Cuprio nhắc tự đối chiếu datasheet</td><td>Dễ bỏ qua vì board vẫn Sign off được</td></tr>
+  </table></div>
+  <p class="caption">Phần tính sụt áp trên đường đồng thì dùng được: 49 mV trên +3V3 với dòng giả định 0,5 A.</p>
+
+  <h2>4. Chỗ cả hai cùng không thấy</h2>
+  <p>Kit, màn và camera chỉ là đầu cắm đối với cả hai công cụ. Lỗi nằm ở phía bên kia đầu cắm vì thế không được kiểm.</p>
+  <div class="callout warn"><b>Nghi vấn cần xử lý: cắm USB vào kit khi chưa có 12 V.</b> Diode D3 chặn điện từ kit về board, và chân 3V3 của kit để trống. Khi đó ESP32 chạy nhưng U6, màn và camera không có điện. Các chân ESP32 ở mức cao có thể đẩy dòng vào chip chưa có nguồn. Đây là suy luận từ netlist, chưa đo. Trước mắt: cấp 12 V trước rồi mới cắm USB, hoặc nạp chương trình khi kit đã rút khỏi board.</div>
+  <div class="card table-wrap"><table>
+    <tr><th>Điểm mù</th><th>Lỗi có thể lọt trong dự án này</th><th>Cách kiểm</th></tr>
+    <tr><td>Firmware khớp board</td><td>Đang có ba lỗi: ngược đèn nền, sai driver màn, console USB trùng chân RS-485</td><td>Script so <code>preview.c</code> và <code>sdkconfig.defaults</code> với netlist</td></tr>
+    <tr><td>Kit thật</td><td>Khoảng cách hàng chân, vị trí LED RGB, anten của kit so với đồng trên board</td><td>Đo kit đang có</td></tr>
+    <tr><td>Chiều cáp</td><td>Chân 1 của cáp màn và camera bị đảo đầu</td><td>Đo thông mạch, chưa cấp điện</td></tr>
+    <tr><td>Nhiệt</td><td>Màn chỉ chạy tới <b>50 °C</b>. Đặc tả gate ghi 60 °C là sai: đó là nhiệt độ cất giữ. Trời 44 °C thì chỉ còn dư 6 °C</td><td>Đo trong hộp đóng kín</td></tr>
+    <tr><td>Chiều cao lắp ráp</td><td>Linh kiện nằm dưới kit chạm kit. Hình 3D của J3 chỉ là gần đúng</td><td>So chiều cao từ datasheet, lắp thử</td></tr>
+    <tr><td>File gửi xưởng</td><td><code>fab/</code> chưa có gói nào của <code>devkit/</code>. Hai script cũ vẫn báo đạt, nhưng cho hai board khác</td><td>Xuất <code>fab/devkit/</code>, kiểm BOM, góc xoay, Gerber</td></tr>
+  </table></div>
+
+  <h2>5. Nên bịt theo thứ tự nào</h2>
+  <div class="card"><ol class="timeline">
+    <li><time>1 · Trước tiên</time><div>So sơ đồ với PCB, và khoá giá trị, cực tính, điện áp kéo lên<p>Bịt 5 trong 6 lỗi đã lọt. Chỉ cần script Python đọc file đã xuất.</p></div></li>
+    <li><time>2 · Cấu hình KiCad</time><div>Đưa bề rộng dây nguồn vào DRC, bật lại các phép kiểm đã tắt, khai loại chân<p>Bịt lỗi còn lại. Công cụ MCP hiện có chưa chắc sửa được loại chân và mức độ của DRC, có thể bạn phải bấm trong KiCad.</p></div></li>
+    <li><time>3 · Đồng bộ</time><div>Mỗi lần sửa KiCad phải so lại netlist với Cuprio trước khi tin kết quả Cuprio</div></li>
+    <li><time>4 · Firmware</time><div>Sửa ba lỗi đã biết, thêm script đối chiếu chân</div></li>
+    <li><time>5 · Trước khi đặt</time><div>Đo kit thật, quyết định cách xử lý khi chỉ có USB</div></li>
+    <li><time>6 · Có board</time><div>Đo nguồn khi chưa cắm kit, màn, camera<p>Thay cho phần mô phỏng tải và bật nguồn mà Cuprio không làm được.</p></div></li>
+  </ol></div>
+
+  <footer>Nguồn: ERC, DRC và netlist chạy qua MCP KiCad 10.0.8; Cuprio r61 (checks, electrical, simulate, manufacturing, firmware); datasheet trong <code>docs/datasheets/</code>. Chưa kiểm: góc xoay linh kiện trong gói xưởng, vì gói của <code>devkit/</code> chưa xuất.</footer>
+</main>
+
+</body>
+</html>

@@ -64,3 +64,23 @@ Người dùng chốt: KiCad vẽ chính, Cuprio mô phỏng và kiểm tra. M�
 - Đã ghi thuộc tính `LCSC` cho 55 linh kiện theo BOM r61 vào sơ đồ `devkit/` (chưa đẩy sang PCB). R22, C23, J12 để trống vì không lắp.
 - Còn: khai loại chân nguồn/đầu ra để ERC có tác dụng, bật lại luật courtyard trong DRC, xem cực tính D4 trên lớp in (D4 hai chiều).
 - Còn: viết kiểm tra cho `devkit/` trong `tests/`; `check_design.py` vẫn kiểm bản cũ.
+
+## Vỏ hộp có tấm gá, tamper và dây âm tường (28/12/2026)
+
+Hộp thành ba phần in: `plate.stl` (tấm gá), `base.stl` (đế), `lid.stl` (nắp). Kích thước 78,4 × 150,2 × 45,0 mm. Người dùng chốt: demo chỉ cần chỗ bắt vít, chưa lắp vít.
+
+- Treo hộp: nghiêng khoảng 7°, nâng 2,5 mm, đưa vào hai móc trên, hạ xuống rồi ngả đáy vào tường. Khoá bằng hai vít M3 ở cạnh dưới.
+- J6 tì vào miếng rời của tấm gá (vít tường riêng, dính bằng bốn cầu mỏng). J7 bị chốt trên nắp đè. Lỗ vít công tắc là rãnh 3 mm: nới vít, đẩy tới khi nghe tách, đẩy thêm 0,3 mm rồi siết.
+- Cáp vào lưng hộp qua lỗ 9,5 mm có gioăng, siết dây rút vào cột giữ, để dư khoảng 15 cm trong đế âm. Không đi chung ống với điện 220 V.
+- `enclosure.py` tự kiểm: va chạm, đường treo hộp, đường quay của chốt J7, công tắc ở hai đầu rãnh chỉnh.
+
+Đo trước khi in: khoảng cách lỗ đế âm (đang lấy 83,5 mm), phích J4 (đang lấy sâu 13 mm, cao 12 mm), đường kính cáp và gioăng, công tắc thật. Hộp có khe gió, không chống nước. `product.glb` chưa dựng lại.
+
+## Cắm điện cho demo (28/12/2026)
+
+Trang `.local/3d-san-pham/index.html`, nút **Cắm điện**: thử adapter, cách đấu dây, và 9 bước cắm điện thật lần đầu.
+
+- Chỉ demo hộp ngoài: adapter 12 V một chiều, 2 A, dương ở giữa, cầu chì 1 A trên dây dương, vào J4 chân 1 (+) và 2 (−). Demo cả bộ trong nhà và khoá: 12 V 3 A, cắm vào bộ trong nhà.
+- Không dùng adapter AC, 15 V trở lên hoặc sạc laptop: D4 dẫn từ 16,7 V.
+- Cấp 12 V trước, cắm USB sau; cất thì rút USB trước (lỗi A2).
+- Kết quả tính từ netlist và datasheet, chưa đo trên board thật. Logic ở `nguon/dien_tinh.js`, kiểm bằng `node nguon/thu_dien.mjs`.

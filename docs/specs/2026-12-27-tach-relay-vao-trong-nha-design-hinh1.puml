@@ -1,0 +1,29 @@
+@startuml
+' uml: component
+left to right direction
+node "Ngoài cửa" as OUT {
+  component "Màn hình, camera" as UI
+  component "Board ngoài ESP32-S3" as S3
+  component "Hai công tắc tamper" as TAMPER
+  component "Ổ chìa" as KEY
+}
+node "Trong nhà" as INN {
+  component "Board trong ESP32-S3" as C3
+  component "Cảm biến cửa" as DOOR
+  component "Cổng mạng dây W5500" as ETH
+  component "Relay" as RELAY
+  component "Khoá điện" as LOCK
+  component "Cần gạt tay" as LEVER
+  component "Bộ lưu điện 12 V" as UPS
+}
+S3 ..> UI
+S3 ..> TAMPER
+S3 ..> C3 : RS-485 mã hoá
+C3 ..> RELAY
+RELAY ..> LOCK
+KEY ..> LOCK
+LEVER ..> LOCK
+C3 ..> UPS
+C3 ..> DOOR
+C3 ..> ETH
+@enduml

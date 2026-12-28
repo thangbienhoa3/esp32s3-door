@@ -1,0 +1,442 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bộ gate phần cứng cho esp32s3-door</title>
+<style>
+  /* Token: thay bằng token design system của dự án nếu có. */
+  :root {
+    --bg: #f7f7f5; --card: #fff; --ink: #1d1f21; --muted: #5f6368; --line: #e3e3df; --soft: #f0f0ec;
+    --ok: #2f7d4f; --ok-soft: #dcefe3; --bad: #b3261e; --bad-soft: #f7dedb;
+    --warn: #9a6400; --warn-soft: #f6ead2; --accent: #1f5f8b; --accent-soft: #dbe8f2; --gray: #9aa0a6;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--ink);
+    font: 15px/1.6 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; }
+  main { max-width: 1120px; margin: 0 auto; padding: 40px 24px 64px; }
+  h1 { font-size: 30px; line-height: 1.25; margin: 0 0 8px; }
+  h2 { font-size: 21px; margin: 48px 0 6px; padding-top: 8px; border-top: 1px solid var(--line); }
+  h3 { font-size: 16px; margin: 0 0 10px; }
+  p { margin: 0 0 12px; max-width: 75ch; }
+  .meta { color: var(--muted); font-size: 14px; }
+  .lead { font-size: 16px; }
+  .kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px; margin: 24px 0 0; }
+  .kpi { background: var(--card); border: 1px solid var(--line); border-radius: 8px; padding: 14px 16px; }
+  .kpi b { display: block; font-size: 28px; line-height: 1.2; font-variant-numeric: tabular-nums; }
+  .kpi span { color: var(--muted); font-size: 13px; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 8px; padding: 18px; margin-top: 16px; }
+  .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .chart { width: 100%; overflow-x: auto; }
+  .chart svg { display: block; width: 100%; height: auto; min-width: 520px; }
+  .chart.small svg { min-width: 0; }
+  .legend { display: flex; flex-wrap: wrap; gap: 16px; font-size: 13px; color: var(--muted); margin-top: 8px; }
+  .legend i { display: inline-block; width: 10px; height: 10px; border-radius: 2px; margin-right: 6px; vertical-align: -1px; }
+  .caption { font-size: 13px; color: var(--muted); margin-top: 8px; }
+  .table-wrap { overflow-x: auto; }
+  table { width: 100%; border-collapse: collapse; font-size: 14px; }
+  th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  th { font-weight: 600; color: var(--muted); font-size: 13px; background: #fafaf8; }
+  td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  code { font: 13px ui-monospace, SFMono-Regular, Menlo, monospace; background: var(--soft); padding: 1px 5px; border-radius: 4px; }
+  .tag { display: inline-block; font-size: 12px; font-weight: 600; padding: 1px 8px; border-radius: 10px; white-space: nowrap; }
+  .tag.ok { background: var(--ok-soft); color: var(--ok); }
+  .tag.bad { background: var(--bad-soft); color: var(--bad); }
+  .tag.warn { background: var(--warn-soft); color: var(--warn); }
+  .tag.info { background: var(--accent-soft); color: var(--accent); }
+  .callout { border-left: 3px solid var(--accent); background: var(--accent-soft); padding: 12px 16px; border-radius: 0 8px 8px 0; margin-top: 16px; }
+  .callout.warn { border-color: var(--warn); background: var(--warn-soft); }
+  .timeline { list-style: none; margin: 0; padding: 0; }
+  /* Gộp nhầm class="timeline card" thì padding: 0 ở trên đè mất lề của thẻ: giữ lại lề. */
+  .timeline.card { padding: 4px 18px; }
+  .timeline li { display: grid; grid-template-columns: 128px 1fr; gap: 16px; padding: 14px 0; border-bottom: 1px solid var(--line); }
+  .timeline li:last-child { border-bottom: 0; }
+  .timeline time { font-weight: 600; font-variant-numeric: tabular-nums; }
+  .timeline p { margin: 4px 0 0; color: var(--muted); font-size: 14px; }
+  .gauge { margin-bottom: 18px; }
+  .gauge .row { display: flex; justify-content: space-between; gap: 12px; font-size: 14px; }
+  .bar { position: relative; height: 12px; background: #eeeeea; border-radius: 6px; margin-top: 6px; }
+  .bar > div { height: 100%; border-radius: 6px; }
+  .bar > em { position: absolute; top: -4px; width: 2px; height: 20px; background: var(--ink); }
+  ul.plain { margin: 0; padding-left: 20px; }
+  ul.plain li { margin-bottom: 6px; }
+  footer { margin-top: 48px; color: var(--muted); font-size: 13px; }
+  @media (max-width: 760px) {
+    main { padding: 24px 16px 48px; }
+    h1 { font-size: 24px; }
+    .kpis { grid-template-columns: repeat(2, 1fr); }
+    .grid2 { grid-template-columns: 1fr; gap: 0; }
+    .timeline li { grid-template-columns: 1fr; gap: 2px; }
+  }
+  @media print {
+    body { background: #fff; }
+    main { max-width: none; padding: 0; }
+    .card, .kpi { break-inside: avoid; }
+    .chart svg { min-width: 0; }
+  }
+  pre { margin: 0; overflow-x: auto; font: 13px/1.6 ui-monospace, SFMono-Regular, Menlo, monospace; }
+  .card.table-wrap table { min-width: 640px; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Bộ gate phần cứng cho esp32s3-door: chặn được gì, và bằng cách nào</h1>
+  <p class="meta">28/12/2026 · Đánh giá đề xuất G1–G8, bổ sung môi trường, tiêu chuẩn và cách để agent dùng · Số liệu từ <code>fab/</code>, Cuprio r60, firmware và 28 lỗi cài thử</p>
+  <p class="lead"><b>Đề xuất đi đúng hướng, nhưng bộ kiểm tra hiện nay yếu hơn nó tưởng.</b> Mình cài 28 lỗi vào bản sao của gói sản xuất, hai script hiện có chỉ bắt được 5. Ba lớp kiểm tra mới bắt đủ 28, mỗi lần chạy khoảng 2 ms. Nhiệt, nước, sét và nhiễu thì không script nào thay được phép đo, nên cần thêm ba gate chạy trên board thật.</p>
+
+  <h2>1. "Không được bỏ bất kỳ lỗi nào" nghĩa là gì</h2>
+  <p>Không bộ kiểm tra nào chứng minh được là không còn lỗi. Điều làm được là bốn cam kết đo được dưới đây.</p>
+  <div class="card table-wrap"><table>
+    <tr><th>Cam kết</th><th>Cách thực hiện</th></tr>
+    <tr><td><b>Thiếu dữ liệu là trượt</b></td><td>Không có file, sai revision, không đọc được: tất cả là FAIL. Gate đặt hàng không có trạng thái "bỏ qua"</td></tr>
+    <tr><td><b>Mọi thay đổi đều bị thấy</b></td><td>So toàn bộ chân, giá trị, mã linh kiện, góc xoay với bản bạn đã duyệt. Khác một chi tiết là dừng</td></tr>
+    <tr><td><b>Đo được độ nhạy của gate</b></td><td>Cài lỗi thử mỗi khi sửa quy tắc. Một lỗi lọt thì chính gate bị coi là hỏng</td></tr>
+    <tr><td><b>Lỗi nào lọt cũng chỉ lọt một lần</b></td><td>Mỗi lỗi tìm thấy trên board thật phải thành một quy tắc và một lỗi cài thử mới</td></tr>
+  </table></div>
+
+  <h2>2. Cài thử 28 lỗi</h2>
+  <div class="card"><h3>Số lỗi bắt được theo nhóm</h3><div class="chart" id="c-mut"></div>
+  <p class="caption">14 lỗi trên gói KiCad, 14 lỗi trên gói Cuprio r31. Mình viết quy tắc sau khi đã biết danh sách lỗi, nên 28/28 chỉ chứng minh cách làm khả thi, không phải tỷ lệ bắt lỗi ngoài đời.</p></div>
+  <div class="card table-wrap"><h3>Những lỗi hiện đang lọt, đáng lo nhất</h3><table>
+    <tr><th>Lỗi cài vào</th><th>Hậu quả thật</th><th>Lớp bắt được</th></tr>
+    <tr><td>U3 đổi từ bản 3,3 V sang bản 5 V</td><td>Các chip 3,3 V nhận 5 V ngay lần bật đầu</td><td>Quy tắc, ảnh chụp</td></tr>
+    <tr><td>Trở kéo I²C nối lên +5 V</td><td>Chân ESP32-S3 có thể vượt mức 3,6 V</td><td>Quy tắc, ảnh chụp</td></tr>
+    <tr><td>Đảo diode dập xung relay (KiCad)</td><td>Diode nối tắt cuộn dây, quá dòng khi relay đóng</td><td>Quy tắc, ảnh chụp</td></tr>
+    <tr><td>U6 xoay 180° trong file lắp ráp</td><td>Xưởng hàn ngược chip</td><td>Ảnh chụp</td></tr>
+    <tr><td>Gerber mặt sau rỗng</td><td>Cả lô board thiếu một mặt đồng</td><td>Mã băm gói xưởng</td></tr>
+    <tr><td>Báo cáo DRC của lần trước</td><td>Báo đạt dựa trên bản cũ</td><td>Mã băm gói xưởng</td></tr>
+  </table></div>
+  <div class="grid2">
+    <div class="card"><h3>Từng lớp bắt được bao nhiêu trên 28</h3><div class="chart small" id="c-layer"></div><p class="caption">Con số 14 của lớp quy tắc gồm cả quy tắc D1 viết sai, nêu ở khung bên dưới.</p></div>
+    <div class="card"><h3>Vì sao cần cả ba lớp</h3><ul class="plain">
+      <li><b>Ảnh chụp đã duyệt</b> thấy mọi thay đổi, nhưng không biết bản gốc đúng hay sai.</li>
+      <li><b>Quy tắc</b> bắt được cả lỗi có từ đầu, nhưng chỉ những gì đã viết ra.</li>
+      <li><b>Mã băm</b> giữ cho file gửi xưởng đúng là file đã kiểm.</li>
+    </ul></div>
+  </div>
+  <div class="callout warn"><b>Bài học từ chính lần thử:</b> quy tắc nháp của mình báo nhầm LED D1 trên r31 bị ngược, vì mình mặc định chân 1 là cathode. LED mã C2286 có chân 1 là <b>anode</b>, còn diode SS34 có chân 1 là <b>cathode</b>. Quy tắc phải dựa vào tên chân của đúng mã linh kiện, không dựa vào số chân.</div>
+
+  <h2>3. Những chỗ đề xuất cần sửa</h2>
+  <div class="card table-wrap"><table>
+    <tr><th>Đề xuất viết</th><th>Thực tế</th><th>Sửa thành</th></tr>
+    <tr><td>G1, G4 "đã có"</td><td>Script chỉ đọc báo cáo đã lưu. Báo cáo cũ vẫn đạt</td><td>Thêm G0, kiểm nguồn gốc dữ liệu trước mọi gate</td></tr>
+    <tr><td>Xuất lại file rồi mới test</td><td>Đúng hướng, nhưng đừng so theo giờ. File sơ đồ được lưu sau netlist 53 giây, mà netlist xuất lại giống hệt</td><td>So theo nội dung</td></tr>
+    <tr><td><code>export_fab.sh</code> tự xuất KiCad</td><td>Dự án cấm chạy công cụ dòng lệnh của KiCad, và hook đang chặn thật. Cuprio chỉ cho tải gói sau Sign off</td><td>Agent xuất bằng MCP, script Python chỉ kiểm</td></tr>
+    <tr><td>r31 vẫn đạt vì khác revision với báo cáo USB</td><td>Gói r31 có đúng ba cảnh báo USB đó. Script chỉ tìm chữ "0 errors"</td><td>Đọc từng cảnh báo. Cảnh báo lạ là trượt</td></tr>
+    <tr><td>G7 FAIL vì I²C ghép sai chân</td><td>Lỗi này nằm trong thư viện mẫu do Cuprio sinh ra. Firmware dự án chưa có I²C</td><td>Không dùng thư viện đó. Lỗi thật của firmware là đèn nền, driver màn, console</td></tr>
+    <tr><td>G6 PASS</td><td>Script vỏ hộp không chạy được bằng Python mặc định vì thiếu <code>manifold3d</code>, và toạ độ board được gõ tay. Trong môi trường riêng thì chạy đạt, ba lỗ vít khớp r60</td><td>Cố định môi trường Python, đọc toạ độ từ gói xưởng</td></tr>
+    <tr><td>GitHub Actions</td><td>Chưa có git. Máy chủ GitHub không vào được Cuprio hay MCP của bạn</td><td>Chạy tại máy, chặn bằng hook</td></tr>
+    <tr><td>Quy tắc riêng cho từng thiết kế</td><td>Bản KiCad đã ghi "không dùng để đặt"</td><td>Chỉ kiểm board sẽ đặt, tức bản DevKit</td></tr>
+  </table></div>
+
+  <h2>4. Bộ gate đề xuất</h2>
+  <div class="card"><div class="chart" id="c-flow"></div>
+  <p class="caption">G0–G8 đạt mới được đặt hàng. G9–G11 đạt mới được lắp lên cửa.</p></div>
+  <div class="card table-wrap"><table>
+    <tr><th>Gate</th><th>Trượt khi</th><th>Kiểm bằng</th></tr>
+    <tr><td><b>G0 Nguồn gốc</b> (mới)</td><td>Thiếu file, các file khác revision, gói không khớp mã băm, dây chưa đi hết</td><td>Script</td></tr>
+    <tr><td><b>G1 Điện</b></td><td>Có lỗi, hoặc cảnh báo chưa được giải thích</td><td>Cuprio checks</td></tr>
+    <tr><td><b>G2 Chức năng</b></td><td>Sai giá trị, cực tính, điện áp kéo lên; hai đầu linh kiện chung net; trường hợp xấu nhất vượt datasheet</td><td>Script, bảng quy tắc</td></tr>
+    <tr><td><b>G3 Đồng bộ</b></td><td>Netlist từ đồng thật khác netlist sơ đồ, hoặc khác bản đã duyệt</td><td>Script</td></tr>
+    <tr><td><b>G4 Hình học</b></td><td>DRC có lỗi, hoặc có cảnh báo ngoài danh sách chấp nhận</td><td>Cuprio DRC, script</td></tr>
+    <tr><td><b>G5 Đi dây</b></td><td>Trái quy tắc EMI trong đặc tả: XCLK, via GND, mép board, anten, tụ lọc</td><td>Script đọc IPC-2581</td></tr>
+    <tr><td><b>G6 Cơ khí</b></td><td>Va chạm trong hộp, lỗ vít hay đầu nối lệch quá 0,1 mm</td><td><code>enclosure.py</code></td></tr>
+    <tr><td><b>G7 Firmware</b></td><td>Sai chân, mức bật, driver, console, PSRAM</td><td>Script, build</td></tr>
+    <tr><td><b>G8 Sản xuất</b></td><td>BOM khác CPL, mã LCSC không khớp giá trị, sai mặt, sai góc xoay, Gerber khác IPC-2581</td><td>Script. Bạn xem hình lắp ráp của xưởng</td></tr>
+    <tr><td><b>G9 Bật nguồn lần đầu</b> (mới)</td><td>Điện áp, dòng hoặc mức chân sai trên board thật</td><td>Đồng hồ, máy hiện sóng</td></tr>
+    <tr><td><b>G10 Môi trường</b> (mới)</td><td>Quá nhiệt, treo, vào nước, mất hình</td><td>Thử có ghi nhật ký</td></tr>
+    <tr><td><b>G11 Điện từ</b> (mới)</td><td>Khoá tự mở, hỏng, không tự phục hồi</td><td>Phòng thử</td></tr>
+  </table></div>
+
+  <h2>5. G2 phải tính cả trường hợp xấu nhất</h2>
+  <p>Netlist đúng vẫn có thể hỏng khi nóng, khi nguồn dao động hoặc khi linh kiện lệch dung sai. Mỗi dòng dưới đây sẽ là một phép tính trong script.</p>
+  <div class="card table-wrap"><table>
+    <tr><th>Phép tính trên r60</th><th>Kết quả hiện biết</th><th>Còn thiếu</th></tr>
+    <tr><td>Sụt áp <code>+3V3</code> ở 0,5 A</td><td><span class="tag ok">49 mV</span> Cuprio tính</td><td>Dòng tải thật. 0,5 A là số giả định</td></tr>
+    <tr><td>Nhiệt chip U3 (AMS1117) ở 0,5 A</td><td><span class="tag bad">Có thể vượt</span> 0,85 W, nóng thêm 26–77 °C tuỳ diện tích đồng. Không khí trong hộp 60 °C thì chip lên tới 137 °C, giới hạn 125 °C</td><td>Dòng thật, nhiệt trở thật. Dưới khoảng 0,4 A thì an toàn cả khi xấu nhất</td></tr>
+    <tr><td>Nguồn vào kit sau diode D3</td><td><span class="tag warn">Sát ngưỡng</span> còn khoảng 4,5–4,7 V. LDO loại AMS1117 cần chênh tới 1,3 V, tức chỉ ra được 3,2–3,4 V</td><td>Loại LDO trên kit thật, nhất là kit không phải của Espressif</td></tr>
+    <tr><td>Xung sét ở đầu vào 12 V</td><td><span class="tag ok">Đủ dư</span> D4 ghim ở 24,4 V, U5 chịu tối đa 35 V</td><td>Đối chiếu datasheet gốc</td></tr>
+    <tr><td>Cực tính và thứ tự chân D2, D3, U3–U6</td><td><span class="tag ok">Đúng</span> theo tên chân trong thư viện EasyEDA</td><td>Đối chiếu datasheet gốc</td></tr>
+    <tr><td>Bốn mức tamper</td><td>0,80 / 1,06 / 1,65 / 3,3 V</td><td>Tính thêm dung sai trở, sai số ADC, nhiễu</td></tr>
+  </table></div>
+
+  <h2>6. Điều kiện thực tế: nhiệt là rủi ro lớn nhất</h2>
+  <div class="grid2">
+    <div class="card"><h3>Giới hạn nhiệt trên (°C)</h3><div class="chart small" id="c-temp"></div>
+    <p class="caption">Camera tính theo nhiệt độ chip, các mục khác theo không khí quanh linh kiện. Số của camera mới lấy từ trích dẫn trên mạng.</p></div>
+    <div class="card"><h3>Còn được nóng thêm khi trời 44 °C</h3><table>
+      <tr><th>Linh kiện</th><th class="num">Phần dư</th></tr>
+      <tr><td>Camera, giữ ảnh ổn định</td><td class="num">6 °C</td></tr>
+      <tr><td>Màn MSP4031</td><td class="num">16 °C</td></tr>
+      <tr><td>Module N16R8</td><td class="num">21 °C</td></tr>
+      <tr><td>N16R8, bật ECC cho PSRAM</td><td class="num">41 °C</td></tr></table>
+      <p class="caption">Hộp kín tiêu thụ 3–6 W có thể nóng thêm khoảng 10–20 °C, chưa tính nắng. Ước tính với 0,03 m² bề mặt thoáng và 10 W/m²K.</p></div>
+  </div>
+  <div class="callout warn"><b>Thiết kế hiện tại khó đạt mức ngoài trời của ngành.</b> Một bản công bố của Bosch ghi mức thử nóng cho thiết bị cấp IV (ngoài trời) là 70 °C trong 16 giờ. Màn chỉ chịu 60 °C, module 65 °C. Nên giới hạn phạm vi: lắp dưới mái che, vỏ màu sáng, tắt đèn nền khi nghỉ. Bật ECC cho PSRAM nâng giới hạn module lên 85 °C, đổi lại mất 1/16 dung lượng PSRAM.</div>
+  <div class="card table-wrap"><h3>Phép thử G9–G11</h3>
+  <p class="caption">Mức thử là đề xuất của mình cho bản đồ án, dựa trên giới hạn linh kiện và đặc tả của bạn. Đây <b>không</b> phải mức của tiêu chuẩn.</p><table>
+    <tr><th>Phép thử</th><th>Cách làm</th><th>Đạt khi</th><th>Cần</th></tr>
+    <tr><td>Đo nguội</td><td>Chưa cấp điện, đo trở từng nguồn xuống GND</td><td>Không nguồn nào chập</td><td>Đồng hồ</td></tr>
+    <tr><td>Bật nguồn lần đầu</td><td>Chưa cắm kit, màn, camera. Nguồn 12 V giới hạn 100 mA</td><td>+5V, +3V3, +2V8 lệch dưới 3%</td><td>Nguồn chỉnh dòng</td></tr>
+    <tr><td>Mức chân</td><td>Đo J3 chân 10, 12 và J2 chân 4, 10, 11, 24</td><td>Theo bảng kiểm thử trong đặc tả</td><td>Đồng hồ</td></tr>
+    <tr><td><code>RS485_DE</code> khi khởi động</td><td>50 lần bật nguồn, 50 lần reset</td><td>Luôn ở mức thấp</td><td>Máy hiện sóng</td></tr>
+    <tr><td>Nguồn xấu</td><td>Quét 9–15 V, bật tắt nhanh 100 lần, đấu ngược cực, cắm USB cùng lúc 12 V</td><td>Không hỏng, tự chạy lại, không đẩy dòng vào máy tính</td><td>Nguồn chỉnh áp</td></tr>
+    <tr><td>Nóng</td><td>Không khí 45 °C, 8 giờ, màn và camera chạy hết mức</td><td>Trong hộp dưới 60 °C, không treo, ảnh không ám màu</td><td>Tủ nhiệt</td></tr>
+    <tr><td>Nắng</td><td>Hộp hoàn chỉnh đặt đúng chỗ sẽ lắp, ghi nhiệt 4 giờ buổi trưa</td><td>Trong hộp dưới 60 °C</td><td>Cảm biến nhiệt</td></tr>
+    <tr><td>Lạnh và đọng sương</td><td>5 °C trong 4 giờ, đưa ra phòng ẩm rồi bật ngay</td><td>Khởi động được, không báo động giả</td><td>Tủ lạnh</td></tr>
+    <tr><td>Ẩm</td><td>40 °C, ẩm trên 85%, 48 giờ, đang chạy</td><td>Tamper và cảm ứng không báo sai</td><td>Tủ ẩm</td></tr>
+    <tr><td>Nước</td><td><b>Tháo mạch ra</b>, đặt giấy thử ẩm trong hộp, phun mọi hướng 10 phút</td><td>Giấy khô</td><td>Vòi nước</td></tr>
+    <tr><td>Sập cửa</td><td>Đóng mạnh 500 lần khi đang chạy</td><td>Không mất hình, kit không lỏng khỏi rào cắm</td><td>Cửa thật</td></tr>
+    <tr><td>Chạy bền</td><td>72 giờ liên tục, ghi số lần reset và lỗi RS-485</td><td>Không reset, không báo động giả</td><td>Máy tính ghi log</td></tr>
+    <tr><td>Tĩnh điện, xung nhanh, xung sét, sóng vô tuyến, phát xạ</td><td>Theo tiêu chuẩn ở mục 7</td><td>Khoá không tự mở, liên lạc tự phục hồi</td><td><b>Phòng thử</b></td></tr>
+  </table></div>
+
+  <h2>7. Tiêu chuẩn: dùng cái nào, dùng để làm gì</h2>
+  <p>Tiêu chuẩn chỉ có ích khi biến thành quy tắc hoặc phép thử. Phần lớn văn bản phải mua, nên mình mới tra qua trang bán và trang giới thiệu.</p>
+  <div class="card table-wrap"><table>
+    <tr><th>Nhóm</th><th>Tiêu chuẩn</th><th>Vào gate</th><th>Trạng thái tra cứu</th></tr>
+    <tr><td>Thiết kế PCB</td><td>IPC-2221C, IPC-2152 (dòng tải của dây)</td><td>G2, G5</td><td>Đã tra số hiệu</td></tr>
+    <tr><td>Gia công board trần</td><td>IPC-6012F, IPC-A-600. Đề xuất Class 2</td><td>G8</td><td>6012F (2023) đã tra. A-600 chưa chắc bản mới nhất</td></tr>
+    <tr><td>Hàn và lắp ráp</td><td>IPC-A-610J, J-STD-001J</td><td>G8, G9</td><td>Bản J (2024)</td></tr>
+    <tr><td>Dữ liệu gia công</td><td>IPC-2581C, IPC-D-356A</td><td>G0, G3, G8</td><td>Gói Cuprio đã dùng</td></tr>
+    <tr><td>Kiểm soát ra vào</td><td>IEC 60839-11-1:2013</td><td>Khung chung</td><td>Còn trong danh mục, chưa đọc toàn văn</td></tr>
+    <tr><td>Cấp môi trường</td><td>EN 50130-5:2011, cấp IV cho ngoài trời</td><td>G10</td><td>−25 đến +60 °C, thử nóng 70 °C/16 giờ. Nguồn thứ cấp, chưa xác nhận</td></tr>
+    <tr><td>Thử khí hậu</td><td>IEC 60068-2-1 (lạnh), -2-2 (nóng khô), -2-14 (đổi nhiệt), -2-30 và -2-78 (nóng ẩm)</td><td>G10</td><td>Đều có bản mới 2023–2025</td></tr>
+    <tr><td>Cơ học</td><td>IEC 60068-2-64 (rung), -2-27 (sốc)</td><td>G10</td><td>Đã tra số hiệu</td></tr>
+    <tr><td>Nước, bụi, va đập</td><td>IEC 60529 (IP), IEC 62262 (IK)</td><td>G10</td><td>Đã tra số hiệu</td></tr>
+    <tr><td>Miễn nhiễm điện từ</td><td>EN 50130-4:2011 + A1:2014, đang có dự thảo thay thế</td><td>G11</td><td>Một phòng thử ghi: tĩnh điện 6 kV chạm, 8 kV không khí; xung nhanh 2 kV nguồn, 1 kV tín hiệu; 10 V/m. Nguồn khác ghi thấp hơn</td></tr>
+    <tr><td>Phát xạ</td><td>CISPR 32, QCVN 118:2018/BTTTT</td><td>G11</td><td>Chưa rõ QCVN 118 còn hiệu lực và có áp dụng cho khoá cửa không</td></tr>
+    <tr><td>An toàn điện</td><td>IEC 62368-1:2023</td><td>G11</td><td>Đã tra số hiệu</td></tr>
+  </table></div>
+  <div class="callout"><b>Cách ghi trong đồ án:</b> "thiết kế và tự thử theo hướng của tiêu chuẩn X". Chỉ ghi "đạt" khi có phiếu kết quả của phòng thử.</div>
+
+  <h2>8. Để agent dùng rẻ, nhanh và đúng</h2>
+  <p>Nguyên tắc: <b>script phán xét, agent chỉ sửa, bạn duyệt</b>. Mô hình ngôn ngữ không bao giờ tự kết luận PASS.</p>
+  <div class="card table-wrap"><table>
+    <tr><th>Phương án</th><th>Chi phí</th><th>Tốc độ</th><th>Chống lách</th><th>Nhận xét</th></tr>
+    <tr><td>A. Chỉ có script, nhắc trong <code>CLAUDE.md</code></td><td><span class="tag ok">Rất rẻ</span></td><td><span class="tag ok">Nhanh</span></td><td><span class="tag bad">Yếu</span></td><td>Agent có thể quên chạy hoặc tự sửa ngưỡng</td></tr>
+    <tr><td><b>B. Script, hook và skill (nên chọn)</b></td><td><span class="tag ok">Rất rẻ</span></td><td><span class="tag ok">Nhanh</span></td><td><span class="tag ok">Tốt</span></td><td>Dự án đã có hook chặn KiCad làm mẫu</td></tr>
+    <tr><td>C. Như B, thêm git và GitHub Actions</td><td><span class="tag warn">Vừa</span></td><td><span class="tag warn">Vừa</span></td><td><span class="tag ok">Tốt nhất</span></td><td>Thêm khi có người thứ hai cùng sửa. Trên GitHub chỉ chạy được phần script</td></tr>
+    <tr><td>D. Agent đọc tiêu chuẩn rồi tự đánh giá</td><td><span class="tag bad">Đắt</span></td><td><span class="tag bad">Chậm</span></td><td><span class="tag bad">Yếu</span></td><td>Kết quả có thể khác nhau mỗi lần. Chỉ dùng để tìm quy tắc mới</td></tr>
+  </table></div>
+  <div class="card table-wrap"><h3>Các phần của phương án B</h3><table>
+    <tr><th>Phần</th><th>Việc</th></tr>
+    <tr><td><code>tests/rules.py</code></td><td>Mỗi quy tắc một dòng: mã, giới hạn, <b>nguồn (datasheet và trang)</b>. Không có nguồn thì chỉ được nhắc, không được chặn</td></tr>
+    <tr><td><code>tests/gate.py</code></td><td>Chạy G0–G8. Mỗi lỗi in một dòng, đạt hết thì in một dòng, nên tốn rất ít token</td></tr>
+    <tr><td><code>tests/approved.json</code></td><td>Ảnh chụp bạn đã duyệt, kèm mã băm gói xưởng</td></tr>
+    <tr><td><code>tests/mutate.py</code></td><td>Cài lỗi thử. Chạy mỗi khi sửa quy tắc. Lọt một lỗi là trượt</td></tr>
+    <tr><td>Hook trước khi ghi</td><td>Chặn agent sửa <code>approved.json</code> và <code>rules.py</code>. Muốn đổi thì agent đề xuất, bạn duyệt</td></tr>
+    <tr><td>Hook khi kết thúc</td><td>Gói xưởng hoặc firmware đã đổi mà gate chưa đạt thì agent không được báo xong</td></tr>
+    <tr><td>Skill <code>kicad-esp32-board</code></td><td>Sửa bước 7 để gọi <code>gate.py</code>. Không chép tiêu chuẩn vào skill, chỉ ghi mã quy tắc</td></tr>
+  </table></div>
+  <div class="card"><h3>Đầu ra mẫu, đủ để agent sửa đúng chỗ</h3>
+<pre>FAIL G2-07 R14.2 = +5V, cần +3V3 | chân I/O tối đa 3,6 V | pinmap.md
+FAIL G8-03 U6 xoay 180, bản duyệt 0
+2 lỗi, 0 cần xem. CHƯA ĐƯỢC ĐẶT HÀNG</pre></div>
+  <p style="margin-top:16px">Trước mỗi lần đặt hàng nên có một lượt soát độc lập: một agent khác, chỉ có quyền đọc, đối chiếu <code>rules.py</code> với datasheet. Đây là bước duy nhất tốn token đáng kể, và chỉ làm một lần cho mỗi bản.</p>
+  <p>Hook không tuyệt đối: hook chặn KiCad hiện có tự ghi chú là lệnh ghép có thể lọt qua. Vì vậy bạn vẫn phải là người bấm Sign off và đặt hàng.</p>
+  <p>Kho <code>hw-agent-skills</code> nên dùng phần tài liệu, gồm danh mục kiểm điện, ba cổng duyệt và gói phát hành. Phần script viết cho dự án KiCad nên không hợp với board Cuprio.</p>
+
+  <h2>9. Thứ tự làm</h2>
+  <div class="card"><ol class="timeline">
+    <li><time>Bước 1</time><div>G0, G2, G3, G8 và bộ cài lỗi<p>Chặn 23 lỗi đang lọt. Rẻ nhất, lợi nhất.</p></div></li>
+    <li><time>Bước 2</time><div>G7 và hai hook<p>Sửa luôn ba lỗi firmware đã biết.</p></div></li>
+    <li><time>Bước 3</time><div>G5, G6<p>Đo EMI từ IPC-2581, đọc toạ độ vỏ hộp từ gói xưởng.</p></div></li>
+    <li><time>Khi có board</time><div>G9, rồi G10, rồi G11 nếu có phòng thử<p>Dùng một board để chạy, một board để thử khắc nghiệt.</p></div></li>
+  </ol></div>
+
+  <h2>10. Chưa kiểm chứng</h2>
+  <ul class="plain">
+    <li>Các script chỉ là bản nháp ngoài dự án. Chưa có gate nào được cài.</li>
+    <li>Dòng tải, nhiệt trở và nhiệt độ trong hộp là giả định hoặc ước tính.</li>
+    <li>Số của AMS1117, AP63205, SMBJ15CA, OV5640 và các mức thử tiêu chuẩn lấy từ trích dẫn trên mạng. Phải đối chiếu văn bản gốc trước khi dùng làm ngưỡng chặn.</li>
+    <li>Tên chân linh kiện lấy từ thư viện EasyEDA, chưa đối chiếu datasheet từng hãng.</li>
+  </ul>
+  <footer>Nguồn chính: ESP32-S3-WROOM-1 Datasheet (bảng 1-1, 6-2), trang MSP4031 trên lcdwiki, gói <code>fab/cuprio-r31</code>, Cuprio r60, kho hohoanganh/hw-agent-skills (MIT). Nhiệt độ 44 °C: trạm Hồi Xuân, Thanh Hoá, 5/2023, theo báo chí.</footer>
+</main>
+
+<script>
+/*
+ * Hàm vẽ có sẵn (SVG thuần, không thư viện). Mỗi hàm nhận id phần tử chứa.
+ * bars/scatter/gantt/flow có khung rộng 900px: đặt trong thẻ rộng toàn trang. Thẻ nửa trang dùng hbars/gauges.
+ *
+ * bars(id, { labels: [...], series: [{ name, color, values: [...] }], stacked: true, unit: "" })
+ *   Cột theo nhóm; stacked=true thì chồng lên nhau. Nhãn tổng ở đỉnh cột.
+ * hbars(id, [[nhãn, giá trị, màu?], ...], { unit: "" })
+ *   Thanh ngang, hợp với so sánh vài mục.
+ * scatter(id, [{ x: Date|số, y: số, color, title }], { yMax, yLabel, xTicks: [[giá trị, nhãn], ...] })
+ * gantt(id, [{ name, start: "YYYY-MM-DD", end: "YYYY-MM-DD", color?, done?: true }])
+ * flow(id, cột, cạnh)
+ *   cột: [[{ id, title, sub: [..], tone: "info"|"ok"|"warn"|"bad" }], ...] (mỗi cột là một tầng, trái sang phải)
+ *   cạnh: [["idA", "idB"], ...]
+ * gauges(id, [{ name, value, limit, kind: "max"|"min", scale, unit: "B" }])
+ *   Thanh đo so với ngưỡng, tự gắn PASS/FAIL, vàng nâu khi dư dưới 3%.
+ */
+const NS = "http://www.w3.org/2000/svg";
+const css = n => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+const C = { ok: css("--ok"), bad: css("--bad"), warn: css("--warn"), accent: css("--accent"), gray: css("--gray"),
+  line: css("--line"), muted: css("--muted"), ink: css("--ink") };
+const TONE = { info: ["--accent-soft", "--accent"], ok: ["--ok-soft", "--ok"], warn: ["--warn-soft", "--warn"], bad: ["--bad-soft", "--bad"] };
+
+function svg(w, h, label) {
+  const s = document.createElementNS(NS, "svg");
+  s.setAttribute("viewBox", `0 0 ${w} ${h}`);
+  s.setAttribute("role", "img");
+  s.setAttribute("aria-label", label);
+  return s;
+}
+function el(p, tag, attrs, text) {
+  const e = document.createElementNS(NS, tag);
+  for (const k in attrs) e.setAttribute(k, attrs[k]);
+  if (text != null) e.textContent = text;
+  p.appendChild(e);
+  return e;
+}
+const txt = (p, x, y, t, o = {}) => el(p, "text", { x, y, "font-size": 12, fill: C.muted, ...o }, t);
+const niceMax = v => { const m = Math.pow(10, Math.floor(Math.log10(v || 1))); return Math.ceil(v / m) * m; };
+function grid(s, L, R, W, top, Y, steps = 4) {
+  for (let i = 0; i <= steps; i++) {
+    const v = top / steps * i, y = Y(v);
+    el(s, "line", { x1: L, x2: W - R, y1: y, y2: y, stroke: C.line });
+    txt(s, L - 8, y + 4, +v.toFixed(2), { "text-anchor": "end" });
+  }
+}
+
+function bars(id, { labels, series, stacked = false, unit = "" }) {
+  const W = 900, H = 280, L = 44, R = 10, B = 36, T = 18;
+  const totals = labels.map((_, i) => stacked ? series.reduce((a, s) => a + s.values[i], 0) : Math.max(...series.map(s => s.values[i])));
+  const top = niceMax(Math.max(...totals)), Y = v => H - B - v / top * (H - B - T);
+  const s = svg(W, H, "Biểu đồ cột");
+  grid(s, L, R, W, top, Y);
+  const bw = (W - L - R) / labels.length;
+  labels.forEach((lab, i) => {
+    const gw = Math.min(bw * 0.7, 28 * series.length + 40), gx = L + i * bw + (bw - gw) / 2;
+    let base = 0;
+    series.forEach((se, j) => {
+      const v = se.values[i]; if (!v) return;
+      const w = stacked ? gw : gw / series.length, x = stacked ? gx : gx + j * w;
+      const y0 = stacked ? base : 0;
+      const r = el(s, "rect", { x, y: Y(y0 + v), width: Math.max(w - (stacked ? 0 : 2), 1), height: Y(y0) - Y(y0 + v), fill: se.color });
+      el(r, "title", {}, `${lab} · ${se.name}: ${v}${unit}`);
+      if (stacked) base += v;
+    });
+    txt(s, gx + gw / 2, Y(totals[i]) - 4, totals[i] + unit, { "text-anchor": "middle", fill: C.ink });
+    txt(s, gx + gw / 2, H - B + 18, lab, { "text-anchor": "middle" });
+  });
+  document.getElementById(id).appendChild(s);
+  legend(id, series);
+}
+
+function legend(id, items) {
+  document.getElementById(id).insertAdjacentHTML("afterend",
+    `<div class="legend">${items.map(i => `<span><i style="background:${i.color}"></i>${i.name}</span>`).join("")}</div>`);
+}
+
+function hbars(id, rows, { unit = "" } = {}) {
+  const W = 420, L = 130, R = 70, rowH = 34, H = rows.length * rowH + 8;
+  const max = Math.max(...rows.map(r => r[1]));
+  const s = svg(W, H, "Biểu đồ thanh ngang");
+  rows.forEach(([n, v, col], i) => {
+    const y = 4 + i * rowH, w = (W - L - R) * v / max;
+    txt(s, 0, y + 17, n, { fill: C.ink, "font-size": 13 });
+    el(s, "rect", { x: L, y: y + 4, width: Math.max(w, 2), height: 18, rx: 3, fill: col || C.accent });
+    txt(s, L + w + 6, y + 17, v + unit, { fill: C.ink });
+  });
+  document.getElementById(id).appendChild(s);
+}
+
+function scatter(id, pts, { yMax, yLabel = "", xTicks = [] } = {}) {
+  const W = 900, H = 280, L = 44, R = 10, B = 36, T = 18;
+  const xs = pts.map(p => +p.x), x0 = Math.min(...xs), x1 = Math.max(...xs) || x0 + 1;
+  const top = yMax || niceMax(Math.max(...pts.map(p => p.y)));
+  const X = v => L + (v - x0) / ((x1 - x0) || 1) * (W - L - R - 10) + 5, Y = v => H - B - Math.min(v, top) / top * (H - B - T);
+  const s = svg(W, H, "Biểu đồ điểm");
+  grid(s, L, R, W, top, Y);
+  if (yLabel) txt(s, L, 12, yLabel);
+  xTicks.forEach(([v, lab]) => txt(s, X(+v), H - B + 18, lab, { "text-anchor": "middle" }));
+  pts.forEach(p => {
+    const c = el(s, "circle", { cx: X(+p.x), cy: Y(p.y), r: 5, fill: p.color || C.accent, "fill-opacity": 0.85, stroke: "#fff" });
+    if (p.title) el(c, "title", {}, p.title);
+  });
+  document.getElementById(id).appendChild(s);
+}
+
+function gantt(id, tasks) {
+  const day = 864e5, d = s => new Date(s + "T00:00:00").getTime();
+  const t0 = Math.min(...tasks.map(t => d(t.start))), t1 = Math.max(...tasks.map(t => d(t.end))) + day;
+  const W = 900, L = 200, R = 10, rowH = 30, T = 24, H = T + tasks.length * rowH + 6;
+  const X = v => L + (v - t0) / (t1 - t0) * (W - L - R);
+  const s = svg(W, H, "Biểu đồ Gantt");
+  const span = (t1 - t0) / day, step = span > 60 ? 7 : span > 14 ? 2 : 1;
+  for (let v = t0; X(v) < W - R - 30; v += day * step) {
+    el(s, "line", { x1: X(v), x2: X(v), y1: T - 4, y2: H, stroke: C.line });
+    const dt = new Date(v);
+    txt(s, X(v) + 3, 14, `${dt.getDate()}/${dt.getMonth() + 1}`);
+  }
+  tasks.forEach((t, i) => {
+    const y = T + i * rowH;
+    txt(s, 0, y + 18, t.name, { fill: C.ink, "font-size": 13 });
+    const r = el(s, "rect", { x: X(d(t.start)), y: y + 6, width: Math.max(X(d(t.end) + day) - X(d(t.start)), 4), height: 18, rx: 3,
+      fill: t.color || (t.done ? C.ok : C.accent), "fill-opacity": t.done ? 0.6 : 1 });
+    el(r, "title", {}, `${t.name}: ${t.start} → ${t.end}`);
+  });
+  document.getElementById(id).appendChild(s);
+}
+
+function flow(id, cols, edges) {
+  const W = 900, bw = Math.min(220, (W - 40) / cols.length - 40), bh = 64, gap = 14;
+  const H = Math.max(...cols.map(c => c.length)) * (bh + gap) + 10;
+  const s = svg(W, H, "Sơ đồ khối");
+  const pos = {}, fit = [], colX = i => 10 + i * ((W - 20 - bw) / Math.max(cols.length - 1, 1));
+  cols.forEach((col, i) => {
+    const y0 = (H - col.length * (bh + gap) + gap) / 2;
+    col.forEach((n, j) => {
+      const x = colX(i), y = y0 + j * (bh + gap), [bg, fg] = TONE[n.tone] || [null, null];
+      pos[n.id] = { x, y };
+      el(s, "rect", { x, y, width: bw, height: bh, rx: 6, fill: bg ? css(bg) : "#fff", stroke: fg ? css(fg) : C.line });
+      fit.push(txt(s, x + 10, y + 22, n.title, { fill: C.ink, "font-size": 14, "font-weight": 600 }));
+      (n.sub || []).forEach((t, k) => fit.push(txt(s, x + 10, y + 40 + k * 15, t)));
+    });
+  });
+  edges.forEach(([a, b]) => {
+    const p = pos[a], q = pos[b]; if (!p || !q) return;
+    // Cạnh ngược (đích nằm bên trái nguồn) đi từ mép trái nguồn sang mép phải đích, không cắt qua hộp.
+    const d = q.x < p.x ? -1 : 1, x1 = d > 0 ? p.x + bw : p.x, x2 = d > 0 ? q.x : q.x + bw;
+    const y1 = p.y + bh / 2, y2 = q.y + bh / 2, mx = (x1 + x2) / 2, a6 = x2 - 6 * d;
+    el(s, "path", { d: `M${x1},${y1} C${mx},${y1} ${mx},${y2} ${a6},${y2}`, fill: "none", stroke: C.muted, "stroke-width": 1.5 });
+    el(s, "path", { d: `M${a6},${y2 - 4} L${x2},${y2} L${a6},${y2 + 4}`, fill: C.muted });
+  });
+  document.getElementById(id).appendChild(s);
+  // Chữ dài hơn hộp thì thu nhỏ cỡ chữ cho vừa (đo được sau khi SVG đã vào trang).
+  fit.forEach(t => {
+    const w = t.getComputedTextLength(), max = bw - 20, fs = +t.getAttribute("font-size");
+    if (w > max) t.setAttribute("font-size", Math.max(9, Math.floor(fs * max / w * 10) / 10));
+  });
+}
+
+function gauges(id, list) {
+  const f = n => n.toLocaleString("vi-VN");
+  document.getElementById(id).innerHTML = list.map(g => {
+    const pass = g.kind === "max" ? g.value <= g.limit : g.value >= g.limit;
+    const margin = Math.abs(g.limit - g.value), u = g.unit ? " " + g.unit : "";
+    const col = !pass ? "var(--bad)" : margin / g.limit < 0.03 ? "var(--warn)" : "var(--ok)";
+    return `<div class="gauge"><div class="row"><b>${g.name}</b><span class="tag ${pass ? "ok" : "bad"}">${pass ? "PASS" : "FAIL"}</span></div>
+      <div class="bar"><div style="width:${Math.min(g.value / g.scale, 1) * 100}%;background:${col}"></div><em style="left:${g.limit / g.scale * 100}%"></em></div>
+      <div class="row meta"><span>Đo được ${f(g.value)}${u}</span><span>Ngưỡng ${g.kind === "max" ? "≤" : "≥"} ${f(g.limit)}${u} · dư ${f(margin)}${u}</span></div></div>`;
+  }).join("");
+}
+
+bars("c-mut", { labels: ["Giá trị","Cực tính","Thứ tự chân","Kết nối","Lắp ráp","File xưởng","Dữ liệu cũ"], series: [
+  { name: "Script hiện có (5/28)", color: C.gray, values: [0,2,3,0,0,0,0] },
+  { name: "Ba lớp mới, bản nháp (28/28)", color: C.accent, values: [7,5,3,3,4,5,1] }] });
+hbars("c-layer", [["Script hiện có", 5, C.gray], ["Ảnh chụp đã duyệt", 22], ["Quy tắc", 14], ["Mã băm", 6], ["Gộp ba lớp", 28, C.ok]]);
+hbars("c-temp", [["Camera, ảnh ổn định", 50, C.bad], ["Màn MSP4031", 60, C.warn], ["Module N16R8", 65, C.warn], ["N16R8 có ECC", 85, C.ok]], { unit: " °C" });
+flow("c-flow", [
+  [{ id: "a", title: "G0 Nguồn gốc", sub: ["đúng bản, đủ file"], tone: "info" }],
+  [{ id: "b", title: "G1–G4", sub: ["điện, chức năng, DRC"] }, { id: "c", title: "G5–G7", sub: ["dây, vỏ, firmware"] }],
+  [{ id: "d", title: "G8 Sản xuất", sub: ["rồi bạn đặt hàng"], tone: "ok" }],
+  [{ id: "e", title: "G9–G11", sub: ["đo trên board thật"], tone: "warn" }]],
+  [["a","b"],["a","c"],["b","d"],["c","d"],["d","e"]]);
+</script>
+</body>
+</html>

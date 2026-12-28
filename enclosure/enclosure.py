@@ -1,0 +1,350 @@
+"""Hộp nylon (SLS/MJF) cho board ngoài (nhánh Cuprio "Cam bo kit DevKitC-1") + màn 4" MSP4031: đế (base) + nắp trước (lid).
+
+Chạy: python enclosure.py  (cần: pip install manifold3d numpy matplotlib)
+Ra: base.stl, lid.stl, preview.png, box_on_U1.wrl cùng thư mục. Dừng nếu có linh kiện va vào vỏ.
+
+Toạ độ hộp: x sang phải, y từ mép trên (phía anten) xuống, z từ mặt lưng ra ngoài.
+Board toạ độ KiCad (bx, by) -> hộp: x = bx - 100 + OFF_X, y = by - 50 + OFF_Y.
+Nắp: móc 2 ngàm ở mép trên, siết 2 vít M3 ở cạnh dưới; mặt trước không có vít.
+"""
+import os
+from itertools import combinations
+import numpy as np
+from manifold3d import CrossSection, Manifold
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+
+# ---- Board (đo từ board KiCad) ----
+PCB_W, PCB_L, PCB_T = 60.0, 80.0, 1.6
+HOLES = [(103.5, 94.5), (154.5, 78.0), (156.0, 126.0)]  # H1..H3, M3
+REST = (102.5, 64.0)        # cột đỡ không vít cho góc trên trái (không có chỗ khoan lỗ)
+J4_X = (136.2, 152.4)       # bề ngang cầu đấu J4
+# ---- Bo kit ESP32-S3-DevKitC-1 cắm trên rào cái (bản vẽ v1.1 của Espressif), z tính từ mặt board ----
+KIT_X, KIT_W = 126.7, 29.4  # khối bao cả hai cỡ: hàng chân cách 22,86 (rộng 25,4) và 25,4 (rộng 28)
+KIT_Y = (50.1, 112.84)      # mép trên, mép dưới bo kit; hai cổng USB chìa thêm khoảng 1,2
+KIT_Z = (11.0, 12.6, 15.9)  # mặt dưới bo kit, mặt trên bo kit, đỉnh module và cổng USB
+
+# ---- Màn MSP4031 (bản vẽ của hãng, lcdwiki.com/res/MSP4030_MSP4031/4.0inch_SPI_Module_MSP4031_Size.pdf) ----
+# Màn lắp xuôi: cổng cáp dẹt P2 ở mép trên, miệng quay lên, sát ngàm nắp. Hàng chân cắm ở mép dưới để trống.
+LCD_W, LCD_L = 60.88, 108.0
+LCD_HOLE = (54.88, 102.0)   # khoảng cách tâm lỗ
+LCD_VA = (55.98, 83.82)     # vùng nhìn thấy của kính
+LCD_VA_TOP = 9.21           # mép trên bo -> mép trên vùng nhìn
+LCD_GLASS = (6.71, 94.57)   # kính: cách mép trên bo, chiều dài
+LCD_FACE = 4.85             # mặt kính -> mặt trước bo
+LCD_BACK = 6.45             # mặt kính -> mặt sau bo
+LCD_SMD = 8.65              # tính cả linh kiện mặt sau
+P2_MOUTH = 6.79             # mép trên bo -> miệng cổng P2, nằm giữa bề ngang
+# ---- Cáp màn: cáp dẹt mua sẵn, 14 sợi, bước 0.5, dài 80 ----
+FFC_W, FFC_PLUG = 7.5, 3.5      # bề rộng, phần cắm trong mỗi đầu (đo lại theo đầu nối thật)
+FFC_FREE = 80 - 2 * FFC_PLUG
+J3_X, J3_MOUTH = 130.0, 118.4   # KiCad: tâm và miệng J3 (nằm ngang, miệng quay lên), ngay dưới bo kit
+
+# ---- Thông số hộp ----
+WALL, BACK, LID_T = 2.2, 2.2, 2.2
+R = 8.0                     # bo góc đứng
+EDGE = 2.0                  # bo cạnh mặt trước (nhỏ hơn LID_T)
+GAP = 7.0                   # hai bên board (bên phải cho cáp J2)
+ANT = 7.0                   # anten module chìa ra 6 mm ở mép trên
+STANDOFF = 5.0              # chừa chân xuyên lỗ của rào cắm và cầu đấu
+ABOVE = 30.0                # mặt board tới mặt trong nắp: bo kit 15.9 + cáp màn + màn 8.85 + hở
+PILOT = 2.6                 # lỗ mồi vít M3 tự ren
+FIT = 0.3                   # khe lắp, theo dung sai nylon
+# ---- Camera OV5640 lấy nét tự động, module MJY5OAF-F3M-V1 (Seeed 114993115, bản vẽ trong datasheet của Seeed) ----
+CAM_BODY, CAM_DEEP = 8.5, 5.4   # thân vuông, cao tính cả đệm mút
+CAM_FPC_Z = 5.0                 # mặt trong nắp -> cáp, ở lưng camera (đo theo bản vẽ)
+CAM_NECK, CAM_TAIL, CAM_TAIL_L = 6.0, 12.5, 4.0     # bề rộng cáp, bề rộng và chiều dài đầu cắm
+CAM_FREE = 70.5 - 8.5 - 3.5     # cáp tính từ mép thân, trừ 3.5 cắm trong J2
+HEATSINK = (7.0, 6.0, 7.0)      # tản nhiệt nhỏ đi kèm, dán lưng camera
+CAM_D, CAM_HOLDER = 7.5, 8.9    # lỗ nhỏ hơn thân để vòng mút tì kín vào nắp
+J2_MOUTH = 156.9                # KiCad x của miệng J2 (XF2M-2415-1A), lùi 3 mm để đủ chỗ quay đầu cáp
+LCD_TOP = 33.0              # mép trên bo màn
+LCD_GAP = 0.2               # nắp không tì lên kính
+
+OFF_X, OFF_Y = WALL + GAP, WALL + ANT
+W = PCB_W + 2 * (GAP + WALL)
+L = LCD_TOP + LCD_L + 7.0 + WALL
+PCB_Z = BACK + STANDOFF     # mặt dưới board
+H = PCB_Z + PCB_T + ABOVE   # mặt trong của nắp
+CX = W / 2
+CAM_C = (CX, 18.0)
+LCD_X0 = CX - LCD_W / 2
+J2_Y = CAM_C[1] - OFF_Y + 50     # KiCad y của tâm J2: đúng tầm ống kính (vị trí mới, PCB phải dời theo)
+LCD_HOLES = [(CX + sx * LCD_HOLE[0] / 2, LCD_TOP + LCD_L / 2 + sy * LCD_HOLE[1] / 2)
+             for sx in (-1, 1) for sy in (-1, 1)]
+TAB_X = (26.0, W - 26.0)    # ngàm mép trên
+SCREW_X = (18.0, W - 18.0)  # vít cạnh dưới
+SCREW_DZ = 5.5              # tâm vít cạnh dưới, tính từ mặt trong nắp
+WALL_HOLES = [(CX, 16.0), (16.0, 125.0), (W - 16.0, 125.0)]
+
+
+def b2e(bx, by):
+    return bx - 100 + OFF_X, by - 50 + OFF_Y
+
+
+def box(x0, y0, z0, x1, y1, z1):
+    return Manifold.cube([x1 - x0, y1 - y0, z1 - z0]).translate([x0, y0, z0])
+
+
+def cyl(x, y, z0, z1, d, d_top=None):
+    return Manifold.cylinder(z1 - z0, d / 2, (d_top or d) / 2, 64).translate([x, y, z0])
+
+
+def ycyl(x, z, y0, y1, d, d_end=None):
+    """Trụ nằm dọc trục y, từ y0 tới y1."""
+    return Manifold.cylinder(y1 - y0, d / 2, (d_end or d) / 2, 64).rotate([-90, 0, 0]).translate([x, y0, z])
+
+
+def rounded(inset, z0, z1):
+    core = CrossSection.square([W - 2 * R, L - 2 * R]).translate([R, R])
+    return core.offset(R - inset, quality=96).extrude(z1 - z0).translate([0, 0, z0])
+
+
+def make_base():
+    m = rounded(0, 0, H) - rounded(WALL, BACK, H + 1)
+    for bx, by in HOLES:
+        x, y = b2e(bx, by)
+        m += cyl(x, y, BACK - 0.1, PCB_Z, 6.0) - cyl(x, y, BACK, PCB_Z + 1, PILOT)
+    m += cyl(*b2e(*REST), BACK - 0.1, PCB_Z, 5.0)
+    # dây khoá + dây nguồn qua mặt lưng, ngay dưới cầu đấu J4
+    x0, x1 = b2e(J4_X[0], 0)[0], b2e(J4_X[1], 0)[0]
+    m -= box(x0, OFF_Y + PCB_L + 3, -1, x1, OFF_Y + PCB_L + 13, BACK + 1)
+    for x, y in WALL_HOLES:     # vít M4 đầu bằng vào tường; lỗ trên phải bắt trước khi lắp board
+        m -= cyl(x, y, -1, BACK + 1, 4.5) + cyl(x, y, BACK - 1.9, BACK + 0.01, 4.5, 8.5)
+    for x in TAB_X:             # hốc ngàm, không thủng ra ngoài
+        m -= box(x - 6.5, WALL - 1.5, H - 4.4, x + 6.5, WALL + 1, H - 2.0)
+    for x in SCREW_X:           # vít M3 đầu bằng ở cạnh dưới
+        m -= ycyl(x, H - SCREW_DZ, L - WALL - 1, L + 1, 3.4)
+        m -= ycyl(x, H - SCREW_DZ, L - 1.7, L + 0.01, 3.4, 6.6)
+    for i in range(-2, 3):      # khe thoát nhiệt: gió vào cạnh dưới, ra cạnh trên
+        m -= box(CX + i * 5 - 1, L - WALL - 1, 8, CX + i * 5 + 1, L + 1, 22)
+        m -= box(58 + i * 4 - 1, -1, 14, 58 + i * 4 + 1, WALL + 1, 24)
+    return m
+
+
+def make_lid():
+    """Vẽ úp mặt: z=0 là mặt ngoài, z tăng vào trong hộp."""
+    t, inn = LID_T, LID_T - 0.1     # cắm 0.1 vào tấm nắp cho dính khối
+    slabs = [rounded(EDGE * (1 - np.sin(a)), EDGE * (1 - np.cos(a)), EDGE * (1 - np.cos(a)) + 0.01)
+             for a in np.linspace(0, np.pi / 2, 9)]
+    m = Manifold.batch_hull(slabs + [rounded(0, EDGE, t)])
+    # ô màn hình, vát 45 độ
+    vx, vy = LCD_VA[0] / 2 + 0.3, LCD_VA[1] / 2 + 0.3
+    cy = LCD_TOP + LCD_VA_TOP + LCD_VA[1] / 2
+
+    def window(grow, z0, z1):
+        return box(CX - vx - grow, cy - vy - grow, z0, CX + vx + grow, cy + vy + grow, z1)
+    m -= window(0, -1, t + 1) + Manifold.batch_hull([window(1.3, -0.01, 0), window(0, 1.3, 1.31)])
+    # 4 trụ bắt màn bằng vít M3x6
+    for x, y in LCD_HOLES:
+        m += cyl(x, y, inn, t + LCD_FACE + LCD_GAP, 6.0)
+        m -= cyl(x, y, t - 1.0, t + LCD_FACE + LCD_GAP + 1, PILOT)
+    # camera: lỗ vát ngoài, khung giữ bên trong hở bên phải cho cáp dẹt đi thẳng sang J2
+    x, y = CAM_C
+    a, b = CAM_HOLDER / 2, CAM_HOLDER / 2 + 1.4
+    m += (box(x - b, y - b, inn, x + b, y + b, t + 4) - box(x - a, y - a, 0, x + a, y + a, t + 5)
+          - box(x, y - a, t + 1.5, x + b + 1, y + a, t + 5))
+    m -= cyl(x, y, -1, t + 1, CAM_D) + cyl(x, y, -0.01, 1.2, CAM_D + 2.4, CAM_D)
+    # gờ hai bên định vị nắp
+    for x0, y0 in ((WALL + FIT, 20), (W - WALL - FIT - 1.5, 28)):   # bên phải ngắn hơn, chừa cáp camera
+        m += box(x0, y0, inn, x0 + 1.5, L - 20, t + 4)
+    # 2 ngàm mép trên
+    y0 = WALL + FIT
+    for x in TAB_X:
+        m += box(x - 6, y0, inn, x + 6, y0 + 1.8, t + 5) + box(x - 6, WALL - 1.2, t + 2.4, x + 6, y0 + 0.1, t + 4.0)
+    # 2 khối nhận vít cạnh dưới
+    y1 = L - WALL - FIT
+    for x in SCREW_X:
+        m += box(x - 4.5, y1 - 6.2, inn, x + 4.5, y1, t + 10)
+        m -= ycyl(x, t + SCREW_DZ, y1 - 7, y1 + 1, PILOT)
+    return m
+
+
+def fpc(c, w0=(0, 1, 0), w1=(0, 1, 0), th=0.3, neck=CAM_NECK, tail=CAM_TAIL):
+    """Cáp dẹt đi theo dãy điểm c (n x 3); w0, w1 là hướng bề rộng ở điểm đầu và điểm cuối. Mặc định là cáp camera.
+    Vẽ dày 0.3 cho dễ nhìn, cáp thật 0.12. Trả về (khối, chiều dài)."""
+    c, w0, w1 = np.asarray(c, float), np.array(w0, float), np.array(w1, float)
+    step = np.linalg.norm(np.diff(c, axis=0), axis=1)
+    run = np.concatenate([[0], np.cumsum(step)])
+    m, rings = Manifold(), []
+    for q, tan, u in zip(c, np.gradient(c, axis=0), run):
+        w = w0 + (w1 - w0) * u / run[-1]
+        n = np.cross(tan, w)
+        w, n = w / np.linalg.norm(w), n / np.linalg.norm(n) * th / 2
+        half = (tail if run[-1] - u < CAM_TAIL_L - 3.5 else neck) / 2
+        rings.append([q + a * w * half + b * n for a in (-1, 1) for b in (-1, 1)])
+    for a, b in zip(rings, rings[1:]):
+        m += Manifold.hull_points(np.array(a + b))
+    return m, run[-1]
+
+
+def fpc_closed():
+    """Đường cáp khi đóng nắp: ra phải, xuống sát vách phải, quay vào J2. Phần dư nằm gọn trong hai góc bo."""
+    r, x0, x1 = 6.0, CAM_C[0] + CAM_BODY / 2, b2e(J2_MOUTH, 0)[0]
+    z0, z1 = H - CAM_FPC_Z, PCB_Z + PCB_T + 1.2
+    xr = (CAM_FREE + x0 + x1 - (z0 - z1) + (4 - np.pi) * r) / 2
+    a = np.linspace(0, np.pi / 2, 9)
+    xz = [(x0, z0)] + [(xr - r + r * np.sin(t), z0 - r + r * np.cos(t)) for t in a] \
+        + [(xr - r + r * np.cos(t), z1 + r - r * np.sin(t)) for t in a] + [(x1 + 0.5, z1), (x1, z1)]
+    return np.array([(x, CAM_C[1], z) for x, z in xz])
+
+
+def ffc_drop():
+    """Đoạn cáp màn từ cạnh dưới bo kit đi xuống rồi quay vào miệng J3: dãy điểm (y, z)."""
+    r, y, z1 = 2.0, OFF_Y + 65.0, PCB_Z + PCB_T + 1.1
+    a = np.linspace(0, np.pi / 2, 9)
+    return [(y, PCB_Z + PCB_T + KIT_Z[2] - 1.1)] + [(y + r - r * np.cos(t), z1 + r - r * np.sin(t)) for t in a] + [(b2e(0, J3_MOUTH)[1], z1)]
+
+
+def ffc_closed():
+    """Đường cáp màn khi đóng nắp: từ P2 đi lên, quay đầu một vòng, lướt trên bo kit, xuống cạnh dưới kit rồi vào J3."""
+    y0, z0 = LCD_TOP + P2_MOUTH, H - LCD_GAP - LCD_BACK - 1.1
+    zu = PCB_Z + PCB_T + KIT_Z[2] + 0.9
+    r, rk, yk = (z0 - zu) / 2, 2.0, OFF_Y + 65.0
+
+    def path(c):
+        yz = [(y0, z0)] + [(c - r * np.sin(t), zu + r + r * np.cos(t)) for t in np.linspace(0, np.pi, 33)] \
+            + [(yk - rk + rk * np.sin(t), zu - rk + rk * np.cos(t)) for t in np.linspace(0, np.pi / 2, 9)] + ffc_drop()
+        return np.array([(CX, y, z) for y, z in yz])
+    lo, hi = 0.0, y0        # đỉnh vòng càng thấp cáp càng ngắn
+    for _ in range(40):
+        c = (lo + hi) / 2
+        lo, hi = (c, hi) if np.linalg.norm(np.diff(path(c), axis=0), axis=1).sum() > FFC_FREE else (lo, c)
+    return path(c)
+
+
+def close(lid):
+    """Lật nắp vào đúng vị trí đã đóng."""
+    return lid.mirror([0, 0, 1]).translate([0, 0, H + LID_T])
+
+
+def mocks():
+    """Khối bao linh kiện ở vị trí đã lắp, dùng để kiểm va chạm."""
+    top, glass = PCB_Z + PCB_T, H - LCD_GAP
+
+    def part(x0, y0, x1, y1, h):
+        (a, b), (c, d) = b2e(x0, y0), b2e(x1, y1)
+        return box(a, b, top + 0.01, c, d, top + h)
+    pcb = box(OFF_X, OFF_Y, PCB_Z + 0.01, OFF_X + PCB_W, OFF_Y + PCB_L, top)
+    lcd = box(LCD_X0, LCD_TOP, glass - LCD_BACK, LCD_X0 + LCD_W, LCD_TOP + LCD_L, glass - LCD_FACE)
+    gy = LCD_TOP + LCD_GLASS[0]
+    lcd += box(LCD_X0, gy, glass - LCD_FACE - 0.01, LCD_X0 + LCD_W, gy + LCD_GLASS[1], glass)
+    lcd += box(LCD_X0 + 5, LCD_TOP + P2_MOUTH + 6.1, glass - LCD_SMD, LCD_X0 + LCD_W - 1, LCD_TOP + LCD_L - 8, glass - LCD_BACK + 0.01)
+    y0, back = LCD_TOP + P2_MOUTH, glass - LCD_BACK
+    pins = LCD_X0 + 13.93, LCD_TOP + LCD_L - 2.0    # hàng chân cắm 1x14 để trống, chân dài 8.34
+    # bề rộng cáp dọc trục x ở cả hai đầu nên cáp không vặn
+    ffc, m = fpc(ffc_closed(), (1, 0, 0), (1, 0, 0), neck=FFC_W, tail=FFC_W)
+    assert abs(m - FFC_FREE) < 0.3, f"cáp màn vẽ {m:.1f} mm, phải là {FFC_FREE}"
+    # J2 ngang tầm ống kính nên cáp camera không bị vặn: ra phải, quay đầu một lần rồi cắm vào J2
+    ribbon, n = fpc(fpc_closed())
+    assert abs(n - CAM_FREE) < 0.3, f"cáp camera vẽ {n:.1f} mm, phải là {CAM_FREE}"
+    (cx, cy), (sx, sy, sz) = CAM_C, HEATSINK
+    kb, kt, kh = KIT_Z
+
+    def lift(x0, y0, z0, x1, y1, z1):
+        return part(x0, y0, x1, y1, z1) - part(x0 - 1, y0 - 1, x1 + 1, y1 + 1, z0)
+    kit = lift(KIT_X - KIT_W / 2, KIT_Y[0], kb, KIT_X + KIT_W / 2, KIT_Y[1], kt)
+    kit += lift(KIT_X - 9.7, 43.8, kt - 0.01, KIT_X + 9.7, 69.5, kh)            # module, anten chìa ra mép trên
+    kit += lift(KIT_X - 11.9, 105.0, kt - 0.01, KIT_X + 11.9, KIT_Y[1] + 1.2, kh)   # hai cổng USB
+    return {
+        "PCB": pcb, "bo kit": kit, "rào cắm": part(113.35, 50.23, 115.85, 106.11, kb - 0.01) + part(136.2, 50.23, 141.25, 106.11, kb - 0.01),
+        "L1": part(105.4, 105.8, 111.8, 112.2, 4.5), "J4": part(J4_X[0], 118.0, J4_X[1], 130.0, 14.0),
+        "J3": part(J3_X - 6.0, J3_MOUTH, J3_X + 6.0, J3_MOUTH + 5.5, 2.1), "J6 J7 + dây": part(147.0, 81.0, 152.0, 96.0, 14.0),
+        "J2": part(J2_MOUTH - 6.2, J2_Y - 8.05, J2_MOUTH, J2_Y + 8.05, 2.1), "cáp camera": ribbon, "màn 4 inch": lcd,
+        "cổng P2": box(CX - 6.0, y0, back - 2.2, CX + 6.0, y0 + 6.0, back - 0.01),
+        "chân cắm màn": box(pins[0] - 1.27, pins[1] - 1.27, back - 8.34, pins[0] + 34.29, pins[1] + 1.27, back - 0.01),
+        "cáp màn": ffc, "camera": box(cx - CAM_BODY / 2 + 0.01, cy - CAM_BODY / 2, H - CAM_DEEP, cx + CAM_BODY / 2 - 0.01, cy + CAM_BODY / 2, H - 0.01),
+        "tản nhiệt camera": box(cx - sx / 2, cy - sy / 2, H - CAM_DEEP - sz, cx + sx / 2, cy + sy / 2, H - CAM_DEEP - 0.01),
+    }
+
+
+def check(base, lid, parts):
+    for name, m in (("đế", base), ("nắp", lid)):
+        assert m.status().name == "NoError" and len(m.decompose()) == 1, f"{name}: khối lỗi hoặc rời mảnh"
+    every = {"đế": base, "nắp": close(lid), **parts}
+    hits = [(a, b, round((every[a] ^ every[b]).volume(), 2)) for a, b in combinations(every, 2)]
+    hits = [h for h in hits if h[2] > 0.05]
+    assert not hits, f"va chạm (mm3): {hits}"
+
+
+def write_stl(m, path):
+    mesh = m.to_mesh()
+    tri = np.asarray(mesh.vert_properties)[:, :3].astype(np.float32)[np.asarray(mesh.tri_verts)]
+    n = np.cross(tri[:, 1] - tri[:, 0], tri[:, 2] - tri[:, 0])
+    n /= np.linalg.norm(n, axis=1, keepdims=True) + 1e-12
+    rec = np.zeros(len(tri), dtype=[("n", "<f4", 3), ("v", "<f4", (3, 3)), ("a", "<u2")])
+    rec["n"], rec["v"] = n, tri
+    with open(path, "wb") as f:
+        f.write(b"esp32s3-door enclosure".ljust(80, b" "))
+        f.write(np.uint32(len(tri)).tobytes())
+        f.write(rec.tobytes())
+
+
+def write_kicad_wrl(parts, anchor, path):
+    """Xuất VRML để gắn làm model 3D của footprint `anchor` trong KiCad, offset/rotation = 0.
+    KiCad: 1 đơn vị VRML = 2.54 mm, gốc tại tâm footprint, y hướng lên, z=0 ở mặt trên board."""
+    ax, ay = b2e(*anchor)
+    top = PCB_Z + PCB_T
+    with open(path, "w") as f:
+        f.write("#VRML V2.0 utf8\n")
+        for m, rgb, transp in parts:
+            mesh = m.to_mesh()
+            v = np.asarray(mesh.vert_properties)[:, :3]
+            v = np.column_stack([v[:, 0] - ax, ay - v[:, 1], v[:, 2] - top]) / 2.54
+            t = np.asarray(mesh.tri_verts)
+            pts = ",".join(f"{a:.4f} {b:.4f} {c:.4f}" for a, b, c in v)
+            idx = ",".join(f"{a},{c},{b},-1" for a, b, c in t)   # lật y nên đảo chiều tam giác
+            f.write(f"Shape {{ appearance Appearance {{ material Material {{ diffuseColor {rgb} transparency {transp} }} }}\n"
+                    f"geometry IndexedFaceSet {{ solid FALSE coord Coordinate {{ point [{pts}] }} coordIndex [{idx}] }} }}\n")
+
+
+def preview(base, lid, parts, path):
+    """Bản vẽ cắt theo khối thật (không phải ảnh render)."""
+    import matplotlib
+    matplotlib.use("Agg")
+    import matplotlib.pyplot as plt
+    from matplotlib.patches import PathPatch
+    from matplotlib.path import Path
+
+    def draw(ax, m, z, color):
+        verts, codes = [], []
+        for poly in m.slice(z).to_polygons():
+            pts = np.vstack([poly, poly[:1]]) * [1, -1]
+            verts += list(pts)
+            codes += [Path.MOVETO] + [Path.LINETO] * (len(pts) - 2) + [Path.CLOSEPOLY]
+        if verts:
+            ax.add_patch(PathPatch(Path(verts, codes), facecolor=color, edgecolor="#333", lw=0.6))
+    fig, axs = plt.subplots(1, 4, figsize=(17, 8.5))
+    for ax, m, z, title in [(axs[0], lid, 1.9, "Nắp nhìn từ ngoài"), (axs[1], base, PCB_Z - 1, "Đế, mạch và màn"),
+                            (axs[2], base, 1.0, "Mặt lưng: 3 lỗ tường, lỗ dây")]:
+        draw(ax, m, z, "#b0b8c1")
+        ax.set_title(title, fontsize=11)
+        ax.set_xlim(-3, W + 3)
+    for name, m in parts.items():
+        x0, y0, _, x1, y1, _ = m.bounding_box()
+        c = "#1565c0" if "màn" in name else "#2e7d32" if name == "PCB" else "#c62828"
+        axs[1].add_patch(plt.Rectangle((x0, -y1), x1 - x0, y1 - y0, fill=False, ec=c, lw=1.1))
+        ty = {"màn 4 inch": y1 - 12, "PCB": y0 + 38, "cáp màn": y1 - 5}.get(name, (y0 + y1) / 2)
+        axs[1].text((x0 + x1) / 2, -ty, name, ha="center", va="center", fontsize=7, color=c)
+    cut = CX        # mặt phẳng x cắt qua bo kit và cáp màn
+    for m, c in [(base, "#b0b8c1"), (close(lid), "#78909c")] + [(p, "#ffcc80") for p in parts.values()]:
+        draw(axs[3], m.translate([-cut, 0, 0]).rotate([0, 90, 0]), 0, c)
+    axs[3].set_title("Cắt dọc qua bo kit (tường bên trái)", fontsize=11)
+    axs[3].set_xlim(-3, H + LID_T + 3)
+    for ax in axs:
+        ax.set_ylim(-L - 3, 3)
+        ax.set_aspect("equal")
+        ax.set_xlabel("mm")
+    fig.tight_layout()
+    fig.savefig(path, dpi=100)
+
+
+if __name__ == "__main__":
+    base, lid, parts = make_base(), make_lid(), mocks()
+    check(base, lid, parts)
+    write_stl(base, os.path.join(HERE, "base.stl"))
+    write_stl(lid, os.path.join(HERE, "lid.stl"))
+    preview(base, lid, parts, os.path.join(HERE, "preview.png"))
+    write_kicad_wrl([(base, "0.6 0.65 0.7", 0.0), (close(lid), "0.85 0.87 0.9", 0.6)], (130.0, 60.0),
+                    os.path.join(HERE, "box_on_U1.wrl"))
+    print(f"Hộp ngoài: {W:.1f} x {L:.1f} x {H + LID_T:.1f} mm, nhựa {(base.volume() + lid.volume()) / 1000:.0f} cm3")

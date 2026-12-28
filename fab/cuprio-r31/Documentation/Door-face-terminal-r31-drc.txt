@@ -1,0 +1,16 @@
+Door face terminal r31 - Design rule check
+Made with Cuprio on 2026-12-27. Positions in mm from the board's bottom-left corner, y up, as in the Gerbers.
+
+Run on the routed copper in this package. 0 errors, 3 warnings.
+
+Rules
+  Clearance         0.2 mm (default), 0.2 mm for Connect 12V_IN, 0.2 mm for Connect 12V_P, 0.2 mm for Connect VIN, 0.2 mm for Connect SW, 0.2 mm for Connect +5V, 0.2 mm for Connect VBUS, 0.2 mm for Connect +3V3, 0.2 mm for Connect +2V8, 0.2 mm for Connect LCD_VCC, 0.2 mm for Connect CAM_AVDD, 0.2 mm for Connect CAM_DOVDD, 0.2 mm for Connect CAM_AFVDD, 0.2 mm for Connect USB_DP
+  Trace width       0.2 mm (default), 1 mm for Connect 12V_IN, 1 mm for Connect 12V_P, 1 mm for Connect VIN, 1 mm for Connect SW, 0.8 mm for Connect +5V, 0.6 mm for Connect VBUS, 0.5 mm for Connect +3V3, 0.4 mm for Connect +2V8, 0.4 mm for Connect LCD_VCC, 0.25 mm for Connect CAM_AVDD, 0.25 mm for Connect CAM_DOVDD, 0.25 mm for Connect CAM_AFVDD, 0.2 mm for Connect USB_DP
+  Via               0.6 mm pad, 0.3 mm drill
+  Copper to edge    0.25 mm
+  Fab limits        0.127 mm trace, 0.127 mm space, 0.45 mm via with 0.2 mm drill
+
+Connect (3)
+  warning    USB_DP/USB_DM: the saved copper has no shared controlled-pair path outside its terminal escapes. Route both signals together at the required spacing; matching lengths and a nominal 90 Ω estimate alone do not establish the pair.
+  warning    USB_DP/USB_DM: one side is 2.50 mm longer (0.15 mm allowed); match them.
+  warning    USB_DP/USB_DM: nominal estimate 120 Ω on top (as laid: 0.2 mm lines 0.2 mm apart, the ground pour 0.26 mm off them), target 90 Ω. Verify the fabrication stack-up and resize the pair width/gap before approval.

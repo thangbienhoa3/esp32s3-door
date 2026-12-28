@@ -1,0 +1,14 @@
+.DS_Store
+# Cục bộ: backup, bản nháp, lịch sử KiCad, trình duyệt
+.local/
+.history/
+.playwright-mcp/
+.claude/settings.local.json
+*.kicad_prl
+*-backups/
+~*.lck
+__pycache__/
+.venv/
+firmware/build/
+firmware/managed_components/
+firmware/sdkconfig

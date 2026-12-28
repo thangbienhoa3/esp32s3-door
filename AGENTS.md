@@ -1,0 +1,27 @@
+# Repository Guidelines
+
+## Project Structure
+
+Open `esp32s3-door.kicad_pro` in KiCad 10. The root `.kicad_sch` and `.kicad_pcb` files contain the schematic and board layout. Project library tables point to symbols in `lib/` and footprints in `Espressif.pretty/`.
+
+- Check `docs/pinmap.md` before changing connections. Update it alongside the schematic and the expected pin assignments in `tests/check_design.py`.
+- Edit enclosure dimensions in `enclosure/enclosure.py`. Recheck connector cutouts and mounting holes whenever you move those features on the PCB.
+- Keep manufacturing exports in `fab/` and board renders in `docs/render/`.
+
+## Build and Test
+
+Run commands from the project root.
+
+1. After electrical or layout changes, update the PCB from the schematic. Run KiCad’s electrical and design rule checks (ERC and DRC).
+2. Export the XML netlist, JSON check reports, bill of materials and placement CSVs to `fab/`. Export Gerbers and drill files to `fab/gerber/`. Preserve the existing filenames.
+3. Run `python3 tests/check_design.py`. This standalone Python script reads the exports, so stale files can hide design changes. It checks pin assignments, boot configuration, relay wiring, component lists, rule reports and required fabrication files. Resolve failures before submitting.
+
+For enclosure work, run `python3 -m pip install manifold3d numpy matplotlib` in a virtual environment. Run `python3 enclosure/enclosure.py` to check geometry and regenerate both STL files, the preview and the KiCad 3D model. Inspect `enclosure/preview.png` for fit.
+
+## Coding Style and Naming
+
+Use four spaces for Python indentation, `snake_case` for functions and `UPPER_CASE` for dimensions in millimetres. Follow existing net names such as `CAM_XCLK` and `LCD_BL_N`. Extend the existing design checker for new connections.
+
+## Commits and Pull Requests
+
+Use a short imperative subject such as `Align USB cutout with J1`. Describe the change, link any related issue and report the checks you ran. Include a layout screenshot or enclosure preview for physical changes and flag any fit checks that still need hardware.

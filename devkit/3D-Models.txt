@@ -1,0 +1,66 @@
+3D models bundled by Cuprio
+
+Extract the entire ZIP and open the .kicad_pro project. Keep cuprio.3dshapes beside the board.
+Models use project-relative paths; no separate library installation is required.
+VRML models are for KiCad's 3D viewer. For mechanical CAD, use Cuprio's board-and-parts STEP export.
+Approximate models are visual stand-ins, not verified mechanical envelopes.
+Supplier model source: JLCEDA/EasyEDA library (https://lceda.cn/ and https://easyeda.com/), converted from the model used by the Cuprio preview.
+
+C1: supplier model
+C2: supplier model
+C3: supplier model
+C4: supplier model
+C5: supplier model
+C6: supplier model
+C7: supplier model
+D2: supplier model
+D3: supplier model
+D4: supplier model
+D5: supplier model
+J2: supplier model
+J3: approximate preview shape
+J4: supplier model
+J6: supplier model
+J7: supplier model
+L1: supplier model
+R3: supplier model
+R6: supplier model
+R7: supplier model
+R8: supplier model
+R9: supplier model
+U3: supplier model
+U4: supplier model
+U5: supplier model
+U6: supplier model
+C11: supplier model
+C12: supplier model
+C13: supplier model
+C14: supplier model
+C15: supplier model
+C16: supplier model
+C17: supplier model
+C19: supplier model
+C20: supplier model
+C21: supplier model
+C23: supplier model
+C25: supplier model
+FB1: supplier model
+FB2: supplier model
+FB3: supplier model
+FB4: supplier model
+FB5: supplier model
+J10: supplier model
+J11: supplier model
+J12: supplier model
+R10: supplier model
+R11: supplier model
+R12: supplier model
+R13: supplier model
+R14: supplier model
+R15: supplier model
+R18: supplier model
+R19: supplier model
+R20: supplier model
+R21: supplier model
+R22: supplier model
+R23: supplier model

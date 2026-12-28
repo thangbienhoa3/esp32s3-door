@@ -12,3 +12,15 @@ __pycache__/
 firmware/build/
 firmware/managed_components/
 firmware/sdkconfig
+# File tạm KiCad
+fp-info-cache
+_autosave-*
+# Bí mật: repo public, không bao giờ commit
+.env
+.env.*
+*.pem
+*.key
+secrets.h
+nvs_keys*.bin
+# Bản build firmware
+firmware/sdkconfig.old

@@ -12,8 +12,10 @@ Bằng chứng: [quy tắc Espressif](quy-tac-espressif.md), báo cáo [lỗ h�
 - [x] **C6. Gói xuất xưởng của `devkit/`.** Xong 28/12/2026: đủ Gerber, file khoan, BOM, file vị trí, netlist, ERC, DRC trong `fab/devkit/`. Agent độc lập đã kiểm nhóm 7–8 và tìm ra 6 lỗi script, đã sửa hết. Phải xuất lại sau khi sửa mạch.
 - [ ] **C7. Hai chỗ script chưa kiểm được.** Chập hai net chỉ dựa vào DRC; hình trong Gerber và file khoan chưa so với PCB. Chờ người dùng duyệt thành yêu cầu, xem "Đề xuất thêm" trong `yeu-cau-kiem-thu.md`. Nếu chưa làm thì soát bằng mắt trên hình xem trước của xưởng.
 - [ ] **A7. Board ngoài không có cầu chì.** `12V_IN` từ J4 đi thẳng vào D4 và D2; PTC 1,1 A nằm ở board trong, chưa làm. Khi demo riêng hộp ngoài, bắt buộc gắn cầu chì 1 A trên dây dương. Cân nhắc thêm cầu chì lên board trước khi đặt.
-- [ ] **E1. Đo và xem kit thật:** khoảng cách hai hàng chân (22,86 mm thì dùng J11, 25,4 mm thì dùng J12), chữ trên module phải là `N16R8`, vị trí anten.
-- [ ] **E2. LED RGB trên kit V1.1 ở GPIO38, trùng `LCD_RES`.** Xem kit là bản nào.
+- [x] **E1. Đo và xem kit thật:** khoảng cách hai hàng chân (22,86 mm thì dùng J11, 25,4 mm thì dùng J12), chữ trên module phải là `N16R8`, vị trí anten. **Đo 28/12/2026:** người dùng đếm 11 lỗ tính cả hai đầu, tức 25,4 mm, nên dùng J12 và bỏ J11. Kit là bo ESP32-S3-CAM 40 chân, cắm vào vị trí 2–21, lỗ 1 và 22 để trống. Ảnh thật: module ghi `ESP32-S3-N16R8`, hai hàng chân đo trên ảnh khoảng 25,8 mm (gần 25,4, không phải 22,86), bo khoảng 28 × 50 mm, anten chìa khoảng 6 mm, USB chìa khoảng 2 mm (sai số khoảng 1 mm). Đọc đủ 40 nhãn trên ảnh thật, tất cả khớp thứ tự J10 và J12 ở vị trí 2–21.
+- [x] **E2. LED RGB của kit.** Kit thật là bo ESP32-S3-CAM, LED RGB ở GPIO48 (theo ảnh chân của shop), không trùng `LCD_RES`. Nó trùng `LCD_SDA`, nên LED có thể nháy khi vẽ màn.
+- [ ] **E11. Đổi sang J12.** Lắp J12, không lắp J11, thêm mã LCSC cho J12, sửa SX-04 và `KHONG_LAP` trong `check_devkit.py`, in vạch vị trí 2–21, xuất lại file xưởng. Cắm lệch một lỗ thì 5 V chạm GND.
+- [ ] **E12. Đèn `IO2` trên kit nằm ở GPIO2, trùng `TAMPER`.** Đo bốn mức điện áp tamper khi đã cắm kit; lệch thì gỡ đèn.
 
 ## Mạch, mức thấp
 

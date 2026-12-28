@@ -145,4 +145,4 @@ Nguồn: bảng J1, J3 trong hướng dẫn ESP32-S3-DevKitC-1 của Espressif. 
 | 22 | G | GND | G | GND |
 
 - RS-485 dùng GPIO19/20, nên **không dùng cổng ghi USB trên kit**; nạp chương trình qua cổng UART.
-- Hai tamper đọc chung bằng ADC ở GPIO2: 10k kéo lên 3,3 V, J6 qua 10k, J7 qua 4,7k xuống GND. Điện áp tính toán: cả hai nhấn 0,80 V; chỉ J7 nhấn 1,06 V; chỉ J6 nhấn 1,65 V; cả hai nhả hoặc đứt dây 3,3 V.
+- Hai tamper đọc chung bằng ADC ở GPIO2: R3 560 Ω kéo lên 3,3 V, J6 (tamper sau, tường) qua R12 300 Ω, J7 (tamper trước, nắp) qua R13 200 Ω xuống GND. Điện áp tính toán: cả hai nhấn 0,58 V; chỉ J7 nhấn 0,87 V; chỉ J6 nhấn 1,15 V; cả hai nhả hoặc đứt dây 3,3 V. Firmware đọc bằng ATTEN2, ngưỡng đề xuất 0,72 / 1,00 / 1,40 V, và phải đọc lặp vài lần để chống dội tiếp điểm.

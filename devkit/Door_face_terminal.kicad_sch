@@ -37,5 +37,25 @@
 		(property "Sheetfile" "tamper.kicad_sch" (at 203.2 81.8646 0) (effects (font (size 1.27 1.27)) (justify left top)))
 		(instances (project "Door_face_terminal" (path "/9e22e299-5bbf-4a0a-8f8b-7523c1fed5d3" (page "7"))))
 	)
+	(symbol_instances
+		(path "/9e22e299-5bbf-4a0a-8f8b-7523c1fed5d3/45e8a1c1-85b5-4643-9096-556bed919973/b4b605ea-e82a-4411-a49b-df650650f80a"
+			(reference "R3")
+			(unit 1)
+			(value "0603WAF5600T5E")
+			(footprint "cuprio:R0603_R3")
+		)
+		(path "/9e22e299-5bbf-4a0a-8f8b-7523c1fed5d3/45e8a1c1-85b5-4643-9096-556bed919973/48b0ef99-5a9f-4a07-aff4-56cde6db06e6"
+			(reference "R12")
+			(unit 1)
+			(value "0603WAF3000T5E")
+			(footprint "cuprio:R0603_R12")
+		)
+		(path "/9e22e299-5bbf-4a0a-8f8b-7523c1fed5d3/45e8a1c1-85b5-4643-9096-556bed919973/b9c55ba1-7196-471c-8d29-f8c758faecd9"
+			(reference "R13")
+			(unit 1)
+			(value "0603WAF2000T5E")
+			(footprint "cuprio:R0603_R13")
+		)
+)
 	(sheet_instances (path "/" (page "1")))
 )

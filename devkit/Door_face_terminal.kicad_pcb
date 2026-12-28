@@ -157,7 +157,48 @@
 		(property "CuprioFootprintName" "FPC-SMD_XF2M-2415-1AH" (at 0 0 90) (layer "F.Fab") (hide yes) (uuid "a5fadb92-0b97-45bc-bff2-45ea396d342f") (effects (font (size 1.27 1.27) (thickness 0.1905))))
 		(property "CuprioAssembly" "part" (at 0 0 90) (layer "F.Fab") (hide yes) (uuid "ca81f0b7-66b0-4eba-9354-399da1296ba5") (effects (font (size 1.27 1.27) (thickness 0.1905))))
 		(property "MPN" "XF2M-2415-1A BY OMZ" (at 0 0 90) (layer "F.Fab") (hide yes) (uuid "7746f0d3-5adf-42f6-9db6-c6e6d3cd07e5") (effects (font (size 1.27 1.27) (thickness 0.1905))))
+		(property "LCSC" "C231417"
+			(at 0 0 90)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "6f3c0717-76e6-4e07-9a9c-fff0434ccb7b")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 0 0 90)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "4b71965c-2e45-4c4e-8897-63e57c8ec7c4")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 0 0 90)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "b24ba63e-3cba-4b4d-84e2-750c34f47762")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
 		(path "/75aa436c-8c40-47a3-9ee1-404760a71627/53f8fc7c-dac4-4339-a81a-541ba935fc78")
+		(sheetname "/Camera/")
+		(sheetfile "camera.kicad_sch")
 		(attr smd)
 		(fp_line (start -6.152 -2.063) (end -7.75 -2.063) (stroke (width 0.254) (type solid)) (layer "F.SilkS"))
 		(fp_line (start 7.75 -2.063) (end 6.152 -2.063) (stroke (width 0.254) (type solid)) (layer "F.SilkS"))
@@ -233,7 +274,48 @@
 		(property "CuprioFootprintName" "FPC-SMD_14P-P0.50_XF2M-1415-1A" (at 0 0 180) (layer "F.Fab") (hide yes) (uuid "cf7d212c-e575-4bc6-9617-8f88db49ce46") (effects (font (size 1.27 1.27) (thickness 0.1905))))
 		(property "CuprioAssembly" "part" (at 0 0 180) (layer "F.Fab") (hide yes) (uuid "d2a4a25d-b114-43fc-a026-c5232a526f9d") (effects (font (size 1.27 1.27) (thickness 0.1905))))
 		(property "MPN" "XF2M-1415-1A" (at 0 0 180) (layer "F.Fab") (hide yes) (uuid "70315009-948d-462b-bb46-9fcbacf0a436") (effects (font (size 1.27 1.27) (thickness 0.1905))))
+		(property "LCSC" "C397114"
+			(at 0 0 180)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "85bc4c7f-37bc-4ada-88ff-dc28a78184fe")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 0 0 180)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "3aec2589-3701-4e26-90a4-2c859229207c")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 0 0 180)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "e8d9652a-3171-4e03-a072-8b7954f08cd3")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
 		(path "/2531acea-7e4c-453a-9443-5470a5ad13e6/ad1cc154-b462-46d8-b15e-dbddb8b1c171")
+		(sheetname "/Screen and touch/")
+		(sheetfile "screen_and_touch.kicad_sch")
 		(attr smd)
 		(fp_line (start -2.367 -2.921) (end 4.064 -2.921) (stroke (width 0.254) (type solid)) (layer "F.SilkS"))
 		(fp_line (start 4.101 -2.904) (end 4.501 -2.504) (stroke (width 0.254) (type solid)) (layer "F.SilkS"))
@@ -288,7 +370,48 @@
 		(property "CuprioFootprintName" "CONN-TH_WJ15EDGRC-3.81-4P" (at 0 0) (layer "F.Fab") (hide yes) (uuid "c3c3c030-aab9-4fa7-a0de-9b502c7e869d") (effects (font (size 1.27 1.27) (thickness 0.1905))))
 		(property "CuprioAssembly" "part" (at 0 0) (layer "F.Fab") (hide yes) (uuid "e25aefde-edad-4d21-b82e-59283aab3506") (effects (font (size 1.27 1.27) (thickness 0.1905))))
 		(property "MPN" "WJ15EDGRC-3.81-04P-14-00A" (at 0 0) (layer "F.Fab") (hide yes) (uuid "af6f5fae-436f-4227-bab3-099438686fe8") (effects (font (size 1.27 1.27) (thickness 0.1905))))
+		(property "LCSC" "C7245"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "ef5ca61f-1819-43aa-a9d7-16accb2f87a5")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "d8c5d802-12e2-4b03-8eeb-7e222f25c5b9")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "38637f8a-933c-4991-b2f9-98716e412bc5")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
 		(path "/e458cf3d-26ce-49c2-919b-cd87ee00576e/f9c588cb-04b6-4576-a31b-93de5bf6dd31")
+		(sheetname "/12 V input and 5 V/")
+		(sheetfile "12_v_input_and_5_v.kicad_sch")
 		(attr through_hole)
 		(fp_line (start 8.06 -1.6) (end -8.06 -1.6) (stroke (width 0.254) (type solid)) (layer "F.SilkS"))
 		(fp_circle (center -8.265 0) (end -8.065 0) (stroke (width 0.12) (type solid)) (fill solid) (layer "F.SilkS"))
@@ -339,7 +462,35 @@
 		(property "CuprioAssembly" "part" (at 0 0 270) (layer "F.Fab") (hide yes) (uuid "f847d1e2-e3a6-4998-991c-235e3a7a66de") (effects (font (size 1.27 1.27) (thickness 0.1905))))
 		(property "Description" "+5V to kit, blocks back-feed from the kit USB" (at 0 0 270) (layer "F.Fab") (hide yes) (uuid "ab708420-69f7-4c2e-913a-ef99e39960c1") (effects (font (size 1.27 1.27) (thickness 0.1905))))
 		(property "MPN" "SS34" (at 0 0 270) (layer "F.Fab") (hide yes) (uuid "95a78366-3b45-4f17-8613-eb9596beb4ce") (effects (font (size 1.27 1.27) (thickness 0.1905))))
+		(property "LCSC" "C8678"
+			(at 0 0 270)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "1380dda9-4b43-41a5-bfa1-e8e8cdd420d0")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 0 0 270)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "2fb608e0-a38f-4d4a-aa38-e31abd4e2e91")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
 		(path "/4c1a99ad-fde6-4ac2-865a-cd27dfcfb890/ecf873ff-3093-4f38-bbc8-bef345c6a799")
+		(sheetname "/Processor/")
+		(sheetfile "processor.kicad_sch")
 		(attr smd)
 		(fp_line (start -0.884 -1.426) (end -0.884 1.426) (stroke (width 0.153) (type solid)) (layer "F.SilkS"))
 		(fp_line (start -2.596 -1.426) (end 2.596 -1.426) (stroke (width 0.153) (type solid)) (layer "F.SilkS"))
@@ -385,7 +536,48 @@
 		(property "CuprioFootprintName" "SOT-223-3_L6.5-W3.4-P2.30-LS7.0-BR" (at 0 0) (layer "F.Fab") (hide yes) (uuid "72487517-2ddf-48e3-bf51-e0f0d0a7898e") (effects (font (size 1.27 1.27) (thickness 0.1905))))
 		(property "CuprioAssembly" "part" (at 0 0) (layer "F.Fab") (hide yes) (uuid "e57a862b-b980-44d5-a421-8fdf74861b17") (effects (font (size 1.27 1.27) (thickness 0.1905))))
 		(property "MPN" "AMS1117-3.3" (at 0 0) (layer "F.Fab") (hide yes) (uuid "9961bab7-5176-4acc-9b6f-9fee3cc3c562") (effects (font (size 1.27 1.27) (thickness 0.1905))))
+		(property "LCSC" "C6186"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "10b7ab2b-8a3e-4139-beb5-c96e0f162fea")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "1dda9cd8-91a8-44b5-89b5-9f15657a3430")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "5619ad7a-6d28-490c-b3bf-3db0e7a6dfa1")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
 		(path "/e458cf3d-26ce-49c2-919b-cd87ee00576e/b590fb3c-aac4-427b-8273-aa540bd08d29")
+		(sheetname "/12 V input and 5 V/")
+		(sheetfile "12_v_input_and_5_v.kicad_sch")
 		(attr smd)
 		(fp_line (start -1.571 3.326) (end -1.571 -3.326) (stroke (width 0.153) (type solid)) (layer "F.SilkS"))
 		(fp_line (start -1.571 -3.326) (end 1.371 -3.326) (stroke (width 0.153) (type solid)) (layer "F.SilkS"))
@@ -431,7 +623,48 @@
 		(property "CuprioFootprintName" "C0805" (at 0 0 90) (layer "F.Fab") (hide yes) (uuid "b94280e2-aa96-45fc-b8f3-eed137d6b02e") (effects (font (size 1.27 1.27) (thickness 0.1905))))
 		(property "CuprioAssembly" "part" (at 0 0 90) (layer "F.Fab") (hide yes) (uuid "632cb270-db1b-47eb-8132-98d998e426d8") (effects (font (size 1.27 1.27) (thickness 0.1905))))
 		(property "MPN" "CL21A106KAYNNNE" (at 0 0 90) (layer "F.Fab") (hide yes) (uuid "3cefff34-40dc-4fa4-8536-296eec031b54") (effects (font (size 1.27 1.27) (thickness 0.1905))))
+		(property "LCSC" "C15850"
+			(at 0 0 90)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "0ae0463f-8976-400d-9395-4959c0ce5561")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 0 0 90)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "60c0ca23-7022-426e-b855-103ff7eceda8")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 0 0 90)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "4556c026-8327-40b5-a34f-cc6fd5ce1ca6")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
 		(path "/e458cf3d-26ce-49c2-919b-cd87ee00576e/db6e8283-186a-48e8-b272-0616f199287c")
+		(sheetname "/12 V input and 5 V/")
+		(sheetfile "12_v_input_and_5_v.kicad_sch")
 		(attr smd)
 		(fp_line (start 1.811 -0.904) (end 0.401 -0.904) (stroke (width 0.153) (type solid)) (layer "F.SilkS"))
 		(fp_line (start 0.401 0.904) (end 1.811 0.904) (stroke (width 0.153) (type solid)) (layer "F.SilkS"))
@@ -503,7 +736,48 @@
 		(property "CuprioFootprintName" "C0805" (at 0 0 270) (layer "F.Fab") (hide yes) (uuid "a8734511-a0cd-4129-932a-675924ba93dd") (effects (font (size 1.27 1.27) (thickness 0.1905))))
 		(property "CuprioAssembly" "part" (at 0 0 270) (layer "F.Fab") (hide yes) (uuid "65cc4a84-1da0-4453-9535-adff4c95348e") (effects (font (size 1.27 1.27) (thickness 0.1905))))
 		(property "MPN" "CL21A226MAQNNNE" (at 0 0 270) (layer "F.Fab") (hide yes) (uuid "4bb8ffb9-e3b7-4d4e-a64d-19772f124086") (effects (font (size 1.27 1.27) (thickness 0.1905))))
+		(property "LCSC" "C45783"
+			(at 0 0 270)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "9c2f2463-ae88-4acc-a64b-97e4453f99c5")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 0 0 270)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "39e0ac24-8e70-426f-9cc1-877e27432194")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 0 0 270)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "86a45db7-5e23-41fd-a034-80dd2310cd46")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
 		(path "/e458cf3d-26ce-49c2-919b-cd87ee00576e/87852463-5e98-4bcd-901c-ab3c72d5dcd3")
+		(sheetname "/12 V input and 5 V/")
+		(sheetfile "12_v_input_and_5_v.kicad_sch")
 		(attr smd)
 		(fp_line (start 1.811 -0.904) (end 0.401 -0.904) (stroke (width 0.153) (type solid)) (layer "F.SilkS"))
 		(fp_line (start 0.401 0.904) (end 1.811 0.904) (stroke (width 0.153) (type solid)) (layer "F.SilkS"))
@@ -549,13 +823,41 @@
 		(fp_line (start -2.5824 0.2381) (end -2.5348 0.1905) (stroke (width 0.153) (type default)) (layer "F.SilkS") (uuid "4c8b0bb8-8404-442a-921e-a248eddad3c7"))
 		(fp_line (start -2.5348 0.1905) (end -2.4395 0.1429) (stroke (width 0.153) (type default)) (layer "F.SilkS") (uuid "cc673a4f-7538-4296-a7ed-1ab1d5196d6b"))
 		(property "CuprioReferenceStrokes" "28335102-825d-4008-ab45-e7a07c48824f,a420e589-eefe-45c4-a433-0ebcfa57a80b,63282888-c18d-4bab-b018-6a254afb58eb,20ce20c2-4a66-4a0c-b893-063123aac8f5,4514bf30-6e43-4068-bac2-45b96d577773,8342871e-2446-4d06-af07-d6cda4c91cdf,e988727b-6bdf-4f83-b584-f9c8c2c84aea,7b92d2b5-4c1f-46ca-a56f-5abd707d6a20,ffeab391-041f-4d6c-895a-28ff06b30d14,16110836-3332-4c12-aeae-7bfd42abaedb,a7ea64de-34c1-42cc-8909-b586e632b990,b9b3d6e7-4dbc-4b88-b791-4efec7e28bba,02de365f-2158-431a-b615-d3210fd790cc,0357b6a3-0845-4d31-af79-42164b1dcad4,9d423d6b-1a7f-4078-823e-cf08e5d68f80,538e717c-08bc-4645-a345-4cfcad2019ca,803d7d06-75d9-4b07-ae0b-27747c942839,3b7acb3e-0c01-4fd0-9278-ad2a9892fc58,f65966a8-89a7-4af7-9c8d-1f094abb8e68,01f1d514-0715-4c50-9707-5622db692b29,0edb0b9c-0c20-4812-913a-60cb71f6f2dc,f437030e-3f5c-4e16-8260-af7b09da6602,1635bf8b-dddf-4698-885c-0e39c1e4fb56,4c8b0bb8-8404-442a-921e-a248eddad3c7,cc673a4f-7538-4296-a7ed-1ab1d5196d6b" (at 0 0) (layer "F.Fab") (hide yes) (uuid "c59c82a7-d048-428f-b234-1bf27dbc957a") (effects (font (size 1 1) (thickness 0.153))))
-		(property "Value" "0603WAF1002T5E" (at 0 1.405 90) (layer "F.Fab") (uuid "2123c98c-1d5b-4257-840f-f4c768996390") (effects (font (size 1 1) (thickness 0.153))))
+		(property "Value" "0603WAF5600T5E" (at 0 1.405 90) (layer "F.Fab") (uuid "2123c98c-1d5b-4257-840f-f4c768996390") (effects (font (size 1 1) (thickness 0.153))))
 		(property "Footprint" "cuprio:R0603_R3" (at 0 0 90) (layer "F.Fab") (hide yes) (uuid "68fbacf8-ae7e-4386-815e-7c427c835981") (effects (font (size 1.27 1.27) (thickness 0.1905))))
 		(property "CuprioFootprintName" "R0603" (at 0 0 90) (layer "F.Fab") (hide yes) (uuid "d665f4e6-8aa0-4587-be79-ddaea587c59a") (effects (font (size 1.27 1.27) (thickness 0.1905))))
 		(property "CuprioAssembly" "part" (at 0 0 90) (layer "F.Fab") (hide yes) (uuid "c0c863a8-b544-4037-9c6f-3e54683e8aa8") (effects (font (size 1.27 1.27) (thickness 0.1905))))
 		(property "Description" "Tamper ladder pull-up" (at 0 0 90) (layer "F.Fab") (hide yes) (uuid "18c8a638-e8ec-4630-a3f2-f441fc565949") (effects (font (size 1.27 1.27) (thickness 0.1905))))
-		(property "MPN" "0603WAF1002T5E" (at 0 0 90) (layer "F.Fab") (hide yes) (uuid "09379282-ecaf-4c68-b118-f06fa773545f") (effects (font (size 1.27 1.27) (thickness 0.1905))))
+		(property "MPN" "0603WAF5600T5E" (at 0 0 90) (layer "F.Fab") (hide yes) (uuid "09379282-ecaf-4c68-b118-f06fa773545f") (effects (font (size 1.27 1.27) (thickness 0.1905))))
+		(property "LCSC" "C23204"
+			(at 0 0 90)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "85a06633-06f3-4f51-ab44-09994452915c")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 0 0 90)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "611028c6-88f9-4d82-8269-3844663ae216")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
 		(path "/45e8a1c1-85b5-4643-9096-556bed919973/b4b605ea-e82a-4411-a49b-df650650f80a")
+		(sheetname "/Tamper/")
+		(sheetfile "tamper.kicad_sch")
 		(attr smd)
 		(fp_line (start 0.426 0.661) (end 1.385 0.661) (stroke (width 0.153) (type solid)) (layer "F.SilkS"))
 		(fp_line (start 1.385 0.661) (end 1.385 -0.661) (stroke (width 0.153) (type solid)) (layer "F.SilkS"))
@@ -623,7 +925,48 @@
 		(property "CuprioFootprintName" "R0603" (at 0 0) (layer "F.Fab") (hide yes) (uuid "78fc03e7-f7ce-444a-8b45-9e4d5bbc28ee") (effects (font (size 1.27 1.27) (thickness 0.1905))))
 		(property "CuprioAssembly" "part" (at 0 0) (layer "F.Fab") (hide yes) (uuid "0ac35d70-c533-4f41-90e3-bb2aaf3aba2c") (effects (font (size 1.27 1.27) (thickness 0.1905))))
 		(property "MPN" "0603WAF330JT5E" (at 0 0) (layer "F.Fab") (hide yes) (uuid "de31cc7b-6a46-4247-8e60-955376c830aa") (effects (font (size 1.27 1.27) (thickness 0.1905))))
+		(property "LCSC" "C23140"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "1188746b-8fec-4918-86cf-bd68f81ce3df")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "31268413-20ad-4d9f-80b5-cddc2c83121f")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "325fcf1e-5bb5-4250-9d84-8f9faf2090ad")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
 		(path "/75aa436c-8c40-47a3-9ee1-404760a71627/d62f7c5f-042b-4337-a74f-207a4f0be3cb")
+		(sheetname "/Camera/")
+		(sheetfile "camera.kicad_sch")
 		(attr smd)
 		(fp_line (start 0.426 0.661) (end 1.385 0.661) (stroke (width 0.153) (type solid)) (layer "F.SilkS"))
 		(fp_line (start 1.385 0.661) (end 1.385 -0.661) (stroke (width 0.153) (type solid)) (layer "F.SilkS"))
@@ -666,7 +1009,48 @@
 		(property "CuprioFootprintName" "R0603" (at 0 0) (layer "F.Fab") (hide yes) (uuid "b284e1a4-ab76-4e2e-9147-fa1c0dcb1bd3") (effects (font (size 1.27 1.27) (thickness 0.1905))))
 		(property "CuprioAssembly" "part" (at 0 0) (layer "F.Fab") (hide yes) (uuid "1d2ce9e7-a1e0-4656-bb60-1ae0675c0b61") (effects (font (size 1.27 1.27) (thickness 0.1905))))
 		(property "MPN" "0603WAF4701T5E" (at 0 0) (layer "F.Fab") (hide yes) (uuid "e32edf0a-780d-4657-aee2-48631c6660ff") (effects (font (size 1.27 1.27) (thickness 0.1905))))
+		(property "LCSC" "C23162"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "9e7ce868-88ed-495d-98e6-2f6db4342b70")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "67e2bfc6-e97f-45d5-95a3-980b1314882c")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "09010378-794e-43b6-b2d2-68275f2b13d4")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
 		(path "/2531acea-7e4c-453a-9443-5470a5ad13e6/a9c3df98-3102-48cb-9c62-b08640173c8d")
+		(sheetname "/Screen and touch/")
+		(sheetfile "screen_and_touch.kicad_sch")
 		(attr smd)
 		(fp_line (start 0.426 0.661) (end 1.385 0.661) (stroke (width 0.153) (type solid)) (layer "F.SilkS"))
 		(fp_line (start 1.385 0.661) (end 1.385 -0.661) (stroke (width 0.153) (type solid)) (layer "F.SilkS"))
@@ -719,7 +1103,48 @@
 		(property "CuprioFootprintName" "R0603" (at 0 0 180) (layer "F.Fab") (hide yes) (uuid "ca378920-83e1-4a3e-a555-f5ef97769bdc") (effects (font (size 1.27 1.27) (thickness 0.1905))))
 		(property "CuprioAssembly" "part" (at 0 0 180) (layer "F.Fab") (hide yes) (uuid "38aaeae4-8245-42e5-bbd5-5887f5ded9a9") (effects (font (size 1.27 1.27) (thickness 0.1905))))
 		(property "MPN" "0603WAF330JT5E" (at 0 0 180) (layer "F.Fab") (hide yes) (uuid "120c2e25-fd2d-42b8-9356-b09760022614") (effects (font (size 1.27 1.27) (thickness 0.1905))))
+		(property "LCSC" "C23140"
+			(at 0 0 180)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "4dc3e753-7067-493b-b879-fab1f9c3b49c")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 0 0 180)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "19193909-4c53-4aa4-910b-df46ab86a8c5")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 0 0 180)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "6ca3615f-d969-455d-8eae-f8d3b16384f8")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
 		(path "/2531acea-7e4c-453a-9443-5470a5ad13e6/78e580bc-b447-4e1a-930a-127c9ed82c31")
+		(sheetname "/Screen and touch/")
+		(sheetfile "screen_and_touch.kicad_sch")
 		(attr smd)
 		(fp_line (start 0.426 0.661) (end 1.385 0.661) (stroke (width 0.153) (type solid)) (layer "F.SilkS"))
 		(fp_line (start 1.385 0.661) (end 1.385 -0.661) (stroke (width 0.153) (type solid)) (layer "F.SilkS"))
@@ -781,7 +1206,48 @@
 		(property "CuprioFootprintName" "R0603" (at 0 0 180) (layer "F.Fab") (hide yes) (uuid "8c0f4ebd-c392-41a1-8e81-a54d2352babc") (effects (font (size 1.27 1.27) (thickness 0.1905))))
 		(property "CuprioAssembly" "part" (at 0 0 180) (layer "F.Fab") (hide yes) (uuid "bbbc9bd8-fcde-48ab-9453-7b83374b9714") (effects (font (size 1.27 1.27) (thickness 0.1905))))
 		(property "MPN" "0603WAF330JT5E" (at 0 0 180) (layer "F.Fab") (hide yes) (uuid "89ca1f2f-ad95-4995-ae89-45ffc95e705b") (effects (font (size 1.27 1.27) (thickness 0.1905))))
+		(property "LCSC" "C23140"
+			(at 0 0 180)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "924f661a-fecf-45e6-9a03-55ce6cb8e027")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 0 0 180)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "e906fdf5-98a1-4170-b762-ffd4a3a66806")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 0 0 180)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "0c104a04-4dd4-453a-a003-ac48353b1ecd")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
 		(path "/2531acea-7e4c-453a-9443-5470a5ad13e6/7ebb1b63-bb83-4600-a44f-a399467dbfb7")
+		(sheetname "/Screen and touch/")
+		(sheetfile "screen_and_touch.kicad_sch")
 		(attr smd)
 		(fp_line (start 0.426 0.661) (end 1.385 0.661) (stroke (width 0.153) (type solid)) (layer "F.SilkS"))
 		(fp_line (start 1.385 0.661) (end 1.385 -0.661) (stroke (width 0.153) (type solid)) (layer "F.SilkS"))
@@ -847,7 +1313,48 @@
 		(property "CuprioFootprintName" "R0603" (at 0 0 180) (layer "F.Fab") (hide yes) (uuid "3f9a026e-dd95-4a1d-817d-77a60b072412") (effects (font (size 1.27 1.27) (thickness 0.1905))))
 		(property "CuprioAssembly" "part" (at 0 0 180) (layer "F.Fab") (hide yes) (uuid "765bae2c-a4eb-4ffb-b41c-cc9e0b1b63e5") (effects (font (size 1.27 1.27) (thickness 0.1905))))
 		(property "MPN" "0603WAF330JT5E" (at 0 0 180) (layer "F.Fab") (hide yes) (uuid "8810cbf7-510d-4736-82cf-e9230787715b") (effects (font (size 1.27 1.27) (thickness 0.1905))))
+		(property "LCSC" "C23140"
+			(at 0 0 180)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "850555d2-8692-4584-afae-36c695490336")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 0 0 180)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "94cad547-8eff-4465-b905-db9f617ac73e")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 0 0 180)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "e1a4d4be-2e00-46f0-8961-7dd20e3defd0")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
 		(path "/2531acea-7e4c-453a-9443-5470a5ad13e6/dd259122-4a93-4286-bd05-5eb6de116f77")
+		(sheetname "/Screen and touch/")
+		(sheetfile "screen_and_touch.kicad_sch")
 		(attr smd)
 		(fp_line (start 0.426 0.661) (end 1.385 0.661) (stroke (width 0.153) (type solid)) (layer "F.SilkS"))
 		(fp_line (start 1.385 0.661) (end 1.385 -0.661) (stroke (width 0.153) (type solid)) (layer "F.SilkS"))
@@ -915,7 +1422,48 @@
 		(property "CuprioFootprintName" "C0805" (at 0 0 180) (layer "F.Fab") (hide yes) (uuid "b6c040c2-c2c6-4496-9405-5cc812853755") (effects (font (size 1.27 1.27) (thickness 0.1905))))
 		(property "CuprioAssembly" "part" (at 0 0 180) (layer "F.Fab") (hide yes) (uuid "aaeecca0-a9bc-4309-932e-5741008b2718") (effects (font (size 1.27 1.27) (thickness 0.1905))))
 		(property "MPN" "CL21A106KAYNNNE" (at 0 0 180) (layer "F.Fab") (hide yes) (uuid "ce24eb79-3259-42ee-acb6-cbe6ad04cd40") (effects (font (size 1.27 1.27) (thickness 0.1905))))
+		(property "LCSC" "C15850"
+			(at 0 0 180)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "79634587-2e6a-4226-8362-2e94ea11f42d")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 0 0 180)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "26333b75-2a59-4fb8-ad89-a6c5d3d358fe")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 0 0 180)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "162bac38-d06a-4e1f-b010-685e877fa17b")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
 		(path "/75aa436c-8c40-47a3-9ee1-404760a71627/0381c91b-10c8-4a1a-aff9-53862f000eb1")
+		(sheetname "/Camera/")
+		(sheetfile "camera.kicad_sch")
 		(attr smd)
 		(fp_line (start 1.811 -0.904) (end 0.401 -0.904) (stroke (width 0.153) (type solid)) (layer "F.SilkS"))
 		(fp_line (start 0.401 0.904) (end 1.811 0.904) (stroke (width 0.153) (type solid)) (layer "F.SilkS"))
@@ -977,7 +1525,48 @@
 		(property "CuprioFootprintName" "L0603" (at 0 0) (layer "F.Fab") (hide yes) (uuid "7b7c612d-4292-442c-a68e-0eb5a9dc71b6") (effects (font (size 1.27 1.27) (thickness 0.1905))))
 		(property "CuprioAssembly" "part" (at 0 0) (layer "F.Fab") (hide yes) (uuid "1c2243f8-6d4b-4335-91bf-e946f98bc1c9") (effects (font (size 1.27 1.27) (thickness 0.1905))))
 		(property "MPN" "GZ1608D601TF" (at 0 0) (layer "F.Fab") (hide yes) (uuid "47333679-a28c-4e66-b9de-5a88e0f1cca0") (effects (font (size 1.27 1.27) (thickness 0.1905))))
+		(property "LCSC" "C1002"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "b4d166b4-d42f-48f5-9472-ff1046600247")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "a9069290-9970-461f-a12d-7c887b8a42d3")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "df09a0c1-a6b8-436d-b182-6574d0cfc273")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
 		(path "/75aa436c-8c40-47a3-9ee1-404760a71627/18a5e7c2-1b63-4b85-a71c-d680cd9e2664")
+		(sheetname "/Camera/")
+		(sheetfile "camera.kicad_sch")
 		(attr smd)
 		(fp_rect (start -0.798 -0.416) (end 0.802 0.384) (stroke (width 0.1) (type solid)) (fill none) (layer "F.Fab"))
 		(fp_rect (start -1.25 -0.59) (end 1.25 0.59) (stroke (width 0.05) (type solid)) (fill none) (layer "F.CrtYd"))
@@ -1020,7 +1609,48 @@
 		(property "CuprioFootprintName" "C0603" (at 0 0 180) (layer "F.Fab") (hide yes) (uuid "dc4b53b0-3322-4eac-af41-f1dac5ded563") (effects (font (size 1.27 1.27) (thickness 0.1905))))
 		(property "CuprioAssembly" "part" (at 0 0 180) (layer "F.Fab") (hide yes) (uuid "09da895c-cce3-480d-8e1d-633daa02e7f3") (effects (font (size 1.27 1.27) (thickness 0.1905))))
 		(property "MPN" "CL10A105KB8NNNC" (at 0 0 180) (layer "F.Fab") (hide yes) (uuid "6bf92219-d574-4fc0-b8e0-e28c4c04006a") (effects (font (size 1.27 1.27) (thickness 0.1905))))
+		(property "LCSC" "C15849"
+			(at 0 0 180)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "7b01ffd2-53bc-4eee-bfbd-770ec64c1d28")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 0 0 180)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "2e89dd7b-14e8-45b5-a5be-d34d7f1577f1")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 0 0 180)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "02815579-0a50-47d1-b771-4053cc425121")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
 		(path "/75aa436c-8c40-47a3-9ee1-404760a71627/af04fc4b-0565-4c85-b304-e09dc702e13b")
+		(sheetname "/Camera/")
+		(sheetfile "camera.kicad_sch")
 		(attr smd)
 		(fp_line (start -1.39 0.4) (end -1.39 -0.4) (stroke (width 0.254) (type solid)) (layer "F.SilkS"))
 		(fp_line (start 1.39 -0.4) (end 1.39 0.4) (stroke (width 0.254) (type solid)) (layer "F.SilkS"))
@@ -1078,7 +1708,48 @@
 		(property "CuprioFootprintName" "C0603" (at 0 0 180) (layer "F.Fab") (hide yes) (uuid "fd9f0c0a-6235-4050-96c6-266f23dfae42") (effects (font (size 1.27 1.27) (thickness 0.1905))))
 		(property "CuprioAssembly" "part" (at 0 0 180) (layer "F.Fab") (hide yes) (uuid "14beec25-468e-49a6-a755-33a70d04fc13") (effects (font (size 1.27 1.27) (thickness 0.1905))))
 		(property "MPN" "CL10A105KB8NNNC" (at 0 0 180) (layer "F.Fab") (hide yes) (uuid "a5c4f109-c9d8-4906-b921-f3851d05aa21") (effects (font (size 1.27 1.27) (thickness 0.1905))))
+		(property "LCSC" "C15849"
+			(at 0 0 180)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "c6ae8b0e-de3c-4d01-bfb3-0dd34c511238")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 0 0 180)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "8526a6b6-1bf2-4402-93de-bd8f5a68dcd1")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 0 0 180)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "a4a4aee7-0e40-40a5-b99c-9e3d422a0927")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
 		(path "/75aa436c-8c40-47a3-9ee1-404760a71627/f155a4ad-50fb-48d0-af2e-cd63dcdd8ea1")
+		(sheetname "/Camera/")
+		(sheetfile "camera.kicad_sch")
 		(attr smd)
 		(fp_line (start -1.39 0.4) (end -1.39 -0.4) (stroke (width 0.254) (type solid)) (layer "F.SilkS"))
 		(fp_line (start 1.39 -0.4) (end 1.39 0.4) (stroke (width 0.254) (type solid)) (layer "F.SilkS"))
@@ -1124,7 +1795,48 @@
 		(property "CuprioFootprintName" "R0603" (at 0 0) (layer "F.Fab") (hide yes) (uuid "6a262595-d4e3-4682-b4d3-51db62827813") (effects (font (size 1.27 1.27) (thickness 0.1905))))
 		(property "CuprioAssembly" "part" (at 0 0) (layer "F.Fab") (hide yes) (uuid "8c5796f9-511d-418b-9e64-d60f790b0da2") (effects (font (size 1.27 1.27) (thickness 0.1905))))
 		(property "MPN" "0603WAF0000T5E" (at 0 0) (layer "F.Fab") (hide yes) (uuid "cb554987-56e7-4b36-9e0f-f672f91d26d7") (effects (font (size 1.27 1.27) (thickness 0.1905))))
+		(property "LCSC" "C21189"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "f43bd328-0324-4772-934c-c37db5a5169c")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "b349072b-f12c-4ced-9215-218ce8372639")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "8c0b87c9-5655-4da6-b647-ad368948d796")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
 		(path "/75aa436c-8c40-47a3-9ee1-404760a71627/7e936e3e-b195-4a3f-81e0-7cb4928c2442")
+		(sheetname "/Camera/")
+		(sheetfile "camera.kicad_sch")
 		(attr smd)
 		(fp_line (start 0.426 0.661) (end 1.3265 0.661) (stroke (width 0.153) (type solid)) (layer "F.SilkS"))
 		(fp_line (start 1.3265 -0.661) (end 0.426 -0.661) (stroke (width 0.153) (type solid)) (layer "F.SilkS"))
@@ -1148,7 +1860,48 @@
 		(property "CuprioFootprintName" "C0603" (at 0 0 180) (layer "F.Fab") (hide yes) (uuid "0d7707ca-7111-495b-ac4d-cf95e4320384") (effects (font (size 1.27 1.27) (thickness 0.1905))))
 		(property "CuprioAssembly" "part" (at 0 0 180) (layer "F.Fab") (hide yes) (uuid "566d0aec-7751-48cc-88b8-662db7aff8d1") (effects (font (size 1.27 1.27) (thickness 0.1905))))
 		(property "MPN" "CL10A105KB8NNNC" (at 0 0 180) (layer "F.Fab") (hide yes) (uuid "74838a12-20fb-4309-9240-f8506bb43930") (effects (font (size 1.27 1.27) (thickness 0.1905))))
+		(property "LCSC" "C15849"
+			(at 0 0 180)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "3848ccee-fc18-4c3a-8ece-ffdf5a485d00")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 0 0 180)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "1de9ac3a-b484-4386-95b7-e15b168f8600")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 0 0 180)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "71f4caee-4d3d-4356-aadd-97eb31a64217")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
 		(path "/75aa436c-8c40-47a3-9ee1-404760a71627/03c15cb0-9ddb-4a1e-a790-219a9a4f2390")
+		(sheetname "/Camera/")
+		(sheetfile "camera.kicad_sch")
 		(attr smd)
 		(fp_line (start -1.39 0.4) (end -1.39 -0.4) (stroke (width 0.254) (type solid)) (layer "F.SilkS"))
 		(fp_line (start 1.39 -0.4) (end 1.39 0.4) (stroke (width 0.254) (type solid)) (layer "F.SilkS"))
@@ -1205,7 +1958,48 @@
 		(property "CuprioFootprintName" "R0603" (at 0 0) (layer "F.Fab") (hide yes) (uuid "4b8e0e7a-3261-4deb-8d9a-ca91e184bfa9") (effects (font (size 1.27 1.27) (thickness 0.1905))))
 		(property "CuprioAssembly" "part" (at 0 0) (layer "F.Fab") (hide yes) (uuid "d07992a9-ae8b-4cfe-ad20-38fcce407fb5") (effects (font (size 1.27 1.27) (thickness 0.1905))))
 		(property "MPN" "0603WAF0000T5E" (at 0 0) (layer "F.Fab") (hide yes) (uuid "de5d5700-a0bb-4f86-aa2d-17414b36508d") (effects (font (size 1.27 1.27) (thickness 0.1905))))
+		(property "LCSC" "C21189"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "8194ea13-ea33-406d-899c-9890cf3325fa")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "97a2b58e-0e1a-4ec4-a978-55314e27e51b")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "678e3522-3363-47c4-824b-58a71ca75ecc")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
 		(path "/75aa436c-8c40-47a3-9ee1-404760a71627/678f6b34-0e97-4aa8-a322-386dba1af420")
+		(sheetname "/Camera/")
+		(sheetfile "camera.kicad_sch")
 		(attr smd)
 		(fp_line (start 0.426 0.661) (end 1.385 0.661) (stroke (width 0.153) (type solid)) (layer "F.SilkS"))
 		(fp_line (start 1.385 0.661) (end 1.385 -0.661) (stroke (width 0.153) (type solid)) (layer "F.SilkS"))
@@ -1230,7 +2024,48 @@
 		(property "CuprioFootprintName" "R0603" (at 0 0 180) (layer "F.Fab") (hide yes) (uuid "9d01a8fb-d195-4278-847b-767649577006") (effects (font (size 1.27 1.27) (thickness 0.1905))))
 		(property "CuprioAssembly" "part" (at 0 0 180) (layer "F.Fab") (hide yes) (uuid "6ad32e6e-05cb-4a0b-bd32-a7f300385e40") (effects (font (size 1.27 1.27) (thickness 0.1905))))
 		(property "MPN" "0603WAF4701T5E" (at 0 0 180) (layer "F.Fab") (hide yes) (uuid "7c985dca-507f-4522-956f-d961279080f1") (effects (font (size 1.27 1.27) (thickness 0.1905))))
+		(property "LCSC" "C23162"
+			(at 0 0 180)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "09b5faed-ec91-40cb-8413-908f2c1a8c3f")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 0 0 180)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "c98e6236-1fcb-472a-8f73-7717537476d2")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 0 0 180)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "122547d5-e3e3-47c1-9629-103cbc598353")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
 		(path "/75aa436c-8c40-47a3-9ee1-404760a71627/6c3f81da-6446-4cb8-a9ab-8641cca80bbf")
+		(sheetname "/Camera/")
+		(sheetfile "camera.kicad_sch")
 		(attr smd)
 		(fp_line (start 1.385 0.6065) (end 1.385 -0.661) (stroke (width 0.153) (type solid)) (layer "F.SilkS"))
 		(fp_line (start 1.385 -0.661) (end 0.426 -0.661) (stroke (width 0.153) (type solid)) (layer "F.SilkS"))
@@ -1267,7 +2102,48 @@
 		(property "CuprioFootprintName" "R0603" (at 0 0 180) (layer "F.Fab") (hide yes) (uuid "703b9a5e-7f3e-4807-ba34-9a702ffa3bae") (effects (font (size 1.27 1.27) (thickness 0.1905))))
 		(property "CuprioAssembly" "part" (at 0 0 180) (layer "F.Fab") (hide yes) (uuid "78c4af97-25cf-4965-9dd7-b2a0570b8465") (effects (font (size 1.27 1.27) (thickness 0.1905))))
 		(property "MPN" "0603WAF4701T5E" (at 0 0 180) (layer "F.Fab") (hide yes) (uuid "a4987351-37d9-4f28-9c9d-5716d6be0dc8") (effects (font (size 1.27 1.27) (thickness 0.1905))))
+		(property "LCSC" "C23162"
+			(at 0 0 180)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "fb5896d0-ddf4-4703-adf1-8e4eb4071865")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 0 0 180)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "ae0131a2-c7ad-4229-b76c-971a0a2b05b7")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 0 0 180)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "99f82817-ce10-4ec2-801f-fe8fe9a68cb7")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
 		(path "/75aa436c-8c40-47a3-9ee1-404760a71627/c575f54b-ecbd-4838-86e6-6f3c261fc24e")
+		(sheetname "/Camera/")
+		(sheetfile "camera.kicad_sch")
 		(attr smd)
 		(fp_line (start 0.426 0.661) (end 1.385 0.661) (stroke (width 0.153) (type solid)) (layer "F.SilkS"))
 		(fp_line (start 1.385 0.661) (end 1.385 -0.661) (stroke (width 0.153) (type solid)) (layer "F.SilkS"))
@@ -1332,7 +2208,48 @@
 		(property "CuprioFootprintName" "R0603" (at 0 0 180) (layer "F.Fab") (hide yes) (uuid "a6dc4944-a46f-4cd2-a903-b627e27f4da8") (effects (font (size 1.27 1.27) (thickness 0.1905))))
 		(property "CuprioAssembly" "part" (at 0 0 180) (layer "F.Fab") (hide yes) (uuid "4833af69-cd8f-4254-87d3-32f20a6a3967") (effects (font (size 1.27 1.27) (thickness 0.1905))))
 		(property "MPN" "0603WAF1002T5E" (at 0 0 180) (layer "F.Fab") (hide yes) (uuid "62c18452-80f7-4798-b712-f21949c8d254") (effects (font (size 1.27 1.27) (thickness 0.1905))))
+		(property "LCSC" "C25804"
+			(at 0 0 180)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "8040c8b7-f80e-4076-b36a-cce54ecf2e30")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 0 0 180)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "06928d25-61c7-4ad6-87b3-f72026293cdd")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 0 0 180)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "a97c1283-7806-4b7e-85c0-5bcd148c73ed")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
 		(path "/75aa436c-8c40-47a3-9ee1-404760a71627/288a9b18-8d4f-4ac6-94eb-4cc2cba2a4c7")
+		(sheetname "/Camera/")
+		(sheetfile "camera.kicad_sch")
 		(attr smd)
 		(fp_line (start 0.426 0.661) (end 1.385 0.661) (stroke (width 0.153) (type solid)) (layer "F.SilkS"))
 		(fp_line (start 1.385 0.661) (end 1.385 -0.661) (stroke (width 0.153) (type solid)) (layer "F.SilkS"))
@@ -1391,7 +2308,48 @@
 		(property "CuprioFootprintName" "R0603" (at 0 0 180) (layer "F.Fab") (hide yes) (uuid "6d25e621-1d8a-4260-a7b4-3389238d8be6") (effects (font (size 1.27 1.27) (thickness 0.1905))))
 		(property "CuprioAssembly" "part" (at 0 0 180) (layer "F.Fab") (hide yes) (uuid "dd6a4eb2-d98f-4e1c-b85e-551e3e19edf6") (effects (font (size 1.27 1.27) (thickness 0.1905))))
 		(property "MPN" "0603WAF1002T5E" (at 0 0 180) (layer "F.Fab") (hide yes) (uuid "377cf1d1-d27b-4e79-8c62-31a2a1f6e2ae") (effects (font (size 1.27 1.27) (thickness 0.1905))))
+		(property "LCSC" "C25804"
+			(at 0 0 180)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "3a3f703a-7e43-47dd-b213-9c41fb3d64b7")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 0 0 180)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "70bf2889-cd59-4176-82c5-082e3918cabb")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 0 0 180)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "cce160a6-f80f-434d-85d5-bf81ec107a70")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
 		(path "/75aa436c-8c40-47a3-9ee1-404760a71627/cbe550ca-f53c-420a-818e-e52ff957a300")
+		(sheetname "/Camera/")
+		(sheetfile "camera.kicad_sch")
 		(attr smd)
 		(fp_line (start 0.426 0.661) (end 1.385 0.661) (stroke (width 0.153) (type solid)) (layer "F.SilkS"))
 		(fp_line (start 1.385 0.661) (end 1.385 -0.661) (stroke (width 0.153) (type solid)) (layer "F.SilkS"))
@@ -1429,7 +2387,48 @@
 		(property "CuprioFootprintName" "SOT-23-5_L3.0-W1.7-P0.95-LS2.8-BR" (at 0 0 180) (layer "F.Fab") (hide yes) (uuid "c668e209-882d-4399-b3ec-d1aa9b3c68f9") (effects (font (size 1.27 1.27) (thickness 0.1905))))
 		(property "CuprioAssembly" "part" (at 0 0 180) (layer "F.Fab") (hide yes) (uuid "73eda93f-3d3e-4d76-b6e2-f36113e5dcab") (effects (font (size 1.27 1.27) (thickness 0.1905))))
 		(property "MPN" "ME6211C28M5G-N" (at 0 0 180) (layer "F.Fab") (hide yes) (uuid "3c3d2a2f-8e08-4852-8fc8-08ddaa9ddfcc") (effects (font (size 1.27 1.27) (thickness 0.1905))))
+		(property "LCSC" "C53099"
+			(at 0 0 180)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "8779f51b-82f4-4e8e-beca-5ff599652e7f")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 0 0 180)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "6aaa1ddb-6f34-4394-bd8d-785f820338fe")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 0 0 180)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "6c574f4d-2b8d-4dc7-a26b-385ba82fb08b")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
 		(path "/75aa436c-8c40-47a3-9ee1-404760a71627/80653765-502a-4b21-bf04-8b7e31e83549")
+		(sheetname "/Camera/")
+		(sheetfile "camera.kicad_sch")
 		(attr smd)
 		(fp_line (start -0.9 -1.55) (end 0.9 -1.55) (stroke (width 0.153) (type solid)) (layer "F.SilkS"))
 		(fp_line (start -0.9 1.55) (end 0.9 1.55) (stroke (width 0.153) (type solid)) (layer "F.SilkS"))
@@ -1478,7 +2477,48 @@
 		(property "CuprioFootprintName" "C0603" (at 0 0 180) (layer "F.Fab") (hide yes) (uuid "6c73ff5c-977b-4d6b-9113-d3b8ac3eb38a") (effects (font (size 1.27 1.27) (thickness 0.1905))))
 		(property "CuprioAssembly" "part" (at 0 0 180) (layer "F.Fab") (hide yes) (uuid "e107f6c5-a34a-4ed5-a8c5-cdae22bc649c") (effects (font (size 1.27 1.27) (thickness 0.1905))))
 		(property "MPN" "CL10A105KB8NNNC" (at 0 0 180) (layer "F.Fab") (hide yes) (uuid "b97a7c0e-b55b-4348-9e34-3ab065605c75") (effects (font (size 1.27 1.27) (thickness 0.1905))))
+		(property "LCSC" "C15849"
+			(at 0 0 180)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "426011e0-3e0d-499f-9d27-e56d75277d7b")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 0 0 180)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "461214e6-acb0-438b-a6c7-322b824f56e1")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 0 0 180)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "321adb49-20a4-4ec2-ad09-935ee35cc918")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
 		(path "/75aa436c-8c40-47a3-9ee1-404760a71627/64d717de-20f8-44dd-a650-a32876807c1c")
+		(sheetname "/Camera/")
+		(sheetfile "camera.kicad_sch")
 		(attr smd)
 		(fp_line (start -1.39 0.4) (end -1.39 -0.4) (stroke (width 0.254) (type solid)) (layer "F.SilkS"))
 		(fp_line (start 1.39 -0.4) (end 1.39 0.4) (stroke (width 0.254) (type solid)) (layer "F.SilkS"))
@@ -1533,7 +2573,48 @@
 		(property "CuprioFootprintName" "C0603" (at 0 0) (layer "F.Fab") (hide yes) (uuid "d77edc82-24db-4a66-bef3-7aa1390b50b3") (effects (font (size 1.27 1.27) (thickness 0.1905))))
 		(property "CuprioAssembly" "part" (at 0 0) (layer "F.Fab") (hide yes) (uuid "95d10fd1-b3bf-4ea6-aaf8-40224890f61d") (effects (font (size 1.27 1.27) (thickness 0.1905))))
 		(property "MPN" "CL10A105KB8NNNC" (at 0 0) (layer "F.Fab") (hide yes) (uuid "2fa470d1-a7c6-486d-ad46-012458234d6d") (effects (font (size 1.27 1.27) (thickness 0.1905))))
+		(property "LCSC" "C15849"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "69c13923-5262-4e99-850c-d6e9df301d53")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "2b5aa092-db69-435d-baf0-92385c8d7426")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "cc1e5940-efc5-40da-8efd-6f5ecfd689e1")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
 		(path "/75aa436c-8c40-47a3-9ee1-404760a71627/e959c69b-1b89-41a5-8ec3-fa4db954d3ba")
+		(sheetname "/Camera/")
+		(sheetfile "camera.kicad_sch")
 		(attr smd)
 		(fp_line (start -1.39 0.4) (end -1.39 -0.4) (stroke (width 0.254) (type solid)) (layer "F.SilkS"))
 		(fp_line (start 1.39 -0.4) (end 1.39 0.4) (stroke (width 0.254) (type solid)) (layer "F.SilkS"))
@@ -1566,7 +2647,48 @@
 		(property "CuprioFootprintName" "CONN-TH_B2B-PH-K-S" (at 0 0 90) (layer "F.Fab") (hide yes) (uuid "a4f4ce24-d59b-4339-a9ff-f540e621cb5f") (effects (font (size 1.27 1.27) (thickness 0.1905))))
 		(property "CuprioAssembly" "part" (at 0 0 90) (layer "F.Fab") (hide yes) (uuid "f3a1843e-698e-4a1e-a623-7fd4397d98fa") (effects (font (size 1.27 1.27) (thickness 0.1905))))
 		(property "MPN" "B2B-PH-K-S(LF)(SN)" (at 0 0 90) (layer "F.Fab") (hide yes) (uuid "2bcb201d-aeb2-4622-b9b6-69f47f8a98c2") (effects (font (size 1.27 1.27) (thickness 0.1905))))
+		(property "LCSC" "C131337"
+			(at 0 0 90)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "ad8bc6ea-9a4b-450b-88fa-33b1240fef2e")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 0 0 90)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "9516b0ab-01ff-44b9-aa47-013247e8053d")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 0 0 90)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "caec4e4b-39c5-462e-b740-ca2cde4de9de")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
 		(path "/45e8a1c1-85b5-4643-9096-556bed919973/c777c639-090c-4a2e-a194-72ed54636273")
+		(sheetname "/Tamper/")
+		(sheetfile "tamper.kicad_sch")
 		(attr through_hole)
 		(fp_line (start -2.921 -0.254) (end -2.413 -0.254) (stroke (width 0.254) (type solid)) (layer "F.SilkS"))
 		(fp_line (start -2.413 -0.254) (end -2.413 -2.159) (stroke (width 0.254) (type solid)) (layer "F.SilkS"))
@@ -1635,7 +2757,48 @@
 		(property "CuprioFootprintName" "CONN-TH_B2B-PH-K-S" (at 0 0 90) (layer "F.Fab") (hide yes) (uuid "5913d094-8918-419a-bf2f-9cf4a657ba6f") (effects (font (size 1.27 1.27) (thickness 0.1905))))
 		(property "CuprioAssembly" "part" (at 0 0 90) (layer "F.Fab") (hide yes) (uuid "08605ebb-ed14-4b3a-9539-7ac3c9d3487d") (effects (font (size 1.27 1.27) (thickness 0.1905))))
 		(property "MPN" "B2B-PH-K-S(LF)(SN)" (at 0 0 90) (layer "F.Fab") (hide yes) (uuid "c16f9a19-7d78-48c5-a568-d1ac6871fe0f") (effects (font (size 1.27 1.27) (thickness 0.1905))))
+		(property "LCSC" "C131337"
+			(at 0 0 90)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "003254b7-c9f1-4232-b6d3-282326eba4ef")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 0 0 90)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "44a9b341-1150-4472-8ce8-d55160097010")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 0 0 90)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "f269037a-9246-4ab4-9b62-0f8587dbe9e4")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
 		(path "/45e8a1c1-85b5-4643-9096-556bed919973/494a0245-e471-43a3-967c-cfde773d3805")
+		(sheetname "/Tamper/")
+		(sheetfile "tamper.kicad_sch")
 		(attr through_hole)
 		(fp_line (start -2.921 -0.254) (end -2.413 -0.254) (stroke (width 0.254) (type solid)) (layer "F.SilkS"))
 		(fp_line (start -2.413 -0.254) (end -2.413 -2.159) (stroke (width 0.254) (type solid)) (layer "F.SilkS"))
@@ -1696,12 +2859,53 @@
 		(fp_line (start 3.7243 0.4524) (end 3.6767 0.4048) (stroke (width 0.153) (type default)) (layer "F.SilkS") (uuid "227697c4-b109-4f8e-980b-22c1cb321a61"))
 		(fp_line (start 3.6767 0.4048) (end 3.629 0.3095) (stroke (width 0.153) (type default)) (layer "F.SilkS") (uuid "0f6fcbe9-f10a-4a91-8c75-24a54a2671f1"))
 		(property "CuprioReferenceStrokes" "8bb22631-fa45-419e-8f01-6cb7e0297c98,42e1026b-2dad-4cef-9b47-047bfe03a2af,61c38bfa-010e-437a-b8c9-e3275bc38de1,7b988bd3-fc4a-4754-83b4-bf39b1fe96f0,d037c507-8e87-4341-9b43-afa01a8b01a9,e2ef012e-2c8c-48db-96da-84e95e850d27,f246292a-ef9d-444a-9f11-3caed3709e70,93d90172-cefe-437d-aeaa-2de75d222e4b,52f70836-bbfb-4e82-b982-e9e6ce8a5a53,c9cf029c-621a-4850-a71e-38c946c87d27,eae787e7-8e7f-4d27-9f89-52b4c8f8154c,245c9602-c358-4817-9e67-0bcc8b0e397e,609cbcfb-97dd-4db3-a6ac-1cf2b5323906,ab8ae245-5b88-49f8-9d4e-25a77baedc23,c7d7d77f-acaa-45ff-9520-cbaa6bfe6923,0645b25c-b47c-4fe3-b83a-e651e46ba0ef,34534b8e-6d8c-488e-a86c-7604ff453570,bcf59a7b-8811-41e9-a5b1-202a2665db32,ba2535a9-2023-47a1-b9c0-55705a08f6dc,67a7c8f2-dc81-4c9b-8508-d6991d07b17b,3f044bcb-9d31-48f2-ab7b-1bc14da443a3,ad497403-5af8-44b2-93e5-5a77ced8f088,5938d22a-93e6-488d-985e-889d5e453467,ac38d253-6953-4a71-81a9-a8b2b6106bad,0c801b9c-cefc-4350-b1e1-e600fb9f8e6e,0e6b2199-23c7-44c3-a6fc-d27186599929,227697c4-b109-4f8e-980b-22c1cb321a61,0f6fcbe9-f10a-4a91-8c75-24a54a2671f1" (at 0 0) (layer "F.Fab") (hide yes) (uuid "1351f62d-909d-44a2-be89-5e75219757dd") (effects (font (size 1 1) (thickness 0.153))))
-		(property "Value" "0603WAF4701T5E" (at 0 1.405 90) (layer "F.Fab") (uuid "adb639b4-01a5-4803-a0de-39d0be4e30cf") (effects (font (size 1 1) (thickness 0.153))))
+		(property "Value" "0603WAF2000T5E" (at 0 1.405 90) (layer "F.Fab") (uuid "adb639b4-01a5-4803-a0de-39d0be4e30cf") (effects (font (size 1 1) (thickness 0.153))))
 		(property "Footprint" "cuprio:R0603_R13" (at 0 0 90) (layer "F.Fab") (hide yes) (uuid "cb95b222-9ba5-4d89-8dc4-32e9760925f9") (effects (font (size 1.27 1.27) (thickness 0.1905))))
 		(property "CuprioFootprintName" "R0603" (at 0 0 90) (layer "F.Fab") (hide yes) (uuid "de695f36-6f25-4ee3-b8f2-845009ea7f38") (effects (font (size 1.27 1.27) (thickness 0.1905))))
 		(property "CuprioAssembly" "part" (at 0 0 90) (layer "F.Fab") (hide yes) (uuid "d7d059ea-7398-46e0-b01a-81f7a27bf898") (effects (font (size 1.27 1.27) (thickness 0.1905))))
-		(property "MPN" "0603WAF4701T5E" (at 0 0 90) (layer "F.Fab") (hide yes) (uuid "c977631a-907a-4bd8-a33d-37ce3428c16f") (effects (font (size 1.27 1.27) (thickness 0.1905))))
+		(property "MPN" "0603WAF2000T5E" (at 0 0 90) (layer "F.Fab") (hide yes) (uuid "c977631a-907a-4bd8-a33d-37ce3428c16f") (effects (font (size 1.27 1.27) (thickness 0.1905))))
+		(property "LCSC" "C8218"
+			(at 0 0 90)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "88418bdb-6304-40ae-9f3d-dac0a9be01e7")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 0 0 90)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "26abeb7a-b87d-4018-934f-ce55362e2cb0")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 0 0 90)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "2e1be478-ebf1-40ca-a2f0-b467306bcc61")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
 		(path "/45e8a1c1-85b5-4643-9096-556bed919973/b9c55ba1-7196-471c-8d29-f8c758faecd9")
+		(sheetname "/Tamper/")
+		(sheetfile "tamper.kicad_sch")
 		(attr smd)
 		(fp_line (start 0.426 0.661) (end 1.385 0.661) (stroke (width 0.153) (type solid)) (layer "F.SilkS"))
 		(fp_line (start 1.385 0.661) (end 1.385 -0.661) (stroke (width 0.153) (type solid)) (layer "F.SilkS"))
@@ -1761,7 +2965,35 @@
 		(property "CuprioAssembly" "part" (at 0 0 90) (layer "F.Fab") (hide yes) (uuid "bfc53cb8-4e99-408d-b261-94125aea92fc") (effects (font (size 1.27 1.27) (thickness 0.1905))))
 		(property "Description" "Tamper filter" (at 0 0 90) (layer "F.Fab") (hide yes) (uuid "f2ee5fc3-f9ac-4881-9cf1-b4fbf30cf0e4") (effects (font (size 1.27 1.27) (thickness 0.1905))))
 		(property "MPN" "CC0603KRX7R9BB104" (at 0 0 90) (layer "F.Fab") (hide yes) (uuid "d2efe2d4-24d9-4c71-8b75-c4acc92c0e6f") (effects (font (size 1.27 1.27) (thickness 0.1905))))
+		(property "LCSC" "C14663"
+			(at 0 0 90)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "e9a9240f-400b-4804-8d45-b65b4dfed7b6")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 0 0 90)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "0dd45db6-c19e-4e15-ae03-0b898524b965")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
 		(path "/45e8a1c1-85b5-4643-9096-556bed919973/634662bb-93f9-4dc2-b2b2-40456a1a3a54")
+		(sheetname "/Tamper/")
+		(sheetfile "tamper.kicad_sch")
 		(attr smd)
 		(fp_line (start -1.39 0.4) (end -1.39 -0.4) (stroke (width 0.254) (type solid)) (layer "F.SilkS"))
 		(fp_line (start 1.39 -0.4) (end 1.39 0.4) (stroke (width 0.254) (type solid)) (layer "F.SilkS"))
@@ -1805,12 +3037,53 @@
 		(fp_line (start 2.2538 -0.2352) (end 2.73 0.241) (stroke (width 0.153) (type default)) (layer "F.SilkS") (uuid "9b8a5ae2-26d3-472b-9290-38b71b3859ba"))
 		(fp_line (start 2.73 0.241) (end 2.73 -0.4257) (stroke (width 0.153) (type default)) (layer "F.SilkS") (uuid "48f513d5-060c-44cd-9130-d92100a1a9b8"))
 		(property "CuprioReferenceStrokes" "7a12b28d-aaf6-42f5-a83d-fe34cb5badf8,bd3d793e-0754-4e17-a1a8-0b42d2e2fce2,1eeb2396-489d-41cf-8b72-fbd1953fbacc,fadf7da1-991a-4430-a72d-821c2267507f,5d6b8e60-646a-401a-9ee8-54962b8ee894,e8db2504-3d2c-4e33-8c91-464db82aba79,cc18eaf6-fa4f-4c10-9883-6493e99e3c9d,a7b5e2b5-340b-4bfc-902b-023d92996ce4,9f84ee10-f9f4-4db9-9dd3-21d477e25693,8450b00f-66db-4312-ac58-103f1427f9f8,9ab4adfd-e55d-42a6-865d-7f66a3d585dc,0d0e443b-cb04-47d6-858f-29c3f1769ae6,47a399f2-ff1e-4792-9242-47b19a386279,f572e428-8d12-449e-83f9-8afde7467b01,f825a352-90b7-45da-baca-6eb3d5a706df,59ef2fb8-b1dc-483a-9146-052b83c2d443,a3b5a235-1b24-425c-873e-f85633ce335b,806c4fcc-3995-4263-b41d-1c730530a1fa,9cd9f03a-2223-47ad-ada8-d52d384ae1e7,06d95bdc-5447-4a49-a2b9-8046a6127f34,6a1e9767-9481-4eb5-855f-553c2c7d73e5,baebef12-0343-458d-b168-ea6a253783d8,074aad91-612b-47bf-8d52-5920904d4c9e,72fbb4cb-1b3b-4a5e-a357-366281e0f4ab,365d9e0f-a8de-4211-9486-f6f27f2f255b,9b8a5ae2-26d3-472b-9290-38b71b3859ba,48f513d5-060c-44cd-9130-d92100a1a9b8" (at 0 0) (layer "F.Fab") (hide yes) (uuid "ed978657-7d87-429b-99cb-aa44cda811eb") (effects (font (size 1 1) (thickness 0.153))))
-		(property "Value" "0603WAF1002T5E" (at 0 1.405 270) (layer "F.Fab") (uuid "a55eb7b7-f0be-4919-b9fa-d913ae9562a6") (effects (font (size 1 1) (thickness 0.153))))
+		(property "Value" "0603WAF3000T5E" (at 0 1.405 270) (layer "F.Fab") (uuid "a55eb7b7-f0be-4919-b9fa-d913ae9562a6") (effects (font (size 1 1) (thickness 0.153))))
 		(property "Footprint" "cuprio:R0603_R12" (at 0 0 270) (layer "F.Fab") (hide yes) (uuid "106d8c7c-dab3-47d8-b33b-e14226cc74fa") (effects (font (size 1.27 1.27) (thickness 0.1905))))
 		(property "CuprioFootprintName" "R0603" (at 0 0 270) (layer "F.Fab") (hide yes) (uuid "fdf7094e-65ad-4c93-a223-adf9b336e61f") (effects (font (size 1.27 1.27) (thickness 0.1905))))
 		(property "CuprioAssembly" "part" (at 0 0 270) (layer "F.Fab") (hide yes) (uuid "0b80cbe7-7386-46bd-bf1e-ce4b98c5b67d") (effects (font (size 1.27 1.27) (thickness 0.1905))))
-		(property "MPN" "0603WAF1002T5E" (at 0 0 270) (layer "F.Fab") (hide yes) (uuid "11008520-e3d5-44ec-9e37-c7c1eefe9776") (effects (font (size 1.27 1.27) (thickness 0.1905))))
+		(property "MPN" "0603WAF3000T5E" (at 0 0 270) (layer "F.Fab") (hide yes) (uuid "11008520-e3d5-44ec-9e37-c7c1eefe9776") (effects (font (size 1.27 1.27) (thickness 0.1905))))
+		(property "LCSC" "C23025"
+			(at 0 0 270)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "844cf7f7-ecef-48ee-9357-24b2fe11108a")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 0 0 270)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "a289e0c5-17f5-4d0e-8961-1bbff507ec2d")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 0 0 270)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "c4018458-9ce2-4d41-b7eb-18a65e7cdd10")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
 		(path "/45e8a1c1-85b5-4643-9096-556bed919973/48b0ef99-5a9f-4a07-aff4-56cde6db06e6")
+		(sheetname "/Tamper/")
+		(sheetfile "tamper.kicad_sch")
 		(attr smd)
 		(fp_line (start 0.426 0.661) (end 1.385 0.661) (stroke (width 0.153) (type solid)) (layer "F.SilkS"))
 		(fp_line (start 1.385 0.661) (end 1.385 -0.661) (stroke (width 0.153) (type solid)) (layer "F.SilkS"))
@@ -1867,7 +3140,48 @@
 		(property "CuprioFootprintName" "SOIC-8" (at 0 0 180) (layer "F.Fab") (hide yes) (uuid "2a590452-25a2-45c8-aab6-dda9a668bc27") (effects (font (size 1.27 1.27) (thickness 0.1905))))
 		(property "CuprioAssembly" "part" (at 0 0 180) (layer "F.Fab") (hide yes) (uuid "7e152198-ccc3-433b-89a7-8fa85ec9aa9f") (effects (font (size 1.27 1.27) (thickness 0.1905))))
 		(property "MPN" "SP3485EN-L/TR" (at 0 0 180) (layer "F.Fab") (hide yes) (uuid "0ae6cde8-7520-4e2f-841e-cedb4610541e") (effects (font (size 1.27 1.27) (thickness 0.1905))))
+		(property "LCSC" "C8963"
+			(at 0 0 180)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "79e13ead-f59b-4002-a071-7971558e9ed7")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 0 0 180)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "986103b6-4dfc-4981-b559-9a65edf5ef28")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 0 0 180)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "df1b8ca8-9b2f-4487-8a27-ffa787aad624")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
 		(path "/34eb2546-5c21-424f-8fdb-a4d293fb799a/0f3a636e-43ac-4cac-a7e0-78e7b783857d")
+		(sheetname "/RS-485/")
+		(sheetfile "rs-485.kicad_sch")
 		(attr smd)
 		(fp_line (start -2.526 0.435) (end -2.526 1.521) (stroke (width 0.153) (type solid)) (layer "F.SilkS"))
 		(fp_line (start -2.526 -0.449) (end -2.526 -1.521) (stroke (width 0.153) (type solid)) (layer "F.SilkS"))
@@ -1937,7 +3251,48 @@
 		(property "CuprioFootprintName" "C0603" (at 0 0) (layer "F.Fab") (hide yes) (uuid "07303141-87ba-458d-9c1a-2f5934a03411") (effects (font (size 1.27 1.27) (thickness 0.1905))))
 		(property "CuprioAssembly" "part" (at 0 0) (layer "F.Fab") (hide yes) (uuid "f0230199-5a10-4d1b-aa1d-d08927dff6ad") (effects (font (size 1.27 1.27) (thickness 0.1905))))
 		(property "MPN" "CC0603KRX7R9BB104" (at 0 0) (layer "F.Fab") (hide yes) (uuid "cf6c5117-ef09-4dd5-90c5-673a54cec86f") (effects (font (size 1.27 1.27) (thickness 0.1905))))
+		(property "LCSC" "C14663"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "1e40a6a1-4337-421e-8487-ca748debcd73")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "908b3e3f-91cc-4d05-8c56-5ec53f5158af")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "82d1e5ae-fb33-40c9-8142-c1fd75afeee9")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
 		(path "/34eb2546-5c21-424f-8fdb-a4d293fb799a/3a1cd4d0-c230-49de-96f0-b5d3e782773e")
+		(sheetname "/RS-485/")
+		(sheetfile "rs-485.kicad_sch")
 		(attr smd)
 		(fp_line (start -1.39 0.4) (end -1.39 -0.4) (stroke (width 0.254) (type solid)) (layer "F.SilkS"))
 		(fp_line (start 1.39 -0.4) (end 1.39 0.4) (stroke (width 0.254) (type solid)) (layer "F.SilkS"))
@@ -1989,7 +3344,48 @@
 		(property "CuprioFootprintName" "R0603" (at 0 0) (layer "F.Fab") (hide yes) (uuid "d60dc5a3-535f-4e6e-b995-89b3ca2f2a1b") (effects (font (size 1.27 1.27) (thickness 0.1905))))
 		(property "CuprioAssembly" "part" (at 0 0) (layer "F.Fab") (hide yes) (uuid "f7ebcacd-6fc3-4086-a8ed-a3ff4023445c") (effects (font (size 1.27 1.27) (thickness 0.1905))))
 		(property "MPN" "0603WAF1002T5E" (at 0 0) (layer "F.Fab") (hide yes) (uuid "75780f1c-02b8-4d39-875f-23e15553426b") (effects (font (size 1.27 1.27) (thickness 0.1905))))
+		(property "LCSC" "C25804"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "a2a4fd01-3451-4a82-ae28-f7790eba5650")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "5b68833b-bd9c-4a80-9391-eb0bad5fb555")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "646cccf3-2f8f-4a32-bc81-704656ab6b09")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
 		(path "/34eb2546-5c21-424f-8fdb-a4d293fb799a/62567e33-c92f-4274-8164-0acfba992f70")
+		(sheetname "/RS-485/")
+		(sheetfile "rs-485.kicad_sch")
 		(attr smd)
 		(fp_line (start 0.426 0.661) (end 1.385 0.661) (stroke (width 0.153) (type solid)) (layer "F.SilkS"))
 		(fp_line (start 1.385 0.661) (end 1.385 -0.661) (stroke (width 0.153) (type solid)) (layer "F.SilkS"))
@@ -2053,7 +3449,48 @@
 		(property "CuprioFootprintName" "R0603" (at 0 0) (layer "F.Fab") (hide yes) (uuid "3ae35389-a55a-4d69-9314-ed676c4fb47f") (effects (font (size 1.27 1.27) (thickness 0.1905))))
 		(property "CuprioAssembly" "part" (at 0 0) (layer "F.Fab") (hide yes) (uuid "c2c88828-dcd1-49c5-8890-0dcec1932ac9") (effects (font (size 1.27 1.27) (thickness 0.1905))))
 		(property "MPN" "0603WAF1002T5E" (at 0 0) (layer "F.Fab") (hide yes) (uuid "5d2f8549-3164-4a26-8235-36c64b779e23") (effects (font (size 1.27 1.27) (thickness 0.1905))))
+		(property "LCSC" "C25804"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "3c81c3e9-c486-4449-abed-3f6a4a86afbb")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "9672677e-a00e-4889-bf94-d98b742ac1f3")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "a8302fc1-fb69-4b13-9584-3f779ac61dae")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
 		(path "/34eb2546-5c21-424f-8fdb-a4d293fb799a/7a158677-59b6-42c4-ac84-60fef35df913")
+		(sheetname "/RS-485/")
+		(sheetfile "rs-485.kicad_sch")
 		(attr smd)
 		(fp_line (start 0.426 0.661) (end 1.385 0.661) (stroke (width 0.153) (type solid)) (layer "F.SilkS"))
 		(fp_line (start 1.385 0.661) (end 1.385 -0.661) (stroke (width 0.153) (type solid)) (layer "F.SilkS"))
@@ -2096,7 +3533,48 @@
 		(property "CuprioFootprintName" "R0603" (at 0 0) (layer "F.Fab") (hide yes) (uuid "d20bff58-be88-461a-ab0c-b8306c13d56e") (effects (font (size 1.27 1.27) (thickness 0.1905))))
 		(property "CuprioAssembly" "part" (at 0 0) (layer "F.Fab") (hide yes) (uuid "9882659d-e7b0-41d3-a2f8-9f2f96a9f732") (effects (font (size 1.27 1.27) (thickness 0.1905))))
 		(property "MPN" "0603WAF1200T5E" (at 0 0) (layer "F.Fab") (hide yes) (uuid "34158198-2938-471b-b54e-bf40fe79a01b") (effects (font (size 1.27 1.27) (thickness 0.1905))))
+		(property "LCSC" "C22787"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "db7cc0ee-cd66-4c94-9f32-52c18da4bb5f")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "47b49099-1975-400f-99da-01a3c9103b10")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "5fa3238b-1a2b-447e-ac1f-dcbf74c717fc")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
 		(path "/34eb2546-5c21-424f-8fdb-a4d293fb799a/d1f879e3-0914-4ef5-8bf3-f166faa3eaca")
+		(sheetname "/RS-485/")
+		(sheetfile "rs-485.kicad_sch")
 		(attr smd)
 		(fp_line (start 0.426 0.661) (end 1.385 0.661) (stroke (width 0.153) (type solid)) (layer "F.SilkS"))
 		(fp_line (start 1.385 0.661) (end 1.385 -0.661) (stroke (width 0.153) (type solid)) (layer "F.SilkS"))
@@ -2150,7 +3628,48 @@
 		(property "CuprioFootprintName" "SOT-23-3_L2.9-W1.3-P1.90-LS2.4-BR" (at 0 0 270) (layer "F.Fab") (hide yes) (uuid "32ee9c58-4b6a-44a3-a578-0fd4d22b9cbf") (effects (font (size 1.27 1.27) (thickness 0.1905))))
 		(property "CuprioAssembly" "part" (at 0 0 270) (layer "F.Fab") (hide yes) (uuid "fdade5a7-5fb0-426b-a340-372cab5551b7") (effects (font (size 1.27 1.27) (thickness 0.1905))))
 		(property "MPN" "SM712" (at 0 0 270) (layer "F.Fab") (hide yes) (uuid "aa695a67-8b83-4fb1-ab8a-4e6f4def246d") (effects (font (size 1.27 1.27) (thickness 0.1905))))
+		(property "LCSC" "C7420375"
+			(at 0 0 270)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "1eecd4be-eb99-476f-998d-3c6f1d9e8682")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 0 0 270)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "9198db53-5f00-4279-8f21-cd36a8207c3a")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 0 0 270)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "7bca941f-8845-4224-8805-0fb8e7292c65")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
 		(path "/34eb2546-5c21-424f-8fdb-a4d293fb799a/1ccd548d-d4db-4229-b7fd-c1283a8e6a0f")
+		(sheetname "/RS-485/")
+		(sheetfile "rs-485.kicad_sch")
 		(attr smd)
 		(fp_line (start 0.726 -1.526) (end -0.726 -1.526) (stroke (width 0.153) (type solid)) (layer "F.SilkS"))
 		(fp_line (start -0.726 -1.526) (end -0.726 -0.5515) (stroke (width 0.153) (type solid)) (layer "F.SilkS"))
@@ -2175,7 +3694,48 @@
 		(property "CuprioFootprintName" "C0603" (at 0 0) (layer "F.Fab") (hide yes) (uuid "223494ae-5bc1-4919-b7c4-659663c61418") (effects (font (size 1.27 1.27) (thickness 0.1905))))
 		(property "CuprioAssembly" "part" (at 0 0) (layer "F.Fab") (hide yes) (uuid "f613f3bb-9e4d-41db-b59a-71c734ec9b73") (effects (font (size 1.27 1.27) (thickness 0.1905))))
 		(property "MPN" "CC0603KRX7R9BB104" (at 0 0) (layer "F.Fab") (hide yes) (uuid "6ed3a2c9-09b4-4aa8-8508-2212cf8224a3") (effects (font (size 1.27 1.27) (thickness 0.1905))))
+		(property "LCSC" "C14663"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "424f74e6-c941-46c4-ab8c-8ee55f565d44")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "a537615a-311f-4067-b43f-9c87ec48e43a")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "dae60b6c-ab1e-49ff-bbb1-32201b2165ad")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
 		(path "/2531acea-7e4c-453a-9443-5470a5ad13e6/6807a448-5356-44cc-ac5c-68fea4577d58")
+		(sheetname "/Screen and touch/")
+		(sheetfile "screen_and_touch.kicad_sch")
 		(attr smd)
 		(fp_line (start -1.39 0.4) (end -1.39 -0.4) (stroke (width 0.254) (type solid)) (layer "F.SilkS"))
 		(fp_line (start 1.39 -0.4) (end 1.39 0.4) (stroke (width 0.254) (type solid)) (layer "F.SilkS"))
@@ -2243,7 +3803,48 @@
 		(property "CuprioFootprintName" "C0805" (at 0 0) (layer "F.Fab") (hide yes) (uuid "593dced1-9109-4b27-b7b9-586d57f69173") (effects (font (size 1.27 1.27) (thickness 0.1905))))
 		(property "CuprioAssembly" "part" (at 0 0) (layer "F.Fab") (hide yes) (uuid "a61f6ea7-3d5b-49e8-9e3e-9f322554a0a3") (effects (font (size 1.27 1.27) (thickness 0.1905))))
 		(property "MPN" "CL21A106KAYNNNE" (at 0 0) (layer "F.Fab") (hide yes) (uuid "cd203667-fe90-477e-91d6-d92ce4815e9c") (effects (font (size 1.27 1.27) (thickness 0.1905))))
+		(property "LCSC" "C15850"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "492333e1-3c9e-4b2d-8d61-d0ecd9cba32c")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "411b881e-c290-479e-9951-e32ed5b23630")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "7a48437d-7066-4ab9-807b-da7a38c32704")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
 		(path "/2531acea-7e4c-453a-9443-5470a5ad13e6/4fde3920-5ebe-4f32-9660-438ea5c57f6c")
+		(sheetname "/Screen and touch/")
+		(sheetfile "screen_and_touch.kicad_sch")
 		(attr smd)
 		(fp_line (start 0.401 0.904) (end 1.811 0.904) (stroke (width 0.153) (type solid)) (layer "F.SilkS"))
 		(fp_line (start 1.964 0.751) (end 1.964 -0.6065) (stroke (width 0.153) (type solid)) (layer "F.SilkS"))
@@ -2301,7 +3902,48 @@
 		(property "CuprioFootprintName" "R0603" (at 0 0) (layer "F.Fab") (hide yes) (uuid "2cf111c4-bbae-467e-80a5-095ea26f23b3") (effects (font (size 1.27 1.27) (thickness 0.1905))))
 		(property "CuprioAssembly" "part" (at 0 0) (layer "F.Fab") (hide yes) (uuid "b5e5b051-4bfd-48fe-8690-7d3406a44735") (effects (font (size 1.27 1.27) (thickness 0.1905))))
 		(property "MPN" "0603WAF0000T5E" (at 0 0) (layer "F.Fab") (hide yes) (uuid "50ca8536-c963-480c-afd1-0ef26dad3328") (effects (font (size 1.27 1.27) (thickness 0.1905))))
+		(property "LCSC" "C21189"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "aadc832d-ee06-42c1-be3c-a99c6352a507")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "22c6539b-9d0f-45ca-a550-13fbecc3189a")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "26423040-c70d-4422-9db7-30d6126659ca")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
 		(path "/2531acea-7e4c-453a-9443-5470a5ad13e6/2b75e1b7-2ec1-4f47-9751-e7a5c3f25304")
+		(sheetname "/Screen and touch/")
+		(sheetfile "screen_and_touch.kicad_sch")
 		(attr smd)
 		(fp_line (start 0.426 0.661) (end 1.385 0.661) (stroke (width 0.153) (type solid)) (layer "F.SilkS"))
 		(fp_line (start 1.385 0.661) (end 1.385 -0.661) (stroke (width 0.153) (type solid)) (layer "F.SilkS"))
@@ -2357,7 +3999,48 @@
 		(property "CuprioFootprintName" "R0603" (at 0 0) (layer "F.Fab") (hide yes) (uuid "2917e18d-25bc-408b-8c5f-515477d6a09f") (effects (font (size 1.27 1.27) (thickness 0.1905))))
 		(property "CuprioAssembly" "part" (at 0 0) (layer "F.Fab") (hide yes) (uuid "be8ccea5-b863-4eaa-ac80-b9ebd7d890e7") (effects (font (size 1.27 1.27) (thickness 0.1905))))
 		(property "MPN" "0603WAF4701T5E" (at 0 0) (layer "F.Fab") (hide yes) (uuid "cf527113-f32e-4c22-8a0a-5289111cea58") (effects (font (size 1.27 1.27) (thickness 0.1905))))
+		(property "LCSC" "C23162"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "955389b8-1590-4179-b9a2-20c389f374a6")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "96c30283-fa82-4c6f-86ee-a3f5c3dfeef4")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "b263a7c5-0764-4573-a2cf-575764078196")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
 		(path "/2531acea-7e4c-453a-9443-5470a5ad13e6/2eab0aa8-e78d-4824-868b-d53a446576af")
+		(sheetname "/Screen and touch/")
+		(sheetfile "screen_and_touch.kicad_sch")
 		(attr smd)
 		(fp_line (start 0.426 0.661) (end 1.385 0.661) (stroke (width 0.153) (type solid)) (layer "F.SilkS"))
 		(fp_line (start 1.385 0.661) (end 1.385 -0.661) (stroke (width 0.153) (type solid)) (layer "F.SilkS"))
@@ -2398,7 +4081,48 @@
 		(property "CuprioFootprintName" "SMB_L4.6-W3.6-LS5.4-BI" (at 0 0 180) (layer "F.Fab") (hide yes) (uuid "36beef3d-df57-427f-9a1a-cd13fe74c229") (effects (font (size 1.27 1.27) (thickness 0.1905))))
 		(property "CuprioAssembly" "part" (at 0 0 180) (layer "F.Fab") (hide yes) (uuid "2c2f3803-6388-439b-8481-d87bda088e57") (effects (font (size 1.27 1.27) (thickness 0.1905))))
 		(property "MPN" "SMBJ15CA" (at 0 0 180) (layer "F.Fab") (hide yes) (uuid "93822807-a2d3-4b38-b5f9-0dee4f5b150c") (effects (font (size 1.27 1.27) (thickness 0.1905))))
+		(property "LCSC" "C19077570"
+			(at 0 0 180)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "d8f12220-f9cb-4b2d-8fc5-4629b72ab22e")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 0 0 180)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "c3989f20-cdeb-4b00-b66b-093d8c82f2bb")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 0 0 180)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "14d3a679-bae6-4a89-af95-1361fa0381c4")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
 		(path "/e458cf3d-26ce-49c2-919b-cd87ee00576e/bd0d480d-e8d9-460b-806d-30f08fa0ace2")
+		(sheetname "/12 V input and 5 V/")
+		(sheetfile "12_v_input_and_5_v.kicad_sch")
 		(attr smd)
 		(fp_line (start 2.667 1.905) (end -2.599 1.89) (stroke (width 0.153) (type solid)) (layer "F.SilkS"))
 		(fp_line (start 2.663 -1.905) (end -2.591 -1.887) (stroke (width 0.153) (type solid)) (layer "F.SilkS"))
@@ -2446,7 +4170,48 @@
 		(property "CuprioFootprintName" "SMA_L4.3-W2.6-LS5.2-RD" (at 0 0) (layer "F.Fab") (hide yes) (uuid "9e802e76-5324-471f-9349-164916615079") (effects (font (size 1.27 1.27) (thickness 0.1905))))
 		(property "CuprioAssembly" "part" (at 0 0) (layer "F.Fab") (hide yes) (uuid "80868196-7ee0-44fd-8182-c19991871646") (effects (font (size 1.27 1.27) (thickness 0.1905))))
 		(property "MPN" "SS34" (at 0 0) (layer "F.Fab") (hide yes) (uuid "2f537339-d46e-43e5-8c58-4dbbac801903") (effects (font (size 1.27 1.27) (thickness 0.1905))))
+		(property "LCSC" "C8678"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "da4b57b8-4cb3-468f-b57b-22b0ee628e01")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "37133407-b5a7-4459-a76e-6d1cdbc3be48")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "f8d21719-7cd0-46c9-b9ce-820d25d6d748")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
 		(path "/e458cf3d-26ce-49c2-919b-cd87ee00576e/68b62c1d-978b-4348-b50c-45b99ada3c1c")
+		(sheetname "/12 V input and 5 V/")
+		(sheetfile "12_v_input_and_5_v.kicad_sch")
 		(attr smd)
 		(fp_line (start -0.884 -1.426) (end -0.884 1.426) (stroke (width 0.153) (type solid)) (layer "F.SilkS"))
 		(fp_line (start -2.596 -1.426) (end 2.596 -1.426) (stroke (width 0.153) (type solid)) (layer "F.SilkS"))
@@ -2493,7 +4258,48 @@
 		(property "CuprioFootprintName" "L0805" (at 0 0 180) (layer "F.Fab") (hide yes) (uuid "2c5efed2-7f80-4ea3-8360-bb5542804c41") (effects (font (size 1.27 1.27) (thickness 0.1905))))
 		(property "CuprioAssembly" "part" (at 0 0 180) (layer "F.Fab") (hide yes) (uuid "732f9aba-acdd-4a7e-919f-681a45742e60") (effects (font (size 1.27 1.27) (thickness 0.1905))))
 		(property "MPN" "GZ2012D101TF" (at 0 0 180) (layer "F.Fab") (hide yes) (uuid "c6a5383c-e1c5-46c5-a5c5-1f89f2fc996f") (effects (font (size 1.27 1.27) (thickness 0.1905))))
+		(property "LCSC" "C1015"
+			(at 0 0 180)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "b62dfd51-e493-49a1-ab97-419de929435d")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 0 0 180)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "9386804d-efaa-4392-905c-c4886287eedb")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 0 0 180)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "227f37f4-5775-4b25-9e3a-b8ce55422bc6")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
 		(path "/e458cf3d-26ce-49c2-919b-cd87ee00576e/075b855c-292d-4bc8-887f-389b2b7028f6")
+		(sheetname "/12 V input and 5 V/")
+		(sheetfile "12_v_input_and_5_v.kicad_sch")
 		(attr smd)
 		(fp_line (start -0.421 -1.016) (end -1.457 -1.016) (stroke (width 0.254) (type solid)) (layer "F.SilkS"))
 		(fp_line (start -1.945 -0.762) (end -1.945 0.635) (stroke (width 0.254) (type solid)) (layer "F.SilkS"))
@@ -2550,7 +4356,48 @@
 		(property "CuprioFootprintName" "C1206" (at 0 0 270) (layer "F.Fab") (hide yes) (uuid "fea90208-80c5-4d57-b610-1ee473cbc529") (effects (font (size 1.27 1.27) (thickness 0.1905))))
 		(property "CuprioAssembly" "part" (at 0 0 270) (layer "F.Fab") (hide yes) (uuid "11eb8a38-f0fe-4196-bd00-f19b9814aaf0") (effects (font (size 1.27 1.27) (thickness 0.1905))))
 		(property "MPN" "CL31A106KBHNNNE" (at 0 0 270) (layer "F.Fab") (hide yes) (uuid "fb454338-5168-4921-94e5-708e53f48ae3") (effects (font (size 1.27 1.27) (thickness 0.1905))))
+		(property "LCSC" "C13585"
+			(at 0 0 270)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "394aa713-5dcb-4221-b7c9-3f17142bb89c")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 0 0 270)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "05d9ae96-e7b4-43ab-9ab9-0f2a3ac06cff")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 0 0 270)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "3eb50ace-579f-4446-99de-f30f266b0453")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
 		(path "/e458cf3d-26ce-49c2-919b-cd87ee00576e/adaf908d-e16c-41d8-ba1b-384ab39f7302")
+		(sheetname "/12 V input and 5 V/")
+		(sheetfile "12_v_input_and_5_v.kicad_sch")
 		(attr smd)
 		(fp_line (start 2.411 -1.093) (end 0.926 -1.093) (stroke (width 0.153) (type solid)) (layer "F.SilkS"))
 		(fp_line (start 0.926 1.093) (end 2.411 1.093) (stroke (width 0.153) (type solid)) (layer "F.SilkS"))
@@ -2600,7 +4447,48 @@
 		(property "CuprioFootprintName" "TSOT-23-6_L2.9-W1.6-P0.95-LS2.8-BL" (at 0 0) (layer "F.Fab") (hide yes) (uuid "63013716-c610-42f7-9035-30cead15ac43") (effects (font (size 1.27 1.27) (thickness 0.1905))))
 		(property "CuprioAssembly" "part" (at 0 0) (layer "F.Fab") (hide yes) (uuid "dff8e682-9a2a-42e3-b5ed-f91634fa0389") (effects (font (size 1.27 1.27) (thickness 0.1905))))
 		(property "MPN" "AP63205WU-7" (at 0 0) (layer "F.Fab") (hide yes) (uuid "0a887d32-963b-4b07-8f09-3caf3059f0be") (effects (font (size 1.27 1.27) (thickness 0.1905))))
+		(property "LCSC" "C2071056"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "32c78dfb-75d5-4e47-bf30-9921e310f6d1")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "738b91f4-fe21-41b3-b288-c2cbc2ff751f")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "857052f4-020b-463c-8368-78616f21b35c")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
 		(path "/e458cf3d-26ce-49c2-919b-cd87ee00576e/87cf02d4-feb6-4508-a9fd-315c4c92457e")
+		(sheetname "/12 V input and 5 V/")
+		(sheetfile "12_v_input_and_5_v.kicad_sch")
 		(attr smd)
 		(fp_line (start -1.5 0.323) (end -1.5 -0.323) (stroke (width 0.254) (type solid)) (layer "F.SilkS"))
 		(fp_line (start 1.5 -0.323) (end 1.5 0.323) (stroke (width 0.254) (type solid)) (layer "F.SilkS"))
@@ -2647,7 +4535,48 @@
 		(property "CuprioFootprintName" "C0603" (at 0 0 90) (layer "F.Fab") (hide yes) (uuid "33d4e45c-2ec1-4dcb-b8bc-dab9fe88e92b") (effects (font (size 1.27 1.27) (thickness 0.1905))))
 		(property "CuprioAssembly" "part" (at 0 0 90) (layer "F.Fab") (hide yes) (uuid "6e7428d0-fe55-4c08-a6e7-1c488552e022") (effects (font (size 1.27 1.27) (thickness 0.1905))))
 		(property "MPN" "CC0603KRX7R9BB104" (at 0 0 90) (layer "F.Fab") (hide yes) (uuid "a7eecce5-960b-4f14-9179-0ed951b94fa4") (effects (font (size 1.27 1.27) (thickness 0.1905))))
+		(property "LCSC" "C14663"
+			(at 0 0 90)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "99d8ad43-dd5a-4444-bbad-a030d2e91c34")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 0 0 90)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "90c5ebda-d532-4347-9ae8-ba96b8f58008")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 0 0 90)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "3a36262c-35bc-4734-b64e-16b9e40a87b6")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
 		(path "/e458cf3d-26ce-49c2-919b-cd87ee00576e/7b722ac5-0679-4030-92d1-aeeb59524983")
+		(sheetname "/12 V input and 5 V/")
+		(sheetfile "12_v_input_and_5_v.kicad_sch")
 		(attr smd)
 		(fp_line (start -1.39 0.4) (end -1.39 -0.4) (stroke (width 0.254) (type solid)) (layer "F.SilkS"))
 		(fp_line (start 1.39 -0.4) (end 1.39 0.4) (stroke (width 0.254) (type solid)) (layer "F.SilkS"))
@@ -2699,7 +4628,48 @@
 		(property "CuprioFootprintName" "C1206" (at 0 0 90) (layer "F.Fab") (hide yes) (uuid "fa9b2fbd-0f0c-4f3e-bc6b-eb3f6e83e190") (effects (font (size 1.27 1.27) (thickness 0.1905))))
 		(property "CuprioAssembly" "part" (at 0 0 90) (layer "F.Fab") (hide yes) (uuid "d5028925-3142-456d-b2df-80d729da5d78") (effects (font (size 1.27 1.27) (thickness 0.1905))))
 		(property "MPN" "CL31A106KBHNNNE" (at 0 0 90) (layer "F.Fab") (hide yes) (uuid "260caf48-7365-4384-9d19-f96ed2700e1e") (effects (font (size 1.27 1.27) (thickness 0.1905))))
+		(property "LCSC" "C13585"
+			(at 0 0 90)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "1f05935e-0861-4616-bfb4-4310f7d2cfa5")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 0 0 90)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "ea1f4d54-124d-4eca-a81c-490bb7de0dd0")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 0 0 90)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "df85dad8-fa86-47f4-8383-c3581608015e")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
 		(path "/e458cf3d-26ce-49c2-919b-cd87ee00576e/0af99a31-ea66-4270-997f-10ef3d541201")
+		(sheetname "/12 V input and 5 V/")
+		(sheetfile "12_v_input_and_5_v.kicad_sch")
 		(attr smd)
 		(fp_line (start 2.411 -1.093) (end 0.926 -1.093) (stroke (width 0.153) (type solid)) (layer "F.SilkS"))
 		(fp_line (start 0.926 1.093) (end 2.411 1.093) (stroke (width 0.153) (type solid)) (layer "F.SilkS"))
@@ -2730,7 +4700,48 @@
 		(property "CuprioFootprintName" "IND-SMD_L6.0-W6.0_SWPA6045S" (at 0 0) (layer "F.Fab") (hide yes) (uuid "64f103ef-40c3-42c2-a895-1d5f6b9273e9") (effects (font (size 1.27 1.27) (thickness 0.1905))))
 		(property "CuprioAssembly" "part" (at 0 0) (layer "F.Fab") (hide yes) (uuid "da1a6d9c-58b0-4b5a-a6bf-0b35fc8ed073") (effects (font (size 1.27 1.27) (thickness 0.1905))))
 		(property "MPN" "SWPA6045S4R7MT" (at 0 0) (layer "F.Fab") (hide yes) (uuid "6adcc043-ea16-4d92-981b-dc58f80374c9") (effects (font (size 1.27 1.27) (thickness 0.1905))))
+		(property "LCSC" "C78804"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "ef8d548f-a81b-45e6-a53c-907e56aa3c5f")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "3bb4e4c4-9f49-4296-bd00-0b4338fabb46")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "e49c8dab-51f9-456c-a73f-925196a1cd7a")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
 		(path "/e458cf3d-26ce-49c2-919b-cd87ee00576e/6a2615cb-008a-45b7-b90e-042a8240f63a")
+		(sheetname "/12 V input and 5 V/")
+		(sheetfile "12_v_input_and_5_v.kicad_sch")
 		(attr smd)
 		(fp_line (start -3.076 -2.7365) (end -3.076 -3.076) (stroke (width 0.153) (type solid)) (layer "F.SilkS"))
 		(fp_line (start -3.076 -3.076) (end 3.076 -3.076) (stroke (width 0.153) (type solid)) (layer "F.SilkS"))
@@ -2795,7 +4806,48 @@
 		(property "CuprioFootprintName" "C0603" (at 0 0 90) (layer "F.Fab") (hide yes) (uuid "40440a15-79e0-40b3-8643-4ea7a01a161c") (effects (font (size 1.27 1.27) (thickness 0.1905))))
 		(property "CuprioAssembly" "part" (at 0 0 90) (layer "F.Fab") (hide yes) (uuid "95efd22f-afe6-47d8-931c-de8c841cc402") (effects (font (size 1.27 1.27) (thickness 0.1905))))
 		(property "MPN" "CC0603KRX7R9BB104" (at 0 0 90) (layer "F.Fab") (hide yes) (uuid "e3dfea92-ad42-427e-8c04-bc5f7d53be8c") (effects (font (size 1.27 1.27) (thickness 0.1905))))
+		(property "LCSC" "C14663"
+			(at 0 0 90)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "c9eb9ab5-af76-44a0-871c-c9860b375531")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 0 0 90)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "0f651ec1-6a1e-4bce-a680-452c88947647")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 0 0 90)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "f18797a7-c95c-444c-abff-4bd88212b455")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
 		(path "/e458cf3d-26ce-49c2-919b-cd87ee00576e/c1f7a968-8ad4-4bb2-909c-8b640397b9a8")
+		(sheetname "/12 V input and 5 V/")
+		(sheetfile "12_v_input_and_5_v.kicad_sch")
 		(attr smd)
 		(fp_line (start -1.39 0.4) (end -1.39 -0.4) (stroke (width 0.254) (type solid)) (layer "F.SilkS"))
 		(fp_line (start 1.39 -0.4) (end 1.39 0.4) (stroke (width 0.254) (type solid)) (layer "F.SilkS"))
@@ -2837,7 +4889,48 @@
 		(property "CuprioFootprintName" "C0805" (at 0 0) (layer "F.Fab") (hide yes) (uuid "1aa54668-5401-44eb-96e9-842fcd6451e5") (effects (font (size 1.27 1.27) (thickness 0.1905))))
 		(property "CuprioAssembly" "part" (at 0 0) (layer "F.Fab") (hide yes) (uuid "d51b763e-1394-4e71-b70e-709f3e03c27f") (effects (font (size 1.27 1.27) (thickness 0.1905))))
 		(property "MPN" "CL21A226MAQNNNE" (at 0 0) (layer "F.Fab") (hide yes) (uuid "8e5046dc-3abf-4554-8251-73e99cc23056") (effects (font (size 1.27 1.27) (thickness 0.1905))))
+		(property "LCSC" "C45783"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "00f4cc77-e24a-4ddc-8eb3-501d046d3979")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "a916ab04-75bd-442a-83a7-543f691f1c99")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "ab64bef8-3c56-4de5-8f4a-53cf10a83a05")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
 		(path "/e458cf3d-26ce-49c2-919b-cd87ee00576e/48ed32fc-e04d-400f-859d-8ed81e844cea")
+		(sheetname "/12 V input and 5 V/")
+		(sheetfile "12_v_input_and_5_v.kicad_sch")
 		(attr smd)
 		(fp_line (start 1.811 -0.904) (end 0.401 -0.904) (stroke (width 0.153) (type solid)) (layer "F.SilkS"))
 		(fp_line (start 0.401 0.904) (end 1.811 0.904) (stroke (width 0.153) (type solid)) (layer "F.SilkS"))
@@ -2896,7 +4989,48 @@
 		(property "CuprioFootprintName" "C0805" (at 0 0) (layer "F.Fab") (hide yes) (uuid "1a0c61ee-06a8-4a5c-b44a-43c364b2d7d3") (effects (font (size 1.27 1.27) (thickness 0.1905))))
 		(property "CuprioAssembly" "part" (at 0 0) (layer "F.Fab") (hide yes) (uuid "b9663a48-701c-4d93-9a33-8ed12c71c9fa") (effects (font (size 1.27 1.27) (thickness 0.1905))))
 		(property "MPN" "CL21A226MAQNNNE" (at 0 0) (layer "F.Fab") (hide yes) (uuid "4bfa5728-e411-412e-b2f4-3639cc79fa04") (effects (font (size 1.27 1.27) (thickness 0.1905))))
+		(property "LCSC" "C45783"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "87828d40-56aa-425f-aac6-7be2303487f9")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "64c3566f-d240-4a3d-a022-dcebb1181568")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "c3f60443-62a3-4710-94ef-64a69351c33f")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
 		(path "/e458cf3d-26ce-49c2-919b-cd87ee00576e/b1ae647c-dc92-479b-a6ff-0bcb12905028")
+		(sheetname "/12 V input and 5 V/")
+		(sheetfile "12_v_input_and_5_v.kicad_sch")
 		(attr smd)
 		(fp_line (start 1.811 -0.904) (end 0.401 -0.904) (stroke (width 0.153) (type solid)) (layer "F.SilkS"))
 		(fp_line (start 0.401 0.904) (end 1.811 0.904) (stroke (width 0.153) (type solid)) (layer "F.SilkS"))
@@ -3077,7 +5211,48 @@
 		(property "CuprioFootprintName" "HDR-TH_22P-P2.54-V-F" (at 0 0 270) (layer "F.Fab") (hide yes) (uuid "9b2da93e-2742-4394-b129-251dec5fbbe1") (effects (font (size 1.27 1.27) (thickness 0.1905))))
 		(property "CuprioAssembly" "part" (at 0 0 270) (layer "F.Fab") (hide yes) (uuid "b9484785-1d5e-4bf3-b4ca-1202245a232f") (effects (font (size 1.27 1.27) (thickness 0.1905))))
 		(property "MPN" "ZX-PM2.54-1-22PY" (at 0 0 270) (layer "F.Fab") (hide yes) (uuid "98d948f3-2234-4537-92a3-e0a1db955650") (effects (font (size 1.27 1.27) (thickness 0.1905))))
+		(property "LCSC" "C7499337"
+			(at 0 0 270)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "b7462f5d-f1ad-4e1f-9777-de4887311d10")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 0 0 270)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "f1bc3f3e-c9d0-4b00-82b5-e72b836f3cfb")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 0 0 270)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "0b4e6bae-54ad-41e7-87f4-95ed8201d56d")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
 		(path "/4c1a99ad-fde6-4ac2-865a-cd27dfcfb890/ace48b5f-f3bd-4339-afb6-afc49c41db42")
+		(sheetname "/Processor/")
+		(sheetfile "processor.kicad_sch")
 		(attr through_hole)
 		(fp_line (start -25.492 -1.25) (end -25.492 1.25) (stroke (width 0.254) (type solid)) (layer "F.SilkS"))
 		(fp_line (start 28.06 1.25) (end 28.06 -1.25) (stroke (width 0.254) (type solid)) (layer "F.SilkS"))
@@ -3135,7 +5310,48 @@
 		(property "CuprioFootprintName" "HDR-TH_22P-P2.54-V-F" (at 0 0 270) (layer "F.Fab") (hide yes) (uuid "0c75a727-79ac-4f6d-917a-4ef39909b315") (effects (font (size 1.27 1.27) (thickness 0.1905))))
 		(property "CuprioAssembly" "part" (at 0 0 270) (layer "F.Fab") (hide yes) (uuid "ccd219b3-d78f-4e2c-b2bd-f624da83e9f5") (effects (font (size 1.27 1.27) (thickness 0.1905))))
 		(property "MPN" "ZX-PM2.54-1-22PY" (at 0 0 270) (layer "F.Fab") (hide yes) (uuid "ed9c48fc-c8ca-49fa-a517-8bd3193f72af") (effects (font (size 1.27 1.27) (thickness 0.1905))))
+		(property "LCSC" "C7499337"
+			(at 0 0 270)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "1eb0ddf5-cc9b-4b4f-a00b-cbd892d7f5fc")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 0 0 270)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "8ccf5de8-5e03-4ffc-873d-c975afa122ed")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 0 0 270)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "1666a38f-9d4e-4d7f-88f6-e62a4efc9cda")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
 		(path "/4c1a99ad-fde6-4ac2-865a-cd27dfcfb890/10f6d515-ecf6-41f2-b65c-b2b869c0eb21")
+		(sheetname "/Processor/")
+		(sheetfile "processor.kicad_sch")
 		(attr through_hole)
 		(fp_line (start -25.492 -1.113) (end -25.492 1.25) (stroke (width 0.254) (type solid)) (layer "F.SilkS"))
 		(fp_line (start 28.06 1.25) (end 28.06 -1.113) (stroke (width 0.254) (type solid)) (layer "F.SilkS"))

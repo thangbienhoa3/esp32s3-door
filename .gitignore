@@ -30,3 +30,6 @@ docs/datasheets/**/*.pdf
 docs/datasheets/**/*.jpg
 # Trang 3D dựng ra từ web/3d-san-pham/nguon/dung.sh
 web/3d-san-pham/index.html
+# Web console
+web/console/node_modules/
+web/console/dist/

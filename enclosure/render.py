@@ -13,8 +13,8 @@ aa = e.box(e.CX - 27.84, cy0, g, e.CX + 27.84, cy0 + 83.52, g + 0.05)
 lens = e.cyl(*e.CAM_C, e.H - 1, e.H + 1.2, 6.0)
 glint = e.cyl(*e.CAM_C, e.H + 1.2, e.H + 1.25, 3.0)
 SH = (52, 54, 58)
-closed = [(base, SH), (lid, SH), (p["màn 4 inch"], (12, 12, 14)), (aa, (70, 120, 150)), (lens, (15, 15, 18)), (glint, (60, 70, 110))]
-A = 45      # góc mở nắp quanh mép trên: hết tầm an toàn của cáp camera
+closed = [(base, SH), (lid, SH), (p["màn 4 inch"], (12, 12, 14)), (aa, (70, 120, 150)), (lens, (15, 15, 18)), (glint, (60, 70, 110)), (p["jack DC"], (20, 20, 22))]
+A = 40      # góc mở nắp quanh mép trên: hết tầm an toàn của cáp màn
 
 
 def swing(m):
@@ -31,9 +31,11 @@ CT = (40, 120, 80)
 ga = e.make_plate()
 opened = [(base, SH), (p["công tắc J6"], CT), (p["công tắc J7"], CT), (p["cáp vào"], (90, 100, 115)), (p["phích J4"], (60, 170, 80))] + [(p[k], c) for k, c in {
     "PCB": (30, 110, 60), "rào cắm": (25, 25, 25), "bo kit": (40, 70, 130), "L1": (90, 90, 95), "J4": (60, 170, 80),
-    "J3": (220, 215, 200), "J6 J7 + dây": (230, 225, 205), "J2": (220, 215, 200)}.items()] + \
-    [(swing(m), c) for m, c in closed[1:]] + [(swing(p[k]), c) for k, c in {"cổng P2": (220, 215, 200), "chân cắm màn": (25, 25, 25), "camera": (15, 15, 18), "tản nhiệt camera": (40, 40, 44)}.items()]
+    "J3": (220, 215, 200), "J6 J7 + dây": (230, 225, 205), "J2": (220, 215, 200), "J5": (230, 225, 205), "jack DC": (20, 20, 22), "cầu chì": (200, 175, 110), "cút nối": (225, 120, 40)}.items()] + \
+    [(e.wire(v), (25, 25, 27) if "âm" in k else (190, 40, 30)) for k, v in e.POWER.items()] + \
+    [(swing(m), c) for m, c in closed[1:-1]] + [(swing(p[k]), c) for k, c in {"cổng P2": (220, 215, 200), "chân cắm màn": (25, 25, 25), "camera": (15, 15, 18), "tản nhiệt camera": (40, 40, 44)}.items()]
 
+n_de = len(opened) - len(closed[1:-1]) - 4     # các khối gắn với đế
 
 top = e.PCB_Z + e.PCB_T
 
@@ -77,7 +79,7 @@ print(f"cáp camera mở nắp {A} độ: {cam_len:.1f} mm, đúng bằng cáp t
 hit = (cam ^ base).volume()
 print(f"cáp camera chạm đế khi mở nắp: {hit:.3f} mm3"); assert hit < 0.01
 opened.append((cam, FPC))
-inside = opened[:13] + [(p["cáp camera"], FPC), (p["camera"], (15, 15, 18)), (p["tản nhiệt camera"], (40, 40, 44)), (p["cổng P2"], (220, 215, 200)), (p["cáp màn"], FFC)]
+inside = opened[:n_de] + [(p["cáp camera"], FPC), (p["camera"], (15, 15, 18)), (p["tản nhiệt camera"], (40, 40, 44)), (p["cổng P2"], (220, 215, 200)), (p["cáp màn"], FFC)]
 
 
 def render(parts, yaw, pitch, scale, path, size):
@@ -90,7 +92,7 @@ def render(parts, yaw, pitch, scale, path, size):
     M = Rx @ Ry
     img = np.full((h, w, 3), 238.0); zb = np.full((h, w), -1e9)
     light = np.array([-0.35, -0.55, 0.75]); light /= np.linalg.norm(light)
-    c = np.array([e.W / 2, e.L / 2, e.H / 2 if len(parts) < 8 else e.H / 2 + 22])
+    c = np.array([e.W / 2, e.L / 2, e.H / 2 if len(parts) < 9 else e.H / 2 + 22])
     for m, col in parts:
         me = m.to_mesh()
         v = (np.asarray(me.vert_properties)[:, :3] - c) @ M.T

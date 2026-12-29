@@ -209,7 +209,7 @@ Thứ tự 24 chân trong bản vẽ khớp với `J2` hiện tại. Nguồn th�
 | Mở nắp 45° | Đường ngắn nhất cần 51,3 mm, còn dư 7 mm |
 | Mở nắp 60° | Đường ngắn nhất cần 54,4 mm, chỉ còn dư 4 mm |
 
-Không mở nắp quá 45° khi cáp còn cắm. Muốn mở hẳn thì rút cáp ở `J2` trước. `XF2M` chịu 20 lần cắm rút, đủ cho lắp và bảo trì.
+Không mở nắp quá 40° khi cáp còn cắm. Muốn mở hẳn thì rút cáp ở `J2` trước. `XF2M` chịu 20 lần cắm rút, đủ cho lắp và bảo trì.
 
 Hình lên thẳng khi cáp ra bên phải, theo hình hướng chụp trên bản vẽ. Firmware xoay ảnh 90°.
 
@@ -647,7 +647,7 @@ Giới hạn còn lại: ai chạy được mã riêng trên board ngoài và bi
 ## Ảnh hưởng tới vỏ hộp
 
 - Bỏ lỗ USB-C ở cạnh trên. Muốn nạp board ngoài qua USB thì phải mở nắp. Người bảo trì phải chuyển board trong sang `MAINTENANCE` trước, nếu không sẽ có báo động.
-- Màn lắp xuôi, cổng cáp dẹt `P2` ở mép trên, sát ngàm nắp. Cáp dẹt 80 mm đủ để mở nắp 45°, giới hạn do cáp camera đặt ra. Khi đóng nắp, cáp chỉ quay đầu một vòng, bán kính nhỏ nhất 9 mm, cách tản nhiệt camera 1,5 mm.
+- Màn lắp xuôi, cổng cáp dẹt `P2` ở mép trên, sát ngàm nắp. Cáp dẹt 80 mm đủ để mở nắp 40°, giới hạn do chính cáp này đặt ra. Khi đóng nắp, cáp chỉ quay đầu một vòng, bán kính nhỏ nhất 9 mm, cách tản nhiệt camera 1,5 mm.
 - Hàng 14 chân cắm có sẵn trên màn nằm ở mép dưới và để trống.
 - Khung giữ camera rộng 8,9 mm cho thân 8,5 mm, mở sang bên phải cho cáp đi ra. Đường cáp và giới hạn mở nắp nằm ở mục Camera.
 - Lỗ ống kính thu từ 8,5 mm xuống 7,5 mm để vòng mút trên camera tì kín vào nắp. Góc nhìn không bị che theo tính toán.
@@ -695,8 +695,8 @@ Giới hạn còn lại: ai chạy được mã riêng trên board ngoài và bi
 | Nguồn camera | Đo chân 4, 10, 11, 24 của `J2` khi camera đang chạy và lấy nét | Chân 4, 11, 24 từ 2,7 V đến 2,9 V, chân 10 từ 1,43 V đến 1,57 V |
 | Camera ở một cánh tay | Đứng ở 50, 65 và 70 cm, ban ngày và ban đêm có đèn hiên, 10 lần mỗi khoảng cách | Mặt nằm trọn trong khung, lấy nét xong trong 2 giây, phát hiện được mặt |
 | Nhiệt camera | Chạy liên tục 30 phút khi đóng nắp | Lưng camera dưới 60 °C, ảnh không ám màu |
-| Cáp camera | Lắp camera thật, mở nắp tới 45° rồi đóng 20 lần, xem hình sau mỗi lần | Hình không mất, không sọc, cáp không gấp nếp, ống kính không lệch |
-| Cáp màn | Lắp màn thật, mở nắp tới 45° rồi đóng 20 lần | Hình và cảm ứng không mất, cáp không gấp nếp, không chạm tản nhiệt camera |
+| Cáp camera | Lắp camera thật, mở nắp tới 40° rồi đóng 20 lần, xem hình sau mỗi lần | Hình không mất, không sọc, cáp không gấp nếp, ống kính không lệch |
+| Cáp màn | Lắp màn thật, mở nắp tới 40° rồi đóng 20 lần | Hình và cảm ứng không mất, cáp không gấp nếp, không chạm tản nhiệt camera |
 | Mức điện áp cảm ứng | Đo chân 10 và 12 của `J3` khi màn đã có điện | Không quá 3,4 V |
 | Màn cảm ứng | Bấm 4 góc và giữa màn, nhìn nghiêng từ bốn phía | Bấm đúng chỗ, chữ vẫn đọc được |
 | Nhiệt độ khoá | Mở 5 giây, nghỉ 10 giây, lặp lại 20 lần | Vỏ cuộn dây dưới 60 °C |

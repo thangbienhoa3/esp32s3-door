@@ -27,6 +27,7 @@ Theo BOM của `devkit/`, tải ngày 28/12/2026. File PDF không đưa lên git
 | U4 `ME6211C28M5G-N` | [U4](nguon/U4_ME6211C28M5G-N_C53099.pdf) | [LCSC C53099](https://www.lcsc.com/product-detail/C53099.html) |
 | D3 `SS34` | [SS34](nguon/D2-D3_SS34_C8678.pdf) | [LCSC C8678](https://www.lcsc.com/product-detail/C8678.html) |
 | D4 `SMBJ15CA` | [D4](nguon/D4_SMBJ15CA_C19077570.pdf) | [LCSC C19077570](https://www.lcsc.com/product-detail/C19077570.html) |
+| Jack nguồn `DC-022B-2.0`, bắt trên vỏ hộp | [jack](nguon/DC-022B-2.0_C319097.pdf) | [LCSC C319097](https://www.lcsc.com/product-detail/C319097.html) |
 | L1 `SWPA6045S4R7MT` | [L1](nguon/L1_SWPA6045S4R7MT_C78804.pdf) | [Sunlord, bản trên diễn đàn TI](https://e2e.ti.com/cfs-file/__key/communityserver-discussions-components-files/196/SWPA6045-Series.pdf) |
 | U6 `SP3485EN-L/TR` | [U6](rs485/U6_SP3485EN_C8963.pdf) | [MaxLinear](https://www.maxlinear.com/ds/sp3485.pdf) |
 | D5 `SM712` | [D5](rs485/D5_SM712_C7420375.pdf) | [LCSC C7420375](https://www.lcsc.com/product-detail/C7420375.html) |

@@ -10,7 +10,7 @@
 ## Bản 27/12/2026: màn 4 inch cảm ứng, chốt khuôn mặt + PIN
 
 Đã xong:
-- Mạch: J3 thành 14 chân, nằm ngang, đúng tâm màn, cấp 5 V. Cảm ứng I2C ở GPIO1/14, ngắt GPIO42. Đi lại dây toàn bộ. Bản trước nằm ở `.local/backup/pre-touch-20261227/`.
+- Mạch: J3 thành 14 chân, nằm ngang, đúng tâm màn, cấp 5 V. Cảm ứng I2C ở GPIO1/14, ngắt GPIO42. Đi lại dây toàn bộ.
 - Hộp: 78,4 × 150,2 × 41,0 mm (dày thêm 3,5 mm để đủ chỗ cho đầu dây J3). Mã nguồn vỏ hộp 2,8 inch: `.local/backup/pre-touch-20261227/enclosure/enclosure-2.8inch.py`.
 
 Còn lại:
@@ -63,7 +63,7 @@ Người dùng chốt: KiCad vẽ chính, Cuprio mô phỏng và kiểm tra. M�
 - Đã kiểm: 209/209 chân có net khớp r60 ở cả sơ đồ và PCB, 58 linh kiện, 213 via, ERC 0, DRC 0 lỗi, 0 dây hở, 2 cảnh báo lib_footprint_mismatch (R22, C23).
 - Đã ghi thuộc tính `LCSC` cho 55 linh kiện theo BOM r61 vào sơ đồ `devkit/` (chưa đẩy sang PCB). R22, C23, J12 để trống vì không lắp.
 - Còn: khai loại chân nguồn/đầu ra để ERC có tác dụng, bật lại luật courtyard trong DRC, xem cực tính D4 trên lớp in (D4 hai chiều).
-- Còn: viết kiểm tra cho `devkit/` trong `tests/`; `check_design.py` vẫn kiểm bản cũ.
+- Còn: viết kiểm tra cho `devkit/` trong `tests/`.
 
 ## Vỏ hộp có tấm gá, tamper và dây âm tường (28/12/2026)
 
@@ -76,11 +76,29 @@ Hộp thành ba phần in: `plate.stl` (tấm gá), `base.stl` (đế), `lid.stl
 
 Đo trước khi in: khoảng cách lỗ đế âm (đang lấy 83,5 mm), phích J4 (đang lấy sâu 13 mm, cao 12 mm), đường kính cáp và gioăng, công tắc thật. Hộp có khe gió, không chống nước. `product.glb` chưa dựng lại.
 
+### Nới hộp và thêm jack nguồn (29/12/2026)
+
+Hộp nay 78,4 × 150,2 × 49,0 mm, sâu thêm 4 mm. Từ mặt kit tới mặt sau màn còn khoảng 9 mm, nên không cần đo chiều cao kit nữa.
+
+- Cạnh dưới, góc trái, có lỗ tròn 8,4 mm cho jack `DC-022B-2.0` (LCSC C319097, ren M8, 30 V 2 A). Bản vẽ của hãng ở `docs/datasheets/nguon/`.
+- Bên trái có hai gối đỡ vỏ cầu chì 5×20, nhận đường kính tới 13 mm, chừa dài 50 mm. Chưa chọn mã, đo trước khi in.
+- Dây 12 V đi hết ở nửa trái, không ngang qua hai công tắc tamper. Có gối buộc cút nối và một vách chắn cạnh J7. `enclosure.py` tự kiểm: dây 12 V cách công tắc ít nhất 3 mm (đang là 5,1 mm), dây tamper này cách công tắc kia ít nhất 2,5 mm. Đường dây là đường dự kiến, khi lắp phải buộc dây rút.
+- Bắt công tắc J7 trước rồi mới gắn jack, vì jack nằm sát chỗ vặn vít.
+- Khe thoát gió cạnh trên tăng từ 5 lên 13, khe hút gió cạnh dưới dài thêm 4 mm.
+- Nắp chỉ mở tới 40° khi cáp màn còn cắm (trước là 45°). Cáp màn dư khoảng 3 mm.
+- Nối dây không cần hàn: jack có sẵn dây, vỏ cầu chì có sẵn dây, một cút nối cần gạt 2 lỗ, đầu kia vặn vít vào phích J4. Hỏi đường kính ren của jack trước khi in.
+- Công tắc tamper D2F-01L chỉ có chân hàn: nhờ tiệm hàn sẵn dây vào COM và NO, đầu kia là đầu PH 2,0 mm 2 chân cho J6, J7. Chưa có công tắc thì nối hai dây PH bằng cút nối để demo.
+- Jack chỉ để demo. Lắp lên tường thì tháo dây jack khỏi J4 rồi mới nối cáp tường.
+- Đã kiểm bằng `enclosure.py` và `render.py`: không va chạm, treo hộp và mở nắp không kẹt. Chưa in thử.
+- `product.glb` đã dựng lại bằng `enclosure/glb.py`.
+
 ## Cắm điện cho demo (28/12/2026)
 
 Trang `.local/3d-san-pham/index.html`, nút **Cắm điện**: thử adapter, cách đấu dây, và 9 bước cắm điện thật lần đầu.
 
-- Chỉ demo hộp ngoài: adapter 12 V một chiều, 2 A, dương ở giữa, cầu chì 1 A trên dây dương, vào J4 chân 1 (+) và 2 (−). Demo cả bộ trong nhà và khoá: 12 V 3 A, cắm vào bộ trong nhà.
+- Chỉ demo hộp ngoài: adapter 12 V một chiều, 2 A, dương ở giữa, cầu chì 1 A trên dây dương, cắm vào jack ở cạnh dưới hộp, dây trong hộp tới J4 chân 1 (+) và 2 (−). Demo cả bộ trong nhà và khoá: 12 V 3 A, cắm vào bộ trong nhà.
 - Không dùng adapter AC, 15 V trở lên hoặc sạc laptop: D4 dẫn từ 16,7 V.
 - Cấp 12 V trước, cắm USB sau; cất thì rút USB trước (lỗi A2).
+- Dựng lại 29/12/2026 theo mạch có U7, J12: có điện thì trang tự lại gần board, dòng chạy theo đường đồng thật, kèm số ampe từng chặng. Dòng tải là giả định.
+- Trang diễn cảnh cắm jack, cắm ổ điện, cầu chì đứt, màn hình bật và hai công tắc tamper đóng mở. Nội dung trên màn là minh hoạ, firmware chưa viết.
 - Kết quả tính từ netlist và datasheet, chưa đo trên board thật. Logic ở `nguon/dien_tinh.js`, kiểm bằng `node nguon/thu_dien.mjs`.

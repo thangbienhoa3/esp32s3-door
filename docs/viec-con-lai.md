@@ -94,7 +94,7 @@ Hộp nay 78,4 × 150,2 × 49,0 mm, sâu thêm 4 mm. Từ mặt kit tới mặt 
 
 ## Cắm điện cho demo (28/12/2026)
 
-Trang `.local/3d-san-pham/index.html`, nút **Cắm điện**: thử adapter, cách đấu dây, và 9 bước cắm điện thật lần đầu.
+Trang [mô hình 3D](3d-san-pham/index.html), nút **Cắm điện**: thử adapter, cách đấu dây, và 9 bước cắm điện thật lần đầu.
 
 - Chỉ demo hộp ngoài: adapter 12 V một chiều, 2 A, dương ở giữa, cầu chì 1 A trên dây dương, cắm vào jack ở cạnh dưới hộp, dây trong hộp tới J4 chân 1 (+) và 2 (−). Demo cả bộ trong nhà và khoá: 12 V 3 A, cắm vào bộ trong nhà.
 - Không dùng adapter AC, 15 V trở lên hoặc sạc laptop: D4 dẫn từ 16,7 V.

@@ -109,7 +109,7 @@
   <div class="card table-wrap"><table>
     <tr><th>Đề xuất viết</th><th>Thực tế trong dự án</th><th>Sửa thành</th></tr>
     <tr><td>USB lệch 2,50 mm, gấp 16,7 lần giới hạn, BLOCKED</td><td>2,50 mm là hiệu <b>tổng đồng</b>, tính cả nhánh cụt (30,19 và 27,69 mm). Đo từ chân module tới chân cổng USB, độ lệch là 1,7 mm hoặc 1,9 mm tuỳ chiều cắm, tương đương khoảng 0,01 ns. Một bit USB 12 Mbit/s dài 83 ns</td><td>Đo từ chân tới chân. Bỏ ngưỡng 0,15 mm: tài liệu Espressif chỉ ghi "equal lengths", không cho số</td></tr>
-    <tr><td>Cảnh báo USB phải chặn</td><td><code>docs/viec-con-lai.md</code> đã ghi "Chấp nhận được"</td><td>Có danh sách ngoại lệ kèm lý do, nếu không script sẽ báo đỏ mãi</td></tr>
+    <tr><td>Cảnh báo USB phải chặn</td><td><code>docs/tien-do/viec-con-lai.md</code> đã ghi "Chấp nhận được"</td><td>Có danh sách ngoại lệ kèm lý do, nếu không script sẽ báo đỏ mãi</td></tr>
     <tr><td>Cần lấy thêm dữ liệu routing từ Cuprio</td><td>IPC-2581 của r31 có đủ dây, via, vùng đồng. Script nháp đọc ra 2137 mm, 1119 đoạn, 335 via, trùng báo cáo thống kê của Cuprio. KiCad cũng xuất được định dạng này</td><td>Dùng một bộ đọc IPC-2581 cho mọi board</td></tr>
     <tr><td>Bảng khác biệt có 7 GPIO</td><td>Thiếu GPIO43/44 (r31 là RS-485, r60 để trống), GPIO41 (đèn nền đổi cực) và GPIO2 (LED trên r31, tamper trên r60)</td><td>So toàn bộ chân, không chọn trước</td></tr>
     <tr><td>Một <code>sdkconfig.defaults</code></td><td>r31 buộc dùng console USB vì UART0 đã nối RS-485. r60 buộc dùng UART0 vì USB đã nối RS-485</td><td>Cấu hình đi theo board. Chọn r60 thì đổi hẳn sang UART</td></tr>

@@ -2,7 +2,7 @@
 
 **File tạm.** Sửa xong mục nào thì kiểm lại rồi đánh dấu `[x]`, kèm ngày và bằng chứng. Khi mọi mục đã xong, nhắc người dùng xoá file này; không tự xoá.
 
-Bằng chứng: [quy tắc Espressif](quy-tac-espressif.md), báo cáo [lỗ hổng kiểm tra](kiem-thu/2026-12-28-lo-hong-kiem-tra-kicad-cuprio.html).
+Bằng chứng: [quy tắc Espressif](../ky-thuat/quy-tac-espressif.md), báo cáo [lỗ hổng kiểm tra](../kiem-thu/2026-12-28-lo-hong-kiem-tra-kicad-cuprio.html).
 
 ## Trước khi đặt board
 

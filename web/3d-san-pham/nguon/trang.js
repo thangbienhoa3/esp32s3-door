@@ -1,3 +1,4 @@
+import { gsap } from "gsap";
 import * as THREE from "three";
 import { OrbitControls } from "three/examples/jsm/controls/OrbitControls.js";
 import { GLTFLoader } from "three/examples/jsm/loaders/GLTFLoader.js";
@@ -6,7 +7,10 @@ import { toCreasedNormals } from "three/examples/jsm/utils/BufferGeometryUtils.j
 import { taoTamper } from "./tamper.js";
 import { taoDien } from "./dien.js";
 import { taoMan } from "./manhinh.js";
+import { taoBanVe } from "./banve.js";
+import { taoKe } from "./ke.js";
 import D from "du-lieu";
+import B from "ban-ve";
 import GLB from "board";
 import matF from "./matF.webp";
 import matB from "./matB.webp";
@@ -103,7 +107,7 @@ luoi(napV, D.nap, NHUA);
 { const g = S.H - S.LCD_GAP, x = S.LCD_X0, y = S.LCD_TOP;
   khoi(manV, x, y, g - S.LCD_BACK, x + S.LCD_W, y + S.LCD_L, g - S.LCD_FACE, chat(0x15407a, 0.6));
   khoi(manV, x, y + S.LCD_GLASS[0], g - S.LCD_FACE, x + S.LCD_W, y + S.LCD_GLASS[0] + S.LCD_GLASS[1], g, chat(0x0c0d0f, 0.15));
-  const vy = y + S.LCD_VA_TOP; khoi(manV, S.CX - S.LCD_VA[0] / 2, vy, g, S.CX + S.LCD_VA[0] / 2, vy + S.LCD_VA[1], g + 0.05, chat(0x3f6f8c, 0.25));
+  const vy = y + S.LCD_VA_TOP; khoi(manV, S.CX - S.LCD_VA[0] / 2, vy, g, S.CX + S.LCD_VA[0] / 2, vy + S.LCD_VA[1], g + 0.05, chat(0x101316, 0.2));
   khoi(manV, S.CX - 6, y + S.P2_MOUTH, g - S.LCD_BACK - 2.2, S.CX + 6, y + S.P2_MOUTH + 6, g - S.LCD_BACK, TRANG);
   for (const sx of [-1, 1]) for (const sy of [-1, 1]) tru(manV, S.CX + sx * S.LCD_HOLE[0] / 2, y + S.LCD_L / 2 + sy * S.LCD_HOLE[1] / 2, g - S.LCD_BACK - 1.6, g - S.LCD_BACK, 5.5, KIM); }
 S.RA_X = S.W + 2;   // chế độ Cắm điện: màn tháo khỏi nắp, đặt bên phải hộp
@@ -182,7 +186,7 @@ function veDay4(zDe, zGa) {   // zDe, zGa: đế và tấm gá đang lùi về s
 
 const TM = taoTamper({ D, S, V, MAT, LX, LY, goc, canh, khoi, tru, chat, nhom, KIM, DEN, $, giam: () => im.matches });
 
-const TD = taoDien({ TM, D, veDay, S, V, MAT, KZ, khoi, chat, nhom, KIM, DEN, $, giam: () => im.matches, to: (r, hong) => to(r, hong ? HONG : NOI),
+const TD = taoDien({ luoi, TM, D, veDay, S, V, MAT, KZ, khoi, chat, nhom, KIM, DEN, $, giam: () => im.matches, to: (r, hong) => to(r, hong ? HONG : NOI),
   tamLk: (r) => { const o = board.getObjectByName(r); return o ? goc.worldToLocal(new THREE.Box3().setFromObject(o).getCenter(V([0, 0, 0]))).toArray() : [30, -60, MAT]; } });
 let daKeo = false; xoay.addEventListener("start", () => (daKeo = true));
 TD.khiToi(() => { if (!daKeo && kieuNhin === "dien" && TD.co()) nhinDien("gan"); nhanDien(); }, () => { if (!daKeo && kieuNhin === "gan") nhinDien("dien"); nhanDien(); });   // người dùng đã tự xoay thì để yên
@@ -209,8 +213,8 @@ function dat() {
 }
 function dich(kieu) {   // chỗ đặt máy nhìn cho một cách xem
   const [ng, cao, xa] = NHIN[kieu], tam = V({ dong: [0, 0, 0], mo: [0, -4, 24], tach: [0, 0, 26], lung: [0, 0, -24], day: [4, 24, 18], mach: [0, 26, -10], tamper: [0, -34, 14], dien: [30, -46, 0], gan: [0, 24, -10], ct: [-2, -50, -8] }[kieu]);
-  const rong = may.aspect, hep = innerWidth <= 820, r = (1 + (hep ? { tamper: 330, dien: 230 }[kieu] ?? 170 : 90) / $("#khung").clientHeight) * (kieu === "day" || kieu === "mach" || kieu === "gan" || kieu === "ct" ? 175 : 330) * xa * Math.max(1, (kieu === "tach" ? 1.25 : kieu === "mo" ? 1.05 : 0.8) / rong);
-  tam.y += hep ? r * 0.25 * ({ tamper: -20, ct: -20 }[kieu] ?? 80) / $("#khung").clientHeight : 2200 / $("#khung").clientHeight;   // chừa chỗ cho hàng nút phía trên
+  const rong = may.aspect, hep = innerWidth <= 820, r = (1 + (hep ? { tamper: 330, dien: 230 }[kieu] ?? 170 : kieu === "dien" ? 200 : 90) / $("#khung").clientHeight) * (kieu === "day" || kieu === "mach" || kieu === "gan" || kieu === "ct" ? 175 : 330) * xa * Math.max(1, (kieu === "tach" ? 1.25 : kieu === "mo" ? 1.05 : 0.8) / rong);
+  tam.y += hep ? r * 0.25 * ({ tamper: -20, ct: -20 }[kieu] ?? 80) / $("#khung").clientHeight : (kieu === "dien" ? 6000 : 2200) / $("#khung").clientHeight;   // chừa chỗ cho hàng nút phía trên
   return [tam.clone().add(V([Math.sin(ng) * Math.cos(cao), Math.sin(cao), Math.cos(ng) * Math.cos(cao)]).multiplyScalar(r)), tam];
 }
 function di(moi, kieu = moi) {
@@ -227,7 +231,7 @@ function di(moi, kieu = moi) {
     dat(); if (u === 1) dang = null;
   };
   if (moi !== "dien" || !TD.g.visible) TM.hienHinh(moi === "tamper" || moi === "dien", moi === "tamper"); TD.hienHinh(moi === "dien"); document.body.classList.toggle("tm", moi === "tamper"); document.body.classList.toggle("ct", kieu === "ct"); if (moi !== "tamper") $("#khung").classList.remove("bao");
-  document.querySelectorAll("#nut button").forEach((b) => b.setAttribute("aria-pressed", b.dataset.t === moi));
+  chonNut("#nut button", "t", moi);
   $("#goi").textContent = moi === "tamper" ? "Bấm nắp để mở, bấm tường để gỡ hộp." : kieu === "gan" || kieu === "ct" ? "" : moi === "dien" ? "Đã bỏ nắp để thấy bên trong. Bấm adapter để cắm hoặc rút, bấm màn để thử." : moi === "dong" ? "Bấm vào thiết bị để mở nắp. Kéo để xoay." : "Bấm vào một phần để xem nó nối đi đâu. Kéo để xoay.";
 }
 
@@ -295,7 +299,7 @@ function hien() {
   } else if (chon) {
     const p = PHAN[chon], ds = dongHien();
     h = `<button id="ve">Tất cả các phần</button><h1>${p.ten}</h1><p>${p.chu}</p>${p.luu ?? ""}${ds.length ? `<p class="phu">Bấm một dòng để thấy đường dây thật trên board.</p>${chuGiai()}${bangDay(ds)}` : ""}`;
-  } else h = `<h1>Thiết bị cửa nhận diện khuôn mặt</h1><p>Camera và màn hình nằm trên nắp. Cả hai cắm cáp dẹt vào board, board dẫn tiếp sang kit ESP32-S3 cắm ở giữa.</p><ul class="ds">${Object.entries(PHAN).map(([k, p]) => `<li><button data-p="${k}"><b>${p.ten}</b><span>${p.ngan}</span></button></li>`).join("")}</ul><p class="phu" style="margin-top:16px">Vỏ hộp, cáp và board dựng theo file thiết kế. Kit, màn và camera vẽ đơn giản theo kích thước của hãng. Khi tách rời, cáp được vẽ dài hơn thật.</p>`;
+  } else h = `<h1>Các phần của thiết bị</h1><p>Camera và màn hình nằm trên nắp. Cả hai cắm cáp dẹt vào board, board dẫn tiếp sang kit ESP32-S3 cắm ở giữa.</p><ul class="ds">${Object.entries(PHAN).map(([k, p]) => `<li><button data-p="${k}"><b>${p.ten}</b><span>${p.ngan}</span></button></li>`).join("")}</ul><p class="phu" style="margin-top:16px">Vỏ hộp, cáp và board dựng theo file thiết kế. Kit, màn và camera vẽ đơn giản theo kích thước của hãng. Khi tách rời, cáp được vẽ dài hơn thật.</p>`;
   b.innerHTML = h; b.scrollTop = 0;
 }
 function dongHien() {
@@ -354,7 +358,7 @@ $("#c").addEventListener("keydown", (v) => {
 xoay.addEventListener("change", () => (canVe = true)); xoay.addEventListener("start", () => (dang && ((mo = +(tt === "mo")), (tach = +(tt === "tach")), (lung = +(tt === "lung")), (ra = +(tt === "dien")), dat(), (dang = null))));
 
 function co() { const { clientWidth: w, clientHeight: h } = $("#khung"); gl.setSize(w, h, false); may.aspect = w / h; may.updateProjectionMatrix(); canVe = true; }
-new ResizeObserver(() => { co(); if (!dang) { const [p, t] = dich(kieuNhin); may.position.copy(p); xoay.target.copy(t); } }).observe($("#khung"));
+new ResizeObserver(() => { if (!$("#khung").clientWidth) return; co(); if (!dang) { const [p, t] = dich(kieuNhin); may.position.copy(p); xoay.target.copy(t); } }).observe($("#khung"));
 // Hai ô phóng to công tắc, vẽ chồng lên góc dưới khung 3D
 const kinh = new THREE.PerspectiveCamera(26, 1, 52, 72);
 function veKinh() {
@@ -374,7 +378,7 @@ function veO(s) {
 }
 let gioCu = 0;
 function vong(gio) {
-  requestAnimationFrame(vong); const dt = Math.min(0.1, (gio - gioCu) / 1000); gioCu = gio; dang?.(gio);
+  requestAnimationFrame(vong); if ($("#mo-hinh").hidden) { gioCu = gio; return; } const dt = Math.min(0.1, (gio - gioCu) / 1000); gioCu = gio; dang?.(gio);
   if (tt === "tamper") {
     const s = TM.buoc(gio, dt); if (!dang) mo = s.goc / D.goc_mo; dat(); $("#khung").classList.toggle("bao", s.ket > 0);
     veO(s);
@@ -383,6 +387,110 @@ function vong(gio) {
     const m = MH.buoc(dt, { ...TD.man(), bao: s.dien && s.ket > 0 }, im.matches), o = $("#m-ket"); if (o && o.textContent !== m) o.textContent = m; $("#khung").classList.toggle("bao", TD.hong() || s.dien && s.ket > 0); canVe = true; }
   xoay.update(); if (canVe) { canVe = false; gl.render(canh, may); if (tt === "tamper" || kieuNhin === "ct") veKinh(); datNhan(); }
 }
+
+// ---- Bốn tab, nhớ trên địa chỉ trang ----
+const TAB = ["gioi-thieu", "mo-hinh", "so-do", "mach-in"];
+const nav = $("#tab"), vach = document.createElement("span");
+nav.append(vach);
+let dangXem, chuyen;
+function ven(el, xuoi, duration) {
+  return gsap.fromTo(el, {
+    clipPath: xuoi ? "inset(0% 0% 0% 100%)" : "inset(0% 100% 0% 0%)", scale: 1.045
+  }, { clipPath: "inset(0% 0% 0% 0%)", scale: 1, duration, ease: "power2.inOut", overwrite: true, clearProps: "clipPath,transform" });
+}
+const nhomNut = new Map();
+function chonNut(selector, key, value) {
+  if (!nhomNut.has(selector)) {
+    const ds = [...document.querySelectorAll(selector)], hang = ds[0].parentElement;
+    function themNen(ten) {
+      const nen = document.createElement("span");
+      nen.className = ten;
+      nen.setAttribute("aria-hidden", "true");
+      hang.append(nen);
+      return nen;
+    }
+    const nen = themNen("nen-truot"), de = hang.id === "nut" ? [] : ds.map(() => themNen("nen-xam"));
+    const viTri = b => ({ x: b.offsetLeft, y: b.offsetTop, width: b.offsetWidth, height: b.offsetHeight });
+    let chon;
+    function datNen(duration = 0) {
+      nen.hidden = !chon;
+      if (chon) gsap.to(nen, { ...viTri(chon), duration, ease: "power2.inOut", overwrite: true });
+    }
+    const coLai = new ResizeObserver(() => {
+      de.forEach((el, i) => gsap.set(el, viTri(ds[i])));
+      datNen();
+    });
+    for (const el of [hang, ...ds]) coLai.observe(el);
+    im.addEventListener("change", () => datNen());
+    nhomNut.set(selector, v => {
+      const cu = chon;
+      chon = ds.find(b => b.dataset[key] === v);
+      for (const b of ds) b.setAttribute("aria-pressed", b === chon);
+      if (chon !== cu) datNen(!im.matches && cu && chon && cu.offsetTop === chon.offsetTop ? .26 : 0);
+    });
+  }
+  nhomNut.get(selector)(value);
+}
+function datVach(duration = 0) {
+  const a = nav.querySelector("[aria-current]");
+  gsap.to(vach, { x: a.offsetLeft, width: a.offsetWidth, duration, ease: "power3.out", overwrite: true });
+}
+new ResizeObserver(() => datVach()).observe(nav);
+function moTab(k, truot = false) {
+  dungCuon();
+  if (k === dangXem) return;
+  chuyen?.progress(1);
+  const cu = dangXem, moi = $("#" + k);
+  dangXem = k;
+  for (const t of TAB) {
+    $("#" + t).hidden = t !== k;
+    const a = $(`#tab a[href="#${t}"]`);
+    t === k ? a.setAttribute("aria-current", "page") : a.removeAttribute("aria-current");
+  }
+  canVe = true;
+  datVach(cu && !im.matches ? .48 : 0);
+  if (!cu || im.matches) return;
+  const truoc = $("#" + cu);
+  truoc.inert = true;
+  truoc.classList.add("roi");
+  moi.style.zIndex = 1;
+  chuyen = truot
+    ? gsap.fromTo(moi, { opacity: 0, y: 64 }, { opacity: 1, y: 0, duration: .62, ease: "power2.inOut", clearProps: "transform,opacity" })
+    : ven(moi, TAB.indexOf(k) > TAB.indexOf(cu), .48);
+  chuyen.eventCallback("onComplete", () => {
+    truoc.classList.remove("roi");
+    truoc.inert = false;
+    moi.style.zIndex = "";
+    chuyen = null;
+  });
+}
+const gioiThieu = $("#gioi-thieu"), lap = $("#k-lap h2");
+let cuon;
+function dungCuon() { cuon?.kill(); cuon = null; }
+for (const loai of ["wheel", "touchstart", "pointerdown", "keydown"]) {
+  document.addEventListener(loai, dungCuon, { passive: true, capture: true });
+}
+im.addEventListener("change", () => { cuon?.progress(1); chuyen?.progress(1); datVach(); });
+function sang(k, truot = false) { history.replaceState(null, "", "#" + k); moTab(k, truot); }
+$(".k-mo .k-nut").addEventListener("click", v => {
+  const a = v.target.closest("a");
+  if (!a || v.metaKey || v.ctrlKey || v.shiftKey || v.altKey) return;
+  if (a.hash === "#mo-hinh") {
+    v.preventDefault();
+    sang("mo-hinh", true);
+    $("#c").focus({ preventScroll: true });
+  } else if (a.hash === "#k-lap") {
+    v.preventDefault();
+    const dich = gioiThieu.scrollTop + lap.getBoundingClientRect().top - gioiThieu.getBoundingClientRect().top - 28;
+    cuon = gsap.to(gioiThieu, { scrollTop: dich, duration: im.matches ? 0 : 1.1, ease: "power2.inOut", overwrite: true,
+      onComplete() { cuon = null; lap.focus({ preventScroll: true }); } });
+  }
+});
+$("#tab").addEventListener("click", (v) => { const a = v.target.closest("a"); if (a) { v.preventDefault(); sang(a.hash.slice(1)); } });
+function camDien() { document.documentElement.dataset.xong ? batDien() : setTimeout(camDien, 100); }   // chờ mô hình đọc xong
+function theoDiaChi() { if (location.hash === "#cam-dien") { sang("mo-hinh"); requestAnimationFrame(() => requestAnimationFrame(camDien)); } else moTab(TAB.find((t) => "#" + t === location.hash) ?? TAB[0]); }
+addEventListener("hashchange", theoDiaChi); theoDiaChi(); taoKe({ $, chonNut });
+taoBanVe({ D, B, NGHIA, CHU_LK, LOAI, $, sang, chonNut });
 
 new GLTFLoader().parse(GLB.buffer.slice(GLB.byteOffset, GLB.byteOffset + GLB.byteLength), "", ({ scene }) => {
   // KiCad xuất mét, trục y là chiều cao; đổi về mm theo toạ độ của vỏ

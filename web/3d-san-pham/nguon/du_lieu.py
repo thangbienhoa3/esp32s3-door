@@ -1,6 +1,6 @@
 """Gom hình vỏ hộp, cáp, đường đồng và bảng nối dây thành du-lieu.json cho trang 3D.
 Chạy: uv run --with manifold3d --with numpy --with pillow --with matplotlib python du_lieu.py <du-lieu.json>
-Hộp và cáp lấy từ enclosure/, dây lấy từ fab/devkit/, tên chân kit lấy từ docs/pinmap.md."""
+Hộp và cáp lấy từ enclosure/, dây lấy từ fab/devkit/, tên chân kit lấy từ docs/ky-thuat/pinmap.md."""
 import heapq, json, math, re, sys
 from collections import defaultdict
 from pathlib import Path
@@ -38,7 +38,7 @@ def bang_noi():
         for k in n:
             chan[k.get("ref")][int(k.get("pin"))] = None if n.get("name").startswith("unconnected") else n.get("name")
     kit = {}
-    for l in (GOC / "docs/pinmap.md").read_text().split("## Bản cắm bo kit")[1].splitlines():
+    for l in (GOC / "docs/ky-thuat/pinmap.md").read_text().split("## Bản cắm bo kit")[1].splitlines():
         if m := re.fullmatch(r"\| (\d+) \| (\w+) \| ([\w-]+) \| (\w+) \| ([\w-]+) \|", l):
             for ref, ten, ghi in (("J10", m[2], m[3]), ("J12", m[4], m[5])):
                 assert (chan[ref][int(m[1])] or "-") == ghi, f"{ref}.{m[1]}: pinmap ghi {ghi}, mạch là {chan[ref][int(m[1])]}"
@@ -65,6 +65,16 @@ def bang_noi():
                 noi[ref].append({"chan": so, "net": n, "kit": k, "nets": nets, "qua": qua})
     lk = {c.get("ref"): {"mpn": c.findtext("value"), "chan": chan[c.get("ref")]} for c in net.find("components")}
     return noi, lk, kit
+
+
+def kiem():
+    """Kết quả ERC, DRC và số lỗ khoan từ gói xuất xưởng."""
+    f = GOC / "fab/devkit"
+    drc, erc = (json.loads((f / f"Door_face_terminal-{k}.json").read_text()) for k in ("drc", "erc"))
+    v = drc["violations"]
+    return {"loi": sum(x["severity"] == "error" for x in v), "canh": sum(x["severity"] == "warning" for x in v), "chu": sum(x["type"].startswith("silk") for x in v),
+            "ho": len(drc["unconnected_items"]), "erc": sum(len(s["violations"]) for s in erc["sheets"]),
+            "lo": len(re.findall(r"^X", (f / "gerber/Door_face_terminal.drl").read_text(), re.M))}
 
 
 def dong_theo_net():
@@ -147,6 +157,8 @@ def duong_dong(hinh):
 if __name__ == "__main__":
     base, lid, parts = r.base, r.lid, r.p
     e.check(base, e.make_lid(), parts)
+    e.check_wires(base, e.make_lid(), parts)
+    e.check_ties(base, e.make_lid(), parts)
     noi, lk, kit = bang_noi()
     day, duong = dong_theo_net()
     cam_dong, cam_mo = e.fpc_closed(), r.fit(lambda k: r.bezier(r.s0, r.s0 + (k, 0, 0), r.s1 + (0.55 * k, 0, 0), r.s1), e.CAM_FREE)
@@ -154,11 +166,11 @@ if __name__ == "__main__":
     d = {
         "so": {k: getattr(e, k) for k in ("W", "L", "H", "WALL", "PCB_Z", "PCB_T", "OFF_X", "OFF_Y", "CX", "CAM_C", "CAM_BODY", "CAM_DEEP", "HEATSINK", "LCD_X0",
               "LCD_TOP", "LCD_W", "LCD_L", "LCD_GAP", "LCD_FACE", "LCD_BACK", "LCD_GLASS", "LCD_VA", "LCD_VA_TOP", "P2_MOUTH", "KIT_Z", "LCD_HOLE", "FFC_W", "CAM_NECK",
-              "PLATE_T", "JACK", "SPLICE", "SPLICE_BOX", "POWER", "SIGNAL", "FUSE_X", "FUSE_Z", "FUSE_Y", "J6_C", "J6_PAD", "J7_C", "J7_PAD", "SW_TIP", "CABLE", "HOOK_X", "SCREW_X", "WALL_HOLES", "TAB_HOLE", "BOX_C", "BOX_PITCH")},
+              "PLATE_T", "JACK", "SPLICE", "SPLICE_BOX", "POWER", "SIGNAL", "FUSE_X", "FUSE_Z", "FUSE_Y", "COS", "CO_NHIET", "J6_C", "J6_PAD", "J7_C", "J7_PAD", "SW_TIP", "CABLE", "HOOK_X", "SCREW_X", "WALL_HOLES", "TAB_HOLE", "BOX_C", "BOX_PITCH")},
         "goc_mo": r.A, "lech": [DX - 100 + e.OFF_X, DY - 50 + e.OFF_Y],
         "de": luoi(base), "nap": luoi(lid), "ga": luoi(e.make_plate()),
         "cap": {"cam": {"dong": deu(cam_dong), "mo": deu(cam_mo)}, "man": {"dong": deu(man_dong), "mo": deu(man_mo)}},
-        "dong": day, "duong": duong, "noi": noi, "lk": lk, "kit": kit,
+        "dong": day, "duong": duong, "buoc": [luoi(m) for m in e.ties().values()], "co": luoi(e.sleeves()["ống co nhiệt"]), "kiem": kiem(), "noi": noi, "lk": lk, "kit": kit,
     }
     Path(sys.argv[1]).write_text(json.dumps(d, ensure_ascii=False, separators=(",", ":")))
     print({k: len(v) for k, v in d["dong"].items() if len(v["pad"]) > 9}, len(json.dumps(d)))

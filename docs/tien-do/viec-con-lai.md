@@ -1,6 +1,6 @@
 # Việc còn lại
 
-Cập nhật 29/12/2026. Mạch đang dùng là `devkit/Door_face_terminal`, màn là `MSP3526` 3.5 inch. Lỗi mạch và firmware ghi ở [lỗi cần sửa](loi-can-sua.md), chân ở [bảng chân](pinmap.md). Ghi chú của các bản trước (màn 2,8 và 4 inch, board Cuprio r31 đến r60) còn trong lịch sử git (`ed8d68c`).
+Cập nhật 29/12/2026. Mạch đang dùng là `devkit/Door_face_terminal`, màn là `MSP3526` 3.5 inch. Lỗi mạch và firmware ghi ở [lỗi cần sửa](loi-can-sua.md), chân ở [bảng chân](../ky-thuat/pinmap.md). Ghi chú của các bản trước (màn 2,8 và 4 inch, board Cuprio r31 đến r60) còn trong lịch sử git (`ed8d68c`).
 
 ## Trước khi in hộp
 
@@ -70,13 +70,13 @@ Người dùng chốt màn 3.5 inch cảm ứng điện dung. Mã dùng để v�
 
 ## Cắm điện cho demo
 
-Trang có bốn tab: giới thiệu, mô hình 3D, sơ đồ nguyên lý (7 trang) và mạch in (10 lớp), nét vẽ lấy từ SVG do KiCad xuất. Sửa mạch thì xuất lại SVG rồi chạy `.local/3d-san-pham/nguon/dung.sh`. Địa chỉ công khai: https://www.vuquangthang.xyz/3d-san-pham/, chạy trên Worker Cloudflare `esp32s3-door-3d`, đưa bản mới lên qua MCP cloudflare. Đổi hình hộp thì chạy `nguon/chup_anh.cjs` để chụp lại ảnh tab Giới thiệu trước khi dựng.
+Trang có bốn tab: giới thiệu, mô hình 3D, sơ đồ nguyên lý (7 trang) và mạch in (10 lớp), nét vẽ lấy từ SVG do KiCad xuất. Sửa mạch thì xuất lại SVG rồi chạy `web/3d-san-pham/nguon/dung.sh`. Địa chỉ công khai: https://www.vuquangthang.xyz/3d-san-pham/, chạy trên Worker Cloudflare `esp32s3-door-3d`, đưa bản mới lên qua MCP cloudflare. Đổi hình hộp thì chạy `web/3d-san-pham/nguon/chup_anh.cjs` để chụp lại ảnh tab Giới thiệu trước khi dựng.
 
-Trang [mô hình 3D](3d-san-pham/index.html), nút **Cắm điện**: thử adapter, cách đấu dây, và 9 bước cắm điện thật lần đầu.
+Trang [mô hình 3D](https://www.vuquangthang.xyz/3d-san-pham/), nút **Cắm điện**: thử adapter, cách đấu dây, và 9 bước cắm điện thật lần đầu.
 
 - Chỉ demo hộp ngoài: adapter 12 V một chiều, 2 A, dương ở giữa, cầu chì 1 A trên dây dương, cắm vào jack ở cạnh dưới hộp, dây trong hộp tới J4 chân 1 (+) và 2 (−). Demo cả bộ trong nhà và khoá: 12 V 3 A, cắm vào bộ trong nhà.
 - Không dùng adapter AC, 15 V trở lên hoặc sạc laptop: D4 dẫn từ 16,7 V.
 - Cấp 12 V trước, cắm USB sau; cất thì rút USB trước (lỗi A2).
 - Dựng lại 29/12/2026 theo mạch có U7, J12: có điện thì trang tự lại gần board, dòng chạy theo đường đồng thật, kèm số ampe từng chặng. Dòng tải là giả định.
 - Trang diễn cảnh cắm jack, cắm ổ điện, cầu chì đứt, màn hình bật và hai công tắc tamper đóng mở. Nội dung trên màn là minh hoạ, firmware chưa viết.
-- Kết quả tính từ netlist và datasheet, chưa đo trên board thật. Logic ở `nguon/dien_tinh.js`, kiểm bằng `node nguon/thu_dien.mjs`.
+- Kết quả tính từ netlist và datasheet, chưa đo trên board thật. Logic ở `web/3d-san-pham/nguon/dien_tinh.js`, kiểm bằng `node web/3d-san-pham/nguon/thu_dien.mjs`.

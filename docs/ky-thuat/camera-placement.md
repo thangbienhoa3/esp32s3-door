@@ -2,9 +2,9 @@
 
 Start with the **lens 1,550 mm above the floor**, facing straight out from a vertical wall. Stand **500 mm from the lens**. These are prototype dimensions for the assumptions below. Measure the actual camera before drilling.
 
-![Closed case](../enclosure/product.png)
+![Closed case](../../enclosure/product.png)
 
-The [assembly](../enclosure/product.glb) combines the KiCad board and printable shells with a simplified camera, screen and screen cable, with the lid lifted. See also the [front view without the lid](../enclosure/product-cable.png). Screws, the camera ribbon and adhesive are omitted. See the [cross-sections](../enclosure/preview.png) for mounting points.
+The [assembly](../../enclosure/product.glb) combines the KiCad board and printable shells with a simplified camera, screen and screen cable, with the lid lifted. See also the [front view without the lid](../../enclosure/product-cable.png). Screws, the camera ribbon and adhesive are omitted. See the [cross-sections](../../enclosure/preview.png) for mounting points.
 
 ## Calculate height and tilt
 
@@ -51,7 +51,7 @@ The case measures 78.4 × 140.2 × 49.0. The lens centre is 39.2 from the left a
 
 ## Run the preview
 
-**This firmware still targets the old board:** an ST7789 screen and inverted backlight. It must be ported to ST7796 before use with the MSP3526; see B1–B3 in [the defect list](loi-can-sua.md).
+**This firmware still targets the old board:** an ST7789 screen and inverted backlight. It must be ported to ST7796 before use with the MSP3526; see B1–B3 in [the defect list](../tien-do/loi-can-sua.md).
 
 With ESP-IDF 5.4.3 activated, run from the repository root on a dedicated prototype. Flashing replaces the installed application.
 

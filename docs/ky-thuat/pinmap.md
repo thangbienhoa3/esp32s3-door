@@ -6,7 +6,7 @@ Nguồn đối chiếu:
 - Sơ đồ ESP32-S3-EYE-MB v2.2 (Espressif): gán GPIO camera, thứ tự 24 chân FPC.
 - arduino-esp32 `camera_pins.h` (CAMERA_MODEL_ESP32S3_EYE): khớp với sơ đồ EYE.
 - ESP32-S3 Hardware Design Guidelines: strapping, PSRAM octal chiếm GPIO35–37.
-- Bản vẽ và hướng dẫn của màn `MSP3526`, camera `MJY5OAF-F3M-V1`: xem [datasheet](datasheets/README.md).
+- Bản vẽ và hướng dẫn của màn `MSP3526`, camera `MJY5OAF-F3M-V1`: xem [datasheet](../datasheets/README.md).
 
 Không dùng chân strapping (0/3/45/46) cho camera, màn hay RS-485. GPIO26–32 không ra chân module.
 

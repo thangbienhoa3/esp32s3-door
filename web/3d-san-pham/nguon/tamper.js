@@ -15,6 +15,13 @@ const KET = [
   ["Mất cả hai công tắc", "Cả hai cùng nhả, hoặc cả hai dây bị cắt. Báo động."],
 ];
 
+/** Nhãn quấn trên dây: miếng trắng chữ đen, tâm ở (x, y, z) của hộp. */
+export function nhanDay(cha, chu, x, y, z) {
+  const c = document.createElement("canvas"); c.width = 192; c.height = 88; const n = c.getContext("2d"); n.fillStyle = "#fbfbf6"; n.fillRect(0, 0, 192, 88); n.fillStyle = "#111"; n.font = "700 62px system-ui, sans-serif"; n.textAlign = "center"; n.textBaseline = "middle"; n.fillText(chu, 96, 48);
+  const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8;
+  const h = new THREE.Mesh(new THREE.BoxGeometry(8, 3.7, 0.3), new THREE.MeshStandardMaterial({ map: t, roughness: 0.7 })); h.position.set(x, -y, z); cha.add(h); return h;
+}
+
 export function taoTamper({ D, S, V, MAT, LX, LY, goc, canh, khoi, tru, chat, nhom, KIM, DEN, giam, $ }) {
   const BO = { moi: { r3: omCua(D.lk.R3.mpn), r6: omCua(D.lk.R12.mpn), r7: omCua(D.lk.R13.mpn), nguong: [0.72, 1.0, 1.4] }, cu: { r3: 1e4, r6: 1e4, r7: 4700, nguong: [0.93, 1.35, 2.4] } };
   const st = { ho: 0, goc: 0, cat6: false, cat7: false, bo: "moi", dien: true, k6: true, k7: true, v: 0, ket: 0, thu: 0, dem: LAN, doc: 0 };
@@ -48,6 +55,7 @@ export function taoTamper({ D, S, V, MAT, LX, LY, goc, canh, khoi, tru, chat, nh
     return ds;
   }
   const d6 = day(107.8, 68, S.SIGNAL.J6, [[P6[0] - 5.08, P6[1], z6 + 5], [P6[0], P6[1], z6 + 5]]);
+  nhanDay(g, "J6", 70.5, 107.8 + LY + 10, MAT + 13); nhanDay(g, "J7", 71.5, 99 + LY + 8, MAT + 14);
   const d7 = day(99, 71.5, S.SIGNAL.J7, [[P7[0], P7[1] - 5.08, z7 - 5], [P7[0], P7[1], z7 - 5]]);
   for (const n of [g, ct]) n.traverse((o) => { if (o.isMesh) o.castShadow = o.receiveShadow = true; });
 

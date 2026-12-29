@@ -37,7 +37,7 @@ Giới hạn: danh sách mã chỉ đúng nếu được ghi ngay sau khi xuất
 
 ### 3.1. Kit DevKitC-1
 
-Nguồn: sơ đồ kit V1.1 tr. 2 (J1, J3 của kit) và `docs/pinmap.md`.
+Nguồn: sơ đồ kit V1.1 tr. 2 (J1, J3 của kit) và `docs/ky-thuat/pinmap.md`.
 
 | Chân | J10: kit | J10: net | J11, J12: kit | J11, J12: net |
 |---|---|---|---|---|

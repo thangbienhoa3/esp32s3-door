@@ -1,4 +1,4 @@
-"""Kiểm `devkit/` theo docs/yeu-cau-kiem-thu.md (nhóm 1–5, 7, 8). Chỉ đọc file xuất trong fab/devkit/.
+"""Kiểm `devkit/` theo docs/ky-thuat/yeu-cau-kiem-thu.md (nhóm 1–5, 7, 8). Chỉ đọc file xuất trong fab/devkit/.
 
 Kiểm:                  python3 tests/check_devkit.py
 Ngay sau khi xuất lại: python3 tests/check_devkit.py --ghi-ma
@@ -115,7 +115,7 @@ def o_bang(t, dau, cuoi):
 
 
 def doc_yeu_cau(root):
-    t = (root / "docs/yeu-cau-kiem-thu.md").read_text(encoding="utf-8")
+    t = (root / "docs/ky-thuat/yeu-cau-kiem-thu.md").read_text(encoding="utf-8")
     muc = dict(re.findall(r"^\| ((?:NG|DB|BC|GT|TT|DR|SX)-\d\d) \|.*\| (Chặn|Cảnh báo) \|$", t, re.M))
     chan, mpn, tri = {}, {}, {}
     for h in o_bang(t, "### 3.1.", "### 3.2."):

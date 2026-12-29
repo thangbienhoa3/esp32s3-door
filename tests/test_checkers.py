@@ -1,4 +1,4 @@
-"""Kiểm chính check_devkit.py bằng cách cài lỗi vào bản sao (nhóm 12, docs/yeu-cau-kiem-thu.md).
+"""Kiểm chính check_devkit.py bằng cách cài lỗi vào bản sao (nhóm 12, docs/ky-thuat/yeu-cau-kiem-thu.md).
 
 Chạy: python3 tests/test_checkers.py"""
 import csv, json, os, pathlib, re, shutil, subprocess, sys, tempfile, unittest
@@ -11,7 +11,7 @@ import check_devkit as c
 
 GOC = pathlib.Path(__file__).resolve().parent.parent
 NET, PCB = (f"fab/devkit/{c.FILE[k]}" for k in ("net", "pcb"))
-YC = "docs/yeu-cau-kiem-thu.md"
+YC = "docs/ky-thuat/yeu-cau-kiem-thu.md"
 NEN = (set(), {"TT-08", "DR-03"})  # KC-02: lỗi đã biết của bản hiện tại
 
 
@@ -30,7 +30,7 @@ class BanSao:
         self.d = pathlib.Path(d)
         for x in ("devkit", "fab/devkit"):
             shutil.copytree(GOC / x, self.d / x)
-        (self.d / "docs").mkdir()
+        (self.d / YC).parent.mkdir(parents=True)
         shutil.copy2(GOC / YC, self.d / YC)
 
     def chu(self, f, a, b):

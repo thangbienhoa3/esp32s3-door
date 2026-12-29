@@ -7,7 +7,7 @@ Board khoá cửa nhận diện khuôn mặt, ESP32-S3. Quy tắc chung + bài h
 ## Cấu hình đã chốt (không hỏi lại)
 - Cắm bo kit ESP32-S3-CAM N16R8 (40 chân) vào J10, J12. PSRAM octal chiếm GPIO35/36/37 → không dùng; GPIO26–32 không ra chân.
 - Thư viện symbol và footprint nằm trong `devkit/` (`cuprio`).
-- Camera OV5640 lấy nét tự động (Seeed 114993115) qua FPC 24 chân J2, cấp 2,8 V, gán chân theo ESP32-S3-EYE. Bảng chân: docs/pinmap.md.
+- Camera OV5640 lấy nét tự động (Seeed 114993115) qua FPC 24 chân J2, cấp 2,8 V, gán chân theo ESP32-S3-EYE. Bảng chân: docs/ky-thuat/pinmap.md.
 - Màn MSP3526 3.5 inch 320×480, ST7796U (SPI), cảm ứng điện dung FT6336U (I2C 0x38), cáp dẹt 14 chân vào J3. Chỉ cấp 3,3 V. Đèn nền GPIO41, mức cao là sáng.
 - Board ngoài không có relay: relay và lệnh mở khoá nằm ở bộ trong nhà, nối bằng RS-485. GPIO điều khiển relay ở đó không phải strapping và không lên mức cao lúc boot (khoá không được mở khi khởi động).
 - USB, RESET, BOOT dùng của bo kit. GPIO19/20 là RS-485, nên nạp chương trình qua cổng UART của kit.
@@ -23,6 +23,6 @@ Board khoá cửa nhận diện khuôn mặt, ESP32-S3. Quy tắc chung + bài h
 - ERC của `devkit/` yếu: mọi chân đang khai là passive, nên 0 lỗi không chứng minh nguồn/đầu ra nối đúng. Phải so netlist với bảng chân.
 
 ## Kiểm tra
-- docs/pinmap.md phải có trước khi vẽ sơ đồ.
+- docs/ky-thuat/pinmap.md phải có trước khi vẽ sơ đồ. (Quy tắc chung ở ../CLAUDE.md ghi docs/pinmap.md; dự án này để ở docs/ky-thuat/.)
 - Xuất `fab/devkit/` rồi chạy `python3 tests/check_devkit.py`; phải kiểm chân kit ↔ net cho toàn bộ camera, màn, cảm ứng, RS-485, tamper và chân strapping không bị dùng sai.
 - Báo cáo nêu rủi ro: an toàn relay/điện áp khoá cửa, trở kháng USB, thông số xưởng cần người dùng xác nhận.

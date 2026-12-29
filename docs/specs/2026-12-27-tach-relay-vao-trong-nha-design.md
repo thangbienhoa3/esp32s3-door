@@ -102,7 +102,7 @@ Dùng cáp mạng CAT5e lõi đồng 24 AWG, dài tối đa 20 m. Board ngoài d
 
 ## Board ngoài
 
-> **Cập nhật 29/12/2026.** Mạch đã vẽ xong trong `devkit/` và khác mục này ở vài điểm: cắm bo kit thay cho module hàn, tamper đọc bằng ADC GPIO2 thay cho `TCA9534`, RS-485 dùng GPIO19/20, bảo vệ 12 V bằng `TPS26600`. Màn là `MSP3526` 3.5 inch, cảm ứng điện dung. Khi hai bên khác nhau thì theo [bảng chân](../pinmap.md).
+> **Cập nhật 29/12/2026.** Mạch đã vẽ xong trong `devkit/` và khác mục này ở vài điểm: cắm bo kit thay cho module hàn, tamper đọc bằng ADC GPIO2 thay cho `TCA9534`, RS-485 dùng GPIO19/20, bảo vệ 12 V bằng `TPS26600`. Màn là `MSP3526` 3.5 inch, cảm ứng điện dung. Khi hai bên khác nhau thì theo [bảng chân](../ky-thuat/pinmap.md).
 
 ![Ảnh dựng 3D của board ngoài hiện tại, đánh dấu relay và cầu đấu khoá sẽ bỏ, các đầu nối giữ nguyên](hinh/board-ngoai.svg)
 

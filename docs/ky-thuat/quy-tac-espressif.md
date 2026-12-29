@@ -2,7 +2,7 @@
 
 Soạn ngày 28/12/2026, đánh giá sơ bộ trên `devkit/`. Chưa quy tắc nào được dùng để chặn.
 
-Nguồn: **HDG** = [ESP32-S3 Hardware Design Guidelines, bản 14/12/2026](datasheets/esp32/ESP32-S3_hardware-design-guidelines_2026-12-14.pdf); **WROOM** = [datasheet ESP32-S3-WROOM-1 v1.8](datasheets/esp32/ESP32-S3-WROOM-1.pdf). Số trang là trang của file PDF. Cả 25 câu trích đã được máy đối chiếu với đúng trang.
+Nguồn: **HDG** = [ESP32-S3 Hardware Design Guidelines, bản 14/12/2026](../datasheets/esp32/ESP32-S3_hardware-design-guidelines_2026-12-14.pdf); **WROOM** = [datasheet ESP32-S3-WROOM-1 v1.8](../datasheets/esp32/ESP32-S3-WROOM-1.pdf). Số trang là trang của file PDF. Cả 25 câu trích đã được máy đối chiếu với đúng trang.
 
 Cột Mức do người soạn phân loại theo lời văn của tài liệu, cần bạn soát: **Bắt buộc** là sai thì có thể không chạy hoặc hỏng; **Khuyến nghị** là tài liệu ghi "recommended", "suggested" hoặc tương đương; **Có điều kiện** là chỉ áp dụng trong một số trường hợp.
 

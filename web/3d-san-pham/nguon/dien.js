@@ -1,6 +1,7 @@
 // Chế độ "Cắm điện": hộp mở nắp, adapter cắm vào jack ở cạnh dưới. Kết quả lấy từ dien_tinh.js.
 import * as THREE from "three";
 import { RoundedBoxGeometry } from "three/examples/jsm/geometries/RoundedBoxGeometry.js";
+import { nhanDay } from "./tamper.js";
 import { tinh, dongChang } from "./dien_tinh.js";
 
 const LOAI = [["5", "5 V một chiều"], ["9", "9 V một chiều"], ["12", "12 V một chiều"], ["12ac", "12 V xoay chiều (AC)"], ["15", "15 V một chiều"], ["19", "19 V một chiều (laptop)"], ["24", "24 V một chiều"]];
@@ -10,7 +11,9 @@ const AMPE = { J4: "vao", VIN: "vao", V5: "v5", KIT: "kit", V33: "v33", V28: "ca
 const MAU = { 12: ["#d62f1f", "12 V"], 5: ["#f0a000", "5 V"], 3.3: ["#19b5c9", "3,3 V"], 2.8: ["#2f6fe0", "2,8 V"] };
 const chon = (id, ten, ds, v) => `<label for="${id}">${ten}</label><select id="${id}">${ds.map(([k, t]) => `<option value="${k}"${k === v ? " selected" : ""}>${t}</option>`).join("")}</select>`;
 const cho = (ref, chu = "Chỉ chỗ đo") => `<button data-ref="${ref}">${chu}</button>`;
-const HTML = `<button id="ve">Tất cả các phần</button><h1>Thử cắm điện</h1>
+// Phần tra cứu khi lắp thật khá dài nên gập từng mục; ghi chú cuối luôn hiện
+const gap = (h) => { const i = h.indexOf("<h2>Adapter nên dùng"), j = h.lastIndexOf('<p class="phu">'); return h.slice(0, i) + "<h2>Khi lắp thật</h2>" + h.slice(i, j).split("<h2>").slice(1).map((m) => "<details><summary>" + m.replace("</h2>", "</summary>") + "</details>").join("") + h.slice(j); };
+const HTML = gap(`<button id="ve">Tất cả các phần</button><h1>Thử cắm điện</h1>
 <div class="thu"><div id="ket" role="status"><b></b><span></span></div>
 <div class="chon">${chon("d-v", "Adapter", LOAI, "12")}${chon("d-a", "Dòng ghi trên adapter", [["0.5", "0,5 A"], ["1", "1 A"], ["2", "2 A"], ["3", "3 A"]], "2")}${chon("d-day", "Đấu dây vào J4", [["dung", "Đúng: dương chân 1, âm chân 2"], ["nguoc", "Ngược cực, hoặc adapter âm ở giữa"], ["nham", "Dây dương vào chân 3"]], "dung")}${chon("d-tai", "Mức tải (giả định)", [["duTinh", "Dự tính: 1,1 A ở 5 V"], ["nang", "Nặng: 2 A ở 5 V"]], "duTinh")}${chon("d-chap", "Giả lập chập với GND", [["", "Không chập"], ["sau", "Chập sau U7"], ["truoc", "Chập trước U7, ở J4"]], "")}</div>
 <div class="cat doc"><label><input type="checkbox" id="d-cauChi" checked> Có cầu chì 1 A trên dây dương</label><label><input type="checkbox" id="d-usb"> Cắm USB vào kit</label></div>
@@ -29,12 +32,12 @@ const HTML = `<button id="ve">Tất cả các phần</button><h1>Thử cắm đi
 <tr><td>Không dùng</td><td>Adapter AC, 15 V trở lên, hoặc sạc laptop</td></tr></tbody></table>
 <p class="phu">Jack chỉ để demo. Khi lắp lên tường, điện đi theo cáp trong tường vào lưng hộp: tháo hai dây jack khỏi J4 rồi mới nối cáp tường, không cấp hai nguồn cùng lúc.</p>
 <p class="phu">Demo cả bộ trong nhà và khoá thì cần 12 V, 3 A. Adapter khi đó cắm vào bộ trong nhà, không cắm vào hộp này.</p>
-<h2>Đồ cần mua, không phải hàn</h2><table><tbody><tr><td>Jack DC</td><td>5,5 × 2,1 mm, bắt vỏ hộp, ren M8, có sẵn hai dây</td></tr><tr><td>Vỏ cầu chì</td><td>Loại 5 × 20 mm, có sẵn dây hai đầu, kèm cầu chì 1 A</td></tr><tr><td>Cút nối dây</td><td>Loại cần gạt, 2 lỗ (kiểu WAGO 221), 1 cái</td></tr><tr><td>Dụng cụ</td><td>Kìm tuốt dây, tua vít, đồng hồ đo</td></tr></tbody></table>
+<h2>Đồ cần mua, không phải hàn</h2><table><tbody><tr><td>Jack DC</td><td>5,5 × 2,1 mm, bắt vỏ hộp, ren M8, có sẵn hai dây</td></tr><tr><td>Vỏ cầu chì</td><td>Loại 5 × 20 mm, có sẵn dây hai đầu, kèm cầu chì 1 A</td></tr><tr><td>Cút nối dây</td><td>Loại cần gạt, 2 lỗ (kiểu WAGO 221), 1 cái</td></tr><tr><td>Dây rút nhựa</td><td>2,5 × 100 mm, 5 cái: hai cái ở cầu chì, một ở cút nối, hai ở hai trụ trước J4. Siết vừa tay, cắt sát đuôi</td></tr><tr><td>Đầu cos pin rỗng</td><td>Đúng cỡ dây, 0,5 mm² thì dùng loại 0,5. Bọc hai đầu dây vặn vào J4 để không tưa sợi đồng</td></tr><tr><td>Ống co nhiệt</td><td>Loại 3 mm bọc hai chân jack, loại 5 mm gom dây đỏ và đen thành bó</td></tr><tr><td>Nhãn dây</td><td>12V+, GND, J6, J7, để không cắm nhầm khi bảo trì</td></tr><tr><td>Dụng cụ</td><td>Kìm tuốt dây, kìm bấm cos, tua vít, đồng hồ đo</td></tr></tbody></table>
 <h2>Nối màn hình</h2><ol class="viec"><li>Rút điện. Dùng cáp dẹt 14 sợi, bước 0,5 mm, dài 80 mm, tiếp điểm cùng một mặt ở hai đầu.</li>
 <li>Một đầu cắm vào cổng P2 ở mép trên màn, đầu kia vào J3 trên board. ${cho("J3", "Chỉ J3")}</li><li>Mở lẫy của đầu cắm, đưa cáp vào hết và thẳng, rồi đóng lẫy. Cáp lệch thì tháo ra cắm lại.</li>
 <li>Trước khi cắm màn, đo chân 1 của J3 so với GND: phải khoảng 3,3 V, không phải 5 V. Đo xong lại rút điện.</li></ol>
 <p class="phu">Trong hình, màn được tháo khỏi nắp và đặt bên cạnh cho dễ nhìn, nên cáp vẽ dài hơn thật. Nội dung trên màn là minh hoạ, phần mềm chưa viết.</p>
-<h2>Đi dây tránh công tắc tamper</h2><ul class="viec"><li>Dây 12 V đi hết ở nửa trái hộp. Buộc cầu chì và cút nối vào gối bằng dây rút.</li><li>Dây tamper đi từ bên phải, luồn dưới cút nối rồi mới tới J7, không tì lên J6.</li><li>Vách nhỏ cạnh cút nối chặn dây 12 V chùng sang công tắc J7. Theo bản vẽ, chỗ gần nhất còn cách khoảng 5 mm.</li></ul>
+<h2>Đi dây tránh công tắc tamper</h2><ul class="viec"><li>Dây 12 V đi hết ở nửa trái hộp. Buộc cầu chì và cút nối vào gối bằng dây rút.</li><li>Luồn ống co nhiệt qua dây đỏ và đen trước, rồi mới bấm cos. Đặt hai dây vào rãnh của hai trụ trước J4, siết dây rút, kéo ống co vào giữa hai trụ rồi hơ nóng.</li><li>Chừa dây dư 2 đến 3 cm gần J4 để còn rút được phích.</li><li>Dây tamper đi từ bên phải, luồn dưới cút nối rồi mới tới J7, không tì lên J6.</li><li>Vách nhỏ cạnh cút nối chặn dây 12 V chùng sang công tắc J7. Theo bản vẽ, chỗ gần nhất còn cách khoảng 5 mm.</li></ul>
 <h2>Nối hai công tắc tamper</h2><table><thead><tr><th>Đầu cắm</th><th>Công tắc</th><th>Hai dây</th></tr></thead><tbody>
 <tr><td>J6</td><td>Công tắc sau, tì vào tấm gá tường</td><td>Chân 1 vào COM, chân 2 vào NO</td></tr><tr><td>J7</td><td>Công tắc trước, bị chốt trên nắp đè</td><td>Chân 1 vào COM, chân 2 vào NO</td></tr></tbody></table>
 <ol class="viec"><li>Mua hai dây cắm sẵn đầu PH 2,0 mm, loại 2 chân. Đầu này cắm vừa J6 và J7. ${cho("J6", "Chỉ J6")} ${cho("J7", "Chỉ J7")}</li>
@@ -46,7 +49,7 @@ const HTML = `<button id="ve">Tất cả các phần</button><h1>Thử cắm đi
 <li>Rút kit, màn và camera ra khỏi board. Chưa cắm adapter vào ổ điện.</li>
 <li>Đo thông mạch giữa chân 1 và chân 2 của J4. Đồng hồ kêu liên tục là chập, dừng lại. ${cho("J4")}</li>
 <li>Cắm riêng adapter vào ổ điện, đo đầu ra: phải từ 11,4 đến 12,6 V và không có dấu trừ. Rút adapter ra.</li>
-<li>Bắt jack vào cạnh dưới hộp. Nối dây đỏ của jack với một đầu vỏ cầu chì bằng cút nối, vặn đầu kia vào chân 1 của phích J4. Vặn dây đen vào chân 2.</li>
+<li>Bắt jack vào cạnh dưới hộp. Nối dây đỏ của jack với một đầu vỏ cầu chì bằng cút nối, bấm cos vào đầu kia rồi vặn vào chân 1 của phích J4. Dây đen cũng bấm cos, vặn vào chân 2.</li>
 <li>Để phích J4 còn rời khỏi board, cắm adapter rồi đo: que đỏ chân 1, que đen chân 2 phải ra khoảng +12 V, không có dấu trừ. Đừng chỉ tin màu dây. Rút adapter ra. Giật nhẹ từng dây để chắc là không tuột. ${cho("J4", "Chỉ J4")}</li>
 <li>Cắm phích J4 vào board, cắm adapter vào jack ở cạnh dưới hộp, sau cùng mới cắm vào ổ điện. Chờ 10 giây, không có mùi khét hay chỗ nóng.</li>
 <li>Đo tai kim loại của U3 so với GND: 3,2 đến 3,4 V. ${cho("U3")}</li>
@@ -55,14 +58,14 @@ const HTML = `<button id="ve">Tất cả các phần</button><h1>Thử cắm đi
 <li>Cần nạp chương trình: cấp 12 V trước, rồi cắm USB vào cổng ghi UART hoặc COM. Hộp không có lỗ USB nên phải mở nắp. Lúc cất thì rút USB trước.</li></ol>
 <p class="luu"><b>Rút điện ngay</b> khi có khói, mùi khét, linh kiện nóng không chạm được, hoặc số đo lệch khỏi khoảng trên.</p>
 <h2>Phía điện 220 V</h2><ul class="viec"><li>Dùng adapter có nhãn hãng và ký hiệu cách điện kép (hai ô vuông lồng nhau). Không mở vỏ adapter.</li><li>Phần 220 V nằm hẳn ngoài hộp. Trong hộp chỉ có 12 V.</li><li>Rút khỏi ổ điện trước khi vặn dây hay đụng vào board. Tay và mặt bàn phải khô, không có vụn kim loại.</li></ul>
-<p class="phu">Kết quả tính từ sơ đồ mạch và datasheet, chưa phải số đo. Các khoảng đo rộng hơn sai số datasheet một chút để trừ sai số đồng hồ.</p>`;
+<p class="phu">Kết quả tính từ sơ đồ mạch và datasheet, chưa phải số đo. Các khoảng đo rộng hơn sai số datasheet một chút để trừ sai số đồng hồ.</p>`);
 
-export function taoDien({ TM, D, veDay, S, V, MAT, KZ, khoi, chat, nhom, KIM, DEN, giam, to, tamLk, $ }) {
+export function taoDien({ TM, D, veDay, S, V, MAT, KZ, khoi, chat, nhom, KIM, DEN, giam, to, tamLk, $, luoi }) {
   const g = nhom("dien"), st = { cam: false, v: 12, ac: false, a: 2, day: "dung", cauChi: true, usb: false, chap: "", tai: "duTinh" }, x4 = S.CABLE[0], yP = 89.2;
   // t: giây kể từ lúc bấm Cắm điện. Phích vào jack, adapter vào ổ điện, điện tới J4, điện khắp board. Rút thì chạy ngược từ T_O.
   const T_JACK = 0.9, T_O = 1.7, T_TOI = 3.4, T_HET = 5, T_MAN = 4.2, T_XONG = 6.4, em = (u) => { u = Math.max(0, Math.min(1, u)); return u * u * (3 - 2 * u); }; let t = 0, buocCu = -1, nhip = 0, khiToi = null, khiXong = null, coCT = true, tMan = -1, thuCu = false;
   // ---- Hình: phích J4, cầu chì, phích adapter cắm vào jack ở đáy hộp, adapter ----
-  const NHUA = chat(0x24272b, 0.6), DO_ = chat(0xc22f22, 0.55), DEN_ = chat(0x15171a, 0.6), cham = new THREE.SphereGeometry(1.8, 14, 10);
+  const TRANGCOS = chat(0xf4f4f0, 0.45), NHUA = chat(0x24272b, 0.6), DO_ = chat(0xc22f22, 0.55), DEN_ = chat(0x15171a, 0.6), cham = new THREE.SphereGeometry(1.8, 14, 10);
   khoi(g, x4 - 7.8, yP, MAT + 1.2, x4 + 7.8, yP + 11, MAT + 10, chat(0x3f9a5a, 0.55));
   const [JX, JZ] = S.JACK, AX = 62, AY = 212, FX = S.FUSE_X, FZ = S.FUSE_Z, [F0, F1] = [S.FUSE_Y[0] + 5, S.FUSE_Y[1] - 5];
   const bo = (cha, x0, y0, z0, x1, y1, z1, rr, m) => { const h = new THREE.Mesh(new RoundedBoxGeometry(x1 - x0, y1 - y0, z1 - z0, 4, rr), m); h.position.set((x0 + x1) / 2, -(y0 + y1) / 2, (z0 + z1) / 2); cha.add(h); return h; };
@@ -83,10 +86,13 @@ export function taoDien({ TM, D, veDay, S, V, MAT, KZ, khoi, chat, nhom, KIM, DE
   const truY = (cha, y0, y1, d, m, x = JX, z = JZ) => { const h = new THREE.Mesh(new THREE.CylinderGeometry(d / 2, d / 2, y1 - y0, 32), m); h.position.set(x, -(y0 + y1) / 2, z); cha.add(h); };
   // Vỏ cầu chì trong, thấy ống thuỷ tinh và sợi chì bên trong; đứt thì sợi hở giữa và ống ám đen
   const cau = nhom("", g), FM = (F0 + F1) / 2, trong = (m, o) => Object.assign(chat(m, 0.15), { transparent: true, opacity: o, depthWrite: false }), KINHC = trong(0xdfeef2, 0.35);
-  truY(cau, F0, F1, 10, trong(0xe3c66a, 0.28), FX, FZ); for (const [y0, y1] of [[F0, F0 + 8], [F1 - 8, F1]]) truY(cau, y0, y1, 10.6, DEN, FX, FZ);
+  truY(cau, F0, F1, 12.6, trong(0xe3c66a, 0.28), FX, FZ); for (const [y0, y1] of [[F0, F0 + 8], [F1 - 8, F1]]) truY(cau, y0, y1, 13, DEN, FX, FZ);
   truY(cau, FM - 10, FM + 10, 5, KINHC, FX, FZ); for (const k of [-1, 1]) truY(cau, FM + k * 7.5 - 2.5, FM + k * 7.5 + 2.5, 5.4, KIM, FX, FZ);
   const soiLanh = nhom("", cau), soiDut = nhom("", cau), SOI = chat(0x8a4b12, 0.4); truY(soiLanh, FM - 5, FM + 5, 0.9, SOI, FX, FZ); truY(soiDut, FM - 5, FM - 2.6, 0.9, SOI, FX, FZ); truY(soiDut, FM + 2.6, FM + 5, 0.9, SOI, FX, FZ);
   // chan: số chân J4 -> x, lấy từ pad thật trên board
+  // Đồ cố định dây: dây rút, ống co nhiệt gom bó, nhãn. Đầu cos vẽ theo chân đang vặn, trong day()
+  for (const m of D.buoc) luoi(g, m, chat(0xf2f2ec, 0.5)); luoi(g, D.co, chat(0x101113, 0.7));
+  nhanDay(g, "12V+", 23.4, 86, 22.6); nhanDay(g, "GND", 21.2, 123.6, 21.2);
   let dayHinh = null, ngoaiHinh = null, luongTrong = [], luongNgoai = [], luongVe = [], tDay = -1;
   // Vệt sáng chạy dọc dây: ống bọc ngoài dây, hoạ tiết trôi theo chiều dòng điện
   const vet = document.createElement("canvas"); vet.width = 64; vet.height = 1; { const c = vet.getContext("2d"), m = c.createLinearGradient(0, 0, 64, 0); m.addColorStop(0, "#fff0"); m.addColorStop(0.25, "#fff0"); m.addColorStop(0.9, "#fff"); m.addColorStop(1, "#fff0"); c.fillStyle = m; c.fillRect(0, 0, 64, 1); }
@@ -112,6 +118,7 @@ export function taoDien({ TM, D, veDay, S, V, MAT, KZ, khoi, chat, nhom, KIM, DE
     ong(dD, 0.9, DO_, dayHinh); ong(dC, 0.9, DO_, dayHinh);
     truY(dayHinh, S.L - 15, S.L - 8.2, 3, DO_, JX - 2.7); truY(dayHinh, S.L - 15, S.L - 8.2, 3, DEN_, JX + 2.7);   // jack mua loại có sẵn dây, chân đã bọc
     { const [x, y, z] = S.SPLICE, [dx, dy, dz] = S.SPLICE_BOX; khoi(dayHinh, x, y - dy / 2, z - dz / 2, x + dx, y + dy / 2, z + dz / 2 - 1.6, chat(0xd5d9da, 0.3)); for (const k of [-3.2, 3.2]) khoi(dayHinh, x + 5, y + k - 2.7, z + dz / 2 - 1.6, x + dx - 0.5, y + k + 2.7, z + dz / 2, HOP); }
+    for (const x of [a, b]) truY(dayHinh, S.COS[0], S.COS[1], S.COS[2], TRANGCOS, x, S.POWER["âm tới J4"].at(-1)[2]);
     ong(dT, 0.9, DO_, dayHinh); if (!st.cauChi) ong(noi, 0.9, DO_, dayHinh); ong(am1, 0.9, DEN_, dayHinh);
     luongTrong = [dD, dC, ...(st.cauChi ? [] : [noi]), dT].map((c) => luong(c, 0.9, dayHinh)); luongVe = [luong(am1, 0.9, dayHinh, true)]; bong(dayHinh);
   }

@@ -4,9 +4,9 @@ Ngày 27/12/2026. Trạng thái: đã duyệt ngày 27/12/2026. Phần đăng k�
 
 Khoá cửa chuyển sang hai board nối nhau bằng cáp 4 sợi. **Board ngoài** (ESP32-S3) giữ camera, màn hình và hai công tắc tamper. **Board trong** (cũng ESP32-S3) giữ relay, danh sách PIN, quyền quyết định mở cửa và nhật ký ra vào. Lý do: ai cạy hộp ngoài cửa cũng không còn chạm được vào dây khoá, và lệnh mở phải qua xác thực. Cửa chỉ mở khi đúng cả khuôn mặt lẫn PIN. Camera là `OV5640` lấy nét tự động, thấy rõ mặt khi đứng cách một cánh tay. Khi mất điện, bộ lưu điện nuôi hệ thống chạy tiếp. Khi hết pin, chốt vẫn khoá: bên ngoài mở bằng chìa, bên trong gạt tay là ra. Chủ nhà xem trạng thái và nhật ký qua cổng mạng dây trong nhà, không dùng Wi-Fi. Người mới đăng ký khuôn mặt trước webcam của laptop trong nhà, không phải ra cửa. Bản đầu tiên làm cho đồ án tốt nghiệp, nên phần trong nhà ghép từ kit có sẵn. Không còn điểm nào chờ duyệt.
 
-![Hộp ngoài nhìn từ trước, mở nắp 45° thấy cáp màn, bỏ nắp và màn nhìn thẳng vào thấy cả hai cáp](hinh/vo-hop.jpg)
+![Hộp ngoài nhìn từ trước, mở nắp 40° thấy cáp màn, bỏ nắp và màn nhìn thẳng vào thấy cả hai cáp](hinh/vo-hop.jpg)
 
-*Hình 1. Hộp ngoài: mặt trước, mở nắp 45°, và bỏ nắp để thấy cáp màn (trắng) cùng cáp camera (cam). Cả hai cáp vẽ đúng chiều dài. Bản CAD này chưa có tấm gá và tamper, còn vẽ relay và cầu đấu cũ. Lỗ USB-C ở cạnh trên sẽ bỏ. Màn hình và linh kiện là khối mô phỏng.*
+*Hình 1. Hộp ngoài: mặt trước, mở nắp 40°, và bỏ nắp để thấy cáp màn (trắng) cùng cáp camera (cam). Cả hai cáp vẽ đúng chiều dài. Hộp dựng theo màn 3.5 inch MSP3526, ngày 29/12/2026. Màn hình và linh kiện là khối mô phỏng.*
 
 ## Mục tiêu
 
@@ -102,9 +102,11 @@ Dùng cáp mạng CAT5e lõi đồng 24 AWG, dài tối đa 20 m. Board ngoài d
 
 ## Board ngoài
 
+> **Cập nhật 29/12/2026.** Mạch đã vẽ xong trong `devkit/` và khác mục này ở vài điểm: cắm bo kit thay cho module hàn, tamper đọc bằng ADC GPIO2 thay cho `TCA9534`, RS-485 dùng GPIO19/20, bảo vệ 12 V bằng `TPS26600`. Màn là `MSP3526` 3.5 inch, cảm ứng điện dung. Khi hai bên khác nhau thì theo [bảng chân](../pinmap.md).
+
 ![Ảnh dựng 3D của board ngoài hiện tại, đánh dấu relay và cầu đấu khoá sẽ bỏ, các đầu nối giữ nguyên](hinh/board-ngoai.svg)
 
-*Hình 4. Board ngoài hiện tại và phần sẽ sửa. Vị trí linh kiện mới là dự kiến, chưa vẽ trên PCB.*
+*Hình 4. Mạch cũ có relay và các phần đã sửa. Mạch đang dùng nằm ở devkit/.*
 
 ### Bỏ đi
 
@@ -126,7 +128,7 @@ Dùng cáp mạng CAT5e lõi đồng 24 AWG, dài tối đa 20 m. Board ngoài d
 
 LDO `U3` chuyển từ `VBUS` sang `+5V`. Màn hình (`J3` chân 1) chuyển từ `VBUS` sang `+3V3`, vì điện trở `R4`, `R6` trên màn kéo I²C cảm ứng lên đúng điện áp này. Cấp 5 V thì chân ESP32-S3 chịu khoảng 3,8 V, vượt mức tối đa 3,6 V. Hãng ghi màn chạy được ở 3,3 V, đèn nền hơi tối hơn. Nguồn camera ở `J2` cũng đổi, xem mục Camera.
 
-`J3` đổi từ hàng chân cắm sang đầu cáp dẹt 14 chân, bước 0,5 mm, `XF2M-1415-1A` của Omron, tiếp điểm hai mặt. Đầu này nằm ngang, tâm ở KiCad x = 130 mm, miệng ở y = 107 mm và quay lên phía `U1`. Cáp nối sang cổng `P2` có sẵn trên màn. Hai đầu cắm cũ chĩa vào nhau nên dây bị gập gắt, cáp dẹt chỉ còn một vòng cong.
+`J3` đổi từ hàng chân cắm sang đầu cáp dẹt 14 chân, bước 0,5 mm, `XF2M-1415-1A` của Omron, tiếp điểm hai mặt. Đầu này nằm ngang, tâm ở KiCad x = 130 mm, miệng ở y = 118,4 mm và quay lên phía bo kit. Cáp nối sang cổng `P2` có sẵn trên màn. Hai đầu cắm cũ chĩa vào nhau nên dây bị gập gắt, cáp dẹt chỉ còn một vòng cong.
 
 Chân 1 (`VCC`) của `J3` phải nằm bên phải khi nhìn vào mặt trên board, để cáp đi thẳng sang chân 1 của `P2`. Trước khi cấp điện, phải đo thông mạch chân 1 và chân 2 giữa hai board.
 
@@ -678,7 +680,7 @@ Giới hạn còn lại: ai chạy được mã riêng trên board ngoài và bi
 
 | Phần | Cách kiểm | Đạt khi |
 |---|---|---|
-| Mạch board ngoài | ERC, DRC và `tests/check_design.py` | 0 vi phạm, 0 lỗi DRC, 0 dây chưa nối |
+| Mạch board ngoài | ERC, DRC và `tests/check_devkit.py` | 0 vi phạm, 0 lỗi DRC, 0 dây chưa nối |
 | Board ngoài | Kiểm netlist | Không còn net `RELAY` hay `LOCK_*`, đúng chân RS-485 |
 | Relay lúc khởi động | Đo chân điều khiển relay bằng máy hiện sóng, 50 lần bật nguồn và 50 lần reset | Relay không đóng lần nào |
 | Giao thức | Test chạy trên máy tính: phát lại, sửa 1 bit, sai khoá, trễ quá 100 ms, trùng mã sự kiện | Không trường hợp nào làm relay đóng |

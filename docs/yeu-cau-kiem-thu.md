@@ -82,7 +82,7 @@ Chân 1 là STROBE (đèn chớp), không dùng nên để trống.
 
 ### 3.3. Màn J3
 
-Nguồn: hướng dẫn MSP4031 tr. 4–5. Chân 15, 16 là tai hàn vỏ.
+Nguồn: hướng dẫn MSP3526 tr. 4–5. Chân 15, 16 là tai hàn vỏ.
 
 | Chân | Net | Chân | Net | Chân | Net | Chân | Net |
 |---|---|---|---|---|---|---|---|

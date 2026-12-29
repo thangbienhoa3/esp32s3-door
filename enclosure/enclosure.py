@@ -1,4 +1,4 @@
-"""Hộp nylon (SLS/MJF) cho board ngoài (nhánh Cuprio "Cam bo kit DevKitC-1", nay ở devkit/) + màn 4" MSP4031: tấm gá tường (plate) + đế (base) + nắp trước (lid).
+"""Hộp nylon (SLS/MJF) cho board ngoài (nhánh Cuprio "Cam bo kit DevKitC-1", nay ở devkit/) + màn 3.5" MSP3526: tấm gá tường (plate) + đế (base) + nắp trước (lid).
 
 Chạy: python enclosure.py  (cần: pip install manifold3d numpy matplotlib)
 Ra: base.stl, lid.stl, plate.stl, preview.png, box_on_U1.wrl cùng thư mục. Dừng nếu có linh kiện va vào vỏ.
@@ -27,16 +27,16 @@ KIT_X, KIT_W = 127.3, 30.0  # bo rộng 28, chừa mỗi bên 1
 KIT_Y = (51.8, 104.6)       # mép trên, mép dưới bo kit, đã chừa 1; anten chìa thêm 6, hai cổng USB chìa thêm 2
 KIT_Z = (11.0, 12.6, 15.9)  # mặt dưới bo kit, mặt trên bo kit, đỉnh module và cổng USB; ABOVE đã chừa dư cho phần chưa đo
 
-# ---- Màn MSP4031 (bản vẽ của hãng, lcdwiki.com/res/MSP4030_MSP4031/4.0inch_SPI_Module_MSP4031_Size.pdf) ----
+# ---- Màn MSP3526 (bản vẽ của hãng, docs/datasheets/man-hinh/MSP3526_size.pdf) ----
 # Màn lắp xuôi: cổng cáp dẹt P2 ở mép trên, miệng quay lên, sát ngàm nắp. Hàng chân cắm ở mép dưới để trống.
-LCD_W, LCD_L = 60.88, 108.0
-LCD_HOLE = (54.88, 102.0)   # khoảng cách tâm lỗ
-LCD_VA = (55.98, 83.82)     # vùng nhìn thấy của kính
-LCD_VA_TOP = 9.21           # mép trên bo -> mép trên vùng nhìn
-LCD_GLASS = (6.71, 94.57)   # kính: cách mép trên bo, chiều dài
-LCD_FACE = 4.85             # mặt kính -> mặt trước bo
-LCD_BACK = 6.45             # mặt kính -> mặt sau bo
-LCD_SMD = 8.65              # tính cả linh kiện mặt sau
+LCD_W, LCD_L = 55.50, 98.0
+LCD_HOLE = (49.50, 92.0)    # khoảng cách tâm lỗ
+LCD_VA = (49.56, 74.04)     # vùng nhìn thấy của kính
+LCD_VA_TOP = 9.65           # mép trên bo -> mép trên vùng nhìn
+LCD_GLASS = (6.54, 84.96)   # kính: cách mép trên bo, chiều dài
+LCD_FACE = 4.30             # mặt kính -> mặt trước bo
+LCD_BACK = 5.90             # mặt kính -> mặt sau bo
+LCD_SMD = 8.10              # tính cả linh kiện mặt sau
 P2_MOUTH = 6.79             # mép trên bo -> miệng cổng P2, nằm giữa bề ngang
 # ---- Cáp màn: cáp dẹt mua sẵn, 14 sợi, bước 0.5, dài 80 ----
 FFC_W, FFC_PLUG = 7.5, 3.5      # bề rộng, phần cắm trong mỗi đầu (đo lại theo đầu nối thật)
@@ -50,7 +50,7 @@ EDGE = 2.0                  # bo cạnh mặt trước (nhỏ hơn LID_T)
 GAP = 7.0                   # hai bên board (bên phải cho cáp J2)
 ANT = 7.0                   # anten module chìa ra 6 mm ở mép trên
 STANDOFF = 5.0              # chừa chân xuyên lỗ của rào cắm và cầu đấu
-ABOVE = 34.0                # mặt board tới mặt trong nắp: bo kit 15.9 + màn 8.85 + hở 9.2 cho cáp màn và gió
+ABOVE = 34.0                # mặt board tới mặt trong nắp: bo kit 15.9 + màn 8.3 + hở 9.8 cho cáp màn và gió
 PILOT = 2.6                 # lỗ mồi vít M3 tự ren
 FIT = 0.3                   # khe lắp, theo dung sai nylon
 # ---- Camera OV5640 lấy nét tự động, module MJY5OAF-F3M-V1 (Seeed 114993115, bản vẽ trong datasheet của Seeed) ----
@@ -66,17 +66,17 @@ LCD_GAP = 0.2               # nắp không tì lên kính
 
 OFF_X, OFF_Y = WALL + GAP, WALL + ANT
 W = PCB_W + 2 * (GAP + WALL)
-L = LCD_TOP + LCD_L + 7.0 + WALL
+L = LCD_TOP + LCD_L + 7.0 + WALL    # 140.2
 PCB_Z = BACK + STANDOFF     # mặt dưới board
 H = PCB_Z + PCB_T + ABOVE   # mặt trong của nắp
 CX = W / 2
 CAM_C = (CX, 18.0)
 LCD_X0 = CX - LCD_W / 2
-J2_Y = CAM_C[1] - OFF_Y + 50     # KiCad y của tâm J2: đúng tầm ống kính (vị trí mới, PCB phải dời theo)
+J2_Y = CAM_C[1] - OFF_Y + 50     # KiCad y của tâm J2: đúng tầm ống kính
 LCD_HOLES = [(CX + sx * LCD_HOLE[0] / 2, LCD_TOP + LCD_L / 2 + sy * LCD_HOLE[1] / 2)
              for sx in (-1, 1) for sy in (-1, 1)]
 TAB_X = (26.0, W - 26.0)    # ngàm mép trên
-SCREW_X = (18.0, W - 18.0)  # vít cạnh dưới
+SCREW_X = (16.0, W - 16.0)  # vít cạnh dưới
 SCREW_DZ = 5.5              # tâm vít cạnh dưới, tính từ mặt trong nắp
 
 # ---- Tấm gá tường ----
@@ -84,9 +84,9 @@ PLATE_T = 4.0               # viền lưng đế sâu bằng đây, che kín t�
 PLATE_FIT = 0.8             # khe quanh tấm gá, đủ để ngả hộp khi treo
 HOOK_X = (20.0, W - 20.0)
 HOOK_Y = (3.3, 5.8, 9.4)    # đỉnh lưỡi móc, mặt trên và mặt dưới cổ móc
-LOCK_Z, LOCK_Y = 5.0, (136.5, 145.8)    # vít M3 khoá đế vào tấm gá, ngay dưới 2 vít nắp
-WALL_HOLES = [(13.0, 30.0), (W - 13.0, 30.0), (13.0, 128.0), (W - 13.0, 128.0)]
-BOX_C, BOX_PITCH = 66.0, 83.5   # đế âm chữ nhật: tâm y, khoảng cách 2 lỗ vít (đo lại theo đế âm thật)
+LOCK_Z, LOCK_Y = 5.0, (126.5, 135.8)    # vít M3 khoá đế vào tấm gá, ngay dưới 2 vít nắp
+WALL_HOLES = [(13.0, 30.0), (W - 13.0, 30.0), (13.0, 118.0), (W - 13.0, 118.0)]
+BOX_C, BOX_PITCH = 65.0, 83.5   # đế âm chữ nhật: tâm y, khoảng cách 2 lỗ vít (đo lại theo đế âm thật)
 CABLE = (sum(J4_X) / 2 - 100 + OFF_X, 108.0)    # cáp từ tường vào, thẳng dưới J4, trong lòng đế âm
 CABLE_HOLE = 9.5            # lỗ lắp gioăng cao su cho cáp CAT5e tròn khoảng 5.5 (đo lại theo cáp thật)
 
@@ -94,22 +94,28 @@ CABLE_HOLE = 9.5            # lỗ lắp gioăng cao su cho cáp CAT5e tròn kho
 JACK = (14.9, 22.0)         # tâm lỗ x, z: bên trái, cùng phía cầu chì để dây 12 V không đi ngang hai công tắc tamper; giữa vít khoá và vít nắp
 JACK_HOLE = 8.4             # ren M8x0.75, dài 8.1; vành ngoài 10 x 4.1; đai ốc 9.6 x 2; chân hàn dài thêm 6
 # ---- Cầu chì 1 A nối dây (vỏ cầu chì 5x20), nằm dọc trên hai gối, siết bằng dây rút ----
-FUSE_X, FUSE_Z, FUSE_Y = 13.0, 21.0, (74.0, 124.0)  # tâm x, z và khoảng chừa theo y (đầu trên gác qua mép board); chưa đo vỏ thật nên chừa 50 mm
+FUSE_X, FUSE_Z, FUSE_Y = 13.0, 21.0, (66.0, 116.0)  # tâm x, z và khoảng chừa theo y (đầu trên gác qua mép board); chưa đo vỏ thật nên chừa 50 mm
 FUSE_D = 13.0               # đường kính lớn nhất nhận được
-FUSE_REST = (94.5, 114.0)   # tâm y của hai gối
-SPLICE = (25.5, 118.0, 24.0)    # cút nối cần gạt 2 dây kiểu WAGO 221, nằm ngang, hai lỗ dây quay sang trái: mép trái x, tâm y, tâm z
+FUSE_REST = (94.5, 109.0)   # tâm y của hai gối
+SPLICE = (25.5, 114.0, 24.0)    # cút nối cần gạt 2 dây kiểu WAGO 221, nằm ngang, hai lỗ dây quay sang trái: mép trái x, tâm y, tâm z
 SPLICE_BOX = (18.6, 13.2, 8.4)  # dài x, rộng y, cao z
+SPLICE_REST = (7.0, 13.5)   # gối đỡ, tính từ mép trái cút nối; nằm giữa dây rút của hai trụ
 # ---- Dây trong hộp: các điểm đi qua. Dây 12 V ở nửa trái, dây tamper đi từ bên phải, luồn dưới cút nối ----
 J4_PIN = [sum(J4_X) / 2 - 100 + 9.2 + (i - 1.5) * 3.81 for i in range(4)]
+TRUNK_Y, TRUNK_Z = (106.4, 108.4), 14.3     # dây đỏ và đen đi sát nhau, ngang tầm lỗ vặn vít của phích J4
+POST_X = (30.5, 41.0)       # hai trụ buộc bó dây; dây rút 2.5 mm
+TIE_W, TIE_T = 2.5, 1.1     # dây rút 2.5 x 100 mm
+COS = (100.6, 104.8, 2.6)   # cổ nhựa của đầu cos pin rỗng 0.5 mm2: từ y, tới y, đường kính; phần đầu nằm trong lỗ J4
+CO_NHIET = (33.9, 37.6)     # ống co nhiệt gom hai dây, x từ - tới, giữa hai trụ
 POWER = {
-    "jack tới cút nối": [(12.2, 137.2, 22), (13.2, 131.5, 23), (19.5, 127.5, 24.5), (23, 122.2, 24), (27.5, 121.2, 24)],
-    "cút nối tới cầu chì": [(27.5, 114.8, 24), (23.5, 115, 23.5), (20.8, 120.5, 21.5), (16.5, 124.5, 21), (13, 122.5, 21), (13, 119, 21)],
-    "cầu chì tới J4": [(13, 79, 21), (13.6, 74.5, 21.5), (19, 72.8, 22), (24, 79, 22), (30, 93, 21.5), (40, 104.5, 22), (45.6, 107.2, 19.5), (J4_PIN[0], 106.6, 16.6), (J4_PIN[0], 99, 14.3)],
-    "âm tới J4": [(17.6, 137.2, 22), (20, 130, 17), (22.6, 121, 9.5), (27, 108.5, 8.5), (40, 106, 10), (47.5, 107, 13), (J4_PIN[1], 106.8, 15.4), (J4_PIN[1], 99, 14.3)],
+    "jack tới cút nối": [(12.2, 127.2, 22), (13.2, 122.5, 23), (18, 119.8, 24.5), (22.5, 117.6, 24), (27.5, 117.2, 24)],
+    "cút nối tới cầu chì": [(27.5, 110.8, 24), (23.5, 111, 23.5), (20.8, 114.5, 21.5), (16.5, 117.2, 21), (13, 115.5, 21), (13, 111, 21)],
+    "cầu chì tới J4": [(13, 71, 21), (13.6, 67, 21.5), (18.5, 66, 22), (22.6, 71, 22), (23.4, 90, 20), (24.2, 101, 15.8), (27, TRUNK_Y[0] - 0.1, TRUNK_Z + 0.1), (34, TRUNK_Y[0], TRUNK_Z), (44, TRUNK_Y[0], TRUNK_Z), (J4_PIN[0] - 0.9, TRUNK_Y[0] - 0.6, TRUNK_Z), (J4_PIN[0], 104.6, TRUNK_Z), (J4_PIN[0], 99, TRUNK_Z)],
+    "âm tới J4": [(17.6, 127.2, 22), (20, 121, 17), (22.2, 115.5, 13), (23.6, 111, 13.8), (27, TRUNK_Y[1] + 0.1, TRUNK_Z), (34, TRUNK_Y[1], TRUNK_Z), (45, TRUNK_Y[1], TRUNK_Z), (J4_PIN[1] - 1.6, TRUNK_Y[1] - 1, TRUNK_Z), (J4_PIN[1], 105.2, TRUNK_Z), (J4_PIN[1], 99, TRUNK_Z)],
 }
 SIGNAL = {
-    "J6": [(66, 116, 15), (58, 122, 17)],
-    "J7": [(68, 114, 13), (56, 120.8, 13.5), (38, 120.8, 13.5), (31.5, 125.5, 9)],
+    "J6": [(67, 112, 17), (59, 118, 18)],
+    "J7": [(68, 110, 16), (60, 116.5, 18), (54, 117, 18), (46, 117, 17.5), (39, 117.2, 14.5), (30, 118.1, 9)],
 }
 POWER_GAP = 3.0             # khoảng hở tối thiểu từ dây 12 V tới công tắc tamper, chân hàn và chốt trên nắp
 
@@ -119,10 +125,10 @@ SW_UP, SW_DOWN = 5.0, 1.5   # thân phía trên, phía dưới tâm lỗ
 SW_PIN, SW_PITCH = 3.5, 6.5 # chân dài thêm, khoảng cách lỗ M2
 SW_TIP = 5.4                # tâm công tắc -> đầu cần gạt
 SW_SET = (5.0, 8.0)         # tâm lỗ -> mặt tì: điểm tác động 6.8 +-1.5 trừ 0.3, nên lỗ vít phải là rãnh
-J6_C, J6_PAD = (47.0, 128.0), 3.5       # tâm công tắc tường, mặt tì cao hơn lưng đế
-J7_C, J7_PAD = (28.4, 138.8), 22.0      # tâm công tắc nắp (nằm dọc y), mặt tì = đầu chốt trên nắp
-TAB = (33.0, 121.0, 57.5, 135.0)        # miếng rời của tấm gá: có vít tường riêng, chỉ dính bằng cầu mỏng
-TAB_HOLE = (40.0, 128.0)
+J6_C, J6_PAD = (46.0, 124.0), 3.5       # tâm công tắc tường, mặt tì cao hơn lưng đế
+J7_C, J7_PAD = (28.4, 128.8), 22.0      # tâm công tắc nắp (nằm dọc y), mặt tì = đầu chốt trên nắp
+TAB = (33.0, 116.5, 55.5, 130.0)        # miếng rời của tấm gá: có vít tường riêng, chỉ dính bằng cầu mỏng
+TAB_HOLE = (40.0, 123.0)
 
 
 def b2e(bx, by):
@@ -201,8 +207,59 @@ def splice_rest():
     """Gối đỡ cút nối, siết bằng dây rút; vách bên cạnh chặn dây 12 V chùng sang công tắc J7."""
     x, y, z = SPLICE
     top, half = z - SPLICE_BOX[2] / 2, SPLICE_BOX[1] / 2 + FIT
-    m = box(x + 4, y - 5.5, BACK - 0.1, x + 12, y + 1.5, top - 0.1) - box(x + 3, y - 3.8, top - 5, x + 13, y - 0.2, top - 2.5)
-    return m + box(x - 1.5, y + half + 1, BACK - 0.1, x + 0.5, y + half + 7, z + 5)
+    a, b = SPLICE_REST
+    m = box(x + a, y - 4, BACK - 0.1, x + b, y + 1.5, top - 0.1) - box(x + a - 1, y - 1.8, top - 5, x + b + 1, y + 2, top - 2.5)     # khe hở một bên để dây rút nằm giữa hai lỗ dây
+    return m + box(x - 3.2, y + half + 0.2, BACK - 0.1, x - 1.4, y + half + 3, z + 3)     # thấp hơn chân cắm của màn 1.3
+
+
+def wire_posts():
+    """Hai trụ đỡ bó dây 12 V trước phích J4: hai rãnh giữ dây, khe dưới luồn dây rút."""
+    m = Manifold()
+    for x in POST_X:
+        m += box(x - 3, TRUNK_Y[0] - 2, BACK - 0.1, x + 3, TRUNK_Y[1] + 2, TRUNK_Z - 0.3)
+        for y in TRUNK_Y:
+            m -= Manifold.cylinder(8, 1.25, 1.25, 32).rotate([0, 90, 0]).translate([x - 4, y, TRUNK_Z])
+        m -= box(x - 1.8, TRUNK_Y[0] - 3, TRUNK_Z - 5, x + 1.8, TRUNK_Y[1] + 3, TRUNK_Z - 2.8)
+    return m
+
+
+def ties():
+    """Dây rút đã siết: vòng ôm sát vật cần giữ và chui qua khe của gối."""
+    def ring(pts, at, along_x):     # pts: (ngang, z); along_x: dây rút ôm bó dây chạy dọc trục x
+        c = CrossSection.hull_points(np.array(pts, float)).offset(0.03, quality=32)
+        m = (c.offset(TIE_T, quality=32) - c).extrude(TIE_W).translate([0, 0, -TIE_W / 2])
+        # (u, v, w) của mặt cắt -> (at, u, v) hoặc (u, at, v)
+        t = [[0, 0, 1, at], [1, 0, 0, 0], [0, 1, 0, 0]] if along_x else [[1, 0, 0, 0], [0, 0, -1, at], [0, 1, 0, 0]]
+        return m.transform(np.array(t, float))
+    def disc(u, v, r):
+        return [(u + r * np.cos(a), v + r * np.sin(a)) for a in np.linspace(0, 2 * np.pi, 48, endpoint=False)]
+    y0, y1 = TRUNK_Y[0] - 2.05, TRUNK_Y[1] + 2.05
+    m = {f"trụ {i + 1}": ring(disc(TRUNK_Y[0], TRUNK_Z, 0.9) + disc(TRUNK_Y[1], TRUNK_Z, 0.9)
+                              + [(y, z) for y in (y0, y1) for z in (TRUNK_Z - 3.1, TRUNK_Z - 0.3)], x, True) for i, x in enumerate(POST_X)}
+    m |= {f"cầu chì {i + 1}": ring(disc(FUSE_X, FUSE_Z, FUSE_D / 2) + [(FUSE_X + s * 7.05, FUSE_Z - h) for s in (-1, 1) for h in (9.3, 1.95)], y, False)
+          for i, y in enumerate(FUSE_REST)}
+    x, y, z = SPLICE
+    a, b = z - SPLICE_BOX[2] / 2, z + SPLICE_BOX[2] / 2
+    return m | {"cút nối": ring([(u, v) for u in (x, x + SPLICE_BOX[0]) for v in (a, b)] + [(x + SPLICE_REST[0] - 0.05, a - 2.8), (x + SPLICE_REST[1] + 0.05, a - 2.8)], y - 0.1, False)}
+
+
+def sleeves():
+    """Cổ nhựa đầu cos ở hai lỗ J4 và ống co nhiệt quanh bó dây."""
+    m = {f"đầu cos {i + 1}": ycyl(J4_PIN[i], TRUNK_Z, *COS) for i in (0, 1)}
+    c = CrossSection.batch_hull([CrossSection.circle(1.3, 32).translate([y, TRUNK_Z]) for y in TRUNK_Y])
+    m["ống co nhiệt"] = c.extrude(CO_NHIET[1] - CO_NHIET[0]).transform(np.array([[0, 0, 1, CO_NHIET[0]], [1, 0, 0, 0], [0, 1, 0, 0]], float))
+    return m
+
+
+def check_ties(base, lid, parts):
+    """Dây rút luồn lọt khe, không xuyên linh kiện, dây dẫn hay nắp."""
+    solid = {"đế": base, "nắp": close(lid), **{k: v for k, v in parts.items() if k != "cáp vào"}, **{k: wire(v) for k, v in {**POWER, **SIGNAL}.items()}}
+    for n, t in {**ties(), **sleeves()}.items():
+        for k, m in solid.items():
+            if n in sleeves() and (k in POWER or k == "phích J4"):     # cos và ống co nhiệt vốn bọc ngoài dây
+                continue
+            v = (t ^ m).volume()
+            assert v < 0.05, f"đồ buộc {n} xuyên {k}: {v:.2f} mm3"
 
 
 def wire(points, r=0.9):
@@ -261,7 +318,7 @@ def make_base():
         x, y = b2e(bx, by)
         m += cyl(x, y, BACK - 0.1, PCB_Z, 6.0) - cyl(x, y, BACK, PCB_Z + 1, PILOT)
     m += cyl(*b2e(*REST), BACK - 0.1, PCB_Z, 5.0)
-    m += j6_mount() + j7_mount() + cable_post() + fuse_rests() + splice_rest()
+    m += j6_mount() + j7_mount() + cable_post() + fuse_rests() + splice_rest() + wire_posts()
     m -= cyl(*CABLE, -1, BACK + 1, CABLE_HOLE)
     for x in HOOK_X:            # khe nhận móc của tấm gá
         m -= box(x - 6.5, HOOK_Y[1] - 0.3, -1, x + 6.5, 13.0, BACK + 1)
@@ -307,12 +364,12 @@ def make_plate():
         m -= csk(*p)
     for s in (-1, 1):
         m -= csk(CX, BOX_C + s * BOX_PITCH / 2, 2.0)
-    m -= cyl(*CABLE, -PLATE_T - 1, 1, 14.0)
+    m -= cyl(*CABLE, -PLATE_T - 1, 1, 12.0)
     for x in HOOK_X:
         a, b, c = HOOK_Y
         m += box(x - 6, b, top - 0.1, x + 6, c, BACK + 2.9) + box(x - 6, a, BACK + 0.3, x + 6, c, BACK + 2.9)
     for x in SCREW_X:           # trụ nhận vít khoá
-        m += box(x - 5.5, LOCK_Y[0], top - 0.1, x + 5.5, LOCK_Y[1], 9.2)
+        m += box(x - 5.5, LOCK_Y[0], top - 0.1, x + 5.5, LOCK_Y[1], 8.9)
         m -= ycyl(x, LOCK_Z, LOCK_Y[0] + 1.0, LOCK_Y[1] + 1, PILOT)
     return m
 
@@ -441,7 +498,7 @@ def mocks():
     lcd += box(LCD_X0, gy, glass - LCD_FACE - 0.01, LCD_X0 + LCD_W, gy + LCD_GLASS[1], glass)
     lcd += box(LCD_X0 + 5, LCD_TOP + P2_MOUTH + 6.1, glass - LCD_SMD, LCD_X0 + LCD_W - 1, LCD_TOP + LCD_L - 8, glass - LCD_BACK + 0.01)
     y0, back = LCD_TOP + P2_MOUTH, glass - LCD_BACK
-    pins = LCD_X0 + 13.93, LCD_TOP + LCD_L - 2.0    # hàng chân cắm 1x14 để trống, chân dài 8.34
+    pins = LCD_X0 + 11.24, LCD_TOP + LCD_L - 2.0    # hàng chân cắm 1x14 để trống, chân dài 8.38
     # bề rộng cáp dọc trục x ở cả hai đầu nên cáp không vặn
     ffc, m = fpc(ffc_closed(), (1, 0, 0), (1, 0, 0), neck=FFC_W, tail=FFC_W)
     assert abs(m - FFC_FREE) < 0.3, f"cáp màn vẽ {m:.1f} mm, phải là {FFC_FREE}"
@@ -461,9 +518,9 @@ def mocks():
         "L1": part(105.4, 105.8, 111.8, 112.2, 4.5), "J4": part(J4_X[0], 118.0, J4_X[1], 130.0, 14.0),
         "J3": part(J3_X - 6.0, J3_MOUTH, J3_X + 6.0, J3_MOUTH + 5.5, 2.1), "J6 J7 + dây": part(147.0, 81.0, 152.0, 96.0, 14.0),
         "J5": part(142.6, 97.0, 152.6, 102.2, 8.0), "U7": part(116.5, 117.3, 123.5, 123.9, 1.2),
-        "J2": part(J2_MOUTH - 6.2, J2_Y - 8.05, J2_MOUTH, J2_Y + 8.05, 2.1), "cáp camera": ribbon, "màn 4 inch": lcd,
+        "J2": part(J2_MOUTH - 6.2, J2_Y - 8.05, J2_MOUTH, J2_Y + 8.05, 2.1), "cáp camera": ribbon, "màn hình": lcd,
         "cổng P2": box(CX - 6.0, y0, back - 2.2, CX + 6.0, y0 + 6.0, back - 0.01),
-        "chân cắm màn": box(pins[0] - 1.27, pins[1] - 1.27, back - 8.34, pins[0] + 34.29, pins[1] + 1.27, back - 0.01),
+        "chân cắm màn": box(pins[0] - 1.27, pins[1] - 1.27, back - 8.38, pins[0] + 34.29, pins[1] + 1.27, back - 0.01),
         "cáp màn": ffc, "camera": box(cx - CAM_BODY / 2 + 0.01, cy - CAM_BODY / 2, H - CAM_DEEP, cx + CAM_BODY / 2 - 0.01, cy + CAM_BODY / 2, H - 0.01),
         "tản nhiệt camera": box(cx - sx / 2, cy - sy / 2, H - CAM_DEEP - sz, cx + sx / 2, cy + sy / 2, H - CAM_DEEP - 0.01),
         "công tắc J6": switch("J6", 6.3), "công tắc J7": switch("J7", 6.3),
@@ -560,7 +617,7 @@ def preview(base, lid, plate, parts, path):
         x0, y0, _, x1, y1, _ = m.bounding_box()
         c = "#1565c0" if "màn" in name else "#2e7d32" if name == "PCB" else "#c62828"
         axs[1].add_patch(plt.Rectangle((x0, -y1), x1 - x0, y1 - y0, fill=False, ec=c, lw=1.1))
-        ty = {"màn 4 inch": y1 - 12, "PCB": y0 + 38, "cáp màn": y1 - 5}.get(name, (y0 + y1) / 2)
+        ty = {"màn hình": y1 - 12, "PCB": y0 + 38, "cáp màn": y1 - 5}.get(name, (y0 + y1) / 2)
         axs[1].text((x0 + x1) / 2, -ty, name, ha="center", va="center", fontsize=7, color=c)
     cut = CX        # mặt phẳng x cắt qua bo kit và cáp màn
     for m, c in [(base, "#b0b8c1"), (close(lid), "#78909c"), (plate, "#455a64")] + [(p, "#ffcc80") for p in parts.values()]:
@@ -579,6 +636,7 @@ if __name__ == "__main__":
     base, lid, plate, parts = make_base(), make_lid(), make_plate(), mocks()
     check(base, lid, parts)
     near = check_wires(base, lid, parts)
+    check_ties(base, lid, parts)
     write_stl(base, os.path.join(HERE, "base.stl"))
     write_stl(lid, os.path.join(HERE, "lid.stl"))
     write_stl(plate, os.path.join(HERE, "plate.stl"))

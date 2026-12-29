@@ -7,10 +7,10 @@ Theo BOM của `devkit/`, tải ngày 28/12/2026. File PDF không đưa lên git
 | Camera `MJY5OAF-F3M-V1`: bản vẽ, bảng 24 chân | [module](camera/OV5640-AF_MJY5OAF-F3M-V1_module.pdf) | [Seeed](https://files.seeedstudio.com/wiki/OV5640_for_ESP32S3_sense/OV5640_Datasheet.pdf) |
 | Camera `114993115`: tờ giới thiệu | [brochure](camera/OV5640-AF_Seeed-114993115_brochure.pdf) | [Seeed](https://files.seeedstudio.com/Bazaar/product_pdf/114993115.pdf) |
 | Cảm biến `OV5640` | [sensor](camera/OV5640_sensor.pdf) | [SparkFun](https://cdn.sparkfun.com/datasheets/Sensors/LightImaging/OV5640_datasheet.pdf) |
-| Màn `MSP4031`: thông số | [specification](man-hinh/MSP4031_specification.pdf) | [LCDWiki](https://www.lcdwiki.com/4.0inch_Capacitive_SPI_Module_ST7796) |
-| Màn `MSP4031`: sơ đồ mạch | [schematic](man-hinh/MSP4031_schematic.pdf) | như trên |
-| Màn `MSP4031`: kích thước | [size](man-hinh/MSP4031_size.pdf) | như trên |
-| Màn `MSP4031`: hướng dẫn | [user manual](man-hinh/MSP4031_user-manual.pdf) | như trên |
+| Màn `MSP3526` 3.5 inch: thông số | [specification](man-hinh/MSP3526_specification.pdf) | [LCDWiki](https://www.lcdwiki.com/3.5inch_IPS_SPI_Module_ST7796) |
+| Màn `MSP3526`: sơ đồ mạch | [schematic](man-hinh/MSP3526_schematic.pdf) | như trên |
+| Màn `MSP3526`: kích thước | [size](man-hinh/MSP3526_size.pdf) | như trên |
+| Màn `MSP3526`: hướng dẫn | [user manual](man-hinh/MSP3526_user-manual.pdf) | như trên |
 | Chip điều khiển màn `ST7796S` | [driver](man-hinh/ST7796S_driver.pdf) | như trên |
 | Chip cảm ứng `FT6336U` | [touch](man-hinh/FT6336U_touch.pdf) | như trên |
 | Cáp dẹt màn `JS05A-14P-080-4-8` | [cáp](man-hinh/JS05A-14P-080-4-8_cap-det_C5371209.pdf) | [LCSC C5371209](https://www.lcsc.com/product-detail/C5371209.html) |

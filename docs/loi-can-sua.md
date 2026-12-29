@@ -35,7 +35,7 @@ Bằng chứng: [quy tắc Espressif](quy-tac-espressif.md), báo cáo [lỗ h�
 ## Firmware, trước khi nạp
 
 - [ ] **B1.** Mức bật đèn nền GPIO41 bị ngược: board mới nối thẳng, mức cao là sáng.
-- [ ] **B2.** Đang dùng driver ST7789, màn thật là ST7796S.
+- [ ] **B2.** Đang dùng driver ST7789, màn thật (MSP3526) là ST7796U.
 - [ ] **B3.** Console USB dùng GPIO19/20, trùng RS-485. Chuyển sang UART0.
 - [ ] **B4.** Tamper: đọc GPIO2 bằng ATTEN2, ngưỡng đề xuất 0,72 / 1,00 / 1,40 V, đọc lặp vài lần để chống dội tiếp điểm.
 
@@ -54,7 +54,7 @@ Bằng chứng: [quy tắc Espressif](quy-tac-espressif.md), báo cáo [lỗ h�
 
 ## Tài liệu
 
-- [ ] **D1.** Đặc tả gate ghi màn chịu 60 °C. Đúng là chạy tới 50 °C, cất giữ tới 60 °C; sửa cả phần dư nhiệt và ngưỡng thử.
+- [x] **D1.** Đặc tả gate ghi màn chịu 60 °C (số của MSP4031). Xong 29/12/2026: màn nay là MSP3526, lớp cảm ứng chạy tới 70 °C, tấm LCD tới 80 °C (specification tr. 5–6). Đã sửa phần dư nhiệt. Ngưỡng thử trong hộp giữ 60 °C, vì module chỉ chịu 65 °C.
 - [ ] **D2.** Đặc tả gate còn lấy Cuprio làm nguồn dữ liệu. Đổi sang KiCad `devkit/`.
 
 ## Cần đo hoặc bổ sung

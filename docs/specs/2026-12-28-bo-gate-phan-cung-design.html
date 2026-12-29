@@ -167,12 +167,12 @@
     <div class="card"><h3>Còn được nóng thêm khi trời 44 °C</h3><table>
       <tr><th>Linh kiện</th><th class="num">Phần dư</th></tr>
       <tr><td>Camera, giữ ảnh ổn định</td><td class="num">6 °C</td></tr>
-      <tr><td>Màn MSP4031</td><td class="num">16 °C</td></tr>
       <tr><td>Module N16R8</td><td class="num">21 °C</td></tr>
+      <tr><td>Màn MSP3526</td><td class="num">26 °C</td></tr>
       <tr><td>N16R8, bật ECC cho PSRAM</td><td class="num">41 °C</td></tr></table>
       <p class="caption">Hộp kín tiêu thụ 3–6 W có thể nóng thêm khoảng 10–20 °C, chưa tính nắng. Ước tính với 0,03 m² bề mặt thoáng và 10 W/m²K.</p></div>
   </div>
-  <div class="callout warn"><b>Thiết kế hiện tại khó đạt mức ngoài trời của ngành.</b> Một bản công bố của Bosch ghi mức thử nóng cho thiết bị cấp IV (ngoài trời) là 70 °C trong 16 giờ. Màn chỉ chịu 60 °C, module 65 °C. Nên giới hạn phạm vi: lắp dưới mái che, vỏ màu sáng, tắt đèn nền khi nghỉ. Bật ECC cho PSRAM nâng giới hạn module lên 85 °C, đổi lại mất 1/16 dung lượng PSRAM.</div>
+  <div class="callout warn"><b>Thiết kế hiện tại khó đạt mức ngoài trời của ngành.</b> Một bản công bố của Bosch ghi mức thử nóng cho thiết bị cấp IV (ngoài trời) là 70 °C trong 16 giờ. Module chỉ chịu 65 °C, màn vừa chạm mức 70 °C. Nên giới hạn phạm vi: lắp dưới mái che, vỏ màu sáng, tắt đèn nền khi nghỉ. Bật ECC cho PSRAM nâng giới hạn module lên 85 °C, đổi lại mất 1/16 dung lượng PSRAM.</div>
   <div class="card table-wrap"><h3>Phép thử G9–G11</h3>
   <p class="caption">Mức thử là đề xuất của mình cho bản đồ án, dựa trên giới hạn linh kiện và đặc tả của bạn. Đây <b>không</b> phải mức của tiêu chuẩn.</p><table>
     <tr><th>Phép thử</th><th>Cách làm</th><th>Đạt khi</th><th>Cần</th></tr>
@@ -252,7 +252,7 @@ FAIL G8-03 U6 xoay 180, bản duyệt 0
     <li>Số của AMS1117, AP63205, SMBJ15CA, OV5640 và các mức thử tiêu chuẩn lấy từ trích dẫn trên mạng. Phải đối chiếu văn bản gốc trước khi dùng làm ngưỡng chặn.</li>
     <li>Tên chân linh kiện lấy từ thư viện EasyEDA, chưa đối chiếu datasheet từng hãng.</li>
   </ul>
-  <footer>Nguồn chính: ESP32-S3-WROOM-1 Datasheet (bảng 1-1, 6-2), trang MSP4031 trên lcdwiki, gói <code>fab/cuprio-r31</code>, Cuprio r60, kho hohoanganh/hw-agent-skills (MIT). Nhiệt độ 44 °C: trạm Hồi Xuân, Thanh Hoá, 5/2023, theo báo chí.</footer>
+  <footer>Nguồn chính: ESP32-S3-WROOM-1 Datasheet (bảng 1-1, 6-2), datasheet MSP3526 (tr. 5–6), gói <code>fab/cuprio-r31</code>, Cuprio r60, kho hohoanganh/hw-agent-skills (MIT). Nhiệt độ 44 °C: trạm Hồi Xuân, Thanh Hoá, 5/2023, theo báo chí.</footer>
 </main>
 
 <script>
@@ -430,7 +430,7 @@ bars("c-mut", { labels: ["Giá trị","Cực tính","Thứ tự chân","Kết n�
   { name: "Script hiện có (5/28)", color: C.gray, values: [0,2,3,0,0,0,0] },
   { name: "Ba lớp mới, bản nháp (28/28)", color: C.accent, values: [7,5,3,3,4,5,1] }] });
 hbars("c-layer", [["Script hiện có", 5, C.gray], ["Ảnh chụp đã duyệt", 22], ["Quy tắc", 14], ["Mã băm", 6], ["Gộp ba lớp", 28, C.ok]]);
-hbars("c-temp", [["Camera, ảnh ổn định", 50, C.bad], ["Màn MSP4031", 60, C.warn], ["Module N16R8", 65, C.warn], ["N16R8 có ECC", 85, C.ok]], { unit: " °C" });
+hbars("c-temp", [["Camera, ảnh ổn định", 50, C.bad], ["Module N16R8", 65, C.warn], ["Màn MSP3526", 70, C.warn], ["N16R8 có ECC", 85, C.ok]], { unit: " °C" });
 flow("c-flow", [
   [{ id: "a", title: "G0 Nguồn gốc", sub: ["đúng bản, đủ file"], tone: "info" }],
   [{ id: "b", title: "G1–G4", sub: ["điện, chức năng, DRC"] }, { id: "c", title: "G5–G7", sub: ["dây, vỏ, firmware"] }],

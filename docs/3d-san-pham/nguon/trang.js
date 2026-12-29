@@ -37,8 +37,8 @@ const buoc = (...ds) => ds.map(([net, chu]) => ({ net, nets: [net], chu }));
 const PHAN = {
   cam: { ten: "Camera OV5640", ngan: "Cáp dẹt 24 sợi, cắm vào J2", refs: ["J2"], khoi: "cam", dong: () => noi("J2"),
     chu: "Camera nằm trên nắp, cáp dẹt cắm vào đầu J2 của board. Board dẫn tiếp từng dây sang kit ESP32. Tám dây CAM_Y2 đến CAM_Y9 chở hình ảnh." },
-  man: { ten: "Màn hình cảm ứng 4 inch", ngan: "Cáp dẹt 14 sợi, cắm vào J3", refs: ["J3"], khoi: "man", dong: () => noi("J3"),
-    chu: "Màn MSP4031 bắt vào mặt trong của nắp. Cáp dẹt đi từ mép trên màn, vòng qua trước kit ESP32 rồi cắm vào J3. Hình ảnh đi bằng SPI, cảm ứng đi bằng I2C." },
+  man: { ten: "Màn hình cảm ứng 3.5 inch", ngan: "Cáp dẹt 14 sợi, cắm vào J3", refs: ["J3"], khoi: "man", dong: () => noi("J3"),
+    chu: "Màn MSP3526 bắt vào mặt trong của nắp. Cáp dẹt đi từ mép trên màn, vòng qua trước kit ESP32 rồi cắm vào J3. Hình ảnh đi bằng SPI, cảm ứng đi bằng I2C." },
   kit: { ten: "Kit ESP32-S3", ngan: "Cắm vào hai hàng chân J10, J12", refs: ["J10", "J12"], khoi: "kit", dong: () => Object.entries(D.kit).filter(([n]) => n !== "KIT_5V").map(([net, k]) => ({ net, kit: k, dau: k.dau, chan: [k.chan], nets: [net] })),
     chu: "Bộ não của thiết bị. Bo ESP32-S3-CAM 40 chân không hàn chết mà cắm vào hai hàng chân cái, tháo ra được. Cắm vào lỗ 2 đến 21, để trống lỗ 1 và 22, anten quay về phía lỗ 1. Cắm lệch một lỗ thì 5 V chạm GND." },
   nguon: { ten: "Nguồn 12 V xuống 5 V", ngan: "U5 và cuộn L1", refs: ["U7", "R24", "C26", "U5", "L1", "D4", "FB1", "C1", "C2", "C3", "C4", "C5", "C6", "D3"],
@@ -54,7 +54,7 @@ const PHAN = {
     chu: "Hai công tắc dùng chung một chân GPIO2. Mỗi công tắc đi qua một điện trở khác nhau, nên ESP32 biết cái nào đang nhả.",
     luu: `<div class="nutTM"><button data-sim="tamper">Mở mô phỏng</button></div>` },
   vo: { ten: "Vỏ hộp", ngan: "Tấm gá tường, đế và nắp trước", refs: [], khoi: "vo", dong: () => [],
-    chu: "Tấm gá bắt vào tường trước. Hộp móc lên hai móc ở mép trên, ngả vào, rồi khoá bằng hai vít ở cạnh dưới. Nắp mang theo màn và camera. Kích thước ngoài 78 × 150 × 49 mm. Cạnh dưới có jack tròn ở góc trái để cắm adapter khi demo và khe hút gió, cạnh trên có khe thoát gió.",
+    chu: "Tấm gá bắt vào tường trước. Hộp móc lên hai móc ở mép trên, ngả vào, rồi khoá bằng hai vít ở cạnh dưới. Nắp mang theo màn và camera. Kích thước ngoài 78 × 140 × 49 mm. Cạnh dưới có jack tròn ở góc trái để cắm adapter khi demo và khe hút gió, cạnh trên có khe thoát gió.",
     luu: `<table><thead><tr><th>Chỗ bắt vít</th><th>Vít</th><th>Số lỗ</th></tr></thead><tbody>${[["Tấm gá vào tường", "M4", 4], ["Miếng rời của J6 vào tường", "M4", 1], ["Tấm gá vào đế âm", "M4", 2], ["Hộp vào tấm gá, cạnh dưới", "M3", 2], ["Nắp vào đế, cạnh dưới", "M3", 2], ["Board vào đế", "M3", 3], ["Jack nguồn, cạnh dưới", "Đai ốc M8", 1], ["Màn vào nắp", "M3", 4], ["Hai công tắc tamper", "M2", 4]].map((r) => `<tr>${r.map((x) => `<td>${x}</td>`).join("")}</tr>`).join("")}</tbody></table><p class="phu">Mô hình chỉ có chỗ bắt, không vẽ vít. Lỗ công tắc là rãnh dài 3 mm để chỉnh độ nhấn.</p>` },
 };
 const CHU_LK = { U3: "Hạ 5 V xuống 3,3 V", U4: "Hạ 3,3 V xuống 2,8 V cho camera", U5: "Hạ 12 V xuống 5 V", U6: "Chuyển tín hiệu ESP32 sang RS-485", L1: "Cuộn cảm của mạch 5 V", U7: "Chống ngược cực và quá dòng 12 V", J5: "Đầu cắm chừa cho cảm biến I2C", D3: "Chặn điện từ USB của kit chạy ngược", D4: "Chặn xung điện áp trên dây 12 V", D5: "Chặn xung điện áp trên dây RS-485",
@@ -265,7 +265,7 @@ function veNet(nets) {
 // tên các khối khi tách rời
 const zGa = () => TACH.lung - S.PLATE_T;
 const TENLUNG = [["Móc treo hộp", () => [S.HOOK_X[1], -4, zGa() + 6]], ["Lỗ vít tường", () => [S.WALL_HOLES[1][0], -S.WALL_HOLES[1][1], zGa()]], ["Lỗ bắt đế âm", () => [S.CX, -(S.BOX_C - S.BOX_PITCH / 2), zGa()]], ["Cáp âm tường", () => [S.CABLE[0] + 9, -S.CABLE[1], zGa()]], ["Miếng tì công tắc J6", () => [S.TAB_HOLE[0], -S.TAB_HOLE[1], zGa()]]];
-const TENKHOI = [["Tấm gá", () => [2, -146, TACH.ga]], ["Đế", () => [2, -128, S.H / 2 + TACH.de]], ["Jack cắm điện", () => [S.JACK[0] - 4, -S.L + 10, S.JACK[1] + TACH.de]], ["Board", () => [S.OFF_X, -86, MAT]], ["Kit ESP32-S3", () => [22, -66, KZ[1] + TACH.kit]], ["Màn hình", () => [S.LCD_X0, -132, S.H + TACH.man]], ["Camera", () => [S.CAM_C[0] - 4, -S.CAM_C[1], S.H + TACH.cam - 8]], ["Nắp", () => [4, -142, S.H + TACH.nap]]];
+const TENKHOI = [["Tấm gá", () => [2, 4 - S.L, TACH.ga]], ["Đế", () => [2, -128, S.H / 2 + TACH.de]], ["Jack cắm điện", () => [S.JACK[0] - 4, -S.L + 10, S.JACK[1] + TACH.de]], ["Board", () => [S.OFF_X, -86, MAT]], ["Kit ESP32-S3", () => [22, -66, KZ[1] + TACH.kit]], ["Màn hình", () => [S.LCD_X0, -132, S.H + TACH.man]], ["Camera", () => [S.CAM_C[0] - 4, -S.CAM_C[1], S.H + TACH.cam - 8]], ["Nắp", () => [4, 8 - S.L, S.H + TACH.nap]]];
 function veTen() {
   if (netVe) return; $("#chu").textContent = ""; nhan = [];
   if (tt === "lung" || tt === "tach" && nap.visible) for (const [t, p] of tt === "lung" ? TENLUNG : TENKHOI) { const s = document.createElement("span"); s.textContent = t; $("#chu").append(s); nhan.push({ s, p: V(p()) }); }

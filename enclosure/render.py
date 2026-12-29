@@ -8,12 +8,12 @@ import enclosure as e
 base, lid = e.make_base(), e.close(e.make_lid())
 p = e.mocks()
 g = e.H - e.LCD_GAP
-cy0 = e.LCD_TOP + 9.36
-aa = e.box(e.CX - 27.84, cy0, g, e.CX + 27.84, cy0 + 83.52, g + 0.05)
+cy0 = e.LCD_TOP + 9.95
+aa = e.box(e.CX - 24.48, cy0, g, e.CX + 24.48, cy0 + 73.44, g + 0.05)
 lens = e.cyl(*e.CAM_C, e.H - 1, e.H + 1.2, 6.0)
 glint = e.cyl(*e.CAM_C, e.H + 1.2, e.H + 1.25, 3.0)
 SH = (52, 54, 58)
-closed = [(base, SH), (lid, SH), (p["màn 4 inch"], (12, 12, 14)), (aa, (70, 120, 150)), (lens, (15, 15, 18)), (glint, (60, 70, 110)), (p["jack DC"], (20, 20, 22))]
+closed = [(base, SH), (lid, SH), (p["màn hình"], (12, 12, 14)), (aa, (70, 120, 150)), (lens, (15, 15, 18)), (glint, (60, 70, 110)), (p["jack DC"], (20, 20, 22))]
 A = 40      # góc mở nắp quanh mép trên: hết tầm an toàn của cáp màn
 
 
@@ -32,7 +32,7 @@ ga = e.make_plate()
 opened = [(base, SH), (p["công tắc J6"], CT), (p["công tắc J7"], CT), (p["cáp vào"], (90, 100, 115)), (p["phích J4"], (60, 170, 80))] + [(p[k], c) for k, c in {
     "PCB": (30, 110, 60), "rào cắm": (25, 25, 25), "bo kit": (40, 70, 130), "L1": (90, 90, 95), "J4": (60, 170, 80),
     "J3": (220, 215, 200), "J6 J7 + dây": (230, 225, 205), "J2": (220, 215, 200), "J5": (230, 225, 205), "jack DC": (20, 20, 22), "cầu chì": (200, 175, 110), "cút nối": (225, 120, 40)}.items()] + \
-    [(e.wire(v), (25, 25, 27) if "âm" in k else (190, 40, 30)) for k, v in e.POWER.items()] + \
+    [(e.wire(v), (25, 25, 27) if "âm" in k else (190, 40, 30)) for k, v in e.POWER.items()] + [(m, (235, 235, 230)) for m in e.ties().values()] + [(m, (20, 20, 22) if "ống" in k else (245, 245, 245)) for k, m in e.sleeves().items()] + \
     [(swing(m), c) for m, c in closed[1:-1]] + [(swing(p[k]), c) for k, c in {"cổng P2": (220, 215, 200), "chân cắm màn": (25, 25, 25), "camera": (15, 15, 18), "tản nhiệt camera": (40, 40, 44)}.items()]
 
 n_de = len(opened) - len(closed[1:-1]) - 4     # các khối gắn với đế
@@ -66,7 +66,7 @@ bow = fit(lambda k: bezier(q0, q0 + k * out, q1 + (0, 0, k), q1), e.FFC_FREE - d
 ffc, ffc_len = e.fpc(np.vstack([bow, drop[1:]]), (1, 0, 0), (1, 0, 0), neck=e.FFC_W, tail=e.FFC_W)
 print(f"cáp màn mở nắp {A} độ: {ffc_len:.1f} mm, đúng bằng cáp thật")
 hits = {n: v for n, m in [("đế", base), ("nắp", swing(lid))] + [(k, p[k]) for k in ("PCB", "bo kit", "rào cắm")]
-        + [(k, swing(p[k])) for k in ("màn 4 inch", "camera", "tản nhiệt camera")] if (v := (ffc ^ m).volume()) > 0.05}
+        + [(k, swing(p[k])) for k in ("màn hình", "camera", "tản nhiệt camera")] if (v := (ffc ^ m).volume()) > 0.05}
 assert not hits, f"cáp màn va khi mở nắp: {hits}"
 FFC = (245, 245, 240)
 opened.append((ffc, FFC))

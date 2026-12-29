@@ -6,7 +6,7 @@ Open `devkit/Door_face_terminal.kicad_pro` in KiCad 10. The `.kicad_sch` and `.k
 
 - Check `docs/pinmap.md` before changing connections. Update it alongside the schematic and the expected pin assignments in `docs/yeu-cau-kiem-thu.md`.
 - Edit enclosure dimensions in `enclosure/enclosure.py`. Recheck connector cutouts and mounting holes whenever you move those features on the PCB.
-- Keep manufacturing exports in `fab/` and board renders in `docs/render/`.
+- Keep manufacturing exports in `fab/`.
 
 ## Build and Test
 
@@ -20,7 +20,7 @@ For enclosure work, run `python3 -m pip install manifold3d numpy matplotlib` in 
 
 ## Coding Style and Naming
 
-Use four spaces for Python indentation, `snake_case` for functions and `UPPER_CASE` for dimensions in millimetres. Follow existing net names such as `CAM_XCLK` and `LCD_BL_N`. Extend the existing design checker for new connections.
+Use four spaces for Python indentation, `snake_case` for functions and `UPPER_CASE` for dimensions in millimetres. Follow existing net names such as `CAM_XCLK` and `LCD_BL`. Extend the existing design checker for new connections.
 
 ## Commits and Pull Requests
 

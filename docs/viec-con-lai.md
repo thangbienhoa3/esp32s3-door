@@ -52,7 +52,7 @@ Người dùng ngại hàn nên chọn cắm bo kit. Nhánh Cuprio "Cam bo kit D
 
 - Đo hai hàng chân của kit thật: 22,86 mm thì để nguyên (hàn J11), 25,4 mm thì đổi sang hàn J12 và bỏ J11 trước khi Sign off.
 - Bỏ U7, J5, LED trạng thái, USB-C, RESET và BOOT trên mạch. Bảng chân mới ở docs/pinmap.md.
-- Hộp đã sửa theo (bản cũ ở `.local/backup/pre-bo-kit-20261228/`): bịt lỗ USB, dời lỗ dây. Hộp vẫn 78,4 x 150,2 x 41,0 mm. `product.glb` chưa dựng lại.
+- Hộp đã sửa theo: bịt lỗ USB, dời lỗ dây. Hộp vẫn 78,4 x 150,2 x 41,0 mm. `product.glb` chưa dựng lại.
 - Sau khi Sign off: sửa `tests/check_cuprio.py` theo bảng chân mới, cập nhật đặc tả (SP3485, tamper, nguồn, J3 ở y = 118,4).
 - Firmware: RS-485 sang GPIO19/20, tamper đọc ADC GPIO2, bỏ TCA9534.
 

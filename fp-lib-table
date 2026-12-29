@@ -1,5 +1,0 @@
-(fp_lib_table
-  (version 7)
-  (lib (name "Espressif")(type "KiCad")(uri "${KIPRJMOD}/Espressif.pretty")(options "")(descr "Espressif official"))
-  (lib (name "Door")(type "KiCad")(uri "${KIPRJMOD}/Door.pretty")(options "")(descr "Board edge silkscreen variants"))
-)

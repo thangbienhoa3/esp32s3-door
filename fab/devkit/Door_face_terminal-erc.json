@@ -1,0 +1,67 @@
+{
+    "$schema": "https://schemas.kicad.org/erc.v1.json",
+    "coordinate_units": "mm",
+    "date": "2026-12-29T12:06:08",
+    "ignored_checks": [
+        {
+            "description": "Global label only appears once in the schematic",
+            "key": "single_global_label"
+        },
+        {
+            "description": "Four connection points are joined together",
+            "key": "four_way_junction"
+        },
+        {
+            "description": "SPICE model issue",
+            "key": "simulation_model_issue"
+        },
+        {
+            "description": "Assigned footprint doesn't match footprint filters",
+            "key": "footprint_filter"
+        }
+    ],
+    "included_severities": [
+        "error",
+        "warning",
+        "exclusion"
+    ],
+    "kicad_version": "10.0.8",
+    "sheets": [
+        {
+            "path": "/",
+            "uuid_path": "/9e22e299-5bbf-4a0a-8f8b-7523c1fed5d3",
+            "violations": []
+        },
+        {
+            "path": "/12 V input and 5 V/",
+            "uuid_path": "/9e22e299-5bbf-4a0a-8f8b-7523c1fed5d3/e458cf3d-26ce-49c2-919b-cd87ee00576e",
+            "violations": []
+        },
+        {
+            "path": "/Camera/",
+            "uuid_path": "/9e22e299-5bbf-4a0a-8f8b-7523c1fed5d3/75aa436c-8c40-47a3-9ee1-404760a71627",
+            "violations": []
+        },
+        {
+            "path": "/Processor/",
+            "uuid_path": "/9e22e299-5bbf-4a0a-8f8b-7523c1fed5d3/4c1a99ad-fde6-4ac2-865a-cd27dfcfb890",
+            "violations": []
+        },
+        {
+            "path": "/RS-485/",
+            "uuid_path": "/9e22e299-5bbf-4a0a-8f8b-7523c1fed5d3/34eb2546-5c21-424f-8fdb-a4d293fb799a",
+            "violations": []
+        },
+        {
+            "path": "/Screen and touch/",
+            "uuid_path": "/9e22e299-5bbf-4a0a-8f8b-7523c1fed5d3/2531acea-7e4c-453a-9443-5470a5ad13e6",
+            "violations": []
+        },
+        {
+            "path": "/Tamper/",
+            "uuid_path": "/9e22e299-5bbf-4a0a-8f8b-7523c1fed5d3/45e8a1c1-85b5-4643-9096-556bed919973",
+            "violations": []
+        }
+    ],
+    "source": "Door_face_terminal.kicad_sch"
+}

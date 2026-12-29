@@ -24,3 +24,5 @@ secrets.h
 nvs_keys*.bin
 # Bản build firmware
 firmware/sdkconfig.old
+# Datasheet của hãng: có bản quyền, repo public
+docs/datasheets/**/*.pdf

@@ -134,12 +134,12 @@
 	)
 	(symbol (lib_id "cuprio:0603WAF4701T5E") (at 95.25 45.72 90) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "b9c55ba1-7196-471c-8d29-f8c758faecd9")
 		(property "Reference" "R13" (at 95.25 43.52 90) (effects (font (size 0.8 0.8))))
-		(property "Value" "0603WAF4701T5E" (at 95.25 48.12 90) (effects (font (size 0.8 0.8))))
+		(property "Value" "0603WAF2000T5E" (at 95.25 48.12 90) (effects (font (size 0.8 0.8))))
 		(property "Footprint" "cuprio:R0603_R13" (at 95.25 45.72 90) (effects (font (size 0.8 0.8)) hide))
 		(property "Datasheet" "" (at 95.25 45.72 90) (effects (font (size 0.8 0.8)) hide))
 		(property "Description" "" (at 95.25 45.72 90) (effects (font (size 0.8 0.8)) hide))
-		(property "MPN" "0603WAF4701T5E" (at 95.25 45.72 90) (effects (font (size 0.8 0.8)) hide))
-		(property "LCSC" "C23162"
+		(property "MPN" "0603WAF2000T5E" (at 95.25 45.72 90) (effects (font (size 0.8 0.8)) hide))
+		(property "LCSC" "C8218"
 	(id 0)
 	(at 95.25 45.72 0)
 	(effects
@@ -155,12 +155,12 @@
 	)
 	(symbol (lib_id "cuprio:0603WAF4701T5E") (at 69.85 45.72 270) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "48b0ef99-5a9f-4a07-aff4-56cde6db06e6")
 		(property "Reference" "R12" (at 69.85 43.52 90) (effects (font (size 0.8 0.8))))
-		(property "Value" "0603WAF1002T5E" (at 69.85 48.12 90) (effects (font (size 0.8 0.8))))
+		(property "Value" "0603WAF3000T5E" (at 69.85 48.12 90) (effects (font (size 0.8 0.8))))
 		(property "Footprint" "cuprio:R0603_R12" (at 69.85 45.72 90) (effects (font (size 0.8 0.8)) hide))
 		(property "Datasheet" "" (at 69.85 45.72 90) (effects (font (size 0.8 0.8)) hide))
 		(property "Description" "" (at 69.85 45.72 90) (effects (font (size 0.8 0.8)) hide))
-		(property "MPN" "0603WAF1002T5E" (at 69.85 45.72 90) (effects (font (size 0.8 0.8)) hide))
-		(property "LCSC" "C25804"
+		(property "MPN" "0603WAF3000T5E" (at 69.85 45.72 90) (effects (font (size 0.8 0.8)) hide))
+		(property "LCSC" "C23025"
 	(id 0)
 	(at 69.85 45.72 0)
 	(effects
@@ -197,12 +197,12 @@
 	)
 	(symbol (lib_id "cuprio:0603WAF4701T5E") (at 80.01 39.37 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "b4b605ea-e82a-4411-a49b-df650650f80a")
 		(property "Reference" "R3" (at 82.55 38.1 0) (effects (font (size 0.8 0.8)) (justify left)))
-		(property "Value" "0603WAF1002T5E" (at 82.55 40.005 0) (effects (font (size 0.8 0.8)) (justify left)))
+		(property "Value" "0603WAF5600T5E" (at 82.55 40.005 0) (effects (font (size 0.8 0.8)) (justify left)))
 		(property "Footprint" "cuprio:R0603_R3" (at 80.01 39.37 0) (effects (font (size 0.8 0.8)) hide))
 		(property "Datasheet" "" (at 80.01 39.37 0) (effects (font (size 0.8 0.8)) hide))
 		(property "Description" "Tamper ladder pull-up" (at 80.01 39.37 0) (effects (font (size 0.8 0.8)) hide))
-		(property "MPN" "0603WAF1002T5E" (at 80.01 39.37 0) (effects (font (size 0.8 0.8)) hide))
-		(property "LCSC" "C25804"
+		(property "MPN" "0603WAF5600T5E" (at 80.01 39.37 0) (effects (font (size 0.8 0.8)) hide))
+		(property "LCSC" "C23204"
 	(id 0)
 	(at 80.01 39.37 0)
 	(effects

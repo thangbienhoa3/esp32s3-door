@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Đánh giá gate G5 và G7 cho esp32s3-door</title>
+<style>
+  /* Token: thay bằng token design system của dự án nếu có. */
+  :root {
+    --bg: #f7f7f5; --card: #fff; --ink: #1d1f21; --muted: #5f6368; --line: #e3e3df; --soft: #f0f0ec;
+    --ok: #2f7d4f; --ok-soft: #dcefe3; --bad: #b3261e; --bad-soft: #f7dedb;
+    --warn: #9a6400; --warn-soft: #f6ead2; --accent: #1f5f8b; --accent-soft: #dbe8f2; --gray: #9aa0a6;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--ink);
+    font: 15px/1.6 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; }
+  main { max-width: 1120px; margin: 0 auto; padding: 40px 24px 64px; }
+  h1 { font-size: 30px; line-height: 1.25; margin: 0 0 8px; }
+  h2 { font-size: 21px; margin: 48px 0 6px; padding-top: 8px; border-top: 1px solid var(--line); }
+  h3 { font-size: 16px; margin: 0 0 10px; }
+  p { margin: 0 0 12px; max-width: 75ch; }
+  .meta { color: var(--muted); font-size: 14px; }
+  .lead { font-size: 16px; }
+  .kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px; margin: 24px 0 0; }
+  .kpi { background: var(--card); border: 1px solid var(--line); border-radius: 8px; padding: 14px 16px; }
+  .kpi b { display: block; font-size: 28px; line-height: 1.2; font-variant-numeric: tabular-nums; }
+  .kpi span { color: var(--muted); font-size: 13px; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 8px; padding: 18px; margin-top: 16px; }
+  .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .chart { width: 100%; overflow-x: auto; }
+  .chart svg { display: block; width: 100%; height: auto; min-width: 520px; }
+  .chart.small svg { min-width: 0; }
+  .legend { display: flex; flex-wrap: wrap; gap: 16px; font-size: 13px; color: var(--muted); margin-top: 8px; }
+  .legend i { display: inline-block; width: 10px; height: 10px; border-radius: 2px; margin-right: 6px; vertical-align: -1px; }
+  .caption { font-size: 13px; color: var(--muted); margin-top: 8px; }
+  .table-wrap { overflow-x: auto; }
+  table { width: 100%; border-collapse: collapse; font-size: 14px; }
+  th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  th { font-weight: 600; color: var(--muted); font-size: 13px; background: #fafaf8; }
+  td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  code { font: 13px ui-monospace, SFMono-Regular, Menlo, monospace; background: var(--soft); padding: 1px 5px; border-radius: 4px; }
+  .tag { display: inline-block; font-size: 12px; font-weight: 600; padding: 1px 8px; border-radius: 10px; white-space: nowrap; }
+  .tag.ok { background: var(--ok-soft); color: var(--ok); }
+  .tag.bad { background: var(--bad-soft); color: var(--bad); }
+  .tag.warn { background: var(--warn-soft); color: var(--warn); }
+  .tag.info { background: var(--accent-soft); color: var(--accent); }
+  .callout { border-left: 3px solid var(--accent); background: var(--accent-soft); padding: 12px 16px; border-radius: 0 8px 8px 0; margin-top: 16px; }
+  .callout.warn { border-color: var(--warn); background: var(--warn-soft); }
+  .timeline { list-style: none; margin: 0; padding: 0; }
+  /* Gộp nhầm class="timeline card" thì padding: 0 ở trên đè mất lề của thẻ: giữ lại lề. */
+  .timeline.card { padding: 4px 18px; }
+  .timeline li { display: grid; grid-template-columns: 128px 1fr; gap: 16px; padding: 14px 0; border-bottom: 1px solid var(--line); }
+  .timeline li:last-child { border-bottom: 0; }
+  .timeline time { font-weight: 600; font-variant-numeric: tabular-nums; }
+  .timeline p { margin: 4px 0 0; color: var(--muted); font-size: 14px; }
+  .gauge { margin-bottom: 18px; }
+  .gauge .row { display: flex; justify-content: space-between; gap: 12px; font-size: 14px; }
+  .bar { position: relative; height: 12px; background: #eeeeea; border-radius: 6px; margin-top: 6px; }
+  .bar > div { height: 100%; border-radius: 6px; }
+  .bar > em { position: absolute; top: -4px; width: 2px; height: 20px; background: var(--ink); }
+  ul.plain { margin: 0; padding-left: 20px; }
+  ul.plain li { margin-bottom: 6px; }
+  footer { margin-top: 48px; color: var(--muted); font-size: 13px; }
+  @media (max-width: 760px) {
+    main { padding: 24px 16px 48px; }
+    h1 { font-size: 24px; }
+    .kpis { grid-template-columns: repeat(2, 1fr); }
+    .grid2 { grid-template-columns: 1fr; gap: 0; }
+    .timeline li { grid-template-columns: 1fr; gap: 2px; }
+  }
+  @media print {
+    body { background: #fff; }
+    main { max-width: none; padding: 0; }
+    .card, .kpi { break-inside: avoid; }
+    .chart svg { min-width: 0; }
+  }
+  pre { margin: 0; overflow-x: auto; font: 13px/1.6 ui-monospace, SFMono-Regular, Menlo, monospace; }
+  .card.table-wrap table { min-width: 640px; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Đánh giá đề xuất G5 (đường mạch) và G7 (phần cứng khớp firmware)</h1>
+  <p class="meta">esp32s3-door · 28/12/2026 · Số liệu lấy từ <code>fab/cuprio-r31</code>, nhánh Cuprio DevKit r60, bản KiCad và <code>firmware/main/preview.c</code></p>
+  <p class="lead"><b>Nên làm G7 ngay, làm G5 bản rút gọn, bỏ phần khung.</b> Chạy thử cho thấy firmware hiện tại sai ba chỗ với board DevKit sắp đặt, dù cả 20 số GPIO đều đúng. G5 về USB thì gần như hết tác dụng, vì board DevKit không còn đường USB nào.</p>
+
+  <h2>1. Kết luận theo từng phần</h2>
+  <div class="card table-wrap"><table>
+    <tr><th>Phần</th><th>Khả thi</th><th>Hữu dụng</th><th>Nên làm</th></tr>
+    <tr><td>G7: đối chiếu chân, console, driver, cực tính</td><td><span class="tag ok">Cao</span></td><td><span class="tag ok">Cao</span></td><td>Làm ngay, một script</td></tr>
+    <tr><td>G5: đo chiều dài, bề rộng, via</td><td><span class="tag ok">Cao</span></td><td><span class="tag warn">Vừa</span></td><td>Làm, nhưng kiểm theo quy tắc EMI trong đặc tả</td></tr>
+    <tr><td>G5: chặn cảnh báo USB</td><td><span class="tag ok">Cao</span></td><td><span class="tag bad">Thấp</span></td><td>Bỏ. Bạn đã chấp nhận trên r31, còn r60 không có USB</td></tr>
+    <tr><td>G5: trở kháng, nhiễu xuyên âm, nhiệt</td><td><span class="tag bad">Thấp</span></td><td><span class="tag warn">Vừa</span></td><td>Không viết script. Đo trên board thật</td></tr>
+    <tr><td>Khung: <code>boards/*.json</code>, bộ sinh code, <code>ci.py</code>, GitHub Actions</td><td><span class="tag warn">Vừa</span></td><td><span class="tag bad">Thấp</span></td><td>Bỏ. Dự án chưa có git và chỉ còn một board ngoài cần kiểm</td></tr>
+  </table></div>
+
+  <h2>2. Chạy thử G7 trên ba board</h2>
+  <p>Mình viết một script nháp đọc GPIO từ <code>preview.c</code> và so với netlist. Bản r60 lấy netlist trực tiếp từ Cuprio.</p>
+  <div class="card table-wrap"><table>
+    <tr><th>Kiểm tra</th><th>KiCad (bản cũ)</th><th>Cuprio r31</th><th>DevKit r60</th></tr>
+    <tr><td>20 GPIO camera, màn, đèn nền</td><td><span class="tag ok">20/20</span></td><td><span class="tag ok">20/20</span></td><td><span class="tag ok">20/20</span></td></tr>
+    <tr><td>Mức bật đèn nền, GPIO41. Firmware bật ở mức thấp</td><td><span class="tag ok">Khớp</span> qua P-MOSFET</td><td><span class="tag bad">Ngược</span> nối thẳng, mức cao là sáng</td><td><span class="tag bad">Ngược</span></td></tr>
+    <tr><td>Driver màn. Firmware dùng ST7789, màn MSP4031 là ST7796</td><td><span class="tag bad">Sai</span></td><td><span class="tag bad">Sai</span></td><td><span class="tag bad">Sai</span></td></tr>
+    <tr><td>Console. Firmware bật USB Serial/JTAG ở GPIO19/20</td><td><span class="tag ok">Khớp</span></td><td><span class="tag ok">Khớp</span></td><td><span class="tag bad">Đụng</span> RS-485 TX/RX</td></tr>
+  </table></div>
+  <div class="callout"><b>Ý chính:</b> phép so số GPIO, trọng tâm của đề xuất, không tìm ra lỗi nào. Ba lỗi thật nằm ở cực tính, driver và cấu hình. JSON mẫu cho r59 lại thiếu cả chân đèn nền lẫn mức bật, nên không bắt được lỗi đầu tiên.</div>
+
+  <h2>3. Những chỗ đề xuất cần sửa</h2>
+  <div class="card table-wrap"><table>
+    <tr><th>Đề xuất viết</th><th>Thực tế trong dự án</th><th>Sửa thành</th></tr>
+    <tr><td>USB lệch 2,50 mm, gấp 16,7 lần giới hạn, BLOCKED</td><td>2,50 mm là hiệu <b>tổng đồng</b>, tính cả nhánh cụt (30,19 và 27,69 mm). Đo từ chân module tới chân cổng USB, độ lệch là 1,7 mm hoặc 1,9 mm tuỳ chiều cắm, tương đương khoảng 0,01 ns. Một bit USB 12 Mbit/s dài 83 ns</td><td>Đo từ chân tới chân. Bỏ ngưỡng 0,15 mm: tài liệu Espressif chỉ ghi "equal lengths", không cho số</td></tr>
+    <tr><td>Cảnh báo USB phải chặn</td><td><code>docs/viec-con-lai.md</code> đã ghi "Chấp nhận được"</td><td>Có danh sách ngoại lệ kèm lý do, nếu không script sẽ báo đỏ mãi</td></tr>
+    <tr><td>Cần lấy thêm dữ liệu routing từ Cuprio</td><td>IPC-2581 của r31 có đủ dây, via, vùng đồng. Script nháp đọc ra 2137 mm, 1119 đoạn, 335 via, trùng báo cáo thống kê của Cuprio. KiCad cũng xuất được định dạng này</td><td>Dùng một bộ đọc IPC-2581 cho mọi board</td></tr>
+    <tr><td>Bảng khác biệt có 7 GPIO</td><td>Thiếu GPIO43/44 (r31 là RS-485, r60 để trống), GPIO41 (đèn nền đổi cực) và GPIO2 (LED trên r31, tamper trên r60)</td><td>So toàn bộ chân, không chọn trước</td></tr>
+    <tr><td>Một <code>sdkconfig.defaults</code></td><td>r31 buộc dùng console USB vì UART0 đã nối RS-485. r60 buộc dùng UART0 vì USB đã nối RS-485</td><td>Cấu hình đi theo board. Chọn r60 thì đổi hẳn sang UART</td></tr>
+    <tr><td>Bề rộng tối thiểu của VBUS là 0,6 mm</td><td>r31 có đoạn VBUS 0,3 mm dài 0,4 mm, SW 0,3 mm dài 2,0 mm, LCD_VCC 0,3 mm dài 1,6 mm</td><td>Cho phép đoạn thắt ngắn, nếu không sẽ báo sai</td></tr>
+    <tr><td><code>min_hole_mm: 0.2</code></td><td>Đó là giới hạn của xưởng. Dự án dùng via 0,6/0,3</td><td>0,3</td></tr>
+    <tr><td>Board <code>devkit-r59</code></td><td>Cuprio đang ở r60, đi dây 156/156, 0 lỗi, chưa Sign off</td><td>Đặt tên theo board, không theo số revision</td></tr>
+  </table></div>
+
+  <h2>4. G5: giữ gì, bỏ gì</h2>
+  <p>Đặc tả của bạn đã có mục "Layout chống nhiễu" với quy tắc bằng số. Kiểm theo các quy tắc đó hữu ích hơn ngưỡng mới, vì hiện chưa công cụ nào kiểm.</p>
+  <div class="card table-wrap"><h3>Đo thử quy tắc xung nhịp trong đặc tả</h3><table>
+    <tr><th>Phép đo</th><th class="num">KiCad</th><th class="num">r31</th><th class="num">r60</th><th>Quy tắc</th></tr>
+    <tr><td><code>CAM_XCLK</code>, tổng chiều dài</td><td class="num">53,0 mm</td><td class="num">39,3 mm</td><td class="num">38,4 mm</td><td>Ngắn nhất có thể</td></tr>
+    <tr><td><code>CAM_XCLK</code>, phần ở mặt sau</td><td class="num">18,7 mm</td><td class="num">31,3 mm</td><td class="num">17,5 mm</td><td><span class="tag bad">Trượt</span> phải đi hết ở mặt trên</td></tr>
+    <tr><td><code>CAM_XCLK</code>, số via</td><td class="num">2</td><td class="num">4</td><td class="num">4</td><td><span class="tag bad">Trượt</span> đáng lẽ là 0</td></tr>
+    <tr><td>Via <code>CAM_XCLK</code> xa via GND nhất</td><td class="num">5,8 mm</td><td class="num">4,8 mm</td><td class="num">3,5 mm</td><td><span class="tag warn">Thiếu số</span> đặc tả chỉ ghi "cạnh nó"</td></tr>
+    <tr><td><code>CAM_PCLK</code>, tổng chiều dài</td><td class="num">42,3 mm</td><td class="num">27,6 mm</td><td class="num">63,8 mm</td><td><span class="tag warn">Dài gấp 2,3 lần</span> so với r31</td></tr>
+  </table></div>
+  <div class="card"><h3>Chiều dài dây camera, r31 và r60 (mm)</h3><div class="chart" id="c-cam"></div>
+  <p class="caption">Tổng đồng của từng net. Trên r60 dây dài hơn vì phải đi tới rào cắm kit. Độ lệch giữa PCLK và dây dữ liệu lớn nhất là 21,3 mm, khoảng 0,13 ns (ước tính 6 ps/mm), nên không phải vấn đề về timing. Điều cần để ý là phát xạ nhiễu.</p></div>
+  <div class="card table-wrap"><table>
+    <tr><th>Mục</th><th>Quyết định</th><th>Lý do</th></tr>
+    <tr><td>G5.01, G5.08 bề rộng, đoạn thắt</td><td><span class="tag info">Dùng sẵn</span></td><td>Cuprio đã so từng net với cỡ yêu cầu, kèm độ dài đoạn thắt. Trên r60: +5V thắt 1,1 mm, SW thắt 1,6 mm</td></tr>
+    <tr><td>G5.02, G5.04 chiều dài, số via</td><td><span class="tag ok">Giữ</span></td><td>Chỉ cho XCLK, PCLK, LCD_SCL. In mức thay đổi so với bản trước</td></tr>
+    <tr><td>G5.03, G5.05, G5.09, G5.10 cặp USB</td><td><span class="tag bad">Bỏ</span></td><td>r60 không có USB. Chỉ xem lại nếu quay về r31</td></tr>
+    <tr><td>G5.06 vùng anten</td><td><span class="tag ok">Giữ</span></td><td>Lỗi khó sửa sau khi gia công. r31 đạt với vùng mình ước lượng. r60 phải tính theo vị trí anten của kit, <b>chưa đo</b></td></tr>
+    <tr><td>G5.07 tụ lọc</td><td><span class="tag ok">Giữ</span></td><td>Trên r31, C9 cách chân 3V3 của module 2,8 mm, C8 cách 3,7 mm (tâm tới tâm). r60 chỉ cần kiểm U3 đến U6</td></tr>
+    <tr><td>G5.11 đường hồi dòng</td><td><span class="tag warn">Thay</span></td><td>Phân tích đầy đủ thì khó. Thay bằng hai phép đo dễ: via GND cạnh via xung nhịp, và khoảng cách via GND tối đa 7 mm</td></tr>
+    <tr><td>G5.12, G5.15 xuyên âm, timing camera</td><td><span class="tag bad">Bỏ</span></td><td>Độ lệch quá nhỏ so với chu kỳ. Xem ảnh camera thật là đủ</td></tr>
+    <tr><td>G5.13, G5.14 sụt áp, nhiệt</td><td><span class="tag warn">Đo tay</span></td><td><b>Đã sửa 28/12:</b> Cuprio tính được sụt áp khi cho dòng tải. Với tải giả định 0,5 A, <code>+3V3</code> trên r60 sụt 49 mV. Nhiệt độ và dòng thật vẫn phải đo</td></tr>
+  </table></div>
+
+  <h2>5. G7: giữ gì, thêm gì</h2>
+  <div class="card table-wrap"><table>
+    <tr><th>Mục</th><th>Quyết định</th><th>Ghi chú</th></tr>
+    <tr><td>G7.01, 02, 06, 07, 08 chân, trùng chân, bus</td><td><span class="tag ok">Gộp một</span></td><td>So từng chân với netlist thì bắt được cả năm loại</td></tr>
+    <tr><td>G7.04 mức bật</td><td><span class="tag ok">Giữ</span></td><td>Đang có lỗi thật. Netlist không cho biết cực tính, nên phải ghi tay một lần rồi đo xác nhận</td></tr>
+    <tr><td>G7.09, G7.10 bộ nhớ, driver màn</td><td><span class="tag ok">Giữ</span></td><td>PSRAM octal và flash 16 MB đang đúng. Driver màn đang sai</td></tr>
+    <tr><td>G7.05 trạng thái khi boot</td><td><span class="tag warn">Đổi đối tượng</span></td><td>Board ngoài không còn relay. Cần kiểm <code>RS485_DE</code> thấp khi boot; r60 đã có R10 kéo xuống. Relay kiểm ở board trong</td></tr>
+    <tr><td>G7.03 hướng chân</td><td><span class="tag warn">Để sau</span></td><td>Phân tích mã C kém tin cậy. Chỉ đáng kể với GPIO2: bản cũ nháy LED, r60 đọc ADC</td></tr>
+    <tr><td>G7.11 build</td><td><span class="tag warn">Chờ công cụ</span></td><td>Không tìm thấy <code>idf.py</code> trên máy này</td></tr>
+    <tr><td>G7.12 đúng phiên bản board</td><td><span class="tag ok">Rút gọn</span></td><td>In tên board ở dòng log đầu tiên</td></tr>
+  </table></div>
+  <div class="card table-wrap"><h3>Bốn mục đề xuất chưa có</h3><table>
+    <tr><th>Cần thêm</th><th>Vì sao</th></tr>
+    <tr><td>Linh kiện có sẵn trên kit</td><td>LED RGB của DevKitC-1 nằm ở GPIO48 (bản v1.0) hoặc GPIO38 (bản v1.1). Trên r60, hai chân này là <code>LCD_SDA</code> và <code>LCD_RES</code>. LED có thể sáng loạn khi màn chạy. Cần xem kit thật là bản nào</td></tr>
+    <tr><td>Bộ kiểm tra cho chính r60</td><td><code>tests/check_cuprio.py</code> đang viết cứng cho r31 (U1, U7, USB). Board sắp đặt chưa có kiểm tra tự động nào. Đây là lỗ hổng lớn nhất</td></tr>
+    <tr><td>Mức điện áp từng chân</td><td>Lỗi nặng nhất từng gặp là màn 5 V kéo I²C lên 3,8 V. So GPIO không thấy loại lỗi này. Kiểm điện trở kéo lên nối vào nguồn nào thì thấy</td></tr>
+    <tr><td>Thử lại chính bộ kiểm tra</td><td>Cố ý đảo D0 với D1, đổi cực đèn nền, bật lại console USB. Script phải báo lỗi cả ba lần</td></tr>
+  </table></div>
+
+  <h2>6. Thiết kế rút gọn</h2>
+  <div class="card"><div class="chart" id="c-flow"></div>
+  <p class="caption">Netlist xuất từ đồng thật là nguồn đối chiếu độc lập. Nếu sinh <code>board_pins.h</code> từ JSON rồi so lại với chính JSON đó, một số sai trong JSON sẽ lọt qua.</p></div>
+  <div class="card table-wrap"><table>
+    <tr><th>File</th><th>Nội dung</th></tr>
+    <tr><td><code>firmware/main/board.h</code> (mới)</td><td>Nơi duy nhất ghi số chân, đặt tên theo net. Thay cho JSON và bộ sinh code</td></tr>
+    <tr><td><code>firmware/main/preview.c</code></td><td>Dùng hằng số từ <code>board.h</code>, đổi sang ST7796, đảo mức đèn nền</td></tr>
+    <tr><td><code>firmware/sdkconfig.defaults</code></td><td>Console chuyển sang UART0 cho board DevKit</td></tr>
+    <tr><td><code>tests/check_firmware.py</code> (mới)</td><td>G7. Đọc <code>board.h</code>, <code>sdkconfig.defaults</code> và netlist</td></tr>
+    <tr><td><code>tests/check_cuprio.py</code></td><td>Đổi sang gói DevKit, thêm vài phép đo G5 từ IPC-2581</td></tr>
+  </table></div>
+  <div class="card"><h3>Mẫu <code>board.h</code></h3>
+<pre>#define BOARD_NAME      "devkit"
+#define PIN_CAM_XCLK    15
+#define PIN_LCD_BL      41
+#define LCD_BL_ON       1   // nối thẳng vào màn, mức cao là sáng
+#define PIN_RS485_TX    19  // trùng USB D-, nên console phải là UART0
+#define PIN_RS485_RX    20
+#define PIN_RS485_DE    21
+#define PIN_TAMPER_ADC  2</pre></div>
+  <p style="margin-top:16px">Năm trạng thái trong đề xuất rút còn hai: <b>lỗi</b> (mã thoát 1) và <b>cần xem</b> (in ra, không chặn). Thiếu file đầu vào phải tính là lỗi. Ngoại lệ ghi ngay trong script, kèm lý do và ngày.</p>
+
+  <h2>7. Thứ tự làm</h2>
+  <div class="card"><ol class="timeline">
+    <li><time>Trước Sign off</time><div>Xem kit thật, quyết định về XCLK<p>Đo khoảng cách hai hàng chân, đọc số phiên bản kit. Sửa đường XCLK lúc này không tốn tiền gia công.</p></div></li>
+    <li><time>Làm được ngay</time><div>G7: <code>board.h</code>, <code>check_firmware.py</code>, sửa ba lỗi firmware<p>Không phụ thuộc Sign off. Phần so netlist chạy chính thức khi có gói DevKit.</p></div></li>
+    <li><time>Sau Sign off</time><div>Chuyển <code>check_cuprio.py</code> sang gói DevKit, thêm phép đo G5<p>Cuprio chỉ cho tải file sau Sign off. Phải chạy đạt trước khi đặt hàng.</p></div></li>
+    <li><time>Khi có board</time><div>Đo tay<p>Mức đèn nền, <code>RS485_DE</code> lúc bật nguồn, điện áp camera, sụt áp, nhiệt độ, ảnh camera.</p></div></li>
+  </ol></div>
+
+  <h2>8. Chưa kiểm chứng</h2>
+  <ul class="plain">
+    <li>Các lỗi firmware suy ra từ mã nguồn, netlist và tài liệu. Chưa build, chưa chạy trên chip.</li>
+    <li>Script nháp đo tổng chiều dài đúng, nhưng dò đường từ chân tới chân còn hụt 5 trong 11 dây camera của r31. Phải sửa trước khi đưa vào dự án.</li>
+    <li>Vùng anten mình ước lượng theo kích thước module, chưa lấy từ bản vẽ keepout của Espressif.</li>
+    <li>Chưa rõ kit bạn mua là v1.0, v1.1 hay bản của hãng khác. Bản khác hãng có thể đổi vị trí LED và khoảng cách chân.</li>
+  </ul>
+  <footer>Tài liệu Espressif đã đối chiếu: ESP32-S3 Hardware Design Guidelines (PCB Layout, Schematic Checklist), ESP-IDF USB Serial/JTAG Console, ESP32-S3-DevKitC-1 User Guide v1.0 và v1.1.</footer>
+</main>
+
+<script>
+/*
+ * Hàm vẽ có sẵn (SVG thuần, không thư viện). Mỗi hàm nhận id phần tử chứa.
+ * bars/scatter/gantt/flow có khung rộng 900px: đặt trong thẻ rộng toàn trang. Thẻ nửa trang dùng hbars/gauges.
+ *
+ * bars(id, { labels: [...], series: [{ name, color, values: [...] }], stacked: true, unit: "" })
+ *   Cột theo nhóm; stacked=true thì chồng lên nhau. Nhãn tổng ở đỉnh cột.
+ * hbars(id, [[nhãn, giá trị, màu?], ...], { unit: "" })
+ *   Thanh ngang, hợp với so sánh vài mục.
+ * scatter(id, [{ x: Date|số, y: số, color, title }], { yMax, yLabel, xTicks: [[giá trị, nhãn], ...] })
+ * gantt(id, [{ name, start: "YYYY-MM-DD", end: "YYYY-MM-DD", color?, done?: true }])
+ * flow(id, cột, cạnh)
+ *   cột: [[{ id, title, sub: [..], tone: "info"|"ok"|"warn"|"bad" }], ...] (mỗi cột là một tầng, trái sang phải)
+ *   cạnh: [["idA", "idB"], ...]
+ * gauges(id, [{ name, value, limit, kind: "max"|"min", scale, unit: "B" }])
+ *   Thanh đo so với ngưỡng, tự gắn PASS/FAIL, vàng nâu khi dư dưới 3%.
+ */
+const NS = "http://www.w3.org/2000/svg";
+const css = n => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+const C = { ok: css("--ok"), bad: css("--bad"), warn: css("--warn"), accent: css("--accent"), gray: css("--gray"),
+  line: css("--line"), muted: css("--muted"), ink: css("--ink") };
+const TONE = { info: ["--accent-soft", "--accent"], ok: ["--ok-soft", "--ok"], warn: ["--warn-soft", "--warn"], bad: ["--bad-soft", "--bad"] };
+
+function svg(w, h, label) {
+  const s = document.createElementNS(NS, "svg");
+  s.setAttribute("viewBox", `0 0 ${w} ${h}`);
+  s.setAttribute("role", "img");
+  s.setAttribute("aria-label", label);
+  return s;
+}
+function el(p, tag, attrs, text) {
+  const e = document.createElementNS(NS, tag);
+  for (const k in attrs) e.setAttribute(k, attrs[k]);
+  if (text != null) e.textContent = text;
+  p.appendChild(e);
+  return e;
+}
+const txt = (p, x, y, t, o = {}) => el(p, "text", { x, y, "font-size": 12, fill: C.muted, ...o }, t);
+const niceMax = v => { const m = Math.pow(10, Math.floor(Math.log10(v || 1))); return Math.ceil(v / m) * m; };
+function grid(s, L, R, W, top, Y, steps = 4) {
+  for (let i = 0; i <= steps; i++) {
+    const v = top / steps * i, y = Y(v);
+    el(s, "line", { x1: L, x2: W - R, y1: y, y2: y, stroke: C.line });
+    txt(s, L - 8, y + 4, +v.toFixed(2), { "text-anchor": "end" });
+  }
+}
+
+function bars(id, { labels, series, stacked = false, unit = "" }) {
+  const W = 900, H = 280, L = 44, R = 10, B = 36, T = 18;
+  const totals = labels.map((_, i) => stacked ? series.reduce((a, s) => a + s.values[i], 0) : Math.max(...series.map(s => s.values[i])));
+  const top = niceMax(Math.max(...totals)), Y = v => H - B - v / top * (H - B - T);
+  const s = svg(W, H, "Biểu đồ cột");
+  grid(s, L, R, W, top, Y);
+  const bw = (W - L - R) / labels.length;
+  labels.forEach((lab, i) => {
+    const gw = Math.min(bw * 0.7, 28 * series.length + 40), gx = L + i * bw + (bw - gw) / 2;
+    let base = 0;
+    series.forEach((se, j) => {
+      const v = se.values[i]; if (!v) return;
+      const w = stacked ? gw : gw / series.length, x = stacked ? gx : gx + j * w;
+      const y0 = stacked ? base : 0;
+      const r = el(s, "rect", { x, y: Y(y0 + v), width: Math.max(w - (stacked ? 0 : 2), 1), height: Y(y0) - Y(y0 + v), fill: se.color });
+      el(r, "title", {}, `${lab} · ${se.name}: ${v}${unit}`);
+      if (stacked) base += v;
+    });
+    txt(s, gx + gw / 2, Y(totals[i]) - 4, totals[i] + unit, { "text-anchor": "middle", fill: C.ink });
+    txt(s, gx + gw / 2, H - B + 18, lab, { "text-anchor": "middle" });
+  });
+  document.getElementById(id).appendChild(s);
+  legend(id, series);
+}
+
+function legend(id, items) {
+  document.getElementById(id).insertAdjacentHTML("afterend",
+    `<div class="legend">${items.map(i => `<span><i style="background:${i.color}"></i>${i.name}</span>`).join("")}</div>`);
+}
+
+function hbars(id, rows, { unit = "" } = {}) {
+  const W = 420, L = 130, R = 70, rowH = 34, H = rows.length * rowH + 8;
+  const max = Math.max(...rows.map(r => r[1]));
+  const s = svg(W, H, "Biểu đồ thanh ngang");
+  rows.forEach(([n, v, col], i) => {
+    const y = 4 + i * rowH, w = (W - L - R) * v / max;
+    txt(s, 0, y + 17, n, { fill: C.ink, "font-size": 13 });
+    el(s, "rect", { x: L, y: y + 4, width: Math.max(w, 2), height: 18, rx: 3, fill: col || C.accent });
+    txt(s, L + w + 6, y + 17, v + unit, { fill: C.ink });
+  });
+  document.getElementById(id).appendChild(s);
+}
+
+function scatter(id, pts, { yMax, yLabel = "", xTicks = [] } = {}) {
+  const W = 900, H = 280, L = 44, R = 10, B = 36, T = 18;
+  const xs = pts.map(p => +p.x), x0 = Math.min(...xs), x1 = Math.max(...xs) || x0 + 1;
+  const top = yMax || niceMax(Math.max(...pts.map(p => p.y)));
+  const X = v => L + (v - x0) / ((x1 - x0) || 1) * (W - L - R - 10) + 5, Y = v => H - B - Math.min(v, top) / top * (H - B - T);
+  const s = svg(W, H, "Biểu đồ điểm");
+  grid(s, L, R, W, top, Y);
+  if (yLabel) txt(s, L, 12, yLabel);
+  xTicks.forEach(([v, lab]) => txt(s, X(+v), H - B + 18, lab, { "text-anchor": "middle" }));
+  pts.forEach(p => {
+    const c = el(s, "circle", { cx: X(+p.x), cy: Y(p.y), r: 5, fill: p.color || C.accent, "fill-opacity": 0.85, stroke: "#fff" });
+    if (p.title) el(c, "title", {}, p.title);
+  });
+  document.getElementById(id).appendChild(s);
+}
+
+function gantt(id, tasks) {
+  const day = 864e5, d = s => new Date(s + "T00:00:00").getTime();
+  const t0 = Math.min(...tasks.map(t => d(t.start))), t1 = Math.max(...tasks.map(t => d(t.end))) + day;
+  const W = 900, L = 200, R = 10, rowH = 30, T = 24, H = T + tasks.length * rowH + 6;
+  const X = v => L + (v - t0) / (t1 - t0) * (W - L - R);
+  const s = svg(W, H, "Biểu đồ Gantt");
+  const span = (t1 - t0) / day, step = span > 60 ? 7 : span > 14 ? 2 : 1;
+  for (let v = t0; X(v) < W - R - 30; v += day * step) {
+    el(s, "line", { x1: X(v), x2: X(v), y1: T - 4, y2: H, stroke: C.line });
+    const dt = new Date(v);
+    txt(s, X(v) + 3, 14, `${dt.getDate()}/${dt.getMonth() + 1}`);
+  }
+  tasks.forEach((t, i) => {
+    const y = T + i * rowH;
+    txt(s, 0, y + 18, t.name, { fill: C.ink, "font-size": 13 });
+    const r = el(s, "rect", { x: X(d(t.start)), y: y + 6, width: Math.max(X(d(t.end) + day) - X(d(t.start)), 4), height: 18, rx: 3,
+      fill: t.color || (t.done ? C.ok : C.accent), "fill-opacity": t.done ? 0.6 : 1 });
+    el(r, "title", {}, `${t.name}: ${t.start} → ${t.end}`);
+  });
+  document.getElementById(id).appendChild(s);
+}
+
+function flow(id, cols, edges) {
+  const W = 900, bw = Math.min(220, (W - 40) / cols.length - 40), bh = 64, gap = 14;
+  const H = Math.max(...cols.map(c => c.length)) * (bh + gap) + 10;
+  const s = svg(W, H, "Sơ đồ khối");
+  const pos = {}, fit = [], colX = i => 10 + i * ((W - 20 - bw) / Math.max(cols.length - 1, 1));
+  cols.forEach((col, i) => {
+    const y0 = (H - col.length * (bh + gap) + gap) / 2;
+    col.forEach((n, j) => {
+      const x = colX(i), y = y0 + j * (bh + gap), [bg, fg] = TONE[n.tone] || [null, null];
+      pos[n.id] = { x, y };
+      el(s, "rect", { x, y, width: bw, height: bh, rx: 6, fill: bg ? css(bg) : "#fff", stroke: fg ? css(fg) : C.line });
+      fit.push(txt(s, x + 10, y + 22, n.title, { fill: C.ink, "font-size": 14, "font-weight": 600 }));
+      (n.sub || []).forEach((t, k) => fit.push(txt(s, x + 10, y + 40 + k * 15, t)));
+    });
+  });
+  edges.forEach(([a, b]) => {
+    const p = pos[a], q = pos[b]; if (!p || !q) return;
+    // Cạnh ngược (đích nằm bên trái nguồn) đi từ mép trái nguồn sang mép phải đích, không cắt qua hộp.
+    const d = q.x < p.x ? -1 : 1, x1 = d > 0 ? p.x + bw : p.x, x2 = d > 0 ? q.x : q.x + bw;
+    const y1 = p.y + bh / 2, y2 = q.y + bh / 2, mx = (x1 + x2) / 2, a6 = x2 - 6 * d;
+    el(s, "path", { d: `M${x1},${y1} C${mx},${y1} ${mx},${y2} ${a6},${y2}`, fill: "none", stroke: C.muted, "stroke-width": 1.5 });
+    el(s, "path", { d: `M${a6},${y2 - 4} L${x2},${y2} L${a6},${y2 + 4}`, fill: C.muted });
+  });
+  document.getElementById(id).appendChild(s);
+  // Chữ dài hơn hộp thì thu nhỏ cỡ chữ cho vừa (đo được sau khi SVG đã vào trang).
+  fit.forEach(t => {
+    const w = t.getComputedTextLength(), max = bw - 20, fs = +t.getAttribute("font-size");
+    if (w > max) t.setAttribute("font-size", Math.max(9, Math.floor(fs * max / w * 10) / 10));
+  });
+}
+
+function gauges(id, list) {
+  const f = n => n.toLocaleString("vi-VN");
+  document.getElementById(id).innerHTML = list.map(g => {
+    const pass = g.kind === "max" ? g.value <= g.limit : g.value >= g.limit;
+    const margin = Math.abs(g.limit - g.value), u = g.unit ? " " + g.unit : "";
+    const col = !pass ? "var(--bad)" : margin / g.limit < 0.03 ? "var(--warn)" : "var(--ok)";
+    return `<div class="gauge"><div class="row"><b>${g.name}</b><span class="tag ${pass ? "ok" : "bad"}">${pass ? "PASS" : "FAIL"}</span></div>
+      <div class="bar"><div style="width:${Math.min(g.value / g.scale, 1) * 100}%;background:${col}"></div><em style="left:${g.limit / g.scale * 100}%"></em></div>
+      <div class="row meta"><span>Đo được ${f(g.value)}${u}</span><span>Ngưỡng ${g.kind === "max" ? "≤" : "≥"} ${f(g.limit)}${u} · dư ${f(margin)}${u}</span></div></div>`;
+  }).join("");
+}
+
+bars("c-cam", { labels: ["XCLK","PCLK","Y2","Y3","Y4","Y5","Y6","Y7","Y8","Y9"], series: [
+  { name: "r31", color: C.gray, values: [39.3,27.6,43.7,35.1,39.0,42.0,32.4,40.6,37.6,42.8] },
+  { name: "DevKit r60", color: C.accent, values: [38.4,63.8,63.5,53.0,51.1,54.1,62.1,48.2,45.8,42.5] }] });
+flow("c-flow", [
+  [{ id: "h", title: "board.h", sub: ["số chân, mức bật"], tone: "info" }, { id: "s", title: "sdkconfig.defaults", sub: ["console, PSRAM, flash"], tone: "info" }, { id: "n", title: "Gói Cuprio", sub: ["netlist và IPC-2581"], tone: "info" }],
+  [{ id: "f", title: "check_firmware.py", sub: ["G7"] }, { id: "c", title: "check_cuprio.py", sub: ["chân, BOM, DRC và G5"] }],
+  [{ id: "o", title: "Cả hai đạt", sub: ["mới đặt hàng"], tone: "ok" }]],
+  [["h","f"],["s","f"],["n","f"],["n","c"],["f","o"],["c","o"]]);
+</script>
+</body>
+</html>

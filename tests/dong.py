@@ -1,0 +1,140 @@
+"""Đọc đồng trong IPC-2581 và tự tính các chân cùng net có nối liền không (DR-05, DR-06).
+
+Mỗi hình là một lõi (điểm, đoạn thẳng hoặc đa giác) phình ra bán kính r. Hai hình chạm nhau khi cùng lớp
+và khoảng cách hai lõi không quá tổng hai bán kính. Gặp hình chưa hỗ trợ thì báo lỗi, không bỏ qua."""
+import math
+from collections import defaultdict
+
+DUOC = {"Features", "UserSpecial", "Line", "LineDesc", "Contour", "Polygon", "PolyBegin", "PolyStepSegment", "Pad",
+        "Location", "Xform", "StandardPrimitiveRef", "PinRef", "FillDesc"}
+
+
+KHONG_NET = "(không net)"
+
+
+def the(e):
+    return e.tag.split("}")[-1]
+
+
+def xoay(pts, goc, x, y):
+    c, s = math.cos(math.radians(goc)), math.sin(math.radians(goc))
+    return [(x + a * c - b * s, y + a * s + b * c) for a, b in pts]
+
+
+def loi_hinh(e):
+    """Lõi và bán kính của một hình chuẩn, tâm ở gốc toạ độ."""
+    w, h = float(e.get("width", 0)), float(e.get("height", 0))
+    if the(e) == "Circle":
+        return [(0, 0)], float(e.get("diameter")) / 2
+    if the(e) == "RectCenter":
+        return [(-w / 2, -h / 2), (w / 2, -h / 2), (w / 2, h / 2), (-w / 2, h / 2)], 0
+    if the(e) == "RectRound":
+        if float(e.get("radius")) and any(e.get(k) == "false" for k in ("upperRight", "upperLeft", "lowerRight", "lowerLeft")):
+            raise ValueError("chưa hỗ trợ RectRound chỉ bo một số góc")
+        r = float(e.get("radius"))
+        w, h = w / 2 - r, h / 2 - r
+        return [(-w, -h), (w, -h), (w, h), (-w, h)], r
+    if the(e) == "Oval":
+        d = abs(w - h) / 2
+        return ([(-d, 0), (d, 0)] if w > h else [(0, -d), (0, d)]), min(w, h) / 2
+    raise ValueError(f"chưa hỗ trợ hình {the(e)}")
+
+
+class Hinh:
+    def __init__(self, lop, pts, r, chan=None):
+        self.lop, self.pts, self.r, self.chan = lop, pts, r, chan
+        xs, ys = [p[0] for p in pts], [p[1] for p in pts]
+        self.hop = min(xs) - r, min(ys) - r, max(xs) + r, max(ys) + r
+        self.canh = list(zip(pts, pts[1:] + pts[:1])) if len(pts) > 2 else [(pts[0], pts[-1])]
+
+    def chua(self, p):
+        if len(self.pts) < 3:
+            return False
+        x, y = p
+        trong = False
+        for (x1, y1), (x2, y2) in self.canh:
+            if (y1 > y) != (y2 > y) and x < (x2 - x1) * (y - y1) / (y2 - y1) + x1:
+                trong = not trong
+        return trong
+
+
+def diem_doan(p, a, b):
+    dx, dy = b[0] - a[0], b[1] - a[1]
+    l = dx * dx + dy * dy
+    t = max(0, min(1, ((p[0] - a[0]) * dx + (p[1] - a[1]) * dy) / l)) if l else 0
+    return math.hypot(p[0] - a[0] - t * dx, p[1] - a[1] - t * dy)
+
+
+def doan_doan(a, b, c, d):
+    ben = lambda p, q, r: (q[0] - p[0]) * (r[1] - p[1]) - (q[1] - p[1]) * (r[0] - p[0])
+    if ben(a, b, c) * ben(a, b, d) < 0 and ben(c, d, a) * ben(c, d, b) < 0:
+        return 0
+    return min(diem_doan(a, c, d), diem_doan(b, c, d), diem_doan(c, a, b), diem_doan(d, a, b))
+
+
+def cham(a, b, sai=0.001):
+    """Hai hình có chạm nhau không; `sai` là 1 µm, bằng độ mịn toạ độ của file."""
+    if not a.lop & b.lop or a.hop[0] > b.hop[2] + sai or b.hop[0] > a.hop[2] + sai or a.hop[1] > b.hop[3] + sai or b.hop[1] > a.hop[3] + sai:
+        return False
+    if a.chua(b.pts[0]) or b.chua(a.pts[0]):
+        return True
+    r = a.r + b.r + sai
+    gan = lambda h, o: [(p, q) for p, q in h.canh if max(p[0], q[0]) + r >= o.hop[0] and min(p[0], q[0]) - r <= o.hop[2]
+                        and max(p[1], q[1]) + r >= o.hop[1] and min(p[1], q[1]) - r <= o.hop[3]]
+    return any(doan_doan(*x, *y) <= r for x in gan(a, b) for y in gan(b, a))
+
+
+def doc_dong(goc):
+    """({net: [Hinh]}, {net: {bề rộng: tổng chiều dài}}) từ gốc cây IPC-2581. Đồng không thuộc net nào nằm ở KHONG_NET."""
+    chuan = {e.get("id"): e[0] for e in goc.iter() if the(e) == "EntryStandard"}
+    hinh, rong = defaultdict(list), defaultdict(lambda: defaultdict(float))
+    for lop in (e for e in goc.iter() if the(e) == "LayerFeature"):
+        ten = lop.get("layerRef", "")
+        for s in lop:
+            net = s.get("net") or KHONG_NET
+            if ten == "F.Cu_B.Cu":
+                for h in s:
+                    if h.get("platingStatus") in ("VIA", "PLATED"):
+                        hinh[net].append(Hinh({"F.Cu", "B.Cu"}, [(float(h.get("x")), float(h.get("y")))], float(h.get("diameter")) / 2))
+            elif ten.endswith(".Cu"):
+                la = {the(x) for x in s.iter()} - DUOC - {"Set"}
+                if la:
+                    raise ValueError(f"chưa hỗ trợ {', '.join(sorted(la))} ở net {net}")
+                for x in s.iter():
+                    if the(x) == "Line":
+                        a, b = ((float(x.get(f"{k}X")), float(x.get(f"{k}Y"))) for k in ("start", "end"))
+                        w = next(float(y.get("lineWidth")) for y in x if the(y) == "LineDesc")
+                        hinh[net].append(Hinh({ten}, [a, b], w / 2))
+                        rong[net][w] += math.dist(a, b)
+                    elif the(x) == "Polygon":
+                        hinh[net].append(Hinh({ten}, [(float(p.get("x")), float(p.get("y"))) for p in x if the(p).startswith("Poly")], 0))
+                    elif the(x) == "Pad":
+                        con = {the(y): y for y in x}
+                        pts, r = loi_hinh(chuan[con["StandardPrimitiveRef"].get("id")])
+                        goc_xoay = float(con["Xform"].get("rotation", 0)) if "Xform" in con else 0
+                        noi = con["Location"]
+                        chan = (con["PinRef"].get("componentRef"), con["PinRef"].get("pin")) if "PinRef" in con else None
+                        hinh[net].append(Hinh({ten}, xoay(pts, goc_xoay, float(noi.get("x")), float(noi.get("y"))), r, chan))
+    return hinh, rong
+
+
+def cum(hs):
+    """Các nhóm chân nối liền nhau trong một net."""
+    cha = list(range(len(hs)))
+
+    def goc(i):
+        while cha[i] != i:
+            cha[i] = cha[cha[i]]
+            i = cha[i]
+        return i
+
+    thu_tu = sorted(range(len(hs)), key=lambda i: -len(hs[i].pts))  # mảng đồng trước, để gộp sớm
+    for n, i in enumerate(thu_tu):
+        for j in thu_tu[n + 1:]:
+            if goc(i) != goc(j) and cham(hs[i], hs[j]):
+                cha[goc(j)] = goc(i)
+    nhom = defaultdict(set)
+    for i, h in enumerate(hs):
+        if h.chan:
+            nhom[goc(i)].add(f"{h.chan[0]}.{h.chan[1]}")
+    return sorted(nhom.values(), key=len, reverse=True)

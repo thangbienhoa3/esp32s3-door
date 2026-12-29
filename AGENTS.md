@@ -2,9 +2,9 @@
 
 ## Project Structure
 
-Open `esp32s3-door.kicad_pro` in KiCad 10. The root `.kicad_sch` and `.kicad_pcb` files contain the schematic and board layout. Project library tables point to symbols in `lib/` and footprints in `Espressif.pretty/`.
+Open `devkit/Door_face_terminal.kicad_pro` in KiCad 10. The `.kicad_sch` and `.kicad_pcb` files in `devkit/` contain the schematic and board layout. Its library tables point to symbols in `devkit/cuprio.kicad_sym` and footprints in `devkit/cuprio.pretty/`.
 
-- Check `docs/pinmap.md` before changing connections. Update it alongside the schematic and the expected pin assignments in `tests/check_design.py`.
+- Check `docs/pinmap.md` before changing connections. Update it alongside the schematic and the expected pin assignments in `docs/yeu-cau-kiem-thu.md`.
 - Edit enclosure dimensions in `enclosure/enclosure.py`. Recheck connector cutouts and mounting holes whenever you move those features on the PCB.
 - Keep manufacturing exports in `fab/` and board renders in `docs/render/`.
 
@@ -13,8 +13,8 @@ Open `esp32s3-door.kicad_pro` in KiCad 10. The root `.kicad_sch` and `.kicad_pcb
 Run commands from the project root.
 
 1. After electrical or layout changes, update the PCB from the schematic. Run KiCad’s electrical and design rule checks (ERC and DRC).
-2. Export the XML netlist, JSON check reports, bill of materials and placement CSVs to `fab/`. Export Gerbers and drill files to `fab/gerber/`. Preserve the existing filenames.
-3. Run `python3 tests/check_design.py`. This standalone Python script reads the exports, so stale files can hide design changes. It checks pin assignments, boot configuration, relay wiring, component lists, rule reports and required fabrication files. Resolve failures before submitting.
+2. Export the XML netlist, JSON check reports, bill of materials and placement CSVs to `fab/devkit/`. Export Gerbers and drill files to `fab/devkit/gerber/`. Preserve the existing filenames.
+3. Run `python3 tests/check_devkit.py`. This standalone Python script reads the exports, so stale files can hide design changes. It checks pin assignments, boot configuration, component lists, rule reports and required fabrication files. Resolve failures before submitting.
 
 For enclosure work, run `python3 -m pip install manifold3d numpy matplotlib` in a virtual environment. Run `python3 enclosure/enclosure.py` to check geometry and regenerate the three STL files, the preview and the KiCad 3D model. Inspect `enclosure/preview.png` for fit.
 

@@ -1,6 +1,6 @@
 # Báo cáo board esp32s3-door
 
-> Báo cáo này mô tả PCB hiện tại, dùng camera OV2640. Từ 27/12/2026 camera đổi sang OV5640 và PCB phải sửa theo [đặc tả](specs/2026-12-27-tach-relay-vao-trong-nha-design.md).
+> Báo cáo này mô tả bản cũ `esp32s3-door`, dùng camera OV2640. File KiCad, file xưởng và `check_design.py` của bản này đã xoá ngày 29/12/2026, còn trong lịch sử git (`d9c8edb`). Bản đang dùng là `devkit/`. Từ 27/12/2026 camera đổi sang OV5640 và PCB phải sửa theo [đặc tả](specs/2026-12-27-tach-relay-vao-trong-nha-design.md).
 
 Board khoá cửa nhận diện khuôn mặt dùng ESP32-S3-WROOM-1-N16R8. PCB 2 lớp, 60×80 mm. Dựng toàn bộ bằng MCP kicad (KiCad 10.0.8).
 
@@ -38,7 +38,7 @@ Board khoá cửa nhận diện khuôn mặt dùng ESP32-S3-WROOM-1-N16R8. PCB 2
   - vùng relay/cầu đấu: không đổ đồng.
 
   Có khe cách ly Edge.Cuts (121–150, 103–104) giữa relay và phần logic.
-- **Sao lưu:** `.local/backup/pre-touch-20261227/` (toàn bộ bản màn 2,8 inch).
+- **Sao lưu:** `.local/backup/pre-touch-20261227/` (vỏ hộp và tài liệu bản màn 2,8 inch, không còn file KiCad).
 
 ## Sai lệch so với yêu cầu
 - **DOVDD camera:** dùng 3.3 V, không phải 2.8 V như ESP32-S3-EYE. OV2640 chịu được 3.3 V, nhưng mức logic sẽ khác board mẫu.

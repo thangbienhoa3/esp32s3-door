@@ -18,11 +18,11 @@ Board khoá cửa nhận diện khuôn mặt, ESP32-S3. Quy tắc chung + bài h
 - KiCad (MCP kicad) là nơi vẽ chính và là bản gốc duy nhất: sơ đồ, PCB, ERC/DRC, xuất file xưởng.
 - Cuprio chỉ để mô phỏng và kiểm tra. Đưa linh kiện + netlist từ KiCad sang một board Cuprio riêng cho mô phỏng, không ghi đè nhánh Main (r31) hay nhánh DevKit (r60).
 - Cuprio báo lỗi thì sửa trong KiCad rồi đưa sang lại. Không sửa mạch trên Cuprio.
-- Bản gốc hiện tại: `devkit/Door_face_terminal` (chuyển từ Cuprio r61 ngày 28/12/2026). File `esp32s3-door` ở gốc dự án là bản cũ (relay, chưa có DevKit), không dùng để đặt.
-- Đường dẫn mặc định của MCP kicad vẫn trỏ vào bản cũ: LUÔN truyền schematic_path/pcb_path/output_dir tới `devkit/`.
+- Bản gốc hiện tại: `devkit/Door_face_terminal` (chuyển từ Cuprio r61 ngày 28/12/2026). Bản cũ `esp32s3-door` ở gốc dự án (relay, chưa có DevKit) đã xoá ngày 29/12/2026, còn trong lịch sử git (`d9c8edb`).
+- Đường dẫn mặc định của MCP kicad vẫn trỏ vào bản cũ đã xoá: LUÔN truyền schematic_path/pcb_path/output_dir tới `devkit/`.
 - ERC của `devkit/` yếu: mọi chân đang khai là passive, nên 0 lỗi không chứng minh nguồn/đầu ra nối đúng. Phải so netlist với bảng chân.
 
 ## Kiểm tra
 - docs/pinmap.md phải có trước khi vẽ sơ đồ.
-- Xuất fab/ rồi chạy `python3 tests/check_design.py` (mẫu: ../esp32c3-mau/tests/check_design.py); phải kiểm chân module ↔ net cho USB, EN, BOOT, toàn bộ camera, LCD, relay và chân strapping không bị dùng sai.
+- Xuất `fab/devkit/` rồi chạy `python3 tests/check_devkit.py`; phải kiểm chân module ↔ net cho USB, EN, BOOT, toàn bộ camera, LCD, relay và chân strapping không bị dùng sai.
 - Báo cáo nêu rủi ro: an toàn relay/điện áp khoá cửa, trở kháng USB, thông số xưởng cần người dùng xác nhận.

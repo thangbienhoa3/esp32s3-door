@@ -24,7 +24,7 @@ Giới hạn: danh sách mã chỉ đúng nếu được ghi ngay sau khi xuất
 | DB-01 | Tập linh kiện hai bên giống nhau. PCB chỉ được thừa ba lỗ vít H1, H2, H3 | Chặn |
 | DB-02 | Mỗi chân có trên sơ đồ phải có trên PCB và cùng tên net, so cả hai chiều. Mỗi chân chỉ thuộc một net | Chặn |
 | DB-03 | MPN và footprint của từng linh kiện giống nhau ở hai bên | Chặn |
-| DB-04 | Số chân so được phải bằng tổng số chân của sơ đồ (hiện là 232). Không được đạt khi so 0 chân | Chặn |
+| DB-04 | Số chân so được phải bằng tổng số chân của sơ đồ (hiện là 255). Không được đạt khi so 0 chân | Chặn |
 
 ## 3. Bảng chân
 
@@ -99,8 +99,10 @@ Nguồn: hướng dẫn MSP4031 tr. 4–5. Chân 15, 16 là tai hàn vỏ.
 | U4 | 1=+3V3 2=GND 3=+3V3 4=- 5=+2V8 | ME6211 tr. 2 |
 | U5 | 1=+5V 2=VIN 3=VIN 4=GND 5=SW 6=BST | AP63205 tr. 2 |
 | U6 | 1=RS485_RX 2=RS485_DE 3=RS485_DE 4=RS485_TX 5=GND 6=RS485_A 7=RS485_B 8=+3V3 | SP3485 tr. 4 |
+| U7 | 1=12V_IN 2=12V_IN 3=12V_IN 4=- 5=EF_RTN 6=- 7=- 8=EF_RTN 9=GND 10=- 11=EF_ILIM 12=- 13=- 14=- 15=12V_P 16=12V_P 17=EF_RTN | TPS26600 (TI SLVSDG2G) tr. 7, 19, 26, 37. Chân 17 là pad giữa. EF_RTN là đảo đồng riêng, **không được nối GND**: nối vào thì mất chống ngược cực |
 | D5 | 1=RS485_A 2=RS485_B 3=GND | SM712 tr. 1 |
 | J4 | 1=12V_IN 2=GND 3=RS485_A 4=RS485_B | Thiết kế |
+| J5 | 1=GND 2=+3V3 3=I2C_SDA 4=I2C_SCL | Chừa cho cảm biến I2C, người dùng chốt 29/12/2026 |
 | J6 | 1=GND 2=TSW1 | Tamper sau (tường), người dùng chốt |
 | J7 | 1=GND 2=TSW2 | Tamper trước (nắp), người dùng chốt |
 
@@ -111,14 +113,15 @@ Nguồn: hướng dẫn MSP4031 tr. 4–5. Chân 15, 16 là tai hàn vỏ.
 | GT-01 | MPN của từng linh kiện đúng như bảng dưới | Chặn |
 | GT-02 | Giải mã trị số ngay từ MPN của R, C (ví dụ `1002` là 10 kΩ, `106` là 10 µF), rồi so với cột Giá trị. Bắt được cả khi bảng ghi sai | Chặn |
 | GT-03 | Hai đầu một linh kiện hai chân không cùng net | Chặn |
-| GT-04 | Diode đúng chiều: D2 cực âm ở 12V_P, D3 cực âm ở KIT_5V. Chân 1 là cực âm | Chặn |
+| GT-04 | Diode đúng chiều: D3 cực âm ở KIT_5V. Chân 1 là cực âm | Chặn |
 | GT-05 | Net nối tới GPIO của kit không được có trở kéo lên nguồn trên 3,3 V. Script tự lần qua R, FB, L, D tới net nguồn, không dựa vào bảng. Net nguồn nhận theo tên có từ 4 V trở lên, hoặc VIN, VBUS, SW, BST, SNUB. Nguồn: module tr. 27, VIH tối đa VDD + 0,3 V | Chặn |
 | GT-06 | Linh kiện có mã LCSC thì cùng một MPN phải cùng một mã, và ngược lại | Chặn |
 
 | Ref | MPN | Giá trị | Chân 1 | Chân 2 | Vai trò, nguồn |
 |---|---|---|---|---|---|
 | D4 | SMBJ15CA | TVS 15 V hai chiều | 12V_IN | GND | Chống xung đầu vào, thiết kế |
-| D2 | SS34 | Schottky | 12V_P | 12V_IN | Chống ngược nguồn, thiết kế |
+| C26 | CL10A105KB8NNNC | 1 µF | 12V_IN | GND | Tụ sát chân IN của U7, thiết kế |
+| R24 | 0603WAF1202T5E | 12 kΩ | EF_ILIM | EF_RTN | Giới hạn dòng 0,95–1,05 A: TPS26600 tr. 7 |
 | D3 | SS34 | Schottky | KIT_5V | +5V | Chặn 5 V từ USB kit, thiết kế |
 | FB1 | GZ2012D101TF | Hạt ferrite | 12V_P | VIN | Lọc nhiễu, thiết kế |
 | C1 | CC0603KRX7R9BB104 | 100 nF | VIN | GND | Lọc cao tần, thiết kế |
@@ -169,10 +172,12 @@ Nguồn: hướng dẫn MSP4031 tr. 4–5. Chân 15, 16 là tai hàn vỏ.
 | U4 | ME6211C28M5G-N |
 | U5 | AP63205WU-7 |
 | U6 | SP3485EN-L/TR |
+| U7 | TPS26600PWPR |
 | D5 | SM712 |
 | J2 | XF2M-2415-1A BY OMZ |
 | J3 | XF2M-1415-1A |
 | J4 | WJ15EDGRC-3.81-04P-14-00A |
+| J5 | B4B-PH-K-S(LF)(SN) |
 | J6 | B2B-PH-K-S(LF)(SN) |
 | J7 | B2B-PH-K-S(LF)(SN) |
 | J10 | ZX-PM2.54-1-22PY |
@@ -241,7 +246,7 @@ Net khác: tối thiểu 0,2 mm, không cho thắt.
 | SX-01 | BOM khớp sơ đồ từng linh kiện: MPN, footprint, số lượng, có lắp hay không | Chặn |
 | SX-02 | File vị trí có đúng các linh kiện cần lắp, mỗi linh kiện một dòng, đúng MPN và footprint | Chặn |
 | SX-03 | Toạ độ, góc xoay và mặt trong file vị trí khớp PCB. Mọi linh kiện nằm mặt trên | Chặn |
-| SX-04 | Linh kiện không lắp đúng là J12, R22, C23 | Chặn |
+| SX-04 | Linh kiện không lắp đúng là J11, R22, C23 | Chặn |
 | SX-05 | Điện áp chịu của mỗi tụ ít nhất gấp đôi điện áp cao nhất đặt lên nó. Mã điện áp: Samsung CL tr. 4, Yageo tr. 2 | Chặn |
 | SX-06 | D4 kẹp ở tối đa 35 V, mức chịu của U5. Nguồn: SMBJ tr. 2, AP63205 tr. 4 | Chặn |
 | SX-07 | Cỡ footprint khớp MPN, ví dụ `CL21` phải là 0805 | Chặn |
@@ -256,7 +261,7 @@ Net khác: tối thiểu 0,2 mm, không cho thắt.
 | KC-01 | Bản đúng khác (bộ trở tamper 1 kΩ / 510 Ω / 330 Ω trong bản sao) không báo lỗi nào | Chặn |
 | KC-02 | Bản hiện tại không có lỗi, chỉ có cảnh báo TT-08 và DR-03. Thêm hoặc bớt lỗi nào đều phải giải thích được | Chặn |
 | KC-03 | Mỗi mã ở nhóm 1–5, 7, 8 có ít nhất một lỗi cài riêng, và lỗi đó phải làm **đúng mã ấy** báo đỏ | Chặn |
-| KC-04 | Bảy lỗi đã thử đều bị bắt: U3 thành bản 5 V; R14 lên +5V; D2 ngược; sơ đồ khác PCB; mất C17 trên PCB; U3 nối đầu ra vào +5V. Lỗi thứ bảy: dây +5V còn 0,2 mm (DR-06) | Chặn |
+| KC-04 | Bảy lỗi đã thử đều bị bắt: U3 thành bản 5 V; R14 lên +5V; D3 ngược; sơ đồ khác PCB; mất C17 trên PCB; U3 nối đầu ra vào +5V. Lỗi thứ bảy: dây +5V còn 0,2 mm (DR-06) | Chặn |
 | KC-05 | Thiếu file, file rỗng, XML hỏng: báo lỗi rõ tên file, mã thoát khác 0, không báo đạt | Chặn |
 | KC-06 | Cài lỗi trên bản sao trong thư mục tạm. Mã SHA-256 của `devkit/` và `fab/devkit/` không đổi sau khi chạy | Chặn |
 

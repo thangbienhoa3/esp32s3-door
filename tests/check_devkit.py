@@ -33,7 +33,7 @@ for _j in ("J11", "J12"):
 GPIO_KIT = [("J10", str(p)) for p in range(4, 21)] + [(j, str(p)) for j in ("J11", "J12") for p in range(2, 21)]
 
 
-KHONG_LAP = {"J12", "R22", "C23"}
+KHONG_LAP = {"J11", "R22", "C23"}
 # Phép kiểm đang tắt ngày 28/12/2026; tắt thêm là lỗi (DR-04)
 DA_TAT = {"erc": {"single_global_label", "four_way_junction", "simulation_model_issue", "footprint_filter"},
           "drc": {"courtyards_overlap", "missing_courtyard", "malformed_courtyard", "track_not_centered_on_via", "tuning_profile_track_geometries",
@@ -50,9 +50,9 @@ KEP = {"SMBJ12CA": 19.9, "SMBJ13CA": 21.5, "SMBJ14CA": 23.2, "SMBJ15CA": 24.4, "
 # (mẫu MPN, đầu tên footprint) (SX-07)
 CO = [(r"0603WA", "R0603"), (r"CL10|CC0603", "C0603"), (r"CL21", "C0805"), (r"CL31", "C1206"), (r"GZ2012", "L0805"), (r"GZ1608", "L0603"),
       (r"SS34$", "SMA_"), (r"SMBJ", "SMB_"), (r"SM712$", "SOT-23-3_"), (r"AMS1117-", "SOT-223-3_"), (r"ME6211C\d\dM5", "SOT-23-5_"),
-      (r"AP6320\dWU", "TSOT-23-6_"), (r"SP3485EN-L", "SOIC-8_U"), (r"SWPA6045S", "IND-SMD_L6.0-W6.0_SWPA6045S"),
+      (r"AP6320\dWU", "TSOT-23-6_"), (r"SP3485EN-L", "SOIC-8_U"), (r"TPS26600PWP", "HTSSOP-16-1EP_4.4x5mm"), (r"SWPA6045S", "IND-SMD_L6.0-W6.0_SWPA6045S"),
       (r"XF2M-2415-1A", "FPC-SMD_XF2M-2415-1A"), (r"XF2M-1415-1A", "FPC-SMD_14P-P0.50_XF2M-1415-1A"),
-      (r"WJ15EDGRC-3\.81-04P", "CONN-TH_WJ15EDGRC-3.81-4P"), (r"B2B-PH-K-S", "CONN-TH_B2B-PH-K-S"), (r"ZX-PM2\.54-1-22PY$", "HDR-TH_22P-P2.54-V-F")]
+      (r"WJ15EDGRC-3\.81-04P", "CONN-TH_WJ15EDGRC-3.81-4P"), (r"B2B-PH-K-S", "CONN-TH_B2B-PH-K-S"), (r"B4B-PH-K-S", "JST_PH_B4B-PH-K_"),(r"ZX-PM2\.54-1-22PY$", "HDR-TH_22P-P2.54-V-F")]
 
 
 class KhongTinhDuoc(Exception):
@@ -354,7 +354,7 @@ def kiem(root):
         cua[r].append(n)
     hai = {r: v for r, v in cua.items() if len(v) == 2}
     loi["GT-03"] += [f"{r}: hai đầu cùng net {v[0]}" for r, v in hai.items() if v[0] == v[1]]
-    for r, k, a in (("D2", "12V_P", "12V_IN"), ("D3", "KIT_5V", "+5V")):
+    for r, k, a in (("D3", "KIT_5V", "+5V"),):
         if (n1.get((r, "1")), n1.get((r, "2"))) != (k, a):
             loi["GT-04"].append(f"{r}: cực âm {n1.get((r, '1'))}, cực dương {n1.get((r, '2'))}; cần {k}, {a}")
     # Đi qua trở, hạt ferrite, cuộn cảm, diode; dừng ở đất và nguồn an toàn

@@ -28,6 +28,12 @@ def loi_hinh(e):
         return [(0, 0)], float(e.get("diameter")) / 2
     if the(e) == "RectCenter":
         return [(-w / 2, -h / 2), (w / 2, -h / 2), (w / 2, h / 2), (-w / 2, h / 2)], 0
+    if the(e) == "RectRound":
+        if float(e.get("radius")) and any(e.get(k) == "false" for k in ("upperRight", "upperLeft", "lowerRight", "lowerLeft")):
+            raise ValueError("chưa hỗ trợ RectRound chỉ bo một số góc")
+        r = float(e.get("radius"))
+        w, h = w / 2 - r, h / 2 - r
+        return [(-w, -h), (w, -h), (w, h), (-w, h)], r
     if the(e) == "Oval":
         d = abs(w - h) / 2
         return ([(-d, 0), (d, 0)] if w > h else [(0, -d), (0, d)]), min(w, h) / 2

@@ -22,9 +22,10 @@ Theo BOM của `devkit/`, tải ngày 28/12/2026. File PDF không đưa lên git
 | Kit `ESP32-S3-DevKitC-1` V1.1: sơ đồ mạch | [schematic](esp32/ESP32-S3-DevKitC-1_V1.1_schematic.pdf) | [Espressif](https://dl.espressif.com/dl/schematics/SCH_ESP32-S3-DevKitC-1_V1.1_20221130.pdf) |
 | Board mẫu `ESP32-S3-EYE`: sơ đồ mạch | [schematic](esp32/ESP32-S3-EYE-MB_V2.2_schematic.pdf) | [Espressif](https://dl.espressif.com/dl/schematics/SCH_ESP32-S3-EYE-MB_20211201_V2.2.pdf) |
 | U5 `AP63205WU-7` | [U5](nguon/U5_AP63205WU-7_C2071056.pdf) | [LCSC C2071056](https://www.lcsc.com/product-detail/C2071056.html) |
+| U7 `TPS26600PWPR` | [TPS2660](nguon/TPS2660_eFuse-12V.pdf) | [TI SLVSDG2G](https://www.ti.com/lit/ds/symlink/tps2660.pdf) |
 | U3 `AMS1117-3.3` | [U3](nguon/U3_AMS1117-3.3_C6186.pdf) | [LCSC C6186](https://www.lcsc.com/product-detail/C6186.html) |
 | U4 `ME6211C28M5G-N` | [U4](nguon/U4_ME6211C28M5G-N_C53099.pdf) | [LCSC C53099](https://www.lcsc.com/product-detail/C53099.html) |
-| D2, D3 `SS34` | [SS34](nguon/D2-D3_SS34_C8678.pdf) | [LCSC C8678](https://www.lcsc.com/product-detail/C8678.html) |
+| D3 `SS34` | [SS34](nguon/D2-D3_SS34_C8678.pdf) | [LCSC C8678](https://www.lcsc.com/product-detail/C8678.html) |
 | D4 `SMBJ15CA` | [D4](nguon/D4_SMBJ15CA_C19077570.pdf) | [LCSC C19077570](https://www.lcsc.com/product-detail/C19077570.html) |
 | L1 `SWPA6045S4R7MT` | [L1](nguon/L1_SWPA6045S4R7MT_C78804.pdf) | [Sunlord, bản trên diễn đàn TI](https://e2e.ti.com/cfs-file/__key/communityserver-discussions-components-files/196/SWPA6045-Series.pdf) |
 | U6 `SP3485EN-L/TR` | [U6](rs485/U6_SP3485EN_C8963.pdf) | [MaxLinear](https://www.maxlinear.com/ds/sp3485.pdf) |

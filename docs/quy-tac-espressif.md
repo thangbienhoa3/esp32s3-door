@@ -21,7 +21,7 @@ Kết quả: đạt 10, chưa kiểm 5, không áp dụng 5, đạt một phần
 | Mã | Yêu cầu | Mức | Kiểm bằng | `devkit/` | Bằng chứng |
 |---|---|---|---|---|---|
 | PWR-01 | Nguồn 3,3 V cấp cho chip phải ra được ít nhất 500 mA | Khuyến nghị | Agent | **Chưa kiểm** | LDO nằm trên kit: V1.1 chính hãng dùng SGM2212-3.3. Phải xem kit thật |
-| PWR-02 | Đầu vào nguồn có diode chống xung và tụ từ 10 µF | Khuyến nghị | Script | **Đạt** | D4 trên 12V_IN, C3 10 µF ngay sau diode D2 |
+| PWR-02 | Đầu vào nguồn có diode chống xung và tụ từ 10 µF | Khuyến nghị | Script | **Đạt** | D4 trên 12V_IN, C3 10 µF ngay sau IC bảo vệ U7 |
 | PWR-03 | Có tụ 0,1 µF sát các chân nguồn số của chip | Khuyến nghị | Script | **Không áp dụng** | Nằm trong module trên kit |
 | PWR-04 | Tín hiệu vào GPIO không vượt VDD + 0,3 V | Bắt buộc | Script | **Đạt** | Mọi trở kéo lên của GPIO nối +3V3 hoặc +2V8. Chưa xét lúc chỉ có một trong hai nguồn |
 

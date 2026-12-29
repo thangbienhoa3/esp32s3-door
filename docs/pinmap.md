@@ -117,7 +117,7 @@ Camera chốt: Seeed 114993115 (MJY5OAF-F3M-V1). Bảng 24 chân ở trên vẫn
 
 ## Bản cắm bo kit DevKitC-1 (nhánh Cuprio r59, 28/12/2026, chưa Sign off)
 
-Nguồn: bảng J1, J3 trong hướng dẫn ESP32-S3-DevKitC-1 của Espressif. J10 là hàng trái (J1 của kit), J11 là hàng phải (J3 của kit), J12 là hàng phải dự phòng cho kit cách 25,4 mm. Dấu - là có lỗ cắm nhưng không nối.
+Nguồn: bảng J1, J3 trong hướng dẫn ESP32-S3-DevKitC-1 của Espressif. J10 là hàng trái (J1 của kit), J12 là hàng phải (J3 của kit), **đang lắp**, cho kit có hai hàng chân cách 25,4 mm. J11 cùng net, dành cho kit cách 22,86 mm, **không lắp** (đổi ngày 29/12/2026). Kit thật là bo ESP32-S3-CAM 40 chân: cắm vào lỗ 2–21, để trống lỗ 1 và 22, anten quay về phía lỗ 1. Dấu - là có lỗ cắm nhưng không nối.
 
 | Số | J10: chân kit | Net | J11/J12: chân kit | Net |
 |---|---|---|---|---|
@@ -146,3 +146,4 @@ Nguồn: bảng J1, J3 trong hướng dẫn ESP32-S3-DevKitC-1 của Espressif. 
 
 - RS-485 dùng GPIO19/20, nên **không dùng cổng ghi USB trên kit**; nạp chương trình qua cổng UART.
 - Hai tamper đọc chung bằng ADC ở GPIO2: R3 560 Ω kéo lên 3,3 V, J6 (tamper sau, tường) qua R12 300 Ω, J7 (tamper trước, nắp) qua R13 200 Ω xuống GND. Điện áp tính toán: cả hai nhấn 0,58 V; chỉ J7 nhấn 0,87 V; chỉ J6 nhấn 1,15 V; cả hai nhả hoặc đứt dây 3,3 V. Firmware đọc bằng ATTEN2, ngưỡng đề xuất 0,72 / 1,00 / 1,40 V, và phải đọc lặp vài lần để chống dội tiếp điểm.
+- J5 (JST PH 4 chân, B4B-PH-K-S) chừa cho cảm biến I2C, chung bus với cảm ứng: 1 GND, 2 +3V3, 3 I2C_SDA, 4 I2C_SCL. Chỉ cắm module chạy 3,3 V và không kéo I2C lên 5 V. Địa chỉ 0x38 đã dùng cho cảm ứng.

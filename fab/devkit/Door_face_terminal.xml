@@ -2,7 +2,7 @@
 <export version="E">
   <design>
     <source>/Users/vuquangthang/pcb/esp32s3-door/devkit/Door_face_terminal.kicad_sch</source>
-    <date>2026-12-28T16:46:29</date>
+    <date>2026-12-29T12:06:09</date>
     <tool>Eeschema 10.0.8</tool>
     <sheet number="1" name="/" tstamps="/">
       <title_block>
@@ -365,23 +365,23 @@
         </unit>
       </units>
     </comp>
-    <comp ref="D2">
-      <value>SS34</value>
-      <footprint>cuprio:SMA_L4.3-W2.6-LS5.2-RD_D2</footprint>
+    <comp ref="C26">
+      <value>CL10A105KB8NNNC</value>
+      <footprint>cuprio:C0603_C13</footprint>
       <fields>
-        <field name="MPN">SS34</field>
-        <field name="LCSC">C8678</field>
-        <field name="Footprint">cuprio:SMA_L4.3-W2.6-LS5.2-RD_D2</field>
+        <field name="MPN">CL10A105KB8NNNC</field>
+        <field name="LCSC">C15849</field>
+        <field name="Footprint">cuprio:C0603_C13</field>
         <field name="Datasheet"/>
         <field name="Description"/>
       </fields>
-      <libsource lib="cuprio" part="SS34" description=""/>
-      <property name="MPN" value="SS34"/>
-      <property name="LCSC" value="C8678"/>
+      <libsource lib="cuprio" part="CC0603KRX7R9BB104_2" description=""/>
+      <property name="MPN" value="CL10A105KB8NNNC"/>
+      <property name="LCSC" value="C15849"/>
       <property name="Sheetname" value="12 V input and 5 V"/>
       <property name="Sheetfile" value="12_v_input_and_5_v.kicad_sch"/>
       <sheetpath names="/12 V input and 5 V/" tstamps="/e458cf3d-26ce-49c2-919b-cd87ee00576e/"/>
-      <tstamps>68b62c1d-978b-4348-b50c-45b99ada3c1c</tstamps>
+      <tstamps>ef354b40-1f1d-4874-95e7-52e1323e3cc4</tstamps>
       <units>
         <unit name="A">
           <pins>
@@ -522,6 +522,32 @@
         </unit>
       </units>
     </comp>
+    <comp ref="R24">
+      <value>0603WAF1202T5E</value>
+      <footprint>cuprio:R0603_R6</footprint>
+      <fields>
+        <field name="MPN">0603WAF1202T5E</field>
+        <field name="LCSC">C22790</field>
+        <field name="Footprint">cuprio:R0603_R6</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="" part="0603WAF4701T5E" description=""/>
+      <property name="MPN" value="0603WAF1202T5E"/>
+      <property name="LCSC" value="C22790"/>
+      <property name="Sheetname" value="12 V input and 5 V"/>
+      <property name="Sheetfile" value="12_v_input_and_5_v.kicad_sch"/>
+      <sheetpath names="/12 V input and 5 V/" tstamps="/e458cf3d-26ce-49c2-919b-cd87ee00576e/"/>
+      <tstamps>7e8875b9-f3f4-43f3-977d-42361475ed55</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="2"/>
+            <pin num="1"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
     <comp ref="U3">
       <value>AMS1117-3.3</value>
       <footprint>cuprio:SOT-223-3_L6.5-W3.4-P2.30-LS7.0-BR_U3</footprint>
@@ -576,6 +602,49 @@
             <pin num="4"/>
             <pin num="5"/>
             <pin num="3"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="U7">
+      <value>TPS26600PWPR</value>
+      <footprint>cuprio:HTSSOP-16-1EP_4.4x5mm_P0.65mm_EP3.4x5mm_Mask2.66x2.46mm_ThermalVias</footprint>
+      <fields>
+        <field name="MPN">TPS26600PWPR</field>
+        <field name="LCSC">C544399</field>
+        <field name="Footprint">cuprio:HTSSOP-16-1EP_4.4x5mm_P0.65mm_EP3.4x5mm_Mask2.66x2.46mm_ThermalVias</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Power_Management" part="TPS26600PWP" description="60V, 2A Current Limiting, Industrial eFuse, Reverse Current Blocking, Adjustable Overvoltage cut-off, Active Current Limiting, Circuit Breaker with auto-retry, HTSSOP-16"/>
+      <property name="MPN" value="TPS26600PWPR"/>
+      <property name="LCSC" value="C544399"/>
+      <property name="Sheetname" value="12 V input and 5 V"/>
+      <property name="Sheetfile" value="12_v_input_and_5_v.kicad_sch"/>
+      <property name="ki_keywords" value="efuse protection switch"/>
+      <property name="ki_fp_filters" value="HTSSOP*1EP*4.4x5mm*P0.65mm*Mask2.66x2.46mm*"/>
+      <sheetpath names="/12 V input and 5 V/" tstamps="/e458cf3d-26ce-49c2-919b-cd87ee00576e/"/>
+      <tstamps>47848e17-a24a-4519-8f2e-ebad0ba9a3b4</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+            <pin num="3"/>
+            <pin num="5"/>
+            <pin num="6"/>
+            <pin num="7"/>
+            <pin num="4"/>
+            <pin num="8"/>
+            <pin num="17"/>
+            <pin num="9"/>
+            <pin num="13"/>
+            <pin num="15"/>
+            <pin num="16"/>
+            <pin num="14"/>
+            <pin num="10"/>
+            <pin num="11"/>
+            <pin num="12"/>
           </pins>
         </unit>
       </units>
@@ -1101,18 +1170,17 @@
       <footprint>cuprio:HDR-TH_22P-P2.54-V-F_J11</footprint>
       <fields>
         <field name="MPN">ZX-PM2.54-1-22PY</field>
-        <field name="LCSC">C7499337</field>
         <field name="Footprint">cuprio:HDR-TH_22P-P2.54-V-F_J11</field>
         <field name="Datasheet"/>
         <field name="Description"/>
       </fields>
-      <libsource lib="cuprio" part="ZX-PM2.54-1-22PY_2" description=""/>
+      <libsource lib="cuprio" part="ZX-PM2.54-1-22PY_3" description=""/>
       <property name="MPN" value="ZX-PM2.54-1-22PY"/>
-      <property name="LCSC" value="C7499337"/>
       <property name="Sheetname" value="Processor"/>
       <property name="Sheetfile" value="processor.kicad_sch"/>
+      <property name="dnp"/>
       <sheetpath names="/Processor/" tstamps="/4c1a99ad-fde6-4ac2-865a-cd27dfcfb890/"/>
-      <tstamps>10f6d515-ecf6-41f2-b65c-b2b869c0eb21</tstamps>
+      <tstamps>e571c532-97c0-4bd8-be07-5df3761b536f</tstamps>
       <units>
         <unit name="A">
           <pins>
@@ -1147,17 +1215,18 @@
       <footprint>cuprio:HDR-TH_22P-P2.54-V-F_J12</footprint>
       <fields>
         <field name="MPN">ZX-PM2.54-1-22PY</field>
+        <field name="LCSC">C7499337</field>
         <field name="Footprint">cuprio:HDR-TH_22P-P2.54-V-F_J12</field>
         <field name="Datasheet"/>
         <field name="Description"/>
       </fields>
-      <libsource lib="cuprio" part="ZX-PM2.54-1-22PY_3" description=""/>
+      <libsource lib="cuprio" part="ZX-PM2.54-1-22PY_2" description=""/>
       <property name="MPN" value="ZX-PM2.54-1-22PY"/>
+      <property name="LCSC" value="C7499337"/>
       <property name="Sheetname" value="Processor"/>
       <property name="Sheetfile" value="processor.kicad_sch"/>
-      <property name="dnp"/>
       <sheetpath names="/Processor/" tstamps="/4c1a99ad-fde6-4ac2-865a-cd27dfcfb890/"/>
-      <tstamps>e571c532-97c0-4bd8-be07-5df3761b536f</tstamps>
+      <tstamps>10f6d515-ecf6-41f2-b65c-b2b869c0eb21</tstamps>
       <units>
         <unit name="A">
           <pins>
@@ -1468,6 +1537,36 @@
         </unit>
       </units>
     </comp>
+    <comp ref="J5">
+      <value>B4B-PH-K-S(LF)(SN)</value>
+      <footprint>cuprio:JST_PH_B4B-PH-K_1x04_P2.00mm_Vertical</footprint>
+      <fields>
+        <field name="MPN">B4B-PH-K-S(LF)(SN)</field>
+        <field name="LCSC">C131334</field>
+        <field name="Footprint">cuprio:JST_PH_B4B-PH-K_1x04_P2.00mm_Vertical</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Connector_Generic" part="Conn_01x04" description="Generic connector, single row, 01x04, script generated (kicad-library-utils/schlib/autogen/connector/)"/>
+      <property name="MPN" value="B4B-PH-K-S(LF)(SN)"/>
+      <property name="LCSC" value="C131334"/>
+      <property name="Sheetname" value="Screen and touch"/>
+      <property name="Sheetfile" value="screen_and_touch.kicad_sch"/>
+      <property name="ki_keywords" value="connector"/>
+      <property name="ki_fp_filters" value="Connector*:*_1x??_*"/>
+      <sheetpath names="/Screen and touch/" tstamps="/2531acea-7e4c-453a-9443-5470a5ad13e6/"/>
+      <tstamps>1307bc32-f5ba-41f8-8657-38ac621b9b45</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+            <pin num="3"/>
+            <pin num="4"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
     <comp ref="R14">
       <value>0603WAF4701T5E</value>
       <footprint>cuprio:R0603_R14</footprint>
@@ -1758,6 +1857,71 @@
     </comp>
   </components>
   <libparts>
+    <libpart lib="" part="0603WAF4701T5E">
+      <fields>
+        <field name="Reference">R</field>
+        <field name="Value">0603WAF4701T5E</field>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="1" type="passive"/>
+        <pin num="2" name="2" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="Connector_Generic" part="Conn_01x04">
+      <description>Generic connector, single row, 01x04, script generated (kicad-library-utils/schlib/autogen/connector/)</description>
+      <footprints>
+        <fp>Connector*:*_1x??_*</fp>
+      </footprints>
+      <fields>
+        <field name="Reference">J</field>
+        <field name="Value">Conn_01x04</field>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description">Generic connector, single row, 01x04, script generated (kicad-library-utils/schlib/autogen/connector/)</field>
+      </fields>
+      <pins>
+        <pin num="1" name="Pin_1" type="passive"/>
+        <pin num="2" name="Pin_2" type="passive"/>
+        <pin num="3" name="Pin_3" type="passive"/>
+        <pin num="4" name="Pin_4" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="Power_Management" part="TPS26600PWP">
+      <description>60V, 2A Current Limiting, Industrial eFuse, Reverse Current Blocking, Adjustable Overvoltage cut-off, Active Current Limiting, Circuit Breaker with auto-retry, HTSSOP-16</description>
+      <docs>https://www.ti.com/lit/ds/symlink/tps2660.pdf</docs>
+      <footprints>
+        <fp>HTSSOP*1EP*4.4x5mm*P0.65mm*Mask2.66x2.46mm*</fp>
+      </footprints>
+      <fields>
+        <field name="Reference">U</field>
+        <field name="Value">TPS26600PWP</field>
+        <field name="Footprint">Package_SO:HTSSOP-16-1EP_4.4x5mm_P0.65mm_EP3.4x5mm_Mask2.66x2.46mm_ThermalVias</field>
+        <field name="Datasheet">https://www.ti.com/lit/ds/symlink/tps2660.pdf</field>
+        <field name="Description">60V, 2A Current Limiting, Industrial eFuse, Reverse Current Blocking, Adjustable Overvoltage cut-off, Active Current Limiting, Circuit Breaker with auto-retry, HTSSOP-16</field>
+      </fields>
+      <pins>
+        <pin num="1" name="IN" type="power_in"/>
+        <pin num="2" name="IN" type="passive"/>
+        <pin num="3" name="UVLO" type="input"/>
+        <pin num="4" name="NC" type="no_connect"/>
+        <pin num="5" name="OVP" type="input"/>
+        <pin num="6" name="MODE" type="input"/>
+        <pin num="7" name="~{SHDN}" type="input"/>
+        <pin num="8" name="RTN" type="passive"/>
+        <pin num="9" name="GND" type="power_in"/>
+        <pin num="10" name="IMON" type="output"/>
+        <pin num="11" name="ILIM" type="passive"/>
+        <pin num="12" name="dVdT" type="passive"/>
+        <pin num="13" name="NC" type="no_connect"/>
+        <pin num="14" name="~{FLT}" type="open_collector"/>
+        <pin num="15" name="OUT" type="power_out"/>
+        <pin num="16" name="OUT" type="passive"/>
+        <pin num="17" name="RTN" type="passive"/>
+      </pins>
+    </libpart>
     <libpart lib="cuprio" part="0603WAF0000T5E">
       <fields>
         <field name="Reference">FB</field>
@@ -1956,19 +2120,6 @@
         <pin num="8" name="VCC" type="passive"/>
       </pins>
     </libpart>
-    <libpart lib="cuprio" part="SS34">
-      <fields>
-        <field name="Reference">D</field>
-        <field name="Value">SS34</field>
-        <field name="Footprint"/>
-        <field name="Datasheet"/>
-        <field name="Description"/>
-      </fields>
-      <pins>
-        <pin num="1" name="K" type="passive"/>
-        <pin num="2" name="A" type="passive"/>
-      </pins>
-    </libpart>
     <libpart lib="cuprio" part="SWPA6045S4R7MT">
       <fields>
         <field name="Reference">L</field>
@@ -2162,6 +2313,12 @@
     </libpart>
   </libparts>
   <libraries>
+    <library logical="Connector_Generic">
+      <uri>${KICAD10_SYMBOL_DIR}/Connector_Generic.kicad_sym</uri>
+    </library>
+    <library logical="Power_Management">
+      <uri>${KICAD10_SYMBOL_DIR}/Power_Management.kicad_sym</uri>
+    </library>
     <library logical="cuprio">
       <uri>${KIPRJMOD}/cuprio.kicad_sym</uri>
     </library>
@@ -2182,6 +2339,7 @@
       <node ref="C17" pin="1" pinfunction="1_1" pintype="passive"/>
       <node ref="C25" pin="1" pinfunction="1_1" pintype="passive"/>
       <node ref="FB2" pin="1" pinfunction="1_1" pintype="passive"/>
+      <node ref="J5" pin="2" pinfunction="Pin_2_2" pintype="passive"/>
       <node ref="R14" pin="2" pinfunction="2_2" pintype="passive"/>
       <node ref="R15" pin="2" pinfunction="2_2" pintype="passive"/>
       <node ref="R23" pin="2" pinfunction="2_2" pintype="passive"/>
@@ -2202,14 +2360,18 @@
       <node ref="U5" pin="1" pinfunction="FB_1" pintype="passive"/>
     </net>
     <net code="4" name="12V_IN" class="Connect 12V_IN">
-      <node ref="D2" pin="2" pinfunction="A_2" pintype="passive"/>
+      <node ref="C26" pin="1" pinfunction="1_1" pintype="passive"/>
       <node ref="D4" pin="1" pinfunction="1_1" pintype="passive"/>
       <node ref="J4" pin="1" pinfunction="1_1" pintype="passive"/>
+      <node ref="U7" pin="1" pinfunction="IN_1" pintype="power_in"/>
+      <node ref="U7" pin="2" pinfunction="IN_2" pintype="passive"/>
+      <node ref="U7" pin="3" pinfunction="UVLO_3" pintype="input"/>
     </net>
     <net code="5" name="12V_P" class="Connect 12V_P">
       <node ref="C3" pin="1" pinfunction="1_1" pintype="passive"/>
-      <node ref="D2" pin="1" pinfunction="K_1" pintype="passive"/>
       <node ref="FB1" pin="1" pinfunction="1_1" pintype="passive"/>
+      <node ref="U7" pin="15" pinfunction="OUT_15" pintype="power_out"/>
+      <node ref="U7" pin="16" pinfunction="OUT_16" pintype="passive"/>
     </net>
     <net code="6" name="BST" class="Default">
       <node ref="C6" pin="1" pinfunction="1_1" pintype="passive"/>
@@ -2300,7 +2462,17 @@
       <node ref="J10" pin="9" pinfunction="IO16_9" pintype="passive"/>
       <node ref="J2" pin="12" pinfunction="12_12" pintype="passive"/>
     </net>
-    <net code="27" name="GND" class="Default">
+    <net code="27" name="EF_ILIM" class="Default">
+      <node ref="R24" pin="1" pinfunction="1_1" pintype="passive"/>
+      <node ref="U7" pin="11" pinfunction="ILIM_11" pintype="passive"/>
+    </net>
+    <net code="28" name="EF_RTN" class="Default">
+      <node ref="R24" pin="2" pinfunction="2_2" pintype="passive"/>
+      <node ref="U7" pin="17" pinfunction="RTN_17" pintype="passive"/>
+      <node ref="U7" pin="5" pinfunction="OVP_5" pintype="input"/>
+      <node ref="U7" pin="8" pinfunction="RTN_8" pintype="passive"/>
+    </net>
+    <net code="29" name="GND" class="Default">
       <node ref="C1" pin="2" pinfunction="2_2" pintype="passive"/>
       <node ref="C11" pin="2" pinfunction="2_2" pintype="passive"/>
       <node ref="C12" pin="2" pinfunction="2_2" pintype="passive"/>
@@ -2315,6 +2487,7 @@
       <node ref="C21" pin="2" pinfunction="2_2" pintype="passive"/>
       <node ref="C23" pin="2" pinfunction="2_2" pintype="passive"/>
       <node ref="C25" pin="2" pinfunction="2_2" pintype="passive"/>
+      <node ref="C26" pin="2" pinfunction="2_2" pintype="passive"/>
       <node ref="C3" pin="2" pinfunction="2_2" pintype="passive"/>
       <node ref="C4" pin="2" pinfunction="2_2" pintype="passive"/>
       <node ref="C5" pin="2" pinfunction="2_2" pintype="passive"/>
@@ -2322,12 +2495,12 @@
       <node ref="D4" pin="2" pinfunction="2_2" pintype="passive"/>
       <node ref="D5" pin="3" pinfunction="3_3" pintype="passive"/>
       <node ref="J10" pin="22" pinfunction="GND_22" pintype="passive"/>
-      <node ref="J11" pin="1" pinfunction="GND_1" pintype="passive"/>
-      <node ref="J11" pin="21" pinfunction="GND_21" pintype="passive"/>
-      <node ref="J11" pin="22" pinfunction="GND_22" pintype="passive"/>
-      <node ref="J12" pin="1" pinfunction="1_1" pintype="passive"/>
-      <node ref="J12" pin="21" pinfunction="21_21" pintype="passive"/>
-      <node ref="J12" pin="22" pinfunction="22_22" pintype="passive"/>
+      <node ref="J11" pin="1" pinfunction="1_1" pintype="passive"/>
+      <node ref="J11" pin="21" pinfunction="21_21" pintype="passive"/>
+      <node ref="J11" pin="22" pinfunction="22_22" pintype="passive"/>
+      <node ref="J12" pin="1" pinfunction="GND_1" pintype="passive"/>
+      <node ref="J12" pin="21" pinfunction="GND_21" pintype="passive"/>
+      <node ref="J12" pin="22" pinfunction="GND_22" pintype="passive"/>
       <node ref="J2" pin="15" pinfunction="15_15" pintype="passive"/>
       <node ref="J2" pin="2" pinfunction="2_2" pintype="passive"/>
       <node ref="J2" pin="23" pinfunction="23_23" pintype="passive"/>
@@ -2337,6 +2510,7 @@
       <node ref="J3" pin="16" pinfunction="16_16" pintype="passive"/>
       <node ref="J3" pin="2" pinfunction="2_2" pintype="passive"/>
       <node ref="J4" pin="2" pinfunction="2_2" pintype="passive"/>
+      <node ref="J5" pin="1" pinfunction="Pin_1_1" pintype="passive"/>
       <node ref="J6" pin="1" pinfunction="1_1" pintype="passive"/>
       <node ref="J7" pin="1" pinfunction="1_1" pintype="passive"/>
       <node ref="R10" pin="2" pinfunction="2_2" pintype="passive"/>
@@ -2345,211 +2519,235 @@
       <node ref="U4" pin="2" pinfunction="VSS_2" pintype="passive"/>
       <node ref="U5" pin="4" pinfunction="GND_4" pintype="passive"/>
       <node ref="U6" pin="5" pinfunction="GND_5" pintype="passive"/>
+      <node ref="U7" pin="9" pinfunction="GND_9" pintype="power_in"/>
     </net>
-    <net code="28" name="I2C_SCL" class="Default">
+    <net code="30" name="I2C_SCL" class="Default">
       <node ref="J10" pin="20" pinfunction="IO14_20" pintype="passive"/>
       <node ref="J3" pin="10" pinfunction="10_10" pintype="passive"/>
+      <node ref="J5" pin="4" pinfunction="Pin_4_4" pintype="passive"/>
       <node ref="R15" pin="1" pinfunction="1_1" pintype="passive"/>
     </net>
-    <net code="29" name="I2C_SDA" class="Default">
-      <node ref="J11" pin="4" pinfunction="IO1_4" pintype="passive"/>
-      <node ref="J12" pin="4" pinfunction="4_4" pintype="passive"/>
+    <net code="31" name="I2C_SDA" class="Default">
+      <node ref="J11" pin="4" pinfunction="4_4" pintype="passive"/>
+      <node ref="J12" pin="4" pinfunction="IO1_4" pintype="passive"/>
       <node ref="J3" pin="12" pinfunction="12_12" pintype="passive"/>
+      <node ref="J5" pin="3" pinfunction="Pin_3_3" pintype="passive"/>
       <node ref="R14" pin="1" pinfunction="1_1" pintype="passive"/>
     </net>
-    <net code="30" name="KIT_5V" class="Connect KIT_5V">
+    <net code="32" name="KIT_5V" class="Connect KIT_5V">
       <node ref="D3" pin="1" pinfunction="1_1" pintype="passive"/>
       <node ref="J10" pin="21" pinfunction="5V_21" pintype="passive"/>
     </net>
-    <net code="31" name="LCD_BL" class="Default">
-      <node ref="J11" pin="7" pinfunction="IO41_7" pintype="passive"/>
-      <node ref="J12" pin="7" pinfunction="7_7" pintype="passive"/>
+    <net code="33" name="LCD_BL" class="Default">
+      <node ref="J11" pin="7" pinfunction="7_7" pintype="passive"/>
+      <node ref="J12" pin="7" pinfunction="IO41_7" pintype="passive"/>
       <node ref="J3" pin="8" pinfunction="8_8" pintype="passive"/>
     </net>
-    <net code="32" name="LCD_CS" class="Default">
-      <node ref="J11" pin="8" pinfunction="IO40_8" pintype="passive"/>
-      <node ref="J12" pin="8" pinfunction="8_8" pintype="passive"/>
+    <net code="34" name="LCD_CS" class="Default">
+      <node ref="J11" pin="8" pinfunction="8_8" pintype="passive"/>
+      <node ref="J12" pin="8" pinfunction="IO40_8" pintype="passive"/>
       <node ref="J3" pin="3" pinfunction="3_3" pintype="passive"/>
     </net>
-    <net code="33" name="LCD_DC" class="Default">
+    <net code="35" name="LCD_DC" class="Default">
       <node ref="J3" pin="5" pinfunction="5_5" pintype="passive"/>
       <node ref="R21" pin="2" pinfunction="2_2" pintype="passive"/>
     </net>
-    <net code="34" name="LCD_DC_R" class="Default">
-      <node ref="J11" pin="9" pinfunction="IO39_9" pintype="passive"/>
-      <node ref="J12" pin="9" pinfunction="9_9" pintype="passive"/>
+    <net code="36" name="LCD_DC_R" class="Default">
+      <node ref="J11" pin="9" pinfunction="9_9" pintype="passive"/>
+      <node ref="J12" pin="9" pinfunction="IO39_9" pintype="passive"/>
       <node ref="R21" pin="1" pinfunction="1_1" pintype="passive"/>
     </net>
-    <net code="35" name="LCD_RES" class="Default">
-      <node ref="J11" pin="10" pinfunction="IO38_10" pintype="passive"/>
-      <node ref="J12" pin="10" pinfunction="10_10" pintype="passive"/>
+    <net code="37" name="LCD_RES" class="Default">
+      <node ref="J11" pin="10" pinfunction="10_10" pintype="passive"/>
+      <node ref="J12" pin="10" pinfunction="IO38_10" pintype="passive"/>
       <node ref="J3" pin="11" pinfunction="11_11" pintype="passive"/>
       <node ref="J3" pin="4" pinfunction="4_4" pintype="passive"/>
     </net>
-    <net code="36" name="LCD_SCL" class="Default">
+    <net code="38" name="LCD_SCL" class="Default">
       <node ref="J3" pin="7" pinfunction="7_7" pintype="passive"/>
       <node ref="R19" pin="2" pinfunction="2_2" pintype="passive"/>
     </net>
-    <net code="37" name="LCD_SCL_R" class="Default">
-      <node ref="J11" pin="17" pinfunction="IO47_17" pintype="passive"/>
-      <node ref="J12" pin="17" pinfunction="17_17" pintype="passive"/>
+    <net code="39" name="LCD_SCL_R" class="Default">
+      <node ref="J11" pin="17" pinfunction="17_17" pintype="passive"/>
+      <node ref="J12" pin="17" pinfunction="IO47_17" pintype="passive"/>
       <node ref="R19" pin="1" pinfunction="1_1" pintype="passive"/>
     </net>
-    <net code="38" name="LCD_SDA" class="Default">
+    <net code="40" name="LCD_SDA" class="Default">
       <node ref="J3" pin="6" pinfunction="6_6" pintype="passive"/>
       <node ref="R20" pin="2" pinfunction="2_2" pintype="passive"/>
     </net>
-    <net code="39" name="LCD_SDA_R" class="Default">
-      <node ref="J11" pin="16" pinfunction="IO48_16" pintype="passive"/>
-      <node ref="J12" pin="16" pinfunction="16_16" pintype="passive"/>
+    <net code="41" name="LCD_SDA_R" class="Default">
+      <node ref="J11" pin="16" pinfunction="16_16" pintype="passive"/>
+      <node ref="J12" pin="16" pinfunction="IO48_16" pintype="passive"/>
       <node ref="R20" pin="1" pinfunction="1_1" pintype="passive"/>
     </net>
-    <net code="40" name="LCD_VCC" class="Connect LCD_VCC">
+    <net code="42" name="LCD_VCC" class="Connect LCD_VCC">
       <node ref="C19" pin="1" pinfunction="1_1" pintype="passive"/>
       <node ref="C20" pin="1" pinfunction="1_1" pintype="passive"/>
       <node ref="FB2" pin="2" pinfunction="2_2" pintype="passive"/>
       <node ref="J3" pin="1" pinfunction="1_1" pintype="passive"/>
     </net>
-    <net code="41" name="RS485_A" class="Default">
+    <net code="43" name="RS485_A" class="Default">
       <node ref="D5" pin="1" pinfunction="1_1" pintype="passive"/>
       <node ref="J4" pin="3" pinfunction="3_3" pintype="passive"/>
       <node ref="R11" pin="1" pinfunction="1_1" pintype="passive"/>
       <node ref="U6" pin="6" pinfunction="A_6" pintype="passive"/>
     </net>
-    <net code="42" name="RS485_B" class="Default">
+    <net code="44" name="RS485_B" class="Default">
       <node ref="D5" pin="2" pinfunction="2_2" pintype="passive"/>
       <node ref="J4" pin="4" pinfunction="4_4" pintype="passive"/>
       <node ref="R11" pin="2" pinfunction="2_2" pintype="passive"/>
       <node ref="U6" pin="7" pinfunction="B_7" pintype="passive"/>
     </net>
-    <net code="43" name="RS485_DE" class="Default">
-      <node ref="J11" pin="18" pinfunction="IO21_18" pintype="passive"/>
-      <node ref="J12" pin="18" pinfunction="18_18" pintype="passive"/>
+    <net code="45" name="RS485_DE" class="Default">
+      <node ref="J11" pin="18" pinfunction="18_18" pintype="passive"/>
+      <node ref="J12" pin="18" pinfunction="IO21_18" pintype="passive"/>
       <node ref="R10" pin="1" pinfunction="1_1" pintype="passive"/>
       <node ref="U6" pin="2" pinfunction="RE#_2" pintype="passive"/>
       <node ref="U6" pin="3" pinfunction="DE_3" pintype="passive"/>
     </net>
-    <net code="44" name="RS485_RX" class="Default">
-      <node ref="J11" pin="19" pinfunction="IO20_19" pintype="passive"/>
-      <node ref="J12" pin="19" pinfunction="19_19" pintype="passive"/>
+    <net code="46" name="RS485_RX" class="Default">
+      <node ref="J11" pin="19" pinfunction="19_19" pintype="passive"/>
+      <node ref="J12" pin="19" pinfunction="IO20_19" pintype="passive"/>
       <node ref="R23" pin="1" pinfunction="1_1" pintype="passive"/>
       <node ref="U6" pin="1" pinfunction="RO_1" pintype="passive"/>
     </net>
-    <net code="45" name="RS485_TX" class="Default">
-      <node ref="J11" pin="20" pinfunction="IO19_20" pintype="passive"/>
-      <node ref="J12" pin="20" pinfunction="20_20" pintype="passive"/>
+    <net code="47" name="RS485_TX" class="Default">
+      <node ref="J11" pin="20" pinfunction="20_20" pintype="passive"/>
+      <node ref="J12" pin="20" pinfunction="IO19_20" pintype="passive"/>
       <node ref="U6" pin="4" pinfunction="DI_4" pintype="passive"/>
     </net>
-    <net code="46" name="SNUB" class="Default">
+    <net code="48" name="SNUB" class="Default">
       <node ref="C23" pin="1" pinfunction="1_1" pintype="passive"/>
       <node ref="R22" pin="2" pinfunction="2_2" pintype="passive"/>
     </net>
-    <net code="47" name="SW" class="Connect SW">
+    <net code="49" name="SW" class="Connect SW">
       <node ref="C6" pin="2" pinfunction="2_2" pintype="passive"/>
       <node ref="L1" pin="1" pinfunction="1_1" pintype="passive"/>
       <node ref="R22" pin="1" pinfunction="1_1" pintype="passive"/>
       <node ref="U5" pin="5" pinfunction="SW_5" pintype="passive"/>
     </net>
-    <net code="48" name="TAMPER" class="Default">
+    <net code="50" name="TAMPER" class="Default">
       <node ref="C21" pin="1" pinfunction="1_1" pintype="passive"/>
-      <node ref="J11" pin="5" pinfunction="IO2_5" pintype="passive"/>
-      <node ref="J12" pin="5" pinfunction="5_5" pintype="passive"/>
+      <node ref="J11" pin="5" pinfunction="5_5" pintype="passive"/>
+      <node ref="J12" pin="5" pinfunction="IO2_5" pintype="passive"/>
       <node ref="R12" pin="2" pinfunction="2_2" pintype="passive"/>
       <node ref="R13" pin="2" pinfunction="2_2" pintype="passive"/>
       <node ref="R3" pin="1" pinfunction="1_1" pintype="passive"/>
     </net>
-    <net code="49" name="TOUCH_INT" class="Default">
-      <node ref="J11" pin="6" pinfunction="IO42_6" pintype="passive"/>
-      <node ref="J12" pin="6" pinfunction="6_6" pintype="passive"/>
+    <net code="51" name="TOUCH_INT" class="Default">
+      <node ref="J11" pin="6" pinfunction="6_6" pintype="passive"/>
+      <node ref="J12" pin="6" pinfunction="IO42_6" pintype="passive"/>
       <node ref="J3" pin="13" pinfunction="13_13" pintype="passive"/>
     </net>
-    <net code="50" name="TSW1" class="Default">
+    <net code="52" name="TSW1" class="Default">
       <node ref="J6" pin="2" pinfunction="2_2" pintype="passive"/>
       <node ref="R12" pin="1" pinfunction="1_1" pintype="passive"/>
     </net>
-    <net code="51" name="TSW2" class="Default">
+    <net code="53" name="TSW2" class="Default">
       <node ref="J7" pin="2" pinfunction="2_2" pintype="passive"/>
       <node ref="R13" pin="1" pinfunction="1_1" pintype="passive"/>
     </net>
-    <net code="52" name="VIN" class="Connect VIN">
+    <net code="54" name="VIN" class="Connect VIN">
       <node ref="C1" pin="1" pinfunction="1_1" pintype="passive"/>
       <node ref="C2" pin="1" pinfunction="1_1" pintype="passive"/>
       <node ref="FB1" pin="2" pinfunction="2_2" pintype="passive"/>
       <node ref="U5" pin="2" pinfunction="EN_2" pintype="passive"/>
       <node ref="U5" pin="3" pinfunction="VIN_3" pintype="passive"/>
     </net>
-    <net code="53" name="XCLK_R" class="Default">
+    <net code="55" name="XCLK_R" class="Default">
       <node ref="J10" pin="8" pinfunction="IO15_8" pintype="passive"/>
       <node ref="R18" pin="1" pinfunction="1_1" pintype="passive"/>
     </net>
-    <net code="54" name="unconnected-(J2-Pad1)" class="Default">
+    <net code="56" name="unconnected-(J2-Pad1)" class="Default">
       <node ref="J2" pin="1" pinfunction="1_1" pintype="no_connect"/>
     </net>
-    <net code="55" name="unconnected-(J3-Pad9)" class="Default">
+    <net code="57" name="unconnected-(J3-Pad9)" class="Default">
       <node ref="J3" pin="9" pinfunction="9_9" pintype="no_connect"/>
     </net>
-    <net code="56" name="unconnected-(J3-Pad14)" class="Default">
+    <net code="58" name="unconnected-(J3-Pad14)" class="Default">
       <node ref="J3" pin="14" pinfunction="14_14" pintype="no_connect"/>
     </net>
-    <net code="57" name="unconnected-(J10-3V3-Pad1)" class="Default">
+    <net code="59" name="unconnected-(J10-3V3-Pad1)" class="Default">
       <node ref="J10" pin="1" pinfunction="3V3_1" pintype="no_connect"/>
     </net>
-    <net code="58" name="unconnected-(J10-3V3-Pad2)" class="Default">
+    <net code="60" name="unconnected-(J10-3V3-Pad2)" class="Default">
       <node ref="J10" pin="2" pinfunction="3V3_2" pintype="no_connect"/>
     </net>
-    <net code="59" name="unconnected-(J10-IO3-Pad13)" class="Default">
+    <net code="61" name="unconnected-(J10-IO3-Pad13)" class="Default">
       <node ref="J10" pin="13" pinfunction="IO3_13" pintype="no_connect"/>
     </net>
-    <net code="60" name="unconnected-(J10-IO46-Pad14)" class="Default">
+    <net code="62" name="unconnected-(J10-IO46-Pad14)" class="Default">
       <node ref="J10" pin="14" pinfunction="IO46_14" pintype="no_connect"/>
     </net>
-    <net code="61" name="unconnected-(J10-RST-Pad3)" class="Default">
+    <net code="63" name="unconnected-(J10-RST-Pad3)" class="Default">
       <node ref="J10" pin="3" pinfunction="RST_3" pintype="no_connect"/>
     </net>
-    <net code="62" name="unconnected-(J11-IO0-Pad14)" class="Default">
-      <node ref="J11" pin="14" pinfunction="IO0_14" pintype="no_connect"/>
+    <net code="64" name="unconnected-(J11-Pad2)" class="Default">
+      <node ref="J11" pin="2" pinfunction="2_2" pintype="no_connect"/>
     </net>
-    <net code="63" name="unconnected-(J11-IO35-Pad13)" class="Default">
-      <node ref="J11" pin="13" pinfunction="IO35_13" pintype="no_connect"/>
+    <net code="65" name="unconnected-(J11-Pad3)" class="Default">
+      <node ref="J11" pin="3" pinfunction="3_3" pintype="no_connect"/>
     </net>
-    <net code="64" name="unconnected-(J11-IO36-Pad12)" class="Default">
-      <node ref="J11" pin="12" pinfunction="IO36_12" pintype="no_connect"/>
+    <net code="66" name="unconnected-(J11-Pad11)" class="Default">
+      <node ref="J11" pin="11" pinfunction="11_11" pintype="no_connect"/>
     </net>
-    <net code="65" name="unconnected-(J11-IO37-Pad11)" class="Default">
-      <node ref="J11" pin="11" pinfunction="IO37_11" pintype="no_connect"/>
+    <net code="67" name="unconnected-(J11-Pad12)" class="Default">
+      <node ref="J11" pin="12" pinfunction="12_12" pintype="no_connect"/>
     </net>
-    <net code="66" name="unconnected-(J11-IO45-Pad15)" class="Default">
-      <node ref="J11" pin="15" pinfunction="IO45_15" pintype="no_connect"/>
+    <net code="68" name="unconnected-(J11-Pad13)" class="Default">
+      <node ref="J11" pin="13" pinfunction="13_13" pintype="no_connect"/>
     </net>
-    <net code="67" name="unconnected-(J11-RX-Pad3)" class="Default">
-      <node ref="J11" pin="3" pinfunction="RX_3" pintype="no_connect"/>
+    <net code="69" name="unconnected-(J11-Pad14)" class="Default">
+      <node ref="J11" pin="14" pinfunction="14_14" pintype="no_connect"/>
     </net>
-    <net code="68" name="unconnected-(J11-TX-Pad2)" class="Default">
-      <node ref="J11" pin="2" pinfunction="TX_2" pintype="no_connect"/>
+    <net code="70" name="unconnected-(J11-Pad15)" class="Default">
+      <node ref="J11" pin="15" pinfunction="15_15" pintype="no_connect"/>
     </net>
-    <net code="69" name="unconnected-(J12-Pad2)" class="Default">
-      <node ref="J12" pin="2" pinfunction="2_2" pintype="no_connect"/>
+    <net code="71" name="unconnected-(J12-IO0-Pad14)" class="Default">
+      <node ref="J12" pin="14" pinfunction="IO0_14" pintype="no_connect"/>
     </net>
-    <net code="70" name="unconnected-(J12-Pad3)" class="Default">
-      <node ref="J12" pin="3" pinfunction="3_3" pintype="no_connect"/>
+    <net code="72" name="unconnected-(J12-IO35-Pad13)" class="Default">
+      <node ref="J12" pin="13" pinfunction="IO35_13" pintype="no_connect"/>
     </net>
-    <net code="71" name="unconnected-(J12-Pad11)" class="Default">
-      <node ref="J12" pin="11" pinfunction="11_11" pintype="no_connect"/>
+    <net code="73" name="unconnected-(J12-IO36-Pad12)" class="Default">
+      <node ref="J12" pin="12" pinfunction="IO36_12" pintype="no_connect"/>
     </net>
-    <net code="72" name="unconnected-(J12-Pad12)" class="Default">
-      <node ref="J12" pin="12" pinfunction="12_12" pintype="no_connect"/>
+    <net code="74" name="unconnected-(J12-IO37-Pad11)" class="Default">
+      <node ref="J12" pin="11" pinfunction="IO37_11" pintype="no_connect"/>
     </net>
-    <net code="73" name="unconnected-(J12-Pad13)" class="Default">
-      <node ref="J12" pin="13" pinfunction="13_13" pintype="no_connect"/>
+    <net code="75" name="unconnected-(J12-IO45-Pad15)" class="Default">
+      <node ref="J12" pin="15" pinfunction="IO45_15" pintype="no_connect"/>
     </net>
-    <net code="74" name="unconnected-(J12-Pad14)" class="Default">
-      <node ref="J12" pin="14" pinfunction="14_14" pintype="no_connect"/>
+    <net code="76" name="unconnected-(J12-RX-Pad3)" class="Default">
+      <node ref="J12" pin="3" pinfunction="RX_3" pintype="no_connect"/>
     </net>
-    <net code="75" name="unconnected-(J12-Pad15)" class="Default">
-      <node ref="J12" pin="15" pinfunction="15_15" pintype="no_connect"/>
+    <net code="77" name="unconnected-(J12-TX-Pad2)" class="Default">
+      <node ref="J12" pin="2" pinfunction="TX_2" pintype="no_connect"/>
     </net>
-    <net code="76" name="unconnected-(U4-NC-Pad4)" class="Default">
+    <net code="78" name="unconnected-(U4-NC-Pad4)" class="Default">
       <node ref="U4" pin="4" pinfunction="NC_4" pintype="no_connect"/>
+    </net>
+    <net code="79" name="unconnected-(U7-IMON-Pad10)" class="Default">
+      <node ref="U7" pin="10" pinfunction="IMON_10" pintype="output+no_connect"/>
+    </net>
+    <net code="80" name="unconnected-(U7-MODE-Pad6)" class="Default">
+      <node ref="U7" pin="6" pinfunction="MODE_6" pintype="input+no_connect"/>
+    </net>
+    <net code="81" name="unconnected-(U7-NC-Pad4)" class="Default">
+      <node ref="U7" pin="4" pinfunction="NC_4" pintype="no_connect"/>
+    </net>
+    <net code="82" name="unconnected-(U7-NC-Pad13)" class="Default">
+      <node ref="U7" pin="13" pinfunction="NC_13" pintype="no_connect"/>
+    </net>
+    <net code="83" name="unconnected-(U7-dVdT-Pad12)" class="Default">
+      <node ref="U7" pin="12" pinfunction="dVdT_12" pintype="passive+no_connect"/>
+    </net>
+    <net code="84" name="unconnected-(U7-~{FLT}-Pad14)" class="Default">
+      <node ref="U7" pin="14" pinfunction="~{FLT}_14" pintype="open_collector+no_connect"/>
+    </net>
+    <net code="85" name="unconnected-(U7-~{SHDN}-Pad7)" class="Default">
+      <node ref="U7" pin="7" pinfunction="~{SHDN}_7" pintype="input+no_connect"/>
     </net>
   </nets>
 </export>

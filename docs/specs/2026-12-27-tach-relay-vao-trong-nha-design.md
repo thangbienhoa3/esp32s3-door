@@ -1,6 +1,6 @@
 # Khoá cửa bằng khuôn mặt và PIN: đặc tả hệ thống hai board
 
-Ngày 27/12/2026. Trạng thái: đã duyệt ngày 27/12/2026. Phần đăng ký người dùng thêm và duyệt ngày 28/12/2026.
+Ngày 27/12/2026. Trạng thái: đã duyệt ngày 27/12/2026. Phần đăng ký người dùng thêm và duyệt ngày 28/12/2026. Phần chỉ tiêu kỹ thuật thêm ngày 29/12/2026, các mức nhiệt và dòng còn phải đo trên board thật.
 
 Khoá cửa chuyển sang hai board nối nhau bằng cáp 4 sợi. **Board ngoài** (ESP32-S3) giữ camera, màn hình và hai công tắc tamper. **Board trong** (cũng ESP32-S3) giữ relay, danh sách PIN, quyền quyết định mở cửa và nhật ký ra vào. Lý do: ai cạy hộp ngoài cửa cũng không còn chạm được vào dây khoá, và lệnh mở phải qua xác thực. Cửa chỉ mở khi đúng cả khuôn mặt lẫn PIN. Camera là `OV5640` lấy nét tự động, thấy rõ mặt khi đứng cách một cánh tay. Khi mất điện, bộ lưu điện nuôi hệ thống chạy tiếp. Khi hết pin, chốt vẫn khoá: bên ngoài mở bằng chìa, bên trong gạt tay là ra. Chủ nhà xem trạng thái và nhật ký qua cổng mạng dây trong nhà, không dùng Wi-Fi. Người mới đăng ký khuôn mặt trước webcam của laptop trong nhà, không phải ra cửa. Bản đầu tiên làm cho đồ án tốt nghiệp, nên phần trong nhà ghép từ kit có sẵn. Không còn điểm nào chờ duyệt.
 
@@ -120,7 +120,7 @@ Dùng cáp mạng CAT5e lõi đồng 24 AWG, dài tối đa 20 m. Board ngoài d
 |---|---|---|
 | Đầu nối cáp | Cầu đấu rút 4 chân, bước 3,81 mm | Nằm ở vùng `J4` cũ, cao không quá 14 mm khi đã cắm |
 | Bảo vệ 12 V | Diode Schottky chống ngược cực, TVS `SMBJ15A` | Đấu ngược cực không làm hỏng board |
-| Hạ áp 12 V xuống 5 V | `AP63205WU-7` | Cấp ít nhất 1,5 A cho net `+5V` |
+| Hạ áp 12 V xuống 5 V | `AP63205WU-7` | Cấp ít nhất 1,5 A cho net `+5V` về điện. Dòng chạy liên tục theo CT-05 ở mục Chỉ tiêu kỹ thuật |
 | Tách nguồn USB | Schottky từ `VBUS` sang `+5V` | Cắm USB khi đang có 12 V không đẩy dòng ngược vào máy tính |
 | RS-485 | `SP3483` (sườn xung chậm, tối đa 250 kbps), TVS `SM712`, trở cuối 120 Ω | `DE` và `/RE` nối chung, kéo xuống 10k |
 | Đọc tamper | `TCA9534` ở địa chỉ `0x20` | Không dùng `TCA9534A`, vì dải địa chỉ `0x38` trùng chip cảm ứng |
@@ -676,6 +676,34 @@ Giới hạn còn lại: ai chạy được mã riêng trên board ngoài và bi
 | Để kit cũ trong nhà làm trạm đăng ký | Cần tổng cộng ba kit, vẫn phải viết phần chuyển mẫu sang board ngoài |
 | Tạo mẫu khuôn mặt ngay trên laptop | Laptop phải chạy đúng mô hình đã nén của ESP32-S3 thì mẫu mới so được |
 
+## Chỉ tiêu kỹ thuật
+
+Các mức dưới đây áp dụng cho board ngoài, đo khi đã đóng nắp hộp. Mỗi mức lấy giới hạn trong datasheet rồi trừ phần dư, hoặc suy từ phép tính ghi ở cột Căn cứ. Đây là mức của dự án, không trích từ tiêu chuẩn nào. Số trang là trang của file PDF.
+
+Nhiệt độ lõi là nhiệt độ bên trong chip, cao hơn vỏ chip và cao hơn không khí quanh nó. Một linh kiện quá nhiệt khi vượt mức ở bảng này, kể cả khi chưa tự ngắt.
+
+Ký hiệu linh kiện ở mục này theo mạch trong `devkit/`: `U3` là `AMS1117-3.3`, `U4` là `ME6211C28`, `U5` là `AP63205`, `U6` là `SP3485`, `U7` là `TPS26600`, `D4` là `SMBJ15CA`. `U5` ở mục Board ngoài và mục Camera là nguồn 1,3 V của mạch cũ, không phải con này.
+
+| Mã | Hạng mục | Mức phải đạt | Căn cứ |
+|---|---|---|---|
+| CT-01 | Không khí trong hộp | Tối đa 60 °C khi không khí bên ngoài 45 °C | Module N16R8 chịu tới 65 °C: [ESP32-S3-WROOM-1](../datasheets/esp32/ESP32-S3-WROOM-1.pdf) tr. 3. Màn chịu tới 70 °C: [MSP3526](../datasheets/man-hinh/MSP3526_specification.pdf) tr. 6. Chừa 5 °C so với module |
+| CT-02 | Lõi `U5` | Tối đa 110 °C | Hãng giới hạn 125 °C: [AP63205](../datasheets/nguon/U5_AP63205WU-7_C2071056.pdf) tr. 12. Chừa 15 °C |
+| CT-03 | Lõi `U3` | Tối đa 110 °C | Hãng giới hạn 125 °C: [AMS1117](../datasheets/nguon/U3_AMS1117-3.3_C6186.pdf) tr. 5. Chừa 15 °C |
+| CT-04 | Lưng camera | Phải dưới 60 °C, nên từ 50 °C trở xuống | Lõi cảm biến chạy tới 70 °C, ảnh chỉ ổn định tới 50 °C: [OV5640](../datasheets/camera/OV5640_sensor.pdf) tr. 165 |
+| CT-05 | Dòng `+5V` chạy liên tục, gồm cả phần cấp cho `U3` | Tối đa 1,1 A | Ở 1,1 A mô phỏng nhiệt còn đạt CT-02 và CT-03, ở 1,5 A thì không. `U5` cấp được 2 A về điện: [AP63205](../datasheets/nguon/U5_AP63205WU-7_C2071056.pdf) tr. 15 |
+| CT-06 | Dòng `+3V3` chạy liên tục | Tối đa 0,5 A | `U3` tỏa (5 − 3,3) × 0,5 = 0,85 W. Hãng chỉ bảo đảm tới 1,2 W: [AMS1117](../datasheets/nguon/U3_AMS1117-3.3_C6186.pdf) tr. 3, chú thích 2 |
+| CT-07 | Dòng 12 V vào board | Dưới 0,95 A | `U7` với `R24` 12 kΩ bắt đầu giới hạn trong khoảng 0,95–1,05 A: [TPS2660](../datasheets/nguon/TPS2660_eFuse-12V.pdf) tr. 7 |
+| CT-08 | Điện áp 12 V tại đầu vào board | Từ 9 V đến 15 V | `D4` chịu liên tục 15 V: [SMBJ15CA](../datasheets/nguon/D4_SMBJ15CA_C19077570.pdf) tr. 2. Mức 9 V theo bài thử Cáp ở mục Kiểm thử |
+| CT-09 | `+5V`, kể cả lúc tải tăng đột ngột | Từ 4,70 V trở lên | `U3` ra cao nhất 3,399 V, cộng sụt áp tối đa 1,3 V: [AMS1117](../datasheets/nguon/U3_AMS1117-3.3_C6186.pdf) tr. 2–3 |
+| CT-10 | `+3V3` | Từ 3,135 V đến 3,465 V | `U6` cần 3,3 V ±5%: [SP3485](../datasheets/rs485/U6_SP3485EN_C8963.pdf) tr. 2 |
+| CT-11 | `+2V8` cấp cho camera | Từ 2,7 V đến 2,9 V khi chạy ổn định, không tụt dưới 2,60 V lúc tải tăng đột ngột | `AVDD` cho phép 2,6–3,0 V: [OV5640](../datasheets/camera/OV5640_sensor.pdf) tr. 166 |
+
+Mô phỏng ngày 29/12/2026 mới cho số ước tính, vì dòng tải là giả định. Ở 1,1 A và không khí 25 °C, `U3` khoảng 75 °C, `U5` thấp hơn. Cộng 35 °C để quy về hộp 60 °C thì `U3` khoảng 110 °C, tức vừa chạm CT-03. Ở 1,5 A, `U5` lên khoảng 142 °C trong hộp 60 °C, không đạt CT-02. CT-11 chưa kết luận được, vì datasheet `U4` không ghi tốc độ đáp ứng.
+
+Nếu dòng đo được vượt CT-05 hoặc CT-06 thì phải giảm tải hoặc sửa mạch nguồn, rồi đo lại. Hướng sửa đề xuất là thay `U3` bằng `AP63203`, hạ thẳng 12 V xuống 3,3 V.
+
+Lõi chip không đo trực tiếp được nên bài thử đo vỏ. Chênh lệch giữa lõi và vỏ của `U5` khoảng 39 °C/W × 0,35 W = 14 °C (AP63205 tr. 4), của `U3` khoảng 15 °C/W × 0,85 W = 13 °C (AMS1117 tr. 3).
+
 ## Kiểm thử
 
 | Phần | Cách kiểm | Đạt khi |
@@ -696,6 +724,8 @@ Giới hạn còn lại: ai chạy được mã riêng trên board ngoài và bi
 | Quá tải mạng | Gửi dồn dập vào cổng mạng trong lúc mở cửa và cạy hộp | Vẫn mở được cửa, vẫn báo động trong 500 ms |
 | Nguồn camera | Đo chân 4, 10, 11, 24 của `J2` khi camera đang chạy và lấy nét | Chân 4, 11, 24 từ 2,7 V đến 2,9 V, chân 10 từ 1,43 V đến 1,57 V |
 | Camera ở một cánh tay | Đứng ở 50, 65 và 70 cm, ban ngày và ban đêm có đèn hiên, 10 lần mỗi khoảng cách | Mặt nằm trọn trong khung, lấy nét xong trong 2 giây, phát hiện được mặt |
+| Nhiệt board ngoài | Đóng nắp, đặt trong không khí 45 °C, chạy 8 giờ với màn sáng tối đa, camera và RS-485 chạy liên tục. Gắn cảm biến nhiệt vào không khí trong hộp, vỏ `U5` và tai tản nhiệt `U3` | Không khí trong hộp tối đa 60 °C (CT-01). Vỏ `U5` và tai `U3` tối đa 95 °C, tương ứng lõi 110 °C (CT-02, CT-03). Không khởi động lại |
+| Dòng và điện áp nguồn | Đo dòng 12 V, `+5V`, `+3V3` khi màn, camera, lấy nét và nhận diện cùng chạy. Đo `+5V`, `+3V3`, `+2V8` bằng máy hiện sóng lúc camera bật và lúc lấy nét | Đạt CT-05 đến CT-11 |
 | Nhiệt camera | Chạy liên tục 30 phút khi đóng nắp | Lưng camera dưới 60 °C, ảnh không ám màu |
 | Cáp camera | Lắp camera thật, mở nắp tới 40° rồi đóng 20 lần, xem hình sau mỗi lần | Hình không mất, không sọc, cáp không gấp nếp, ống kính không lệch |
 | Cáp màn | Lắp màn thật, mở nắp tới 40° rồi đóng 20 lần | Hình và cảm ứng không mất, cáp không gấp nếp, không chạm tản nhiệt camera |

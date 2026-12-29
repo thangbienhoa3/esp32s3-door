@@ -26,5 +26,7 @@ nvs_keys*.bin
 firmware/sdkconfig.old
 # Datasheet của hãng: có bản quyền, repo public
 docs/datasheets/**/*.pdf
+# Ảnh của hãng, cùng lý do
+docs/datasheets/**/*.jpg
 # Trang 3D dựng ra từ web/3d-san-pham/nguon/dung.sh
 web/3d-san-pham/index.html

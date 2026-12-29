@@ -6,7 +6,7 @@ import xml.etree.ElementTree as ET
 
 GOC = Path(__file__).resolve().parents[3]
 sys.path.insert(0, str(GOC / "tests"))
-import dong
+import copper
 
 SVG = "{http://www.w3.org/2000/svg}"
 KHUNG = "#C872AB"      # màu khung bản vẽ trên PCB
@@ -80,7 +80,7 @@ def hop(t, a):
 
 def net_cua_mang():
     """[(lớp, hộp bao theo toạ độ KiCad, net)] của mọi mảng đồng, đọc từ IPC-2581."""
-    hinh = dong.doc_dong(ET.parse(GOC / "fab/devkit/Door_face_terminal-ipc2581.xml").getroot())[0]
+    hinh = copper.read_copper(ET.parse(GOC / "fab/devkit/Door_face_terminal-ipc2581.xml").getroot())[0]
     return [(l, (min(p[0] for p in h.pts), min(-p[1] for p in h.pts), max(p[0] for p in h.pts), max(-p[1] for p in h.pts)), n)
             for n, hs in hinh.items() for h in hs if not h.chan and len(h.pts) > 2 for l in h.lop]
 

@@ -23,11 +23,13 @@ Bằng chứng: [quy tắc Espressif](../ky-thuat/quy-tac-espressif.md), báo c�
 - [x] **E1. Đo và xem kit thật:** khoảng cách hai hàng chân (22,86 mm thì dùng J11, 25,4 mm thì dùng J12), chữ trên module phải là `N16R8`, vị trí anten. **Đo 28/12/2026:** người dùng đếm 11 lỗ tính cả hai đầu, tức 25,4 mm, nên dùng J12 và bỏ J11. Kit là bo ESP32-S3-CAM 40 chân, cắm vào vị trí 2–21, lỗ 1 và 22 để trống. Ảnh thật: module ghi `ESP32-S3-N16R8`, hai hàng chân đo trên ảnh khoảng 25,8 mm (gần 25,4, không phải 22,86), bo khoảng 28 × 50 mm, anten chìa khoảng 6 mm, USB chìa khoảng 2 mm (sai số khoảng 1 mm). Đọc đủ 40 nhãn trên ảnh thật, tất cả khớp thứ tự J10 và J12 ở vị trí 2–21.
 - [x] **E2. LED RGB của kit.** Kit thật là bo ESP32-S3-CAM, LED RGB ở GPIO48 (theo ảnh chân của shop), không trùng `LCD_RES`. Nó trùng `LCD_SDA`, nên LED có thể nháy khi vẽ màn.
 - [x] **E11. Đổi sang J12.** Đã làm 29/12/2026 trên sơ đồ và PCB: J12 lắp (LCSC C7499337), J11 không lắp, in vạch cắm kit lỗ 2–21 và hướng anten, sửa SX-04, `KHONG_LAP`, `pinmap.md`. Cùng đợt thêm J5 (I2C, LCSC C131334). ERC 0, DRC 0 lỗi, 0 dây hở. File vị trí đã bỏ J11 (xem A6). Cắm lệch một lỗ thì 5 V chạm GND.
-- [ ] **E12. Đèn `IO2` trên kit nằm ở GPIO2, trùng `TAMPER`.** Đo bốn mức điện áp tamper khi đã cắm kit; lệch thì gỡ đèn.
+- [ ] **E12. Đèn `IO2` trên kit nằm ở GPIO2, trùng `TAMPER`.** Đo bốn mức điện áp tamper khi đã cắm kit; lệch thì gỡ đèn. Theo [mô phỏng ngspice 29/12/2026](../kiem-thu/2026-12-29-mo-phong-ngspice.html): đèn nối xuống GND thì không sao, nối lên 3,3 V qua 1 kΩ thì có lần đọc sai.
 
 ## Mạch, mức thấp
 
 - [ ] **A5.** R22 và C23 (đều không lắp) có footprint lệch thư viện `cuprio` (DRC, DR-03). Cập nhật footprint từ thư viện.
+- [ ] **A8. C23 = 1 nF làm R22 quá công suất nếu lắp.** Theo [mô phỏng ngspice 29/12/2026](../kiem-thu/2026-12-29-mo-phong-ngspice.html), R22 chịu khoảng 185 mW, loại 0603 chỉ được 100 mW. Đổi trị số C23 trên sơ đồ sang 330 pF (khoảng 70 mW). Hai con đang không lắp, nên chưa ảnh hưởng board đặt bây giờ.
+- [ ] **A9. Trở phân cực RS-485 ở board trong (chưa vẽ).** Đặc tả ghi 390 Ω, lúc rảnh chỉ còn 0,222 V so với ngưỡng 0,200 V. Dùng 330 Ω thì còn 0,260 V. Sửa đặc tả khi vẽ board trong.
 - [x] **A6. Linh kiện không lắp lọt vào file vị trí.** Xong 29/12/2026: xuất file vị trí bằng `run_jobset` với `devkit/vi-tri.kicad_jobset` (bật `exclude_dnp`), ra `.local/pos/Door_face_terminal-all-pos.csv`, rồi chép đè `fab/devkit/Door_face_terminal-pos.csv`. **Không dùng `export_positions`**: tool đó không bỏ linh kiện "không lắp".
 - [ ] **A3.** `RS485_TX` (J11 chân 20 tới U6 chân 4) thiếu trở nối tiếp. Guide không cho trị số ở câu này.
 - [ ] **A4.** `LCD_SCL` có R19 33 Ω nhưng thiếu tụ xuống GND. Guide không cho trị số.
@@ -48,8 +50,8 @@ Bằng chứng: [quy tắc Espressif](../ky-thuat/quy-tac-espressif.md), báo c�
 - [ ] **C6b. Nhiệt nguồn (mô phỏng Cuprio r61 và bản có U7, 29/12/2026: U5 144 và 145 °C, U3 107 °C ở tải nặng, coi như không đổi).** Dòng tải là giả định, tổn hao U5 đọc từ đồ thị hiệu suất AP63205 hình 4.
   - Tải dự tính (+5V tổng 1,1 A, trong đó +3V3 0,5 A): U3 khoảng 75 °C ở phòng 25 °C; chạy được tới khoảng 64 °C quanh board.
   - Tải nặng (+5V tổng 2 A, +3V3 0,8 A): U5 khoảng 144 °C, vượt 125 °C; U3 khoảng 107 °C. Lúc đó đầu vào chỉ khoảng 0,92 A, nên eFuse 1 A không ngắt.
-  - Việc cần làm: đo dòng thật của kit + màn + camera trên +5V; nếu trên khoảng 1,5 A thì thêm đồng tản nhiệt quanh U5, U3.
-- [ ] **C7b. +2V8 khi tải camera tăng đột ngột: chưa kết luận.** Cuprio ước sụt 210 mV mỗi 100 mA nhưng chỉ đếm C12 1 µF. Mạch thật còn C13, C14 (1 µF, sau trở 0 Ω) và C16 10 µF (sau FB5), nên sụt thật nhỏ hơn; chia theo 3 µF thì khoảng 70 mV. Chưa sửa mạch; đo bằng máy hiện sóng khi có board.
+  - Việc cần làm: đo dòng thật của kit + màn + camera trên +5V; nếu trên 1,1 A (hoặc +3V3 trên 0,5 A) thì sửa mạch nguồn, theo CT-05 và CT-06 trong [đặc tả](../specs/2026-12-27-tach-relay-vao-trong-nha-design.md). Mốc cũ 1,5 A không đạt khi trong hộp 60 °C: U5 khoảng 142 °C.
+- [ ] **C7b. +2V8 khi tải camera tăng đột ngột: chưa kết luận.** Cuprio ước sụt 210 mV mỗi 100 mA nhưng chỉ đếm C12 1 µF. Mạch thật còn C13, C14 (1 µF, sau trở 0 Ω) và C16 10 µF (sau FB5), nên sụt thật nhỏ hơn; chia theo 3 µF thì khoảng 70 mV. Chưa sửa mạch; đo bằng máy hiện sóng khi có board. Theo [mô phỏng ngspice 29/12/2026](../kiem-thu/2026-12-29-mo-phong-ngspice.html): tải camera và mô-tơ lấy nét cùng tăng thì +2V8 chỉ giữ trên 2,60 V nếu U4 nhanh cỡ 50 kHz trở lên; datasheet không cho số này.
 - [ ] **C8. 12V_IN gần U7 (mức thấp).** Ở tải nặng giả định (12 V, 0,92 A), Cuprio báo 12V_IN dao động gấp 1,2 lần mức 5% ở khoảng 140 kHz, vì trước U7 chỉ có C26 1 µF. Cuprio coi U7 là tải, còn thật ra U7 chỉ cho dòng đi qua và C3 10 µF nằm ngay sau nó, nên có thể báo quá. Chưa sửa mạch; đo khi có board, hoặc thêm tụ 10 µF 50 V nếu còn sửa PCB.
 
 ## Tài liệu

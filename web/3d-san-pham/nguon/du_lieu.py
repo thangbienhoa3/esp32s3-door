@@ -9,7 +9,7 @@ import xml.etree.ElementTree as ET
 GOC = Path(__file__).resolve().parents[3]
 sys.path[:0] = [str(GOC / "enclosure"), str(GOC / "tests")]
 import numpy as np
-import dong
+import copper
 import enclosure as e
 import render as r
 
@@ -79,7 +79,7 @@ def kiem():
 
 def dong_theo_net():
     goc = ET.parse(GOC / "fab/devkit/Door_face_terminal-ipc2581.xml").getroot()
-    ra, hinh = {}, dong.doc_dong(goc)[0]
+    ra, hinh = {}, copper.read_copper(goc)[0]
     for n, hs in hinh.items():
         x = {"day": [], "via": [], "pad": []}
         for h in hs:
@@ -118,7 +118,7 @@ def duong_dong(hinh):
         def noi(a, b, he=1.0):
             ke[a][b] = ke[b][a] = min(ke[a].get(b, 1e9), he * math.dist(a[:2], b[:2]) + 1e-4)
         for h in hs:
-            trong = [n for n in nut if n[2] in h.lop and dong.cham(dong.Hinh({n[2]}, [n[:2]], nut[n]), h)]
+            trong = [n for n in nut if n[2] in h.lop and copper.touches(copper.Shape({n[2]}, [n[:2]], nut[n]), h)]
             if len(h.pts) == 2 and not h.chan:                      # đoạn dây: nối các điểm theo thứ tự dọc dây
                 trong.sort(key=lambda n: math.dist(n[:2], h.pts[0]))
                 for a, b in zip(trong, trong[1:]): noi(a, b)

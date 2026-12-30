@@ -10,7 +10,7 @@ import copper
 
 SVG = "{http://www.w3.org/2000/svg}"
 KHUNG = "#C872AB"      # màu khung bản vẽ trên PCB
-TRANG = [("Tổng thể", ""), ("Nguồn 12 V và 5 V", "-12 V input and 5 V"), ("Kit ESP32-S3", "-Processor"), ("Camera", "-Camera"),
+TRANG = [("Tổng thể", ""), ("Nguồn 12 V và 5 V", "-12 V input and 5 V"), ("Kit ESP32-P4-NANO", "-Processor"),
          ("Màn hình và cảm ứng", "-Screen and touch"), ("RS-485", "-RS-485"), ("Tamper", "-Tamper")]
 LOP = ["FCu", "BCu", "FSilk", "BSilk", "FMask", "BMask", "FPaste", "Edge", "FCrtYd", "FFab"]
 
@@ -102,8 +102,8 @@ def mach_in(goc):
         mang, day, xuyen, tam = [], [], [], {(round(x, 2), round(y, 2)): r for x, y, r in lo}
         for x in ds:
             x0, y0, x1, y1 = hop(x[0], x[2])
-            r = tam.get((round((x0 + x1) / 2, 2), round((y0 + y1) / 2, 2))) or next(   # vài pad chân cắm lệch tâm lỗ
-                (c for x, y, c in lo if c >= 0.25 and x0 < x - c and x + c < x1 and y0 < y - c and y + c < y1), None)
+            trong = [c for x, y, c in lo if x0 < x - c and x + c < x1 and y0 < y - c and y + c < y1]   # pad tản nhiệt chứa nhiều lỗ thì không phải pad xuyên lỗ
+            r = len(trong) < 2 and (tam.get((round((x0 + x1) / 2, 2), round((y0 + y1) / 2, 2))) or next((c for c in trong if c >= 0.25), None))
             if r and (x[1].get("fill", "none") != "none" or float(x[1]["stroke-width"]) > 2 * r) and x1 - x0 < 6 and y1 - y0 < 6:
                 xuyen.append((r, x))
             elif x[1].get("fill-rule") and (len(x[2]["d"]) > 1500 or (x1 - x0) * (y1 - y0) > 40):
@@ -122,7 +122,8 @@ def mach_in(goc):
         if ten == "FCu":      # màu KiCad: via xám, chân cắm vàng
             lop["via"] = ve([x for r, x in xuyen if r < 0.25], "#ECECEC")
             lop["chan"] = ve([x for r, x in xuyen if r >= 0.25], "#E3B72E")
-    assert len(lo) + len(vit) == 308, f"số lỗ {len(lo)} + {len(vit)}"      # khớp file khoan
+    khoan = len(re.findall(r"^X", (GOC / "fab/devkit/gerber/Door_face_terminal.drl").read_text(), re.M))
+    assert len(lo) + len(vit) == khoan, f"số lỗ {len(lo)} + {len(vit)}, file khoan {khoan}"
     lop["lo"] = "".join(f'<circle fill="{"#E3B72E" if r < 0.25 else "#001023"}" cx="{so([x])}" cy="{so([y])}" r="{so([r])}"/>' for x, y, r in lo)
     lop["lo"] += "".join(f'<circle fill="#1AC4D2" cx="{so([x])}" cy="{so([y])}" r="{so([r])}"/>' for x, y, r in vit)
     return lop

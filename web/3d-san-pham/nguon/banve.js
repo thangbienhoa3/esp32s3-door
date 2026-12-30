@@ -1,16 +1,19 @@
 // Hai tab "Sơ đồ nguyên lý" và "Mạch in": nét vẽ và màu lấy từ file SVG do KiCad xuất (ban_ve.py).
+import { NGHIA } from "./chu.js";
+import { tenLk } from "./cua.js";
+
 const LOP = {   // tên, màu như KiCad, độ đục, bật sẵn
   FCu: ["F.Cu", "#C83434", 1, 1, "Đồng mặt trên"], BCu: ["B.Cu", "#4D7FC4", 1, 1, "Đồng mặt dưới"],
   FSilk: ["F.Silkscreen", "#F2EDA1", 1, 1, "Chữ in mặt trên"], BSilk: ["B.Silkscreen", "#E8B2A7", 1, 1, "Chữ in mặt dưới"],
   FMask: ["F.Mask", "#D864FF", 0.4, 0, "Chỗ hở lớp phủ, mặt trên"], BMask: ["B.Mask", "#02FFEE", 0.4, 0, "Chỗ hở lớp phủ, mặt dưới"],
-  FPaste: ["F.Paste", "#B4A09A", 0.8, 0, "Kem hàn mặt trên"], Edge: ["Edge.Cuts", "#D0D2CD", 1, 1, "Viền board"],
+  FPaste: ["F.Paste", "#B4A09A", 0.8, 0, "Kem hàn mặt trên"], Edge: ["Edge.Cuts", "#D0D2CD", 1, 1, "Viền mạch"],
   FCrtYd: ["F.Courtyard", "#FF26E2", 1, 0, "Vùng chiếm chỗ của linh kiện"], FFab: ["F.Fab", "#AFAFAF", 1, 0, "Hình thân linh kiện"],
 };
 const TREN = ["khung", "BSilk", "BMask", "BCu", "FCu", "FPaste", "FMask", "chan", "via", "lo", "FFab", "FCrtYd", "FSilk", "Edge"];
 const DUOI = ["khung", "FFab", "FCrtYd", "FSilk", "FMask", "FPaste", "FCu", "BCu", "BMask", "chan", "via", "lo", "BSilk", "Edge"];
 const BO = { hai: [["FCu", "BCu", "FSilk", "BSilk", "Edge"], 0], tren: [["FCu", "FSilk", "Edge"], 0], duoi: [["BCu", "BSilk", "Edge"], 1], dong: [["FCu", "BCu", "Edge"], 0] };
-const TA = ["Sáu khối của board. Bấm vào một khối để mở trang của nó.", "Từ 12 V hạ xuống 5 V rồi 3,3 V, có bảo vệ ngược cực và quá dòng", "Hai hàng chân cắm kit ESP32-S3 và nguồn cho kit", "Đầu cáp OV5640 và nguồn 2,8 V", "Đầu cáp màn 3.5 inch, đèn nền và cảm ứng", "Đường truyền sang bộ relay trong nhà", "Hai công tắc chống cạy, đọc chung một chân"];
-const O_KHOI = [[25.4, 38.1, 1], [114.3, 38.1, 3], [203.2, 38.1, 2], [25.4, 68.58, 5], [114.3, 68.58, 4], [203.2, 68.58, 6]];   // vị trí sáu khối trên trang gốc của KiCad
+const TA = ["Năm khối của mạch. Bấm vào một khối để mở trang của nó.", "Từ 12 V hạ xuống 5,1 V rồi 3,3 V, có bảo vệ ngược cực và quá dòng", "Hai đầu cáp dẹt sang kit ESP32-P4-NANO, đầu I2C để trống", "Đầu cáp màn 3.5 inch, đèn nền và cảm ứng", "Đường truyền sang hộp trong nhà", "Hai công tắc chống cạy, đọc chung một chân"];
+const O_KHOI = [[25.4, 38.1, 1], [203.2, 38.1, 2], [25.4, 68.58, 4], [114.3, 68.58, 3], [203.2, 68.58, 5]];   // vị trí năm khối trên trang gốc của KiCad
 const NS = "http://www.w3.org/2000/svg", e = (s) => String(s).replace(/[&<>"]/g, (c) => `&#${c.charCodeAt(0)};`);
 
 /** Kéo để dời, lăn hoặc chụm để phóng, bấm thì gọi bam(x, y) theo mm của bản vẽ. */
@@ -40,8 +43,8 @@ function xem(svg, bam, doi = () => {}) {
   return { phong, doc, mm, vua: (...o) => { vua = o; doc(...o); }, ve0: () => doc(...vua) };
 }
 
-export function taoBanVe({ D, B, NGHIA, CHU_LK, LOAI, $, sang, chonNut }) {
-  const [LX, LY] = D.lech, tenLk = (r) => CHU_LK[r] ?? LOAI[r.match(/^[A-Z]+/)[0]] ?? "Linh kiện", refs = Object.keys(D.lk).sort((a, b) => a.localeCompare(b, "vi", { numeric: true }));
+export function taoBanVe({ D, B, $, sang, chonNut, cua }) {
+  const [LX, LY] = D.lech, refs = Object.keys(D.lk).sort((a, b) => a.localeCompare(b, "vi", { numeric: true }));
   const cho = Object.fromEntries(refs.map((r) => [r, []])), pads = [], days = [], vias = [];
   for (const [net, d] of Object.entries(D.dong)) {   // đưa về toạ độ KiCad
     for (const [ref, so, lop, x, y, [w, h]] of d.pad) { const p = { net, ref, so, lop, x: x - LX, y: y - LY, w, h }; pads.push(p); cho[ref]?.push(p); }
@@ -105,6 +108,17 @@ export function taoBanVe({ D, B, NGHIA, CHU_LK, LOAI, $, sang, chonNut }) {
       b.innerHTML = `<h2>Đường ${e(n)}</h2>${NGHIA[n] ? `<p>${NGHIA[n]}</p>` : ""}<p>Dây dài tổng cộng ${dai.toFixed(1).replace(".", ",")} mm, ${vias.filter((v) => v.net === n).length} via.</p><p><button class="nutVien" data-bo-chon>Bỏ chọn</button></p><table><thead><tr><th>Linh kiện</th><th>Chân</th></tr></thead><tbody>${[...m].map(([ref, so]) => `<tr><td><button data-lk="${ref}">${ref}</button><small>${e(tenLk(ref))}</small></td><td>${[...so].sort((a, b) => a - b).join(", ")}</td></tr>`).join("")}</tbody></table>`; }
     else b.innerHTML = "";
     if (r || n) b.scrollIntoView({ block: "nearest" });
+    if (ba) to3d();
+  }
+  // ---- Mạch thật trong 3D: mượn canvas của tab Cửa 3D ----
+  let ba = false; const khung = s2.parentElement;
+  function to3d() {
+    const cac = cua.board.net(net ? [net] : null); cua.board.to(lk ? [lk] : []);
+    cua.nhanBoard(lk ? [[`${lk}: ${tenLk(lk)}`, lk]] : net && net !== "GND" ? cac.filter((c) => !/^[CRF]/.test(c.ref) || cac.length < 5).map((c) => [`${c.ref}.${c.so}`, c.p]) : []);
+  }
+  function kieu3d(co) {
+    ba = co; chonNut("[data-ba]", "ba", co ? "3" : "2"); khung.classList.toggle("ba", co); $("#phan-lop").hidden = $("#ds-lop").hidden = $("#ghi-2d").hidden = co; $("#ghi-3d").hidden = !co;
+    if (co) cua.xong.then(() => { if (!ba || $("#mach-in").hidden) return; cua.muon(khung, (r) => chon(null, r)); to3d(); }); else cua.tra();
   }
   function bam(x, y) {
     x = that(x); const co = (l) => bat.has(l ? "BCu" : "FCu"), thu = lat ? [1, 0] : [0, 1];
@@ -124,9 +138,10 @@ export function taoBanVe({ D, B, NGHIA, CHU_LK, LOAI, $, sang, chonNut }) {
   tim("#tim-so-do", (r) => moTrang(B.cho[r][0], r)); tim("#tim-mach", denLk);
   $("#so-do").addEventListener("click", ({ target: t }) => { const b = t.closest("[data-trang]"), z = t.dataset.z; if (b) moTrang(+b.dataset.trang); else if (z) z === "0" ? x1.ve0() : x1.phong(+z); else if (t.dataset.qua) { sang("mach-in"); denLk(t.dataset.qua); } else if (t.dataset.net) { sang("mach-in"); x2.ve0(); chon(t.dataset.net); } });
   $("#mach-in").addEventListener("click", ({ target: t }) => { const d = t.dataset;
-    if (d.z) d.z === "0" ? x2.ve0() : x2.phong(+d.z); else if (d.bo) { bat = new Set(BO[d.bo][0]); lat = !!BO[d.bo][1]; tren = null; hien(); toNet(); } else if (t.id === "lat") { lat = !lat; hien(); toNet(); }
+    if (d.ba) kieu3d(d.ba === "3"); else if (d.z) d.z === "0" ? x2.ve0() : x2.phong(+d.z); else if (d.bo) { bat = new Set(BO[d.bo][0]); lat = !!BO[d.bo][1]; tren = null; hien(); toNet(); } else if (t.id === "lat") { lat = !lat; hien(); toNet(); }
     else if (d.tren) { tren = tren === d.tren ? null : d.tren; if (tren) bat.add(tren); hien(); } else if (d.net) chon(d.net); else if (d.lk) denLk(d.lk); else if ("boChon" in d) chon(null); else if (d.qua) { sang("so-do"); moTrang(B.cho[d.qua][0], d.qua); } });
   $("#lop").addEventListener("change", ({ target: t }) => { t.checked ? bat.add(t.dataset.lop) : bat.delete(t.dataset.lop); hien(); });
   const k = D.kiem; $("#kiem").innerHTML = `<tr><td>Kích thước</td><td>60 × 80 mm, 2 lớp đồng</td></tr><tr><td>Lỗ khoan</td><td>${k.lo}</td></tr><tr><td>ERC, kiểm sơ đồ</td><td>${k.erc} vi phạm</td></tr><tr><td>DRC, kiểm mạch in</td><td>${k.loi} lỗi, ${k.ho} dây hở, ${k.canh} cảnh báo (${k.chu} về chữ in)</td></tr>`;
-  moTrang(0); x2.vua(114, 60, 70, 90); hien();
+  moTrang(0); x2.vua(114, 60, 70, 90); hien(); kieu3d(false);
+  return { denLk: (r) => denLk(r), vao: () => ba && kieu3d(true) };
 }

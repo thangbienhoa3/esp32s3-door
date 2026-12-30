@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Khoá cửa nhận diện khuôn mặt</title>
-<meta name="claude:search" content="Trang giới thiệu thiết bị cửa nhận diện khuôn mặt dùng ESP32-S3. Xoay và tháo rời mô hình 3D, thử cắm điện và công tắc chống cạy, xem sơ đồ nguyên lý bảy trang và các lớp mạch in như trong KiCad. Trang giới thiệu nền trắng cho xem hộp tự lắp khi cuộn.">
+<meta name="claude:search" content="Trang giới thiệu thiết bị cửa nhận diện khuôn mặt dùng ESP32-P4-NANO. Xem cánh cửa 3D từ mặt trước, mặt sau và xuyên tường, mở hộp ngoài và hộp trong nhà để xem từng module, chạy tình huống mở cửa, mất điện, cạy hộp, cắt cáp, cắm sai điện. Có sơ đồ nguyên lý và mạch in 2D, 3D xuất từ KiCad.">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
 <style>
 *{box-sizing:border-box}
@@ -25,15 +25,20 @@ td button[data-net],td button[data-lk]{color:#0d0d0d;min-height:28px;text-decora
 #khung{position:relative;min-height:0;overflow:hidden;margin:16px 0 16px 16px;border-radius:24px;background:#f1f1ef}
 canvas{width:100%;height:100%;display:block;touch-action:none;cursor:grab}
 canvas:active{cursor:grabbing}
-#nut{position:absolute;left:50%;top:16px;transform:translateX(-50%);display:flex;gap:2px;padding:4px;border-radius:999px;background:#fff;box-shadow:0 1px 2px #0000000f,0 4px 16px #0000000f}
+#nut{position:absolute;left:16px;right:16px;top:16px;display:grid;justify-items:center;gap:8px;pointer-events:none}
+#nut .hang{position:relative;display:flex;gap:2px;padding:4px;border-radius:999px;background:#fff;box-shadow:0 1px 2px #0000000f,0 4px 16px #0000000f;isolation:isolate;pointer-events:auto}#nut .hang[hidden]{display:none}
 button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;text-align:left}
 #nut button{min-height:44px;padding:0 16px;border-radius:999px;font-weight:500;color:#5d5d5d;white-space:nowrap;transition:background-color .15s,color .15s}
 
 :focus-visible{outline:3px solid #2b6fb3;outline-offset:-3px}
 #goi{position:absolute;left:24px;bottom:18px;margin:0;color:#5d5d5d;background:#f1f1efe6;padding:2px 10px;border-radius:999px;font-size:14px;pointer-events:none}
 #goi:empty{display:none}
-#chu span{position:absolute;left:0;top:0;padding:3px 11px;border-radius:999px;background:#fff;box-shadow:0 1px 5px #00000024;font-size:13px;font-weight:500;white-space:nowrap;pointer-events:none}
-#chu span.chan{background:#0d0d0d;color:#fff}
+#chu{position:absolute;inset:0;overflow:hidden;pointer-events:none}
+#chu>*{position:absolute;left:0;top:0;padding:4px 12px;border-radius:999px;background:#fff;color:#0d0d0d;box-shadow:0 1px 5px #00000024;font-size:13px;line-height:20px;font-weight:500;white-space:nowrap}
+#chu button{pointer-events:auto;transition:background-color .15s}#chu button:hover{background:#0d0d0d;color:#fff}#chu span{background:#0d0d0d;color:#fff}
+.buoc{list-style:none;counter-reset:b;margin:16px -12px;padding:0}.buoc button{position:relative;width:100%;padding:10px 12px 10px 44px;border-radius:12px;color:#5d5d5d;counter-increment:b}.buoc button::before{content:counter(b);position:absolute;left:14px;font-weight:600;font-variant-numeric:tabular-nums}.buoc button:hover{background:#f4f4f4}.buoc [aria-current=step]{background:#ececec;color:#0d0d0d}
+.nutTM button:disabled{opacity:.4;cursor:default}.ghi{margin-top:20px}.ds:empty{display:none}
+.ban canvas{display:none}.ban.ba canvas{display:block}.ban.ba{background:#f1f1ef!important}.ban.ba>svg,.ban.ba .phong,.ban.ba #toa-do{display:none}
 aside{background:#fff;overflow:auto;padding:28px 28px 40px}
 aside h1{font-size:28px;line-height:1.2;letter-spacing:-.02em;margin:0 0 10px;font-weight:500;text-wrap:balance}
 p{margin:0 0 12px}
@@ -55,10 +60,6 @@ tr[aria-selected=true]{background:#fbe6d6}
 tr[aria-selected=true]:hover{background:#fbe6d6}
 td small{display:block;color:#5d5d5d;font-size:13px}
 .mau{display:inline-block;width:18px;height:4px;vertical-align:middle;margin-right:6px}
-.kinh{display:none;position:absolute;bottom:16px;width:264px;height:190px;border:2px solid #d0d0d0;border-radius:8px;padding:2px 9px;font-size:13px;line-height:22px;pointer-events:none;background:linear-gradient(#fff 26px,transparent 26px)}
-.tm .kinh,.ct .kinh{display:block}
-#kinh6{right:294px}#kinh7{right:16px}
-.kinh.nha{border-color:#b3261e}.kinh.nha span{color:#b3261e;font-weight:600}
 #khung.bao::after{content:"";position:absolute;inset:0;border:4px solid #b3261e;border-radius:inherit;pointer-events:none}
 #ket,#t-ket{border-radius:16px;padding:14px 18px;margin:4px 0 20px;background:#def3e6;min-height:92px}
 #ket.bao,#t-ket.bao{background:#fde0dd}
@@ -82,17 +83,15 @@ aside svg{display:block;width:100%;height:auto;margin:0 0 10px}aside svg text{fo
 fieldset{border:0;border-radius:16px;margin:0 0 6px;padding:12px 18px 8px;background:#f4f4f4}legend{float:left;width:100%;font-weight:600;padding:0}legend+label{clear:both}
 #song{display:block;width:100%;height:110px;margin:0 0 12px;border:1px solid #e5e5e5;border-radius:12px}
 .luu{background:#ffedc2;border-radius:16px;padding:12px 16px}
-@media (max-width:1180px){#nut{flex-wrap:wrap;justify-content:center;width:calc(100% - 32px);max-width:440px;border-radius:26px}}
 @media (max-width:820px){
  header{display:block;padding:0}.hieu{padding:9px 16px 0}#tab a{flex:1;justify-content:center;min-height:44px;padding:0 6px;font-size:14px;border-top:0;text-align:center}
  .xem{grid-template-columns:none;grid-template-rows:52dvh minmax(0,1fr)}.phong{right:8px;bottom:8px}#toa-do{display:none}
  .thu #ket{top:-12px}
  #khung{margin:8px 8px 0;border-radius:20px}aside{padding:20px 20px 32px}aside h1{font-size:24px}
- #nut{left:8px;right:8px;top:8px;display:grid;grid-template-columns:repeat(12,1fr);transform:none;width:auto;max-width:none;border-radius:22px}#nut button{grid-column:span 3;padding:0 3px;min-height:44px;text-align:center;font-size:13px}#nut button:nth-child(n+5){grid-column:span 4}
- .tm #mo-hinh{grid-template-rows:54dvh minmax(0,1fr)}
- .kinh{width:calc(50% - 12px);height:112px;bottom:8px;padding:2px 7px;font-size:12px}#kinh6{right:auto;left:8px}#kinh7{right:8px}.tm #goi,.ct #goi{display:none}
+ #nut{left:8px;right:8px;top:8px;gap:6px}#nut .hang{width:100%}#nut button{flex:1 1 auto;padding:0 4px;text-align:center;font-size:13px}#nut #nut-n:not([hidden]){display:grid;grid-template-columns:repeat(3,1fr);border-radius:26px}
+ .tm #goi{display:none}
  #goi{left:8px;right:8px;bottom:8px;border-radius:12px;font-size:12px}
- #chu span{font-size:12px;padding:1px 6px}
+ #chu>*{font-size:12px;padding:2px 9px}
 }
 /* Trang giới thiệu */
 #gioi-thieu{overflow:hidden auto;min-height:0;background:#fff;color:#0d0d0d;font-size:17px;line-height:1.55;letter-spacing:-.01em;font-variant-numeric:tabular-nums}#gioi-thieu[hidden]{display:none}#gioi-thieu:focus{outline:0}
@@ -105,8 +104,7 @@ fieldset{border:0;border-radius:16px;margin:0 0 6px;padding:12px 18px 8px;backgr
 .k-den{background:#0d0d0d;color:#fff}.k-den:hover{background:#3a3a3a}.k-xam{background:#ececec;color:#0d0d0d}.k-trg{background:#fff;color:#0d0d0d}.k-xam:hover,.k-trg:hover{background:#dedede}
 .k-tach{width:100%;max-width:980px;margin:40px auto 0}.k-chu-thich{margin:24px 0 0;text-align:center;color:#5d5d5d}
 .k-ke{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.35fr);gap:72px;margin-top:40px}.k-san{order:2;position:sticky;top:20px;height:min(760px,calc(100dvh - 96px));display:grid;place-items:center;border-radius:32px;background:#e9ebe8;overflow:hidden}
-#k-hop{position:relative;height:calc(100% - 48px);aspect-ratio:810/1214}#k-hop img{position:absolute;inset:0;width:100%;height:100%}#k-hop img+img{opacity:0}#k-hop img.co{opacity:1;transform:none}
-#k-hop [data-buoc]{transition:transform .55s cubic-bezier(.16,1,.3,1),opacity .25s}.k-day{transform:translate(-16%,4%) scale(1.08)}.k-tamper{transform:translate(16%,3%) scale(1.08)}.k-kit{transform:translate(-6%,-10%) scale(1.08)}.k-man{transform:translate(16%) scale(1.08)}.k-cam{transform:translate(14%,-6%) scale(1.08)}
+#k-hop{position:relative;height:calc(100% - 48px);aspect-ratio:810/1214}#k-hop img{position:absolute;inset:0;width:100%;height:100%}#k-hop img+img{opacity:0;transition:opacity .4s}#k-hop img.co{opacity:1}
 #k-chuong>div{height:440px;display:flex;flex-direction:column;justify-content:center;color:#757575;transition:color .3s}#k-chuong>.dang{color:#0d0d0d}#k-chuong h3{margin-bottom:10px;font-size:32px;line-height:1.2;letter-spacing:-.02em}#k-chuong p{max-width:400px;margin:0}
 .k-toi{margin-top:140px;padding:120px 0;background:#0d0d0d;color:#fff}.k-toi h2 span,.k-toi p{color:#a3a3a3}#gioi-thieu .k-toi h2 span{color:#a3a3a3}.k-toi p{margin:20px 0 0;font-size:15px}.k-toi ul{list-style:none;margin:36px 0 0;padding:0}.k-toi li{display:flex;align-items:center;gap:16px;padding:16px 0;border-top:1px solid #333}.k-toi i{flex:none;width:28px;height:6px;border-radius:3px}.k-toi b{margin-left:auto;font-size:24px;font-weight:500;white-space:nowrap}
 .k-doi{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:72px;align-items:center}
@@ -127,44 +125,45 @@ body>main,body>.xem{grid-area:2/1;min-width:0;background:white;overflow:clip}
 .xem.roi[hidden]{display:grid}
 #gioi-thieu.roi[hidden]{display:block}
 #k-loi,.boNut{position:relative;background:#fff}
-#nut,#k-loi,.boNut{isolation:isolate}
-#nut button,#k-loi button,.boNut [data-bo]{position:relative;z-index:2;mix-blend-mode:difference;background:transparent;color:white;transition:none}
+#k-loi,.boNut{isolation:isolate}
+#nut button,#k-loi button,.boNut [data-bo],.boNut [data-ba]{position:relative;z-index:2;mix-blend-mode:difference;background:transparent;color:white;transition:none}
 .nen-truot,.nen-xam{position:absolute;left:0;top:0;border-radius:999px;pointer-events:none;background:#0d0d0d;z-index:1}
 .nen-xam{background:#ececec;z-index:0}
-@media(forced-colors:active){#nut button,#k-loi button,.boNut [data-bo]{mix-blend-mode:normal}button[aria-pressed=true]{outline:2px solid Highlight}}
+@media(forced-colors:active){#nut button,#k-loi button,.boNut [data-bo],.boNut [data-ba]{mix-blend-mode:normal}button[aria-pressed=true]{outline:2px solid Highlight}}
 @media(prefers-reduced-motion:no-preference){
  #trang button{transition:background-color .18s}
 }
 
 </style></head><body>
-<header><p class="hieu">Khoá cửa khuôn mặt</p><nav id="tab" aria-label="Các phần của trang"><a href="#gioi-thieu">Giới thiệu</a><a href="#mo-hinh">Mô hình 3D</a><a href="#so-do">Sơ đồ nguyên lý</a><a href="#mach-in">Mạch in</a></nav></header>
+<header><p class="hieu">Khoá cửa khuôn mặt</p><nav id="tab" aria-label="Các phần của trang"><a href="#gioi-thieu">Giới thiệu</a><a href="#mo-hinh">Cửa 3D</a><a href="#so-do">Sơ đồ nguyên lý</a><a href="#mach-in">Mạch in</a></nav></header>
 <main id="gioi-thieu" tabindex="-1">
-<div class="k k-mo"><div><h1>Đúng mặt.<br>Đúng PIN.<br>Cửa mới mở.</h1><p class="k-dan">Hộp ngoài cửa chỉ gửi yêu cầu. Quyền mở khoá nằm ở board trong nhà.</p><p class="k-nut"><a class="k-den" href="#mo-hinh">Xoay mô hình 3D</a><a class="k-xam" href="#k-lap">Xem cách lắp</a></p></div>
-<div class="k-khung"><img src="@anh:v-hero@" width="920" height="1570" alt="Hộp khoá cửa màu xám đậm, camera ở trên, màn hình đang hiện khung mặt và dòng Nhìn vào camera"></div></div>
-<div class="k k-muc"><h2>Gọn trong một chiếc hộp. <span>Bảy lớp, từ tấm gá trên tường tới nắp.</span></h2><img src="@anh:v-tach@" width="1763" height="1395" alt="Các lớp của thiết bị tách rời: tấm gá tường, hộp, board mạch, kit ESP32-S3, màn hình, camera và nắp" class="k-tach"><p class="k-chu-thich">Kích thước ngoài 78 × 140 × 49 mm, in 3D.</p></div>
+<div class="k k-mo"><div><h1>Đúng mặt.<br>Đúng PIN.<br>Cửa mới mở.</h1><p class="k-dan">Hộp ngoài cửa chỉ gửi yêu cầu. Quyền mở khoá nằm ở hộp trong nhà.</p><p class="k-nut"><a class="k-den" href="#mo-hinh">Mở cánh cửa 3D</a><a class="k-xam" href="#k-lap">Xem cách lắp</a></p></div>
+<div class="k-khung"><img src="@anh:v-hero@" width="@w:v-hero@" height="@h:v-hero@" alt="Hộp khoá cửa màu xám đậm, camera ở trên, màn hình đang hiện khung mặt và dòng Nhìn vào camera"></div></div>
+<div class="k k-muc"><h2>Gọn trong một chiếc hộp. <span>Bảy phần, từ tấm gá trên tường tới nắp.</span></h2><img src="@anh:v-tach@" width="@w:v-tach@" height="@h:v-tach@" alt="Các phần tách rời: tấm gá tường, đế, mạch in, kit ESP32-P4-NANO, màn hình, camera và nắp" class="k-tach"><p class="k-chu-thich">Kích thước ngoài 78 × 188 mm, dày khoảng 44 mm. Vỏ là bản phác, chưa in thử.</p></div>
 <div class="k k-muc" id="k-lap"><h2 tabindex="-1">Cắm từng món là xong. <span>Cuộn xuống để xem chiếc hộp tự lắp.</span></h2><div class="k-ke">
-<div class="k-san"><div id="k-hop" role="img" aria-label="Hộp trống"><img src="@anh:l-nen@" width="810" height="1214" alt="" ><img src="@anh:l-day@" width="810" height="1214" alt="" data-buoc="1" class="k-day"><img src="@anh:l-tamper@" width="810" height="1214" alt="" data-buoc="2" class="k-tamper"><img src="@anh:l-man@" width="810" height="1214" alt="" data-buoc="4" class="k-man"><img src="@anh:l-cam@" width="810" height="1214" alt="" data-buoc="5" class="k-cam"><img src="@anh:l-kit@" width="810" height="1214" alt="" data-buoc="3" class="k-kit"><img src="@anh:d-1@" width="810" height="1214" alt="" data-nap="1"><img src="@anh:d-2@" width="810" height="1214" alt="" data-nap="2"><img src="@anh:d-3@" width="810" height="1214" alt="" data-nap="3"><img src="@anh:d-4@" width="810" height="1214" alt="" data-nap="4"><img src="@anh:d-5@" width="810" height="1214" alt="" data-nap="5"><img src="@anh:d-6@" width="810" height="1214" alt="" data-nap="6"><img src="@anh:d-7@" width="810" height="1214" alt="" data-nap="7"><img src="@anh:d-8@" width="810" height="1214" alt="" data-nap="8"><img src="@anh:d-9@" width="810" height="1214" alt="" data-nap="9"><img src="@anh:d-10@" width="810" height="1214" alt="" data-nap="10"><img src="@anh:d-bat@" width="810" height="1214" alt="" data-buoc="7" class="k-bat"></div></div>
-<div id="k-chuong"><div><h3>Bắt đầu từ chiếc hộp trống</h3><p>Board mạch đã nằm sẵn bên trong. Mỗi đầu cắm dành cho đúng một món.</p></div><div><h3>Dây 12 V</h3><p>Điện đi từ jack qua cút nối và cầu chì, rồi vào phích J4.</p></div><div><h3>Hai công tắc chống cạy</h3><p>Một chiếc áp vào tường, một chiếc áp vào nắp. Cắm vào J6 và J7.</p></div><div><h3>Kit ESP32-S3</h3><p>Bộ não của thiết bị. Cắm vào hai hàng chân nên tháo ra được.</p></div><div><h3>Màn hình</h3><p>Cáp dẹt 14 sợi cắm vào J3.</p></div><div><h3>Camera OV5640</h3><p>Cáp dẹt 24 sợi cắm vào J2. Camera tự lấy nét.</p></div><div><h3>Đậy nắp lại</h3><p>Màn hình và camera nằm gọn vào nắp.</p></div><div><h3>Cắm điện</h3><p>Màn hình sáng lên và chờ bạn nhìn vào camera.</p></div></div></div></div>
-<div class="k-toi"><div class="k k-doi"><div class="k-khung"><img src="@anh:v-gan@" width="950" height="970" alt="Board đang có điện, đường 12 V tô đỏ, 5 V tô cam, 3,3 V tô xanh lơ, 2,8 V tô xanh dương"></div><div><h2>Vào một mức 12 V. <span>Board tự hạ xuống cho từng phần.</span></h2><ul><li><i style="background:#ff6257"></i>Vào từ adapter<b>12 V</b></li><li><i style="background:#ffab2e"></i>Nguồn cho kit<b>5 V</b></li><li><i style="background:#23c4d8"></i>Màn hình và RS-485<b>3,3 V</b></li><li><i style="background:#5b96ff"></i>Camera<b>2,8 V</b></li></ul><p>Số tính từ sơ đồ mạch và datasheet, chưa đo trên mạch thật.</p></div></div></div>
-<div class="k k-muc"><h2>Lỡ cắm sai thì sao? <span>Chọn một lỗi để xem chuyện gì xảy ra.</span></h2><div id="k-loi" role="group" aria-label="Tình huống"><button data-loi="v19">Sạc laptop 19 V</button><button data-loi="nguoc">Ngược cực</button><button data-loi="nham">Cắm nhầm chân 3</button><button data-loi="chapsau">Chập mạch</button><button data-loi="ac">Adapter xoay chiều</button><button data-loi="dung">Cắm đúng</button></div>
-<div class="k-doi"><div class="k-khung k-sai"><img src="@anh:s-v19@" width="810" height="1214" alt="Hình tình huống: Sạc laptop 19 V" data-anh="v19" hidden><img src="@anh:s-nguoc@" width="810" height="1214" alt="Hình tình huống: Ngược cực" data-anh="nguoc" hidden><img src="@anh:s-nham@" width="810" height="1214" alt="Hình tình huống: Cắm nhầm chân 3" data-anh="nham" hidden><img src="@anh:s-chapsau@" width="810" height="1214" alt="Hình tình huống: Chập mạch" data-anh="chapsau" hidden><img src="@anh:s-ac@" width="810" height="1214" alt="Hình tình huống: Adapter xoay chiều" data-anh="ac" hidden><img src="@anh:s-dung@" width="810" height="1214" alt="Hình tình huống: Cắm đúng" data-anh="dung" hidden></div><div id="k-ket" aria-live="polite"><span id="k-muc"></span><h3 id="k-ten"></h3><p id="k-kq"></p></div></div></div>
-<div class="k k-muc k-doi"><div><h2>Cạy hộp cũng không chạm tới dây khoá. <span>Dây khoá nằm trong nhà.</span></h2><dl><div><dt>Gỡ hộp khỏi tường</dt><dd>Công tắc sau lưng nhả ra, board trong nhà báo động.</dd></div><div><dt>Mở nắp</dt><dd>Công tắc sau nắp nhả ra, cũng báo động.</dd></div><div><dt>Cắt dây công tắc</dt><dd>Dây đứt được tính như công tắc đã nhả.</dd></div></dl></div><img src="@anh:v-tamper@" width="886" height="1250" alt="Hộp vẽ trong suốt gắn trên tường, thấy hai công tắc chống cạy ở phần dưới" class="k-cay"></div>
+<div class="k-san"><div id="k-hop" role="img" aria-label="Hộp trống"><img src="@anh:l-0@" width="810" height="1214" alt="" data-buoc="0"><img src="@anh:l-1@" width="810" height="1214" alt="" data-buoc="1"><img src="@anh:l-2@" width="810" height="1214" alt="" data-buoc="2"><img src="@anh:l-3@" width="810" height="1214" alt="" data-buoc="3"><img src="@anh:l-4@" width="810" height="1214" alt="" data-buoc="4"><img src="@anh:l-5@" width="810" height="1214" alt="" data-buoc="5"><img src="@anh:l-6@" width="810" height="1214" alt="" data-buoc="6"><img src="@anh:l-7@" width="810" height="1214" alt="" data-buoc="7"></div></div>
+<div id="k-chuong"><div><h3>Bắt đầu từ chiếc hộp trống</h3><p>Tấm gá bắt vào tường trước, đế móc lên tấm gá.</p></div><div><h3>Mạch in tự thiết kế</h3><p>Bắt bằng ba vít. Mỗi đầu cắm dành cho đúng một món.</p></div><div><h3>Dây từ trong nhà</h3><p>Bốn lõi chở 12 V và tín hiệu. Đi qua lưng hộp, siết vào cột giữ rồi cắm vào J4.</p></div><div><h3>Hai công tắc chống cạy</h3><p>Một chiếc áp vào tường, một chiếc áp vào nắp. Cắm vào J6 và J7.</p></div><div><h3>Kit ESP32-P4-NANO</h3><p>Bộ não của thiết bị. Đứng trên bốn trụ, nối mạch in bằng hai cáp dẹt 26 sợi.</p></div><div><h3>Màn hình</h3><p>Bắt vào mặt trong của nắp. Cáp dẹt 14 sợi cắm vào J3.</p></div><div><h3>Camera OV5647</h3><p>Cáp 15 sợi cắm thẳng vào kit, không qua mạch in.</p></div><div><h3>Đậy nắp, cấp điện</h3><p>Màn hình sáng lên và chờ bạn nhìn vào camera.</p></div></div></div></div>
+<div class="k-toi"><div class="k k-doi"><div class="k-khung"><img src="@anh:v-gan@" width="@w:v-gan@" height="@h:v-gan@" alt="Mạch in đang có điện, đường 12 V tô đỏ, 5 V tô cam, 3,3 V tô xanh lơ"></div><div><h2>Vào một mức 12 V. <span>Mạch tự hạ xuống cho từng phần.</span></h2><ul><li><i style="background:#ff6257"></i>Từ hộp trong nhà<b>12 V</b></li><li><i style="background:#ffab2e"></i>Kit và camera<b>5 V</b></li><li><i style="background:#23c4d8"></i>Màn hình và RS-485<b>3,3 V</b></li></ul><p>Số tính từ sơ đồ mạch và datasheet, chưa đo trên mạch thật.</p></div></div></div>
+<div class="k k-muc"><h2>Lỡ đấu sai thì sao? <span>Chọn một lỗi để xem chuyện gì xảy ra.</span></h2><div id="k-loi" role="group" aria-label="Tình huống"><button data-loi="v19">Sạc laptop 19 V</button><button data-loi="nguoc">Ngược cực</button><button data-loi="nham">Nhầm sang chân 3</button><button data-loi="chapsau">Chập mạch</button><button data-loi="ac">Nguồn xoay chiều</button><button data-loi="dung">Đấu đúng</button></div>
+<div class="k-doi"><div class="k-khung k-sai"><img src="@anh:s-v19@" width="@w:s-v19@" height="@h:s-v19@" alt="Mạch in trong tình huống: sạc laptop 19 V" data-anh="v19" hidden><img src="@anh:s-nguoc@" width="@w:s-nguoc@" height="@h:s-nguoc@" alt="Mạch in trong tình huống: ngược cực" data-anh="nguoc" hidden><img src="@anh:s-nham@" width="@w:s-nham@" height="@h:s-nham@" alt="Mạch in trong tình huống: dây dương vào chân 3" data-anh="nham" hidden><img src="@anh:s-chapsau@" width="@w:s-chapsau@" height="@h:s-chapsau@" alt="Mạch in trong tình huống: chập mạch sau U7" data-anh="chapsau" hidden><img src="@anh:s-ac@" width="@w:s-ac@" height="@h:s-ac@" alt="Mạch in trong tình huống: nguồn xoay chiều" data-anh="ac" hidden><img src="@anh:s-dung@" width="@w:s-dung@" height="@h:s-dung@" alt="Mạch in trong tình huống: đấu đúng" data-anh="dung" hidden></div><div id="k-ket" aria-live="polite"><span id="k-muc"></span><h3 id="k-ten"></h3><p id="k-kq"></p></div></div></div>
+<div class="k k-muc k-doi"><div><h2>Cạy hộp cũng không chạm tới dây khoá. <span>Dây khoá nằm trong nhà.</span></h2><dl><div><dt>Gỡ hộp khỏi tường</dt><dd>Công tắc sau lưng nhả ra, hộp trong nhà báo động.</dd></div><div><dt>Mở nắp</dt><dd>Công tắc sau nắp nhả ra, cũng báo động.</dd></div><div><dt>Cắt dây công tắc</dt><dd>Dây đứt được tính như công tắc đã nhả.</dd></div></dl></div><img src="@anh:v-tamper@" width="@w:v-tamper@" height="@h:v-tamper@" alt="Hộp vẽ trong suốt, thấy hai công tắc chống cạy ở phần dưới" class="k-cay"></div>
 <div class="k k-muc k-cuoi"><h2>Mất điện, cửa vẫn khoá. <span>Bên trong gạt tay là ra. Bên ngoài mở bằng chìa.</span></h2></div>
-<div class="k-nhat"><div class="k"><h2>Giờ tới lượt bạn xem.</h2><p class="k-nut"><a class="k-den" href="#cam-dien">Thử cắm điện trong 3D</a><a class="k-trg" href="#so-do">Sơ đồ nguyên lý</a><a class="k-trg" href="#mach-in">Mạch in</a></p><p class="k-ghi">Đồ án đang làm. Board ngoài chưa đặt sản xuất, chương trình chưa hoàn tất. Hình trên trang là mô hình 3D, màn hình là minh hoạ.</p></div></div>
+<div class="k-nhat"><div class="k"><h2>Giờ tới lượt bạn xem.</h2><p class="k-nut"><a class="k-den" href="#cam-dien">Thử cấp điện trong 3D</a><a class="k-trg" href="#so-do">Sơ đồ nguyên lý</a><a class="k-trg" href="#mach-in">Mạch in</a></p><p class="k-ghi">Đồ án đang làm. Mạch in chưa đặt sản xuất, vỏ hộp chưa in thử, chương trình chưa hoàn tất. Hình trên trang là mô hình 3D, màn hình là minh hoạ.</p></div></div>
 </main>
-<section class="xem" id="mo-hinh" hidden><div id="khung"><canvas id="c" tabindex="0" aria-label="Mô hình 3D của thiết bị. Kéo hoặc dùng phím mũi tên để xoay, bấm vào một phần để xem chi tiết."></canvas>
+<section class="xem" id="mo-hinh" hidden><div id="khung"><canvas id="c" tabindex="0" aria-label="Mô hình 3D của cánh cửa và hai hộp. Kéo hoặc dùng phím mũi tên để xoay, bấm vào một phần để xem chi tiết."></canvas>
 <div id="chu" aria-hidden="true"></div>
-<div id="nut" role="group" aria-label="Cách xem"><button data-t="dong">Đóng nắp</button><button data-t="mo">Mở nắp</button><button data-t="tach">Tách rời</button><button data-t="lung">Mặt lưng</button><button data-t="mach">Chỉ board</button><button data-t="tamper">Tamper</button><button data-t="dien">Cắm điện</button></div>
-<div class="kinh" id="kinh6"><b>J6, tường</b> <span></span></div><div class="kinh" id="kinh7"><b>J7, nắp</b> <span></span></div>
+<div id="nut"><div class="hang" id="nut-c" role="group" aria-label="Phía nhìn"><button data-t="truoc">Mặt trước</button><button data-t="sau">Mặt sau</button><button data-t="xuyen">Xuyên tường</button></div>
+<div class="hang" id="nut-n" role="group" aria-label="Hộp ngoài cửa" hidden><button data-t="n-dong">Đóng nắp</button><button data-t="n-mo">Mở nắp</button><button data-t="n-tach">Tách lớp</button><button data-t="n-mach">Chỉ mạch</button><button data-t="n-tamper">Chống cạy</button><button data-t="n-dien">Cấp điện</button></div>
+<div class="hang" id="nut-t" role="group" aria-label="Hộp trong nhà" hidden><button data-t="t-dong">Đóng nắp</button><button data-t="t-mo">Mở nắp</button></div></div>
 <p id="goi"></p></div>
 <aside id="bang"></aside></section>
 <section class="xem" id="so-do" hidden><div class="ban"><svg id="ve-so-do" tabindex="0" role="img"></svg><div class="phong" role="group" aria-label="Phóng to, thu nhỏ"><button data-z="1.35" aria-label="Thu nhỏ">−</button><button data-z="0">Vừa khung</button><button data-z="0.74" aria-label="Phóng to">+</button></div></div>
 <aside><h1>Sơ đồ nguyên lý</h1><p class="phu">Xuất thẳng từ KiCad. Lăn chuột hoặc chụm hai ngón để phóng to, kéo để di chuyển.</p>
 <label class="tim">Tìm linh kiện<input id="tim-so-do" list="ds-lk" placeholder="Ví dụ U5" autocomplete="off" spellcheck="false"></label><div id="lk-so-do"></div><ul class="ds" id="trang"></ul></aside></section>
 <section class="xem" id="mach-in" hidden><div class="ban"><svg id="ve-mach" tabindex="0" role="img" aria-label="Bản vẽ mạch in. Bấm vào dây hoặc chân linh kiện để làm nổi cả đường nối."></svg><p id="toa-do">X 0  Y 0 mm</p><div class="phong" role="group" aria-label="Phóng to, thu nhỏ"><button data-z="1.35" aria-label="Thu nhỏ">−</button><button data-z="0">Vừa khung</button><button data-z="0.74" aria-label="Phóng to">+</button></div></div>
-<aside><h1>Mạch in</h1><p class="phu">Các lớp xuất từ KiCad, giữ màu của KiCad. Bấm vào dây, chân hoặc mảng đồng để làm nổi cả đường nối. Phóng to để đọc tên chân.</p>
-<div class="boNut"><button data-bo="hai">Hai mặt</button><button data-bo="tren">Mặt trên</button><button data-bo="duoi">Mặt dưới</button><button data-bo="dong">Chỉ đồng</button><button id="lat">Lật board</button></div>
-<label class="tim">Tìm linh kiện<input id="tim-mach" list="ds-lk" placeholder="Ví dụ J2" autocomplete="off" spellcheck="false"></label><div id="lk-mach"></div>
-<h2>Các lớp</h2><ul id="lop"></ul><h2>Kết quả kiểm tra bằng KiCad</h2><table><tbody id="kiem"></tbody></table><p class="phu">Board chưa đặt làm, nên chưa có số đo trên mạch thật.</p></aside></section><datalist id="ds-lk"></datalist>
+<aside><h1>Mạch in</h1><div class="boNut"><button data-ba="2">Bản vẽ 2D</button><button data-ba="3">Mạch 3D</button></div><p class="phu" id="ghi-2d">Các lớp xuất từ KiCad, giữ màu của KiCad. Bấm vào dây, chân hoặc mảng đồng để làm nổi cả đường nối. Phóng to để đọc tên chân.</p><p class="phu" id="ghi-3d" hidden>Mô hình xuất từ KiCad. Kéo để xoay, lăn để phóng to, bấm vào linh kiện để xem tên và chân nối. Thân U5, R22, C23 vẽ bù theo kích thước vỏ vì thư viện không có mô hình.</p>
+<div id="phan-lop"><div class="boNut"><button data-bo="hai">Hai mặt</button><button data-bo="tren">Mặt trên</button><button data-bo="duoi">Mặt dưới</button><button data-bo="dong">Chỉ đồng</button><button id="lat">Lật mạch</button></div></div>
+<label class="tim">Tìm linh kiện<input id="tim-mach" list="ds-lk" placeholder="Ví dụ J3" autocomplete="off" spellcheck="false"></label><div id="lk-mach"></div>
+<div id="ds-lop"><h2>Các lớp</h2><ul id="lop"></ul></div><h2>Kết quả kiểm tra bằng KiCad</h2><table><tbody id="kiem"></tbody></table><p class="phu">Mạch chưa đặt làm, nên chưa có số đo trên mạch thật.</p></aside></section><datalist id="ds-lk"></datalist>
 <script>/*MA*/</script>
 </body></html>

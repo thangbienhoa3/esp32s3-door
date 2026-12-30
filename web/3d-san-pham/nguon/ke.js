@@ -3,16 +3,14 @@ import { tinh } from "./dien_tinh.js";
 const LOI = { v19: { v: 19 }, nguoc: { day: "nguoc" }, nham: { day: "nham" }, chapsau: { chap: "sau" }, ac: { ac: true }, dung: {} };
 const MUC = { tot: "Chạy tốt", canh: "Không chạy, không hỏng", hong: "Có linh kiện hỏng" };
 export function taoKe({ $, chonNut }) {
-  const o = $("#gioi-thieu"), cot = $("#k-chuong"), chuong = [...cot.children], lop = [...o.querySelectorAll("[data-buoc]")], nap = [...o.querySelectorAll("[data-nap]")];
-  let cho = 0, cu = "";
+  const o = $("#gioi-thieu"), cot = $("#k-chuong"), chuong = [...cot.children], lop = [...o.querySelectorAll("[data-buoc]")];
+  let cho = 0, cu = -1;
   function doc() {
     cho = 0; if (o.hidden) return;
     const r = cot.getBoundingClientRect(), v = (o.getBoundingClientRect().top + o.clientHeight * (o.clientWidth > 760 ? 0.62 : 0.86) - r.top) / (r.height / chuong.length);
-    const c = Math.max(0, Math.min(7, Math.floor(v))), n = c === 7 ? 10 : c === 6 ? Math.max(0, Math.min(10, Math.round((v - 6) / 0.7 * 10))) : 0;
-    if (cu === c + "," + n) return; cu = c + "," + n;
+    const c = Math.max(0, Math.min(7, Math.floor(v))); if (cu === c) return; cu = c;
     chuong.forEach((e, i) => e.classList.toggle("dang", i === c));
     for (const e of lop) e.classList.toggle("co", c >= +e.dataset.buoc);
-    for (const e of nap) e.classList.toggle("co", n === +e.dataset.nap);
     $("#k-hop").setAttribute("aria-label", "Hộp ở bước: " + chuong[c].firstElementChild.textContent);
   }
   const hen = () => (cho ||= requestAnimationFrame(doc));

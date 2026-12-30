@@ -20,7 +20,7 @@ for (const l of fs.readFileSync(khoan, "utf8").split("\n")) { let m; if ((m = l.
       };
       const [cu, mask, silk] = await Promise.all(s.map(ve));
       const c = Object.assign(document.createElement("canvas"), { width: W, height: H }), g = c.getContext("2d"), o = g.createImageData(W, H);
-      const TRONG = [31, 66, 47], DONG = [77, 81, 56], VANG = [214, 178, 44], NEN = [92, 92, 60], TRANG = [245, 245, 240];
+      const TRONG = [22, 62, 42], DONG = [46, 96, 58], VANG = [214, 178, 44], NEN = [92, 92, 60], TRANG = [245, 245, 240];
       for (let i = 0; i < o.data.length; i += 4) { const a = cu[i] / 255, m = mask[i] / 255, k = silk[i] / 255 * (1 - m);
         for (let j = 0; j < 3; j++) { const phu = TRONG[j] + (DONG[j] - TRONG[j]) * a, ho = NEN[j] + (VANG[j] - NEN[j]) * a, v = phu + (ho - phu) * m; o.data[i + j] = v + (TRANG[j] - v) * k; } o.data[i + 3] = 255; }
       g.putImageData(o, 0, 0);

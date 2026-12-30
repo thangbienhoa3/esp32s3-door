@@ -1,34 +1,15 @@
-"""Gom hình vỏ hộp, cáp, đường đồng và bảng nối dây thành du-lieu.json cho trang 3D.
-Chạy: uv run --with manifold3d --with numpy --with pillow --with matplotlib python du_lieu.py <du-lieu.json>
-Hộp và cáp lấy từ enclosure/, dây lấy từ fab/devkit/, tên chân kit lấy từ docs/ky-thuat/pinmap.md."""
+"""Gom đường đồng, bảng nối dây và kết quả kiểm tra của board thành du-lieu.json cho trang 3D.
+Chạy: uv run --with numpy python du_lieu.py <du-lieu.json>
+Dây lấy từ fab/devkit/, tên chân kit lấy từ docs/ky-thuat/pinmap.md. Toạ độ giữ nguyên như KiCad (mm, y hướng xuống)."""
 import heapq, json, math, re, sys
 from collections import defaultdict
 from pathlib import Path
 import xml.etree.ElementTree as ET
 
 GOC = Path(__file__).resolve().parents[3]
-sys.path[:0] = [str(GOC / "enclosure"), str(GOC / "tests")]
+sys.path.insert(0, str(GOC / "tests"))
 import numpy as np
 import copper
-import enclosure as e
-import render as r
-
-DX, DY = -19, -15   # board devkit/ trong KiCad -> toạ độ board mà enclosure.py dùng (khớp ở H1..H3)
-CO = lambda p: [round(float(p[0]), 3), round(-float(p[1]), 3), round(float(p[2]), 3)]   # y hộp hướng xuống, trang 3D hướng lên
-
-
-def luoi(m):
-    me = m.to_mesh()
-    v = np.asarray(me.vert_properties)[:, :3] * [1, -1, 1]
-    return {"v": np.round(v, 3).ravel().tolist(), "i": np.asarray(me.tri_verts)[:, ::-1].ravel().tolist()}
-
-
-def deu(p, n=60):
-    """Chia lại đường cong thành n điểm cách đều."""
-    p = np.asarray(p, float)
-    s = np.concatenate([[0], np.cumsum(np.linalg.norm(np.diff(p, axis=0), axis=1))])
-    t = np.linspace(0, s[-1], n)
-    return [CO(q) for q in np.column_stack([np.interp(t, s, p[:, k]) for k in range(3)])]
 
 
 def bang_noi():
@@ -38,13 +19,13 @@ def bang_noi():
         for k in n:
             chan[k.get("ref")][int(k.get("pin"))] = None if n.get("name").startswith("unconnected") else n.get("name")
     kit = {}
-    for l in (GOC / "docs/ky-thuat/pinmap.md").read_text().split("## Bản cắm bo kit")[1].splitlines():
+    for l in (GOC / "docs/ky-thuat/pinmap.md").read_text().split("## Kit: J10 và J12")[1].split("\n## ")[0].splitlines():
         if m := re.fullmatch(r"\| (\d+) \| (\w+) \| ([\w-]+) \| (\w+) \| ([\w-]+) \|", l):
             for ref, ten, ghi in (("J10", m[2], m[3]), ("J12", m[4], m[5])):
                 assert (chan[ref][int(m[1])] or "-") == ghi, f"{ref}.{m[1]}: pinmap ghi {ghi}, mạch là {chan[ref][int(m[1])]}"
                 if ghi not in ("-", "GND"):
-                    kit[ghi] = {"dau": ref, "chan": int(m[1]), "ten": f"GPIO{ten}" if ten.isdigit() else ten}
-    assert len(kit) == 28, len(kit)
+                    kit.setdefault(ghi, {"dau": ref, "chan": int(m[1]), "ten": ten})
+    assert len(kit) == 16, sorted(kit)
 
     def toi_kit(n):
         """(chân kit, các net đi qua, linh kiện nối tiếp) của một net, cho phép qua một điện trở nối tiếp."""
@@ -57,7 +38,7 @@ def bang_noi():
                     return kit[m], [n, m], ref
         return None, [n], None
     noi = {}
-    for ref in ("J2", "J3", "J4", "J5", "J6", "J7", "U6"):
+    for ref in ("J3", "J4", "J5", "J6", "J7", "U6"):
         noi[ref] = []
         for so, n in sorted(chan[ref].items()):
             if n:
@@ -83,7 +64,7 @@ def dong_theo_net():
     for n, hs in hinh.items():
         x = {"day": [], "via": [], "pad": []}
         for h in hs:
-            p = [[round(a + DX - 100 + e.OFF_X, 3), round(-b + DY - 50 + e.OFF_Y, 3)] for a, b in h.pts]
+            p = [[round(a, 3), round(-b, 3)] for a, b in h.pts]
             lop = int("B.Cu" in h.lop)
             if h.chan:
                 x["pad"].append([*h.chan, lop, *np.round(np.mean(p, axis=0), 3).tolist(), [round(h.hop[2] - h.hop[0], 3), round(h.hop[3] - h.hop[1], 3)]])
@@ -95,14 +76,17 @@ def dong_theo_net():
     return ra, duong_dong(hinh)
 
 
-# Đường nguồn từ J4 tới từng tải: (điện áp, net, chân vào, chân ra). Giữa hai chặng là đi xuyên qua linh kiện.
-VAO = [("12", "12V_IN", "J4.1", "U7.1"), ("12", "12V_P", "U7.15", "FB1.1"), ("12", "VIN", "FB1.2", "U5.3"), ("5", "SW", "U5.5", "L1.1")]
+# Đường từ chân tới chân: (điện áp hoặc "th" là tín hiệu, net, chân vào, chân ra). Giữa hai chặng là đi xuyên qua linh kiện.
+VAO = [("12", "12V_IN", "J4.1", "U7.1"), ("12", "12V_P", "U7.15", "FB1.1"), ("12", "VIN", "FB1.2", "U5.2"), ("5", "SW", "U5.8", "L1.1")]
 V33 = VAO + [("5", "+5V", "L1.2", "U3.3")]
 DUONG = {
-    "kit": VAO + [("5", "+5V", "L1.2", "D3.2"), ("5", "KIT_5V", "D3.1", "J10.21")],
+    "kit": VAO + [("5", "+5V", "L1.2", "D3.2"), ("5", "KIT_5V", "D3.1", "J10.2")],
     "man": V33 + [("3.3", "+3V3", "U3.2", "FB2.1"), ("3.3", "LCD_VCC", "FB2.2", "J3.1")],
-    "cam": V33 + [("3.3", "+3V3", "U3.2", "U4.1"), ("2.8", "+2V8", "U4.5", "FB4.1"), ("2.8", "CAM_DOVDD", "FB4.2", "J2.11")],
     "rs": V33 + [("3.3", "+3V3", "U3.2", "U6.8")],
+    "gui": [("th", "RS485_TX", "J12.11", "U6.4"), ("th", "RS485_A", "U6.6", "F1.2"), ("th", "RS485_A_IN", "F1.1", "J4.3")],
+    "nhan": [("th", "RS485_B_IN", "J4.4", "F2.1"), ("th", "RS485_B", "F2.2", "U6.7"), ("th", "RS485_RX", "U6.1", "J12.9")],
+    "hinh": [("th", "LCD_SDA_R", "J10.24", "R20.1"), ("th", "LCD_SDA", "R20.2", "J3.6")],
+    "tamper": [("th", "TSW1", "J6.2", "R12.1"), ("th", "TAMPER", "R12.2", "J10.13")],
 }
 
 
@@ -150,27 +134,13 @@ def duong_dong(hinh):
                 p = [b]
                 while p[-1] != a: p.append(truoc[p[-1]])
                 nho[net, tu, den] = p[::-1]
-            ra[tai] += [[round(x + DX - 100 + e.OFF_X, 3), round(-y + DY - 50 + e.OFF_Y, 3), int(l == "B.Cu"), v] for x, y, l in nho[net, tu, den]]
+            ra[tai] += [[round(x, 3), round(-y, 3), int(l == "B.Cu"), v] for x, y, l in nho[net, tu, den]]
     return ra
 
 
 if __name__ == "__main__":
-    base, lid, parts = r.base, r.lid, r.p
-    e.check(base, e.make_lid(), parts)
-    e.check_wires(base, e.make_lid(), parts)
-    e.check_ties(base, e.make_lid(), parts)
     noi, lk, kit = bang_noi()
     day, duong = dong_theo_net()
-    cam_dong, cam_mo = e.fpc_closed(), r.fit(lambda k: r.bezier(r.s0, r.s0 + (k, 0, 0), r.s1 + (0.55 * k, 0, 0), r.s1), e.CAM_FREE)
-    man_dong, man_mo = e.ffc_closed(), np.vstack([r.bow, r.drop[1:]])
-    d = {
-        "so": {k: getattr(e, k) for k in ("W", "L", "H", "WALL", "PCB_Z", "PCB_T", "OFF_X", "OFF_Y", "CX", "CAM_C", "CAM_BODY", "CAM_DEEP", "HEATSINK", "LCD_X0",
-              "LCD_TOP", "LCD_W", "LCD_L", "LCD_GAP", "LCD_FACE", "LCD_BACK", "LCD_GLASS", "LCD_VA", "LCD_VA_TOP", "P2_MOUTH", "KIT_Z", "LCD_HOLE", "FFC_W", "CAM_NECK",
-              "PLATE_T", "JACK", "SPLICE", "SPLICE_BOX", "POWER", "SIGNAL", "FUSE_X", "FUSE_Z", "FUSE_Y", "COS", "CO_NHIET", "J6_C", "J6_PAD", "J7_C", "J7_PAD", "SW_TIP", "CABLE", "HOOK_X", "SCREW_X", "WALL_HOLES", "TAB_HOLE", "BOX_C", "BOX_PITCH")},
-        "goc_mo": r.A, "lech": [DX - 100 + e.OFF_X, DY - 50 + e.OFF_Y],
-        "de": luoi(base), "nap": luoi(lid), "ga": luoi(e.make_plate()),
-        "cap": {"cam": {"dong": deu(cam_dong), "mo": deu(cam_mo)}, "man": {"dong": deu(man_dong), "mo": deu(man_mo)}},
-        "dong": day, "duong": duong, "buoc": [luoi(m) for m in e.ties().values()], "co": luoi(e.sleeves()["ống co nhiệt"]), "kiem": kiem(), "noi": noi, "lk": lk, "kit": kit,
-    }
+    d = {"lech": [0, 0], "dong": day, "duong": duong, "kiem": kiem(), "noi": noi, "lk": lk, "kit": kit}
     Path(sys.argv[1]).write_text(json.dumps(d, ensure_ascii=False, separators=(",", ":")))
-    print({k: len(v) for k, v in d["dong"].items() if len(v["pad"]) > 9}, len(json.dumps(d)))
+    print({k: len(v) for k, v in duong.items()}, d["kiem"], len(json.dumps(d)))

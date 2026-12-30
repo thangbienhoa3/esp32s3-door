@@ -82,6 +82,7 @@
 <main>
   <h1>Bộ gate phần cứng cho esp32s3-door: chặn được gì, và bằng cách nào</h1>
   <p class="meta">28/12/2026 · Đánh giá đề xuất G1–G8, bổ sung môi trường, tiêu chuẩn và cách để agent dùng · Số liệu từ <code>fab/</code>, Cuprio r60, firmware và 28 lỗi cài thử</p>
+  <p><b>Cập nhật 30/12/2026.</b> Bản gốc của mạch nay là KiCad trong <code>devkit/</code>. G0, G2, G3, G8 và phần đọc báo cáo của G1, G4 đã có trong <code>tests/check_devkit.py</code>, đọc gói <code>fab/devkit/</code>; phần cài lỗi thử nằm trong <code>tests/test_checkers.py</code>. Cuprio chỉ còn dùng để mô phỏng. Board ngoài đã đổi sang kit ESP32-P4-NANO, camera OV5647, nguồn LMR33630, và không còn đường 2,8 V. Các số đo và ví dụ bên dưới thuộc mạch cũ ngày 28/12/2026, giữ lại làm lý do cho từng gate. Mức đang áp dụng xem <a href="../ky-thuat/yeu-cau-kiem-thu.md">yêu cầu kiểm thử</a>.</p>
   <p class="lead"><b>Đề xuất đi đúng hướng, nhưng bộ kiểm tra hiện nay yếu hơn nó tưởng.</b> Mình cài 28 lỗi vào bản sao của gói sản xuất, hai script hiện có chỉ bắt được 5. Ba lớp kiểm tra mới bắt đủ 28, mỗi lần chạy khoảng 2 ms. Nhiệt, nước, sét và nhiễu thì không script nào thay được phép đo, nên cần thêm ba gate chạy trên board thật.</p>
 
   <h2>1. "Không được bỏ bất kỳ lỗi nào" nghĩa là gì</h2>

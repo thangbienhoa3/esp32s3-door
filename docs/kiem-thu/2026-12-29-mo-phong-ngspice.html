@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mô phỏng ngspice board ngoài</title>
+<style>
+  /* Token: thay bằng token design system của dự án nếu có. */
+  :root {
+    --bg: #f7f7f5; --card: #fff; --ink: #1d1f21; --muted: #5f6368; --line: #e3e3df; --soft: #f0f0ec;
+    --ok: #2f7d4f; --ok-soft: #dcefe3; --bad: #b3261e; --bad-soft: #f7dedb;
+    --warn: #9a6400; --warn-soft: #f6ead2; --accent: #1f5f8b; --accent-soft: #dbe8f2; --gray: #9aa0a6;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--ink);
+    font: 15px/1.6 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; }
+  main { max-width: 1120px; margin: 0 auto; padding: 40px 24px 64px; }
+  h1 { font-size: 30px; line-height: 1.25; margin: 0 0 8px; }
+  h2 { font-size: 21px; margin: 48px 0 6px; padding-top: 8px; border-top: 1px solid var(--line); }
+  h3 { font-size: 16px; margin: 0 0 10px; }
+  p { margin: 0 0 12px; max-width: 75ch; }
+  .meta { color: var(--muted); font-size: 14px; }
+  .lead { font-size: 16px; }
+  .kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px; margin: 24px 0 0; }
+  .kpi { background: var(--card); border: 1px solid var(--line); border-radius: 8px; padding: 14px 16px; }
+  .kpi b { display: block; font-size: 28px; line-height: 1.2; font-variant-numeric: tabular-nums; }
+  .kpi span { color: var(--muted); font-size: 13px; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 8px; padding: 18px; margin-top: 16px; }
+  .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .chart { width: 100%; overflow-x: auto; }
+  .chart svg { display: block; width: 100%; height: auto; min-width: 520px; }
+  .chart.small svg { min-width: 0; }
+  .legend { display: flex; flex-wrap: wrap; gap: 16px; font-size: 13px; color: var(--muted); margin-top: 8px; }
+  .legend i { display: inline-block; width: 10px; height: 10px; border-radius: 2px; margin-right: 6px; vertical-align: -1px; }
+  .caption { font-size: 13px; color: var(--muted); margin-top: 8px; }
+  .table-wrap { overflow-x: auto; }
+  table { width: 100%; border-collapse: collapse; font-size: 14px; }
+  th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  th { font-weight: 600; color: var(--muted); font-size: 13px; background: #fafaf8; }
+  td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  code { font: 13px ui-monospace, SFMono-Regular, Menlo, monospace; background: var(--soft); padding: 1px 5px; border-radius: 4px; }
+  .tag { display: inline-block; font-size: 12px; font-weight: 600; padding: 1px 8px; border-radius: 10px; white-space: nowrap; }
+  .tag.ok { background: var(--ok-soft); color: var(--ok); }
+  .tag.bad { background: var(--bad-soft); color: var(--bad); }
+  .tag.warn { background: var(--warn-soft); color: var(--warn); }
+  .tag.info { background: var(--accent-soft); color: var(--accent); }
+  .callout { border-left: 3px solid var(--accent); background: var(--accent-soft); padding: 12px 16px; border-radius: 0 8px 8px 0; margin-top: 16px; }
+  .callout.warn { border-color: var(--warn); background: var(--warn-soft); }
+  .timeline { list-style: none; margin: 0; padding: 0; }
+  /* Gộp nhầm class="timeline card" thì padding: 0 ở trên đè mất lề của thẻ: giữ lại lề. */
+  .timeline.card { padding: 4px 18px; }
+  .timeline li { display: grid; grid-template-columns: 128px 1fr; gap: 16px; padding: 14px 0; border-bottom: 1px solid var(--line); }
+  .timeline li:last-child { border-bottom: 0; }
+  .timeline time { font-weight: 600; font-variant-numeric: tabular-nums; }
+  .timeline p { margin: 4px 0 0; color: var(--muted); font-size: 14px; }
+  .gauge { margin-bottom: 18px; }
+  .gauge .row { display: flex; justify-content: space-between; gap: 12px; font-size: 14px; }
+  .bar { position: relative; height: 12px; background: #eeeeea; border-radius: 6px; margin-top: 6px; }
+  .bar > div { height: 100%; border-radius: 6px; }
+  .bar > em { position: absolute; top: -4px; width: 2px; height: 20px; background: var(--ink); }
+  ul.plain { margin: 0; padding-left: 20px; }
+  ul.plain li { margin-bottom: 6px; }
+  footer { margin-top: 48px; color: var(--muted); font-size: 13px; }
+  @media (max-width: 760px) {
+    main { padding: 24px 16px 48px; }
+    h1 { font-size: 24px; }
+    .kpis { grid-template-columns: repeat(2, 1fr); }
+    .grid2 { grid-template-columns: 1fr; gap: 0; }
+    .timeline li { grid-template-columns: 1fr; gap: 2px; }
+  }
+  @media print {
+    body { background: #fff; }
+    main { max-width: none; padding: 0; }
+    .card, .kpi { break-inside: avoid; }
+    .chart svg { min-width: 0; }
+  }
+</style>
+</head>
+<body>
+<main>
+<h1>Mô phỏng ngspice board ngoài</h1>
+<p class="meta">Mạch <code>devkit/Door_face_terminal</code> · ngspice 47 · 29/12/2026 · chưa đo trên board thật</p>
+<p class="lead">Không thấy lỗi nào buộc phải sửa board trước khi đặt. Có hai trị số phải đổi nếu dùng tới: <b>C23 không được lắp 1 nF</b> vì R22 sẽ quá công suất, và <b>trở phân cực RS-485 của board trong nên giảm từ 390 Ω xuống 330 Ω</b>. Đường 2,8 V của camera vẫn chưa kết luận được, vì datasheet U4 thiếu số liệu.</p>
+<h2>1. Tổng hợp</h2><div class="card"><div class="table-wrap"><table><thead><tr><th>Phần</th><th>Xấu nhất khi mô phỏng</th><th>Giới hạn</th><th>Kết quả</th><th>Độ tin</th></tr></thead><tbody><tr><td>Mức tamper, 2.000 board ngẫu nhiên × 4 trạng thái</td><td>0/8.000 lần đọc sai</td><td> Ngưỡng 0,72 / 1,00 / 1,40 V</td><td><span class="tag ok">Đạt</span></td><td>Cao</td></tr><tr><td>Cắm nóng adapter 12,6 V</td><td>18,9 V tại 12V_IN</td><td>U7 chịu 62 V, C26 chịu 50 V</td><td><span class="tag ok">Đạt</span></td><td>Khá</td></tr><tr><td>+5V khi tải nhảy 0,5 → 1,1 A</td><td>4,75 V</td><td>U3 cần 4,70 V</td><td><span class="tag ok">Đạt</span></td><td>Khá</td></tr><tr><td>+5V khi tải nhảy 0,5 → 2 A</td><td>4,46 V</td><td>U3 cần 4,70 V</td><td><span class="tag warn">Hụt thoáng qua</span></td><td>Khá</td></tr><tr><td>+2V8 khi camera và mô-tơ lấy nét cùng chạy</td><td>2,14–2,71 V tuỳ U4 nhanh hay chậm</td><td>Camera cần 2,60 V</td><td><span class="tag warn">Chưa kết luận</span></td><td>Thấp</td></tr><tr><td>R22 nếu lắp C23 = 1 nF</td><td>185 mW</td><td>100 mW</td><td><span class="tag bad">Quá tải</span></td><td>Cao</td></tr><tr><td>R11 trở cuối RS-485</td><td>97 mW (chặn trên)</td><td>100 mW</td><td><span class="tag ok">Đạt, sát</span></td><td>Cao</td></tr><tr><td>RS-485 lúc rảnh, phân cực 390 Ω</td><td>0,222 V</td><td>trên 0,200 V</td><td><span class="tag warn">Đạt, dư 22 mV</span></td><td>Cao</td></tr><tr><td>RS-485 lúc truyền, cáp 20 m</td><td>1,55 V, trễ 104 ns</td><td>0,2 V; mỗi bit 8.680 ns</td><td><span class="tag ok">Đạt</span></td><td>Khá</td></tr><tr><td>Xung CAM_XCLK vọt lên</td><td>3,59 V</td><td>3,74 V (DOVDD thấp nhất + 1 V)</td><td><span class="tag ok">Đạt</span></td><td>Thấp</td></tr></tbody></table></div></div><h2>2. Mạch dập nhiễu R22, C23</h2>
+<p>R22 loại 0603 chịu 100 mW. Công suất này phụ thuộc điện dung C23, điện áp và tần số 1,1 MHz của U5, nên tính khá chắc. Hai linh kiện hiện không lắp, nên board đặt bây giờ không bị ảnh hưởng.</p>
+<div class="grid2"><div class="card"><h3>Công suất trên R22 ở 12,6 V</h3><div class="chart small" id="c-r22"></div><p class="caption">Vượt 100 mW là quá tải. 470 pF chỉ dư 6 mW nên cũng không nên dùng.</p></div>
+<div class="card"><h3>Đỉnh gai ở chân SW, 12,6 V</h3><div class="chart small" id="c-sw"></div><p class="caption">Chỉ để so các phương án: cảm kháng dây và điện dung nút là giả định. Mô hình không có mạch chống rung của U5, nên gai thật có thể thấp hơn.</p></div></div>
+<div class="callout">Nếu đo trên board thấy gai lớn: lắp R22 10 Ω và C23 330 pF. Mức này giảm gần như bằng 1 nF.</div>
+<h2>3. Tamper</h2><div class="card"><div class="table-wrap"><table><thead><tr><th>Trạng thái</th><th class="num">Thấp nhất, V</th><th class="num">Cao nhất, V</th><th>Khoảng firmware, V</th></tr></thead><tbody><tr><td>Cả hai nhấn</td><td class="num">0,560</td><td class="num">0,612</td><td>dưới 0,72</td></tr><tr><td>Chỉ J7 nhấn</td><td class="num">0,833</td><td class="num">0,912</td><td>0,72–1,00</td></tr><tr><td>Chỉ J6 nhấn</td><td class="num">1,106</td><td class="num">1,201</td><td>1,00–1,40</td></tr><tr><td>Cả hai nhả</td><td class="num">3,201</td><td class="num">3,399</td><td>trên 1,40</td></tr></tbody></table></div></div><p style="margin-top:16px">Phép thử gồm sai số trở, nhiệt độ lệch ±45 °C, nguồn 3,201–3,399 V, tiếp điểm tới 1 Ω và sai số ADC 10 mV. Đèn <code>IO2</code> của kit (mục E12) nếu nối xuống GND thì không gây sai. Nếu đèn nối lên 3,3 V qua 1 kΩ thì 83/8.000 lần đọc sai, khi đó phải gỡ đèn hoặc dời ngưỡng.</p>
+<h2>4. Nguồn khi tải thay đổi đột ngột</h2>
+<div class="card"><h3>+5V thấp nhất, tụ gốm còn 40% điện dung</h3><div id="c-5v"></div><p class="caption">Mô hình U5 được chỉnh cho khớp Hình 17 của datasheet: tải 1 → 2 A, tụt khoảng 0,27 V. Tải nhảy trong 1 µs là khắc nghiệt hơn thực tế.</p></div>
+<p style="margin-top:16px">Ở 2 A, +5V tụt xuống 4,46 V trong vài chục micro giây, nên +3V3 có thể tụt còn khoảng 3,16 V nếu U3 rơi vào mức sụt áp tối đa. Mức 2 A là giả định; cần đo dòng thật trên bo kit.</p><div class="card"><div class="table-wrap"><table><thead><tr><th>Băng thông của U4 (không có trong datasheet)</th><th class="num">Camera tăng 100 mA, V</th><th class="num">Camera 160 mA + mô-tơ 100 mA, V</th></tr></thead><tbody><tr><td>10 kHz</td><td class="num">2,59</td><td class="num">2,14</td></tr><tr><td>20 kHz</td><td class="num">2,67</td><td class="num">2,55</td></tr><tr><td>50 kHz</td><td class="num">2,72</td><td class="num">2,67</td></tr><tr><td>100 kHz</td><td class="num">2,73</td><td class="num">2,71</td></tr></tbody></table></div></div><p style="margin-top:16px">Camera cần từ 2,60 V. Board chỉ an toàn ở tải nặng nếu U4 phản ứng nhanh cỡ 50 kHz trở lên. ME6211 được quảng cáo là đáp ứng nhanh nhưng không có đồ thị để xác nhận. Vì thế mục C7b vẫn mở, phải đo.</p>
+<h2>5. RS-485</h2><div class="card"><div class="table-wrap"><table><thead><tr><th>Trở phân cực ở board trong</th><th class="num">Áp lúc rảnh thấp nhất, V</th><th class="num">Dư so với 0,200 V</th></tr></thead><tbody><tr><td>390 Ω</td><td class="num">0,222</td><td class="num">22 mV</td></tr><tr><td>330 Ω</td><td class="num">0,260</td><td class="num">60 mV</td></tr><tr><td>270 Ω</td><td class="num">0,311</td><td class="num">111 mV</td></tr></tbody></table></div></div><p style="margin-top:16px">Board trong chưa vẽ, nên đổi sang 330 Ω không tốn gì. Trị số nhỏ hơn thì dư nhiều hơn nhưng bộ phát phải kéo tải nặng hơn.</p>
+<h2>6. Mô phỏng này không trả lời được</h2>
+<div class="card"><ul class="plain">
+<li>Nhiễu phát xạ, bố trí đồng trên PCB, U3 có dao động với tụ gốm hay không (E7), U7 ngắt dòng.</li>
+<li>Firmware, chất lượng ảnh, nhận diện, lỗi hàn, cáp lỏng.</li>
+<li>Dòng thật của kit, màn, camera. Toàn bộ mức tải ở đây là giả định.</li>
+<li>Nhiệt của U3, U5: xem mục C6b trong <code>loi-can-sua.md</code>.</li></ul></div>
+<h2>7. Cách kiểm và chạy lại</h2>
+<p>Script lấy trị số linh kiện từ netlist, thông số chip từ datasheet, và tự so với công thức tay, đồ thị của hãng trước khi chạy. Hai lần chạy cho kết quả trùng nhau. Giảm bước thời gian năm lần, số ở nút SW lệch dưới 2%.</p>
+<p><code>brew install ngspice</code> rồi <code>python3 tests/simulate.py</code>. Các chỗ ghi GIẢ ĐỊNH nằm ngay trong script.</p>
+<footer>Nguồn: AP63205 tr. 5, 8, 11; ME6211 tr. 4–6; AMS1117 tr. 2–3; TPS26600 tr. 6–7; SP3485 tr. 2; SMBJ15CA tr. 2; OV5640 tr. 165–167; ESP32-S3 tr. 66; UNI-ROYAL tr. 4.</footer></main>
+
+<script>
+/*
+ * Hàm vẽ có sẵn (SVG thuần, không thư viện). Mỗi hàm nhận id phần tử chứa.
+ * bars/scatter/gantt/flow có khung rộng 900px: đặt trong thẻ rộng toàn trang. Thẻ nửa trang dùng hbars/gauges.
+ *
+ * bars(id, { labels: [...], series: [{ name, color, values: [...] }], stacked: true, unit: "" })
+ *   Cột theo nhóm; stacked=true thì chồng lên nhau. Nhãn tổng ở đỉnh cột.
+ * hbars(id, [[nhãn, giá trị, màu?], ...], { unit: "" })
+ *   Thanh ngang, hợp với so sánh vài mục.
+ * scatter(id, [{ x: Date|số, y: số, color, title }], { yMax, yLabel, xTicks: [[giá trị, nhãn], ...] })
+ * gantt(id, [{ name, start: "YYYY-MM-DD", end: "YYYY-MM-DD", color?, done?: true }])
+ * flow(id, cột, cạnh)
+ *   cột: [[{ id, title, sub: [..], tone: "info"|"ok"|"warn"|"bad" }], ...] (mỗi cột là một tầng, trái sang phải)
+ *   cạnh: [["idA", "idB"], ...]
+ * gauges(id, [{ name, value, limit, kind: "max"|"min", scale, unit: "B" }])
+ *   Thanh đo so với ngưỡng, tự gắn PASS/FAIL, vàng nâu khi dư dưới 3%.
+ */
+const NS = "http://www.w3.org/2000/svg";
+const css = n => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+const C = { ok: css("--ok"), bad: css("--bad"), warn: css("--warn"), accent: css("--accent"), gray: css("--gray"),
+  line: css("--line"), muted: css("--muted"), ink: css("--ink") };
+const TONE = { info: ["--accent-soft", "--accent"], ok: ["--ok-soft", "--ok"], warn: ["--warn-soft", "--warn"], bad: ["--bad-soft", "--bad"] };
+
+function svg(w, h, label) {
+  const s = document.createElementNS(NS, "svg");
+  s.setAttribute("viewBox", `0 0 ${w} ${h}`);
+  s.setAttribute("role", "img");
+  s.setAttribute("aria-label", label);
+  return s;
+}
+function el(p, tag, attrs, text) {
+  const e = document.createElementNS(NS, tag);
+  for (const k in attrs) e.setAttribute(k, attrs[k]);
+  if (text != null) e.textContent = text;
+  p.appendChild(e);
+  return e;
+}
+const txt = (p, x, y, t, o = {}) => el(p, "text", { x, y, "font-size": 12, fill: C.muted, ...o }, t);
+const niceMax = v => { const m = Math.pow(10, Math.floor(Math.log10(v || 1))); return Math.ceil(v / m) * m; };
+function grid(s, L, R, W, top, Y, steps = 4) {
+  for (let i = 0; i <= steps; i++) {
+    const v = top / steps * i, y = Y(v);
+    el(s, "line", { x1: L, x2: W - R, y1: y, y2: y, stroke: C.line });
+    txt(s, L - 8, y + 4, +v.toFixed(2), { "text-anchor": "end" });
+  }
+}
+
+function bars(id, { labels, series, stacked = false, unit = "" }) {
+  const W = 900, H = 280, L = 44, R = 10, B = 36, T = 18;
+  const totals = labels.map((_, i) => stacked ? series.reduce((a, s) => a + s.values[i], 0) : Math.max(...series.map(s => s.values[i])));
+  const top = niceMax(Math.max(...totals)), Y = v => H - B - v / top * (H - B - T);
+  const s = svg(W, H, "Biểu đồ cột");
+  grid(s, L, R, W, top, Y);
+  const bw = (W - L - R) / labels.length;
+  labels.forEach((lab, i) => {
+    const gw = Math.min(bw * 0.7, 28 * series.length + 40), gx = L + i * bw + (bw - gw) / 2;
+    let base = 0;
+    series.forEach((se, j) => {
+      const v = se.values[i]; if (!v) return;
+      const w = stacked ? gw : gw / series.length, x = stacked ? gx : gx + j * w;
+      const y0 = stacked ? base : 0;
+      const r = el(s, "rect", { x, y: Y(y0 + v), width: Math.max(w - (stacked ? 0 : 2), 1), height: Y(y0) - Y(y0 + v), fill: se.color });
+      el(r, "title", {}, `${lab} · ${se.name}: ${v}${unit}`);
+      if (stacked) base += v;
+    });
+    txt(s, gx + gw / 2, Y(totals[i]) - 4, totals[i] + unit, { "text-anchor": "middle", fill: C.ink });
+    txt(s, gx + gw / 2, H - B + 18, lab, { "text-anchor": "middle" });
+  });
+  document.getElementById(id).appendChild(s);
+  legend(id, series);
+}
+
+function legend(id, items) {
+  document.getElementById(id).insertAdjacentHTML("afterend",
+    `<div class="legend">${items.map(i => `<span><i style="background:${i.color}"></i>${i.name}</span>`).join("")}</div>`);
+}
+
+function hbars(id, rows, { unit = "" } = {}) {
+  const W = 420, L = 130, R = 70, rowH = 34, H = rows.length * rowH + 8;
+  const max = Math.max(...rows.map(r => r[1]));
+  const s = svg(W, H, "Biểu đồ thanh ngang");
+  rows.forEach(([n, v, col], i) => {
+    const y = 4 + i * rowH, w = (W - L - R) * v / max;
+    txt(s, 0, y + 17, n, { fill: C.ink, "font-size": 13 });
+    el(s, "rect", { x: L, y: y + 4, width: Math.max(w, 2), height: 18, rx: 3, fill: col || C.accent });
+    txt(s, L + w + 6, y + 17, v.toLocaleString("vi-VN") + unit, { fill: C.ink });
+  });
+  document.getElementById(id).appendChild(s);
+}
+
+function scatter(id, pts, { yMax, yLabel = "", xTicks = [] } = {}) {
+  const W = 900, H = 280, L = 44, R = 10, B = 36, T = 18;
+  const xs = pts.map(p => +p.x), x0 = Math.min(...xs), x1 = Math.max(...xs) || x0 + 1;
+  const top = yMax || niceMax(Math.max(...pts.map(p => p.y)));
+  const X = v => L + (v - x0) / ((x1 - x0) || 1) * (W - L - R - 10) + 5, Y = v => H - B - Math.min(v, top) / top * (H - B - T);
+  const s = svg(W, H, "Biểu đồ điểm");
+  grid(s, L, R, W, top, Y);
+  if (yLabel) txt(s, L, 12, yLabel);
+  xTicks.forEach(([v, lab]) => txt(s, X(+v), H - B + 18, lab, { "text-anchor": "middle" }));
+  pts.forEach(p => {
+    const c = el(s, "circle", { cx: X(+p.x), cy: Y(p.y), r: 5, fill: p.color || C.accent, "fill-opacity": 0.85, stroke: "#fff" });
+    if (p.title) el(c, "title", {}, p.title);
+  });
+  document.getElementById(id).appendChild(s);
+}
+
+function gantt(id, tasks) {
+  const day = 864e5, d = s => new Date(s + "T00:00:00").getTime();
+  const t0 = Math.min(...tasks.map(t => d(t.start))), t1 = Math.max(...tasks.map(t => d(t.end))) + day;
+  const W = 900, L = 200, R = 10, rowH = 30, T = 24, H = T + tasks.length * rowH + 6;
+  const X = v => L + (v - t0) / (t1 - t0) * (W - L - R);
+  const s = svg(W, H, "Biểu đồ Gantt");
+  const span = (t1 - t0) / day, step = span > 60 ? 7 : span > 14 ? 2 : 1;
+  for (let v = t0; X(v) < W - R - 30; v += day * step) {
+    el(s, "line", { x1: X(v), x2: X(v), y1: T - 4, y2: H, stroke: C.line });
+    const dt = new Date(v);
+    txt(s, X(v) + 3, 14, `${dt.getDate()}/${dt.getMonth() + 1}`);
+  }
+  tasks.forEach((t, i) => {
+    const y = T + i * rowH;
+    txt(s, 0, y + 18, t.name, { fill: C.ink, "font-size": 13 });
+    const r = el(s, "rect", { x: X(d(t.start)), y: y + 6, width: Math.max(X(d(t.end) + day) - X(d(t.start)), 4), height: 18, rx: 3,
+      fill: t.color || (t.done ? C.ok : C.accent), "fill-opacity": t.done ? 0.6 : 1 });
+    el(r, "title", {}, `${t.name}: ${t.start} → ${t.end}`);
+  });
+  document.getElementById(id).appendChild(s);
+}
+
+function flow(id, cols, edges) {
+  const W = 900, bw = Math.min(220, (W - 40) / cols.length - 40), bh = 64, gap = 14;
+  const H = Math.max(...cols.map(c => c.length)) * (bh + gap) + 10;
+  const s = svg(W, H, "Sơ đồ khối");
+  const pos = {}, fit = [], colX = i => 10 + i * ((W - 20 - bw) / Math.max(cols.length - 1, 1));
+  cols.forEach((col, i) => {
+    const y0 = (H - col.length * (bh + gap) + gap) / 2;
+    col.forEach((n, j) => {
+      const x = colX(i), y = y0 + j * (bh + gap), [bg, fg] = TONE[n.tone] || [null, null];
+      pos[n.id] = { x, y };
+      el(s, "rect", { x, y, width: bw, height: bh, rx: 6, fill: bg ? css(bg) : "#fff", stroke: fg ? css(fg) : C.line });
+      fit.push(txt(s, x + 10, y + 22, n.title, { fill: C.ink, "font-size": 14, "font-weight": 600 }));
+      (n.sub || []).forEach((t, k) => fit.push(txt(s, x + 10, y + 40 + k * 15, t)));
+    });
+  });
+  edges.forEach(([a, b]) => {
+    const p = pos[a], q = pos[b]; if (!p || !q) return;
+    // Cạnh ngược (đích nằm bên trái nguồn) đi từ mép trái nguồn sang mép phải đích, không cắt qua hộp.
+    const d = q.x < p.x ? -1 : 1, x1 = d > 0 ? p.x + bw : p.x, x2 = d > 0 ? q.x : q.x + bw;
+    const y1 = p.y + bh / 2, y2 = q.y + bh / 2, mx = (x1 + x2) / 2, a6 = x2 - 6 * d;
+    el(s, "path", { d: `M${x1},${y1} C${mx},${y1} ${mx},${y2} ${a6},${y2}`, fill: "none", stroke: C.muted, "stroke-width": 1.5 });
+    el(s, "path", { d: `M${a6},${y2 - 4} L${x2},${y2} L${a6},${y2 + 4}`, fill: C.muted });
+  });
+  document.getElementById(id).appendChild(s);
+  // Chữ dài hơn hộp thì thu nhỏ cỡ chữ cho vừa (đo được sau khi SVG đã vào trang).
+  fit.forEach(t => {
+    const w = t.getComputedTextLength(), max = bw - 20, fs = +t.getAttribute("font-size");
+    if (w > max) t.setAttribute("font-size", Math.max(9, Math.floor(fs * max / w * 10) / 10));
+  });
+}
+
+function gauges(id, list) {
+  const f = n => n.toLocaleString("vi-VN");
+  document.getElementById(id).innerHTML = list.map(g => {
+    const pass = g.kind === "max" ? g.value <= g.limit : g.value >= g.limit;
+    const margin = Math.abs(g.limit - g.value), u = g.unit ? " " + g.unit : "";
+    const col = !pass ? "var(--bad)" : margin / g.limit < 0.03 ? "var(--warn)" : "var(--ok)";
+    return `<div class="gauge"><div class="row"><b>${g.name}</b><span class="tag ${pass ? "ok" : "bad"}">${pass ? "ĐẠT" : "HỤT"}</span></div>
+      <div class="bar"><div style="width:${Math.min(g.value / g.scale, 1) * 100}%;background:${col}"></div><em style="left:${g.limit / g.scale * 100}%"></em></div>
+      <div class="row meta"><span>Mô phỏng ${f(g.value)}${u}</span><span>Ngưỡng ${g.kind === "max" ? "≤" : "≥"} ${f(g.limit)}${u} · ${pass ? "dư" : "thiếu"} ${f(margin)}${u}</span></div></div>`;
+  }).join("");
+}
+
+hbars("c-r22", [["1 nF", 185, "#b3261e"], ["470 pF", 94, "#9a6400"], ["330 pF", 70, "#2f7d4f"]], { unit: " mW" });
+hbars("c-sw", [["Không lắp", 22.4], ["1 nF", 18.4], ["470 pF", 18.9], ["330 pF", 19.2]], { unit: " V" });
+gauges("c-5v", [{name:"Tải 0,5 → 1,1 A (dự tính)",value:4.75,limit:4.7,kind:"min",scale:5.2,unit:"V"},{name:"Tải 0,5 → 2 A (nặng)",value:4.46,limit:4.7,kind:"min",scale:5.2,unit:"V"}]);
+</script>
+</body>
+</html>

@@ -1,12 +1,12 @@
 # Khoá cửa bằng khuôn mặt và PIN: đặc tả hệ thống hai board
 
-Ngày 27/12/2026. Trạng thái: đã duyệt ngày 27/12/2026. Phần đăng ký người dùng thêm và duyệt ngày 28/12/2026.
+Ngày 27/12/2026. Trạng thái: đã duyệt ngày 27/12/2026. Phần đăng ký người dùng thêm và duyệt ngày 28/12/2026. Phần chỉ tiêu kỹ thuật thêm ngày 29/12/2026, các mức nhiệt và dòng còn phải đo trên board thật. Ngày 30/12/2026 đổi board ngoài sang kit ESP32-P4-NANO, camera `OV5647` và nguồn `LMR33630`, theo các quyết định đã chốt ngày 29 và 30/12/2026.
 
-Khoá cửa chuyển sang hai board nối nhau bằng cáp 4 sợi. **Board ngoài** (ESP32-S3) giữ camera, màn hình và hai công tắc tamper. **Board trong** (cũng ESP32-S3) giữ relay, danh sách PIN, quyền quyết định mở cửa và nhật ký ra vào. Lý do: ai cạy hộp ngoài cửa cũng không còn chạm được vào dây khoá, và lệnh mở phải qua xác thực. Cửa chỉ mở khi đúng cả khuôn mặt lẫn PIN. Camera là `OV5640` lấy nét tự động, thấy rõ mặt khi đứng cách một cánh tay. Khi mất điện, bộ lưu điện nuôi hệ thống chạy tiếp. Khi hết pin, chốt vẫn khoá: bên ngoài mở bằng chìa, bên trong gạt tay là ra. Chủ nhà xem trạng thái và nhật ký qua cổng mạng dây trong nhà, không dùng Wi-Fi. Người mới đăng ký khuôn mặt trước webcam của laptop trong nhà, không phải ra cửa. Bản đầu tiên làm cho đồ án tốt nghiệp, nên phần trong nhà ghép từ kit có sẵn. Không còn điểm nào chờ duyệt.
+Khoá cửa chuyển sang hai board nối nhau bằng cáp 4 sợi. **Board ngoài** (kit ESP32-P4-NANO) giữ camera, màn hình và hai công tắc tamper. **Board trong** (kit ESP32-S3) giữ relay, danh sách PIN, quyền quyết định mở cửa và nhật ký ra vào. Lý do: ai cạy hộp ngoài cửa cũng không còn chạm được vào dây khoá, và lệnh mở phải qua xác thực. Cửa chỉ mở khi đúng cả khuôn mặt lẫn PIN. Camera là `OV5647` tiêu cự 3,6 mm, thấy trọn mặt khi đứng cách từ khoảng 54 cm; độ nét ở khoảng cách này chưa thử. Khi mất điện, bộ lưu điện nuôi hệ thống chạy tiếp. Khi hết pin, chốt vẫn khoá: bên ngoài mở bằng chìa, bên trong gạt tay là ra. Chủ nhà xem trạng thái và nhật ký qua cổng mạng dây trong nhà, không dùng Wi-Fi. Người mới đăng ký khuôn mặt trước webcam của laptop trong nhà, không phải ra cửa. Bản đầu tiên làm cho đồ án tốt nghiệp, nên phần trong nhà ghép từ kit có sẵn. Không còn điểm nào chờ duyệt.
 
 ![Hộp ngoài nhìn từ trước, mở nắp 40° thấy cáp màn, bỏ nắp và màn nhìn thẳng vào thấy cả hai cáp](hinh/vo-hop.jpg)
 
-*Hình 1. Hộp ngoài: mặt trước, mở nắp 40°, và bỏ nắp để thấy cáp màn (trắng) cùng cáp camera (cam). Cả hai cáp vẽ đúng chiều dài. Hộp dựng theo màn 3.5 inch MSP3526, ngày 29/12/2026. Màn hình và linh kiện là khối mô phỏng.*
+*Hình 1. Hộp ngoài: mặt trước, mở nắp 40°, và bỏ nắp để thấy cáp màn (trắng) cùng cáp camera (cam). Cả hai cáp vẽ đúng chiều dài. Đây là hộp ngày 29/12/2026, dựng cho kit ESP32-S3-CAM; hộp cho ESP32-P4-NANO chưa vẽ. Màn hình và linh kiện là khối mô phỏng.*
 
 ## Mục tiêu
 
@@ -17,7 +17,7 @@ Khoá cửa chuyển sang hai board nối nhau bằng cáp 4 sợi. **Board ngo�
 - Bộ lưu điện phải nuôi hệ thống ít nhất 2 giờ khi màn hình luôn bật.
 - Mọi lần cửa mở phải có trong nhật ký, kể cả mở bằng chìa hoặc cần gạt.
 - Không trang web nào mở được cửa. Trang giám sát chỉ để xem, hệ thống quản trị chỉ sửa danh sách người dùng.
-- Hộp ngoài phải giữ nguyên board 60 × 80 mm và vị trí U1, J1.
+- PCB ngoài phải giữ viền 60 × 80 mm, ba lỗ vít H1 đến H3 và vị trí J3 đến J7.
 
 ## Ngoài phạm vi
 
@@ -61,7 +61,7 @@ Module mua sẵn phải đạt các điều kiện sau:
 left to right direction
 node "Ngoài cửa" as OUT {
   component "Màn hình, camera" as UI
-  component "Board ngoài ESP32-S3" as S3
+  component "Board ngoài ESP32-P4" as S3
   component "Hai công tắc tamper" as TAMPER
   component "Ổ chìa" as KEY
 }
@@ -98,134 +98,100 @@ Board ngoài chỉ gửi yêu cầu. Board trong kiểm tra rồi mới đóng r
 | 3 | RS-485 A | Cặp xoắn với B |
 | 4 | RS-485 B | Cặp xoắn với A |
 
-Dùng cáp mạng CAT5e lõi đồng 24 AWG, dài tối đa 20 m. Board ngoài dự tính lấy khoảng 0,5 A ở 12 V. Với điện trở 0,084 Ω/m, sụt áp là 0,84 V ở 10 m và 1,7 V ở 20 m. Nguồn 12 V phải chịu ít nhất 3 A, gồm tổng hai board khoảng 0,7 A (board ngoài 0,5 A, board trong 0,2 A), khoá tối đa 1 A và phần sạc của bộ lưu điện.
+Dùng cáp mạng CAT5e lõi đồng 24 AWG, dài tối đa 20 m. Board ngoài dự tính lấy khoảng 0,5 A ở 12 V. Với điện trở 0,084 Ω/m, sụt áp là 0,84 V ở 10 m và 1,7 V ở 20 m. Nguồn 12 V phải chịu ít nhất 3 A, gồm tổng hai board khoảng 0,7 A (board ngoài 0,5 A, board trong 0,2 A), khoá tối đa 1 A và phần sạc của bộ lưu điện. Các số này tính với kit cũ. Kit ESP32-P4-NANO chưa đo dòng; nếu board ngoài lấy tới mức 0,95 A mà `U7` cho phép thì 20 m cáp sụt 3,2 V, đầu vào còn khoảng 8,8 V, không đạt CT-08. Vì vậy phải đo dòng thật trước khi dùng cáp dài hơn khoảng 15 m.
 
 ## Board ngoài
 
-> **Cập nhật 29/12/2026.** Mạch đã vẽ xong trong `devkit/` và khác mục này ở vài điểm: cắm bo kit thay cho module hàn, tamper đọc bằng ADC GPIO2 thay cho `TCA9534`, RS-485 dùng GPIO19/20, bảo vệ 12 V bằng `TPS26600`. Màn là `MSP3526` 3.5 inch, cảm ứng điện dung. Khi hai bên khác nhau thì theo [bảng chân](../pinmap.md).
+Mạch nằm trong `devkit/Door_face_terminal`, vẽ xong ngày 30/12/2026, chưa đặt hàng. Số chân từng net ở [bảng chân](../ky-thuat/pinmap.md), trị số từng linh kiện ở [yêu cầu kiểm thử](../ky-thuat/yeu-cau-kiem-thu.md). Khi hai bên khác nhau thì theo hai tài liệu đó.
 
-![Ảnh dựng 3D của board ngoài hiện tại, đánh dấu relay và cầu đấu khoá sẽ bỏ, các đầu nối giữ nguyên](hinh/board-ngoai.svg)
+Bo kit ESP32-P4-NANO gắn trên trụ đỡ trong vỏ hộp, không cắm thẳng lên PCB. Hai cáp dẹt 2×13 nối thẳng chân 1–26: `J10` sang `P1`, `J12` sang `P2`. PCB này không có relay, không có net nào nối tới khoá và không có đường camera.
 
-*Hình 4. Mạch cũ có relay và các phần đã sửa. Mạch đang dùng nằm ở devkit/.*
+### Các khối trên PCB
 
-### Bỏ đi
-
-`K1`, `J4`, `Q1`, `D2`, `D3`, `R11`, `R12`, `R13`, và khe cách ly giữa relay với phần logic. Các net `RELAY*` và `LOCK_*` không còn trên board này.
-
-`U5` (nguồn 1,3 V của camera) để trống, chỉ giữ chân hàn. Lý do ở mục Camera.
-
-### Thêm vào
-
-| Khối | Linh kiện đề xuất | Yêu cầu |
+| Khối | Linh kiện | Yêu cầu |
 |---|---|---|
-| Đầu nối cáp | Cầu đấu rút 4 chân, bước 3,81 mm | Nằm ở vùng `J4` cũ, cao không quá 14 mm khi đã cắm |
-| Bảo vệ 12 V | Diode Schottky chống ngược cực, TVS `SMBJ15A` | Đấu ngược cực không làm hỏng board |
-| Hạ áp 12 V xuống 5 V | `AP63205WU-7` | Cấp ít nhất 1,5 A cho net `+5V` |
-| Tách nguồn USB | Schottky từ `VBUS` sang `+5V` | Cắm USB khi đang có 12 V không đẩy dòng ngược vào máy tính |
-| RS-485 | `SP3483` (sườn xung chậm, tối đa 250 kbps), TVS `SM712`, trở cuối 120 Ω | `DE` và `/RE` nối chung, kéo xuống 10k |
-| Đọc tamper | `TCA9534` ở địa chỉ `0x20` | Không dùng `TCA9534A`, vì dải địa chỉ `0x38` trùng chip cảm ứng |
-| Đầu cắm tamper | Hai đầu cắm 2 chân | Mỗi công tắc một đầu riêng |
+| Đầu nối cáp ra trong nhà, `J4` | Cầu đấu rút 4 chân, bước 3,81 mm | Thứ tự 12 V, GND, RS-485 A, RS-485 B |
+| Bảo vệ 12 V | TVS `SMBJ15CA` (`D4`), IC `TPS26600` (`U7`) | Đấu ngược cực không làm hỏng board. Dòng vào bị giới hạn ở khoảng 1 A |
+| Hạ áp 12 V xuống 5,1 V | `LMR33630ADDAR` (`U5`) | Cấp `+5V` tối đa khoảng 2 A, vì `U7` giới hạn dòng 12 V |
+| Nguồn 3,3 V | `AMS1117-3.3` (`U3`) | Nuôi màn, RS-485, tamper và đầu cắm `J5`. Kit tự tạo 3,3 V riêng |
+| Cấp nguồn cho kit | Schottky `SSL34` (`D3`) từ `+5V` sang `KIT_5V` | Cắm USB vào kit không đẩy dòng ngược về `+5V` |
+| RS-485 | `SP3485` (`U6`), TVS `SM712`, trở cuối 120 Ω nối tiếp tụ 1 nF, cầu chì tự phục hồi `F1`, `F2` | `DE` và `/RE` nối chung, kéo xuống 10k để không phát lúc khởi động |
+| Màn hình, `J3` | Đầu cáp dẹt 14 chân 0,5 mm `XF2M-1415-1A` | Chỉ cấp 3,3 V |
+| Cảm biến thêm, `J5` | JST PH 4 chân, I²C của kit | Chỉ cắm module 3,3 V |
+| Tamper, `J6` và `J7` | Hai đầu cắm 2 chân | `J6` là công tắc phía tường, `J7` là công tắc trên nắp |
 
-LDO `U3` chuyển từ `VBUS` sang `+5V`. Màn hình (`J3` chân 1) chuyển từ `VBUS` sang `+3V3`, vì điện trở `R4`, `R6` trên màn kéo I²C cảm ứng lên đúng điện áp này. Cấp 5 V thì chân ESP32-S3 chịu khoảng 3,8 V, vượt mức tối đa 3,6 V. Hãng ghi màn chạy được ở 3,3 V, đèn nền hơi tối hơn. Nguồn camera ở `J2` cũng đổi, xem mục Camera.
+Màn `MSP3526` 3.5 inch nhận hình qua SPI, cảm ứng qua I²C. Màn phải dùng 3,3 V, vì điện trở trên màn kéo I²C lên đúng điện áp nguồn: cấp 5 V thì chân kit chịu khoảng 3,8 V, vượt mức 3,6 V. Trước khi cấp điện, phải đo thông mạch chân 1 và chân 2 giữa `J3` và màn.
 
-`J3` đổi từ hàng chân cắm sang đầu cáp dẹt 14 chân, bước 0,5 mm, `XF2M-1415-1A` của Omron, tiếp điểm hai mặt. Đầu này nằm ngang, tâm ở KiCad x = 130 mm, miệng ở y = 118,4 mm và quay lên phía bo kit. Cáp nối sang cổng `P2` có sẵn trên màn. Hai đầu cắm cũ chĩa vào nhau nên dây bị gập gắt, cáp dẹt chỉ còn một vòng cong.
+### Chân của kit
 
-Chân 1 (`VCC`) của `J3` phải nằm bên phải khi nhìn vào mặt trên board, để cáp đi thẳng sang chân 1 của `P2`. Trước khi cấp điện, phải đo thông mạch chân 1 và chân 2 giữa hai board.
+| Chức năng | GPIO |
+|---|---|
+| RS-485 `TX`, `RX`, `DE` | 2, 3, 53 |
+| Màn: `SCL`, `SDA`, `DC`, `CS`, `RES`, đèn nền | 26, 33, 27, 32, 21, 5 |
+| Cảm ứng: `SDA`, `SCL`, ngắt | 22, 23, 4 |
+| Cảm biến thêm: `SDA`, `SCL` | 7, 8 |
+| Tamper, đọc bằng ADC | 20 |
 
-Đèn nền: bỏ `Q2` và `R10`, nối GPIO41 thẳng vào `J3` chân 8, mức cao là sáng. Trên màn đã có transistor và điện trở kéo lên, nên `Q2` khi ngắt không tắt được đèn. Firmware phải đảo cực PWM.
+Không nối tín hiệu vào các chân sau:
 
-`J2` và `J5` phải đổi chỗ cho nhau:
+- GPIO39–48 lấy điện từ `LDO_VO4`, điện áp do phần mềm chỉnh. Đưa 3,3 V vào có thể quá áp.
+- GPIO6 và GPIO54 nối sang chip ESP32-C6 trên kit. Firmware giữ GPIO54 ở mức thấp để tắt Wi-Fi.
+- GPIO34–38 là chân strapping.
 
-- `J2` (camera) nằm gần cạnh phải, tâm ở KiCad y = 58,8 mm, đúng tầm ống kính. Miệng quay ra cạnh phải, ở x = 156,9 mm, tức là lùi vào 3 mm so với hiện tại để cáp có chỗ quay đầu. Vị trí cũ thấp hơn ống kính 33 mm nên cáp dẹt bị vặn.
-- `J5` còn 6 chân, nằm ở cạnh phải, chỗ của `J2` cũ.
-- `R14`, `R15` và các dây camera phải đi lại theo vị trí mới.
-
-### Gán chân thay đổi
-
-| GPIO | Trước | Sau |
-|---|---|---|
-| 21 | Relay | `RS485_DE` |
-| 43 | U0TXD ra `J5` | `RS485_TX` |
-| 44 | U0RXD ra `J5` | `RS485_RX` |
-| 1, 14 | I²C cảm ứng | I²C cảm ứng và `TCA9534` |
-
-ROM của ESP32-S3 in log ra GPIO43 khi khởi động. `RS485_DE` ở mức thấp lúc đó nên log không ra cáp. `J5` còn 6 chân: `+3V3`, `GND`, GPIO1, GPIO14, GPIO42, `+5V`. Nạp chương trình và xem log qua USB.
+Cáp dẹt cắm ngược ở phía kit có thể đưa 5 V vào GPIO và làm hỏng chip, vì hàng chân trên kit không có rãnh chống ngược. Hộp phải có khung chặn việc này, và phải đo thông mạch hai cáp trước lần cấp điện đầu tiên.
 
 ### Mạch tamper
 
-Công tắc `D2F-01L` nối từ `+5V` qua chân COM và NO, rồi vào mạch chia áp 1,5 kΩ và 2,7 kΩ xuống GND. Điểm giữa vào `TCA9534`.
+Hai công tắc `D2F-01L` dùng chung một chân ADC. `R3` 560 Ω kéo lên 3,3 V, `J6` qua 300 Ω và `J7` qua 200 Ω xuống GND.
 
-- Công tắc đang bị nhấn: dòng khoảng 1,2 mA, đạt mức tải tối thiểu 1 mA ở 5 V của Omron. Điểm giữa là 3,2 V.
-- Công tắc nhả, đứt dây hoặc tuột đầu cắm: điểm giữa là 0 V, tức là có tamper.
-- Firmware đọc mỗi 20 ms và phải thấy 3 lần giống nhau mới đổi trạng thái. Đọc I²C lỗi 3 lần liên tiếp cũng tính là tamper.
+| Trạng thái | Điện áp tính toán |
+|---|---|
+| Cả hai đang nhấn, bình thường | 0,58 V |
+| Chỉ `J7` nhấn, tức là hộp rời tường | 0,87 V |
+| Chỉ `J6` nhấn, tức là nắp mở | 1,15 V |
+| Cả hai nhả, đứt dây hoặc tuột đầu cắm | 3,3 V |
+
+- Ngưỡng đề xuất là 0,72, 1,00 và 1,40 V. Mô phỏng 2.000 board ngẫu nhiên không có lần đọc sai, còn dư ít nhất 76 mV. Chưa đo trên board thật.
+- Mỗi công tắc nhận ít nhất 1,85 mA. Omron yêu cầu 1 mA ở 5 V, chưa ghi mức cho 3,3 V, nên phải thử với công tắc thật.
+- Firmware đọc mỗi 20 ms và phải thấy 3 lần giống nhau mới đổi trạng thái.
 
 ## Camera
 
-Chọn `OV5640` lấy nét tự động, bán ở Seeed với mã `114993115` (tên module `MJY5OAF-F3M-V1`), giá 11,99 USD chưa gồm vận chuyển. Camera này nét hơn `OV2640` (5 MP so với 2 MP) và lấy nét được ở 60–70 cm. Hãng công bố đủ bản vẽ và bảng chân, và driver `esp32-camera` của Espressif hỗ trợ cả cảm biến lẫn lấy nét. Dùng bản có cáp dài kèm tản nhiệt. Bản `OV5640` gắn sẵn trên kit XIAO không lấy nét được.
+Camera là loại dùng cảm biến `OV5647`, ống kính 3,6 mm lấy nét cố định, bo 25 × 24 mm. Cáp 15 chân cắm thẳng vào cổng CSI của kit, không đi qua PCB ngoài. Người dùng chốt ngày 29/12/2026, thay cho `OV5640`.
 
-![Bên trái: mặt cắt hộp, cáp camera đi ra phải rồi quay đầu cắm vào J2. Bên phải: khung hình ở 65 cm, khuôn mặt chiếm khoảng một phần ba](hinh/camera.svg)
-
-*Hình 5. Đường cáp camera khi đóng nắp và khung hình ở 65 cm. Kích thước camera lấy từ bản vẽ của hãng, vị trí trong hộp lấy từ mô hình CAD.*
+Không dùng camera của bộ KIT-A: Waveshare ghi ống kính 6 mm, góc chéo 43°, nên muốn thấy trọn mặt phải đứng cách khoảng 0,9 m.
 
 ### Tầm nhìn
 
-Ống kính 3,29 mm, F2.8, góc 69° theo đường chéo. Camera lắp dọc nên góc theo chiều cao là 57,8°, theo chiều ngang là 45°. Mặt mẫu rộng 170 mm, cao 240 mm.
+Số dưới đây tính cho ảnh dọc, dùng hết cảm biến 3,63 × 2,72 mm: góc 53,5° theo chiều cao và 41,4° theo chiều ngang. Mặt mẫu rộng 170 mm, cao 240 mm. Nếu chế độ chụp cắt bớt cảm biến thì vùng nhìn thấy nhỏ hơn, nên phải đo bằng hình thật.
 
-| Đứng cách | Vùng nhìn thấy, rộng × cao | Mặt chiếm bề ngang | Bề rộng mặt trong ảnh 480 × 640 | Tâm mặt được lệch lên hoặc xuống |
-|---:|---:|---:|---:|---:|
-| 40 cm | 331 × 441 mm | 51% | 247 px | 101 mm |
-| 50 cm | 414 × 552 mm | 41% | 197 px | 156 mm |
-| 65 cm | 538 × 717 mm | 32% | 152 px | 238 mm |
-| 70 cm | 579 × 772 mm | 29% | 141 px | 266 mm |
+| Đứng cách | Vùng nhìn thấy, rộng × cao | Mặt chiếm bề ngang | Tâm mặt được lệch lên hoặc xuống |
+|---:|---:|---:|---:|
+| 40 cm | 302 × 403 mm | 56% | 82 mm |
+| 50 cm | 378 × 504 mm | 45% | 132 mm |
+| 54 cm | 408 × 544 mm | 42% | 152 mm |
+| 65 cm | 491 × 655 mm | 35% | 208 mm |
+| 70 cm | 529 × 706 mm | 32% | 233 mm |
 
-Đứng từ 50 cm trở ra thì mặt lọt trọn khung khi tâm mặt cao từ 1,40 m đến 1,70 m, với ống kính ở 1,55 m.
+Đứng từ 54 cm trở ra thì mặt lọt trọn khung khi tâm mặt cao từ 1,40 m đến 1,70 m, với ống kính ở 1,55 m.
 
-Khi mô-tơ lấy nét chưa chạy, hãng ghi ảnh nét từ 100 cm trở ra. Firmware phải ra lệnh lấy nét khi thấy có người. Nếu lấy nét lỗi, ảnh ở 65 cm mờ khoảng 1 điểm ảnh ở cỡ 480 × 640 theo tính toán, nên vẫn có thể dùng tiếp.
+### Còn phải thử
 
-### Nối điện ở `J2`
+- Độ nét ở 50–70 cm. Ống kính lấy nét cố định, nên nếu mờ thì phải vặn lại ống kính hoặc đổi camera trước khi in nắp.
+- Kích thước bo, vị trí lỗ và chiều tiếp điểm của cáp, đo trên hàng thật.
+- Tốc độ hình và nhận diện khi màn cùng chạy. Driver dự kiến là `esp_video` với chế độ 800 × 640.
 
-Thứ tự 24 chân trong bản vẽ khớp với `J2` hiện tại. Nguồn thì phải sửa:
-
-| Chân | Hiện tại | Phải đổi thành | Lý do |
-|---|---|---|---|
-| 11, `DOVDD` | 3,3 V | 2,8 V từ `U4` | Datasheet `OV5640` cho làm việc tối đa 3,0 V. Board mẫu ESP32-S3-EYE của Espressif cũng dùng 2,8 V |
-| 10, `DVDD` | 1,3 V từ `U5` | Chỉ nối tụ `C9`, để trống `U5` | Cảm biến tự tạo 1,5 V. Cấp 1,3 V từ ngoài là sai mức |
-| 23, `AF-GND` | Bỏ trống | GND | Đường về của mô-tơ lấy nét |
-| 24, `AFVDD` | Bỏ trống | 2,8 V từ `U4`, qua hạt ferrite và tụ 10 µF | Nguồn mô-tơ lấy nét |
-
-- Điện trở kéo lên của `CAM_SIOD`, `CAM_SIOC` và `CAM_RESET` phải nối lên 2,8 V.
-- `U4` (`ME6211C28`) nuôi cả ba nhánh 2,8 V. Riêng cảm biến lấy tối đa 112 mA ở VGA và 180 mA ở 5 MP. Hãng không ghi dòng của mô-tơ, nên phải đo.
-- Giữ chân hàn của `U5`. Nếu đo chân 10 không thấy khoảng 1,5 V thì mới lắp `TLV70215DBVR` (1,5 V).
-- Xung `CAM_XCLK` giữ 20 MHz. Espressif từng ghi nhận nhiễu sọc trên `OV5640` khi chạy 22 MHz.
-- Đổi `J2` sang `XF2M-2415-1A` của Omron, loại có tiếp điểm ở cả hai mặt. Sau khi quay đầu, tiếp điểm của cáp ngửa lên, nên đầu tiếp điểm dưới như hiện nay không bắt được. Footprint khác `FH12`, phải vẽ mới và kiểm vị trí chân 1.
-
-### Cáp và cơ khí
-
-| Mục | Giá trị |
-|---|---|
-| Thân camera | 8,5 × 8,5 mm, cao 5,4 mm |
-| Chiều dài cả module | 70,5 mm, trong đó cáp từ mép thân tới đầu cắm là 62 mm |
-| Phần cáp tự do sau khi cắm | 58,5 mm, tính cắm sâu 3,5 mm |
-| Bề rộng cáp | 6 mm, đầu cắm 12,5 mm |
-| Đóng nắp | Cáp đi vừa sát vách phải, góc bo 6 mm, cách vách khoảng 1,2 mm |
-| Mở nắp 45° | Đường ngắn nhất cần 51,3 mm, còn dư 7 mm |
-| Mở nắp 60° | Đường ngắn nhất cần 54,4 mm, chỉ còn dư 4 mm |
-
-Không mở nắp quá 40° khi cáp còn cắm. Muốn mở hẳn thì rút cáp ở `J2` trước. `XF2M` chịu 20 lần cắm rút, đủ cho lắp và bảo trì.
-
-Hình lên thẳng khi cáp ra bên phải, theo hình hướng chụp trên bản vẽ. Firmware xoay ảnh 90°.
-
-`OV5640` nóng khi chạy lâu. Dán tản nhiệt nhỏ 7 × 6 × 7 mm đi kèm vào lưng camera, chạy ở cỡ VGA, và cho camera ngủ khi màn hình nghỉ. Chân `PWDN` không nối GPIO, nên firmware cho ngủ bằng lệnh qua `CAM_SIOD` và `CAM_SIOC`, rồi mới tắt `CAM_XCLK`.
+Khi màn hình nghỉ, firmware phải dừng luồng camera để giảm nhiệt và nhiễu.
 
 ## Board trong
 
-Bản đồ án dùng kit và module, giữ nguyên bảng gán chân bên dưới. PCB riêng cho bản lắp thật nằm ở `../esp32s3-door-indoor/`, dùng lại phần module, USB-C, `RESET` và `BOOT` của board ngoài. Board 2 lớp, tối đa 80 × 100 mm.
+Bản đồ án dùng kit và module, giữ nguyên bảng gán chân bên dưới. PCB riêng cho bản lắp thật nằm ở `../esp32s3-door-indoor/`, phần module, USB-C, `RESET` và `BOOT` lấy theo mạch cũ trong lịch sử git (`d9c8edb`). Board 2 lớp, tối đa 80 × 100 mm.
 
 | Khối | Yêu cầu |
 |---|---|
 | Nguồn vào 12 V | Cầu đấu vít, cầu chì tổng, chống ngược cực, TVS |
 | Nhánh 12 V ra cáp | PTC 1,1 A riêng, để chập ngoài cửa không làm tắt board trong |
-| Nguồn 5 V và 3,3 V | `AP63205WU-7`, rồi LDO 3,3 V. Schottky tách `VBUS` như board ngoài |
+| Nguồn 5 V và 3,3 V | `AP63205WU-7`, rồi LDO 3,3 V. Schottky từ `VBUS` sang đường 5 V, để cắm USB không đẩy dòng ngược vào máy tính |
 | Relay | `SRD-05VDC-SL-C`, MOSFET `AO3400A`, diode ngược, LED. Cổng MOSFET kéo xuống 10k |
 | Cầu đấu khoá | COM, NO, NC. Đường đồng 1,5 mm, chỉ dùng 12 V DC, chịu 2 A |
 | Báo mất điện | Chia áp 33 kΩ và 10 kΩ từ 12 V **trước** bộ lưu điện, thêm tụ 100 nF |
@@ -238,7 +204,7 @@ Bản đồ án dùng kit và module, giữ nguyên bảng gán chân bên dư�
 
 ![Sơ đồ đấu nối kit ESP32-S3 trong nhà với các module và số GPIO](hinh/dau-noi-trong-nha.svg)
 
-*Hình 6. Đấu nối phần trong nhà ở bản đồ án.*
+*Hình 4. Đấu nối phần trong nhà ở bản đồ án.*
 
 ### Gán chân board trong
 
@@ -284,7 +250,7 @@ Bộ lưu điện mini 12 V bán sẵn đặt giữa nguồn 12 V và board tron
 
 ![Đường nguồn từ điện lưới qua bộ lưu điện tới board trong, khoá và hộp ngoài](hinh/duong-nguon.svg)
 
-*Hình 7. Đường nguồn. Công suất là ước tính, chưa đo.*
+*Hình 5. Đường nguồn. Công suất là ước tính, chưa đo.*
 
 | Tình huống | Hệ thống phải làm |
 |---|---|
@@ -293,7 +259,7 @@ Bộ lưu điện mini 12 V bán sẵn đặt giữa nguồn 12 V và board tron
 | Hết pin | Relay nhả, cửa vẫn khoá. Ngoài dùng chìa, trong dùng cần gạt |
 | Có điện lại | Tự về bình thường. Cờ báo động và số lần sai PIN vẫn còn |
 
-Bộ lưu điện phải có ngõ ra ổn định 12 V, chịu ít nhất 2 A (hai board và khoá lấy tối đa khoảng 1,7 A), pin từ 27 Wh và mạch bảo vệ pin.
+Bộ lưu điện phải có ngõ ra ổn định 12 V, chịu ít nhất 2 A (hai board và khoá lấy tối đa khoảng 1,7 A), pin từ 27 Wh và mạch bảo vệ pin. Số 1,7 A tính với kit cũ. Nếu board ngoài lấy tới 0,95 A thì tổng lên khoảng 2,2 A, vượt mức 2 A, nên phải đo dòng thật rồi mới chọn bộ lưu điện.
 
 Khi màn hình và camera luôn bật, hai board lấy khoảng 8 W. Pin 27 Wh với hiệu suất 90% nuôi được khoảng 3 giờ. Đây là số tính toán, chưa đo.
 
@@ -334,7 +300,7 @@ Cắm dây mạng từ board trong vào router hoặc thẳng vào máy tính, r
 
 ![Phác thảo trang giám sát: trạng thái ở trên, nhật ký ra vào ở dưới](hinh/trang-giam-sat.svg)
 
-*Hình 8. Phác thảo bố cục trang giám sát. Địa chỉ, tên và giờ trong hình là ví dụ.*
+*Hình 6. Phác thảo bố cục trang giám sát. Địa chỉ, tên và giờ trong hình là ví dụ.*
 
 ### Bảo mật của trang giám sát
 
@@ -352,15 +318,11 @@ Cắm dây mạng từ board trong vào router hoặc thẳng vào máy tính, r
 
 Mục tiêu thiết kế là phát xạ đạt CISPR 32 Class B, mức dành cho thiết bị dùng trong nhà. Vỏ nylon không chắn sóng, nên phải giảm nhiễu ngay trên mạch và tại chỗ cáp đi ra. Layout tốt làm tăng khả năng đạt, nhưng chỉ phép đo ở phòng thử mới xác nhận được. Báo cáo đồ án phải ghi là "thiết kế theo hướng dẫn, chưa đo".
 
-### Điểm yếu của board ngoài hiện tại
+### Điểm yếu còn lại của board ngoài
 
-| Đo trên board hiện tại | Vì sao dễ trượt | Phải sửa |
+| Trên board hiện tại | Vì sao dễ trượt | Phải sửa |
 |---|---|---|
-| `CAM_XCLK` 20 MHz dài 53 mm, có 2 via, không có trở nối tiếp | Hài của xung nhịp phát xạ từ dây dài | Đi hết ở mặt trên, ngắn nhất có thể, thêm trở 33 Ω sát `U1` |
-| `LCD_SCL` 20 MHz đi tiếp vào cáp màn hình 200 mm, cả cáp chỉ có một sợi GND | Cáp thành anten | Dùng cáp dẹt 80 mm. Thêm trở 33 Ω sát `U1` cho `LCD_SCL`, `LCD_SDA`, `LCD_DC` |
-| Khoảng 1,1 m dây tín hiệu và nguồn nằm ở mặt sau | Cắt vụn mặt GND, dòng về phải đi vòng | Dồn dây lên mặt trên. Mặt sau chỉ còn đoạn nhảy ngắn |
-| Cả board chỉ có 23 via GND | Hai mặt GND nối nhau kém | Khâu via theo quy tắc bên dưới |
-| `USB_D-` có 4 via, `USB_D+` có 2 via | Cặp dây lệch nhau | Hai dây đi song song, cùng số via, có via GND cạnh chỗ đổi lớp |
+| `LCD_SCL` từ 20 MHz đi qua cáp dẹt từ kit, qua PCB, rồi qua cáp màn | Cáp thành anten | Đã có trở 33 Ω ở `LCD_SCL`, `LCD_SDA`, `LCD_DC`. Cáp ngắn nhất có thể, chạy 20 MHz trước rồi mới tăng |
 
 ### Quy tắc cho cả hai board
 
@@ -368,14 +330,13 @@ Mục tiêu thiết kế là phát xạ đạt CISPR 32 Class B, mức dành cho
 |---|---|
 | Mặt GND | Mặt sau phải là GND liền. Không dây tín hiệu nào được chạy ngang khe hở của mặt GND |
 | Via GND | Khâu quanh mép board và quanh vùng đổ đồng, cách nhau tối đa 7 mm. Mỗi via đổi lớp của xung nhịp phải có một via GND cạnh nó |
-| Nguồn xung 12 V xuống 5 V | Tụ vào 100 nF và 10 µF đặt sát chân VIN và GND của `AP63205WU-7`, cùng mặt với chip. Vòng tụ vào, chip, GND phải nhỏ nhất |
-| Nút SW | Đồng ngắn, vừa đủ dòng, không đi sang mặt sau. Cuộn cảm loại có che từ, đặt xa anten và đầu `J2` |
+| Nguồn xung 12 V xuống 5 V | Tụ vào 220 nF và 10 µF đặt sát chân VIN và GND của `LMR33630`, cùng mặt với chip. Vòng tụ vào, chip, GND phải nhỏ nhất. Board trong dùng chip khác thì theo datasheet của chip đó |
+| Nút SW | Đồng ngắn, vừa đủ dòng, không đi sang mặt sau. Cuộn cảm loại có che từ, đặt xa `J10`, `J12` và cáp dẹt |
 | Đầu vào 12 V | Thứ tự từ đầu nối: TVS, lọc LC hoặc hạt ferrite, tụ, rồi mới tới nguồn xung. Dây vào và dây ra của bộ lọc không chạy cạnh nhau |
 | RS-485 | `SM712` đặt sát đầu nối. A và B đi song song, có GND liền bên dưới. Chừa chỗ cho cuộn lọc chế độ chung và một TVS thứ hai ở phía `SP3483` |
 | Mạng dây | Cặp TX và RX đi 100 Ω vi sai, ngắn, `W5500` sát đầu RJ45. Không đổ đồng GND dưới biến áp. Chỉ có ở board trong |
 | Đầu nối cáp | Mọi dây ra ngoài gom về một cạnh board. Không đi xung nhịp hay nút SW trong vùng này |
 | Tụ lọc | Mỗi chân nguồn IC một tụ 100 nF, có via GND ngay cạnh chân tụ |
-| Anten | Phần anten của module chìa ra khỏi mép board. Vỏ và dây cách anten ít nhất 15 mm nếu còn chỗ |
 | Relay và khoá | Diode dập xung đặt sát cuộn relay. Diode của khoá lắp tại khoá. Dây khoá không chạy cạnh cáp RS-485 |
 | Mép board | Xung nhịp cách mép ít nhất 5 mm |
 
@@ -383,11 +344,11 @@ Khoảng cách via 7 mm lấy từ một phần hai mươi bước sóng ở 1 G
 
 ### Chỗ chờ linh kiện
 
-Hai board phải có sẵn chân hàn cho các linh kiện sau, để sửa EMI mà không phải làm lại PCB:
+Các chỗ chờ sau giúp sửa EMI mà không phải làm lại PCB. Board ngoài đã có mạch RC ở nút SW và chỗ ferrite ở nguồn màn, chưa có chỗ cho cuộn lọc chế độ chung:
 
 - Cuộn lọc chế độ chung ở RS-485 và ở đường 12 V, lúc đầu nối tắt bằng trở 0 Ω.
 - Mạch RC dập dao động ở nút SW, lúc đầu để trống.
-- Hạt ferrite ở nguồn màn hình và ba nhánh 2,8 V của camera, lúc đầu lắp 0 Ω.
+- Hạt ferrite ở nguồn màn hình, lúc đầu lắp 0 Ω.
 
 ### Firmware
 
@@ -443,7 +404,7 @@ Bố cục 32 byte nội dung của `POLL` và `REPLY`, số nhiều byte xếp 
 
 ### Luồng mở cửa
 
-**Hình 9**
+**Hình 7**
 
 ```plantuml
 @startuml
@@ -474,7 +435,7 @@ Board ngoài chỉ gửi `UNLOCK_REQ` khi khuôn mặt đã khớp. Board trong 
 
 ## Trạng thái board trong
 
-**Hình 10**
+**Hình 8**
 
 ```plantuml
 @startuml
@@ -525,7 +486,7 @@ Người mới đăng ký khuôn mặt trong nhà, trước webcam của laptop,
 5. Sau khi có người nhấn nút, board trong gửi ảnh ra board ngoài. Ảnh nào không đạt thì trang báo đúng góc đó để chụp lại, không phải nhấn nút lần nữa.
 6. Đủ 5 mẫu đạt thì board ngoài lưu mẫu, board trong lưu PIN và bật quyền. Trang báo hoàn tất.
 
-**Hình 11**
+**Hình 9**
 
 ```plantuml
 @startuml
@@ -613,7 +574,7 @@ Board ngoài sinh mã phiên ngẫu nhiên 7 byte khi khởi động và sau m�
 ### Giới hạn
 
 - Nút xác nhận chặn người chiếm được tài khoản quản trị từ xa. Nút không chặn được người ở trong nhà cố ý đăng ký cho người lạ, hoặc giơ ảnh trước webcam.
-- Webcam và `OV5640` cho ảnh khác nhau, nên tỉ lệ nhận diện ở cửa có thể thấp hơn. Nếu phép thử ở mục Kiểm thử không đạt, bản sau có thể thêm chụp bổ sung bằng camera ngoài.
+- Webcam và `OV5647` cho ảnh khác nhau, nên tỉ lệ nhận diện ở cửa có thể thấp hơn. Nếu phép thử ở mục Kiểm thử không đạt, bản sau có thể thêm chụp bổ sung bằng camera ngoài.
 - PIN 6 số dò được nếu đọc được flash của board trong, kể cả khi đã băm. Bản lắp thật dựa vào mã hoá NVS và Flash Encryption.
 
 ## Dữ liệu và khoá bí mật
@@ -648,20 +609,21 @@ Giới hạn còn lại: ai chạy được mã riêng trên board ngoài và bi
 
 ## Ảnh hưởng tới vỏ hộp
 
-- Bỏ lỗ USB-C ở cạnh trên. Muốn nạp board ngoài qua USB thì phải mở nắp. Người bảo trì phải chuyển board trong sang `MAINTENANCE` trước, nếu không sẽ có báo động.
-- Màn lắp xuôi, cổng cáp dẹt `P2` ở mép trên, sát ngàm nắp. Cáp dẹt 80 mm đủ để mở nắp 40°, giới hạn do chính cáp này đặt ra. Khi đóng nắp, cáp chỉ quay đầu một vòng, bán kính nhỏ nhất 9 mm, cách tản nhiệt camera 1,5 mm.
-- Hàng 14 chân cắm có sẵn trên màn nằm ở mép dưới và để trống.
-- Khung giữ camera rộng 8,9 mm cho thân 8,5 mm, mở sang bên phải cho cáp đi ra. Đường cáp và giới hạn mở nắp nằm ở mục Camera.
-- Lỗ ống kính thu từ 8,5 mm xuống 7,5 mm để vòng mút trên camera tì kín vào nắp. Góc nhìn không bị che theo tính toán.
-- Phía sau camera chừa chỗ cho tản nhiệt cao 7 mm.
-- Lỗ dây ở mặt lưng phải thẳng với đầu nối cáp mới.
-- Cáp phải có đoạn dư đủ để nhấc hộp khỏi tấm gá rồi rút đầu nối.
+Hộp trong `enclosure/` vẫn là bản cho kit ESP32-S3-CAM và không dùng được với mạch mới. Người dùng đã chốt làm lại theo kiểu dài và mỏng: kit ở trên, PCB ở dưới, cùng tựa vào lưng hộp. Kích thước ước tính 78 × 188 × 44 mm, chưa kiểm va chạm. Hộp mới phải đạt các điều kiện sau:
+
+- Có bốn trụ đỡ kit và khung chặn cắm ngược cáp dẹt ở phía kit.
+- Không có lỗ USB-C ra ngoài. Muốn nạp board ngoài qua USB thì phải mở nắp. Người bảo trì phải chuyển board trong sang `MAINTENANCE` trước, nếu không sẽ có báo động.
+- Màn lắp xuôi, nối `J3` bằng cáp dẹt. Độ dài cáp và góc mở nắp phải tính lại, vì số 80 mm và 40° là của hộp cũ.
+- Có chỗ bắt bo camera 25 × 24 mm trên nắp, lỗ ống kính không che góc nhìn, và lối cho cáp 15 chân tới kit.
+- Khe gió ở cả vùng kit lẫn vùng `U3`, `U5`.
+- Lỗ dây ở mặt lưng phải thẳng với `J4`. Cáp phải có đoạn dư đủ để nhấc hộp khỏi tấm gá rồi rút đầu nối.
 
 ## Phương án đã loại
 
 | Phương án | Lý do loại |
 |---|---|
-| Camera `OV2640` | Chỉ 2 MP và lấy nét cố định. Không tìm thấy bản cáp đủ dài có công bố bản vẽ |
+| Kit ESP32-S3-CAM cho board ngoài | Đã dùng hết chân an toàn, không còn chỗ cho cảm biến chống ảnh giả |
+| Camera `OV5640` lấy nét tự động | Dùng cổng song song của ESP32-S3. Kit ESP32-P4-NANO nhận camera qua cổng CSI |
 | Camera góc rộng 120° | Ở 65 cm khuôn mặt chỉ còn khoảng 13% bề ngang khung hình |
 | ESP-NOW không dây | Vẫn phải kéo dây nguồn, và bị phá sóng được |
 | Bộ điều khiển Wiegand bán sẵn | Wiegand không mã hoá, ghi lại rồi phát lại được |
@@ -674,7 +636,37 @@ Giới hạn còn lại: ai chạy được mã riêng trên board ngoài và bi
 | Đăng ký ở camera ngoài cửa | Người dùng phải ra ngoài đứng quét mặt |
 | Tải file ảnh lên trang web | Có ảnh của ai là đăng ký được người đó, và trang phải nhận ảnh có sẵn |
 | Để kit cũ trong nhà làm trạm đăng ký | Cần tổng cộng ba kit, vẫn phải viết phần chuyển mẫu sang board ngoài |
-| Tạo mẫu khuôn mặt ngay trên laptop | Laptop phải chạy đúng mô hình đã nén của ESP32-S3 thì mẫu mới so được |
+| Tạo mẫu khuôn mặt ngay trên laptop | Laptop phải chạy đúng mô hình đã nén của ESP32-P4 thì mẫu mới so được |
+
+## Chỉ tiêu kỹ thuật
+
+Các mức dưới đây áp dụng cho board ngoài, đo khi đã đóng nắp hộp. Mỗi mức lấy giới hạn trong datasheet rồi trừ phần dư, hoặc suy từ phép tính ghi ở cột Căn cứ. Đây là mức của dự án, không trích từ tiêu chuẩn nào. Số trang là trang của file PDF.
+
+Nhiệt độ lõi là nhiệt độ bên trong chip, cao hơn vỏ chip và cao hơn không khí quanh nó. Một linh kiện quá nhiệt khi vượt mức ở bảng này, kể cả khi chưa tự ngắt.
+
+Ký hiệu linh kiện theo mạch trong `devkit/`: `U3` là `AMS1117-3.3`, `U5` là `LMR33630`, `U6` là `SP3485`, `U7` là `TPS26600`, `D3` là `SSL34`, `D4` là `SMBJ15CA`. Mã CT-11 (nguồn 2,8 V của camera) đã bỏ ngày 30/12/2026, vì camera lấy nguồn từ kit.
+
+| Mã | Hạng mục | Mức phải đạt | Căn cứ |
+|---|---|---|---|
+| CT-01 | Không khí trong hộp | Tối đa 60 °C khi không khí bên ngoài 45 °C | Màn chịu tới 70 °C: [MSP3526](../datasheets/man-hinh/MSP3526_specification.pdf) tr. 6. Chip ESP32-P4 chịu tới 85 °C: [ESP32-P4](../datasheets/esp32/ESP32-P4_datasheet_v0.7.pdf) tr. 89. Chưa có mức của cả bo kit |
+| CT-02 | Lõi `U5` | Tối đa 110 °C | Hãng giới hạn 125 °C: [LMR33630](../datasheets/nguon/U5_LMR33630ADDAR_C841384.pdf) tr. 1. Chừa 15 °C |
+| CT-03 | Lõi `U3` | Tối đa 110 °C | Hãng giới hạn 125 °C: [AMS1117](../datasheets/nguon/U3_AMS1117-3.3_C6186.pdf) tr. 5. Chừa 15 °C |
+| CT-04 | Lưng camera | Phải dưới 60 °C, nên từ 50 °C trở xuống | Giữ mức đặt cho `OV5640`. Chưa có datasheet `OV5647` để đối chiếu |
+| CT-05 | Dòng `+5V` chạy liên tục, gồm cả phần cấp cho `U3` | Tối đa 2,0 A | Ở 12 V, `U7` giới hạn dòng vào nên `+5V` chỉ lấy được khoảng 2,1 A. Riêng `U5` chịu 3 A: [LMR33630](../datasheets/nguon/U5_LMR33630ADDAR_C841384.pdf) tr. 1 |
+| CT-06 | Dòng `+3V3` chạy liên tục | Tối đa 0,37 A | Trong hộp 60 °C, mức này đưa lõi `U3` lên khoảng 110 °C (CT-03). `U3` tỏa (5,1 − 3,3) × 0,37 = 0,67 W. Hãng chỉ bảo đảm tới 1,2 W: [AMS1117](../datasheets/nguon/U3_AMS1117-3.3_C6186.pdf) tr. 3, chú thích 2 |
+| CT-07 | Dòng 12 V vào board | Dưới 0,95 A | `U7` với `R24` 12 kΩ bắt đầu giới hạn trong khoảng 0,95–1,05 A: [TPS2660](../datasheets/nguon/TPS2660_eFuse-12V.pdf) tr. 7 |
+| CT-08 | Điện áp 12 V tại đầu vào board | Từ 9 V đến 15 V | `D4` chịu liên tục 15 V: [SMBJ15CA](../datasheets/nguon/D4_SMBJ15CA_C19077570.pdf) tr. 2. Mức 9 V theo bài thử Cáp ở mục Kiểm thử |
+| CT-09 | `+5V`, kể cả lúc tải tăng đột ngột | Từ 4,70 V trở lên | `U3` ra cao nhất 3,399 V, cộng sụt áp tối đa 1,3 V: [AMS1117](../datasheets/nguon/U3_AMS1117-3.3_C6186.pdf) tr. 2–3 |
+| CT-10 | `+3V3` | Từ 3,135 V đến 3,465 V | `U6` cần 3,3 V ±5%: [SP3485](../datasheets/rs485/U6_SP3485EN_C8963.pdf) tr. 2 |
+| CT-12 | `KIT_5V` đo tại chân 5 V của kit khi tải nặng | Từ 4,5 V trở lên | IC nguồn 3,3 V trên kit cần ít nhất 4,5 V: [MP1658](../datasheets/esp32/ESP32-P4-NANO_U3_MP1658.pdf) tr. 3 |
+
+[Mô phỏng ngày 30/12/2026](../kiem-thu/2026-12-30-mach-p4-nano.html) có tính lớp đồng của PCB, nhưng dòng tải và nhiệt của `D3` là giả định. Ca nặng nhất là hộp 60 °C, `+5V` tải 2 A, gồm `+3V3` 0,3 A và kit 1,7 A qua `D3`. Khi đó `U5` từ 109 đến 111 °C tùy lần dựng board mô phỏng, ngang mức CT-02, còn `U3` khoảng 105 °C, đạt CT-03. `D3` khoảng 124 °C. Loại `SS34` cũ chỉ chịu 125 °C, nên ngày 30/12/2026 đổi sang `SSL34` cùng vỏ, chịu 150 °C ([SSL34](https://www.lcsc.com/product-detail/C382787.html) tr. 1). Khi kit chỉ lấy 1,06 A thì `D3` khoảng 100 °C. Khi `+3V3` lấy 0,37 A, đúng mức CT-06, `U3` khoảng 111 °C, ngang mức CT-03. Lấy 0,5 A thì `U3` khoảng 121 °C. Phải đo dòng kit, dòng `+3V3` và nhiệt `D3`, `U3`, `U5` trong hộp.
+
+Khi tải `+5V` nhảy từ 0,5 lên 2,1 A, ca xấu nhất còn 4,75 V, đạt CT-09. CT-12 chưa chắc đạt: `D3` sụt tối đa 0,45 V ở 3 A nên kit nhận khoảng 4,65 V khi `+5V` là 5,1 V, và ca xấu nhất có thể dưới 4,5 V.
+
+Nếu số đo không đạt CT-05, CT-06 hoặc CT-12 thì phải giảm tải hoặc sửa mạch nguồn, rồi đo lại.
+
+Lõi chip không đo trực tiếp được nên bài thử đo vỏ. Lõi `U5` chỉ nóng hơn mặt trên của vỏ khoảng 4,3 °C cho mỗi watt chip tỏa ra (LMR33630 tr. 7). Lõi `U3` nóng hơn vỏ khoảng 15 °C/W × 0,67 W = 10 °C (AMS1117 tr. 3).
 
 ## Kiểm thử
 
@@ -694,11 +686,15 @@ Giới hạn còn lại: ai chạy được mã riêng trên board ngoài và bi
 | Nhật ký đầy | Ghi 20.000 sự kiện giả | Vẫn ghi tiếp, còn ít nhất 16.000 sự kiện mới nhất |
 | Trang giám sát | Gọi mọi địa chỉ khi chưa đăng nhập, thử sai mật khẩu, tìm lệnh mở cửa | Không lộ dữ liệu, bị khoá sau 5 lần, không có lệnh mở cửa |
 | Quá tải mạng | Gửi dồn dập vào cổng mạng trong lúc mở cửa và cạy hộp | Vẫn mở được cửa, vẫn báo động trong 500 ms |
-| Nguồn camera | Đo chân 4, 10, 11, 24 của `J2` khi camera đang chạy và lấy nét | Chân 4, 11, 24 từ 2,7 V đến 2,9 V, chân 10 từ 1,43 V đến 1,57 V |
-| Camera ở một cánh tay | Đứng ở 50, 65 và 70 cm, ban ngày và ban đêm có đèn hiên, 10 lần mỗi khoảng cách | Mặt nằm trọn trong khung, lấy nét xong trong 2 giây, phát hiện được mặt |
+| Nguồn của kit | Đo chân 2 và 4 của `J10` ở đầu cáp phía kit khi màn, camera và nhận diện cùng chạy | Đạt CT-12 |
+| Bật nguồn khi kit tải nặng | Bật 12 V 20 lần với kit đang kéo tải lớn nhất đo được | Lần nào `+5V` cũng lên trên 4,70 V, `U7` không ngắt lặp lại |
+| Camera ở một cánh tay | Đứng ở 54, 65 và 70 cm, ban ngày và ban đêm có đèn hiên, 10 lần mỗi khoảng cách | Mặt nằm trọn trong khung, đủ nét để phát hiện được mặt |
+| Nhiệt board ngoài | Đóng nắp, đặt trong không khí 45 °C, chạy 8 giờ với màn sáng tối đa, camera và RS-485 chạy liên tục. Gắn cảm biến nhiệt vào không khí trong hộp, vỏ `U5` và tai tản nhiệt `U3` | Không khí trong hộp tối đa 60 °C (CT-01). Vỏ `U5` và tai `U3` tối đa 95 °C, giữ lõi không quá 110 °C (CT-02, CT-03). Không khởi động lại |
+| Dòng và điện áp nguồn | Đo dòng 12 V, `+5V`, `+3V3` khi màn, camera và nhận diện cùng chạy. Đo `+5V`, `+3V3` bằng máy hiện sóng lúc camera bật | Đạt CT-05 đến CT-10 |
 | Nhiệt camera | Chạy liên tục 30 phút khi đóng nắp | Lưng camera dưới 60 °C, ảnh không ám màu |
-| Cáp camera | Lắp camera thật, mở nắp tới 40° rồi đóng 20 lần, xem hình sau mỗi lần | Hình không mất, không sọc, cáp không gấp nếp, ống kính không lệch |
-| Cáp màn | Lắp màn thật, mở nắp tới 40° rồi đóng 20 lần | Hình và cảm ứng không mất, cáp không gấp nếp, không chạm tản nhiệt camera |
+| Cáp camera | Lắp camera thật, mở nắp tới góc cho phép của hộp mới rồi đóng 20 lần, xem hình sau mỗi lần | Hình không mất, không sọc, cáp không gấp nếp, ống kính không lệch |
+| Cáp màn | Lắp màn thật, mở nắp tới góc cho phép của hộp mới rồi đóng 20 lần | Hình và cảm ứng không mất, cáp không gấp nếp |
+| Cáp dẹt của kit | Đo thông mạch từng chân hai cáp, thử cắm ngược ở phía kit | Đúng chân 1–26, khung trong hộp không cho cắm ngược |
 | Mức điện áp cảm ứng | Đo chân 10 và 12 của `J3` khi màn đã có điện | Không quá 3,4 V |
 | Màn cảm ứng | Bấm 4 góc và giữa màn, nhìn nghiêng từ bốn phía | Bấm đúng chỗ, chữ vẫn đọc được |
 | Nhiệt độ khoá | Mở 5 giây, nghỉ 10 giây, lặp lại 20 lần | Vỏ cuộn dây dưới 60 °C |
@@ -749,7 +745,7 @@ Trước khi lắp trên lối thoát nạn, người lắp phải kiểm tra đ
 
 ## Thứ tự làm
 
-1. Mua một camera `114993115`, đo thân, cáp và chiều tiếp điểm. Cùng lúc sửa board ngoài, sau khi sao lưu vào `.local/backup/`.
+1. Mua kit ESP32-P4-NANO và camera `OV5647`, đo kích thước, cáp và dòng tiêu thụ. Mạch board ngoài đã vẽ xong ngày 30/12/2026.
 2. Ghép phần trong nhà từ kit và module, kiểm relay không đóng lúc khởi động.
 3. Viết giao thức và test trên máy tính, rồi chạy thử giữa hai kit phát triển.
 4. Đo linh kiện thật, rồi xuất file sản xuất board ngoài khi bước 3 đạt.

@@ -689,7 +689,7 @@
 	(global_label "LCD_SCL_R" (shape passive) (at 76.2 68.58 0) (fields_autoplaced yes) (effects (font (size 1 1)) (justify left)) (uuid "9d01bef0-301c-4b29-830f-11cdeeb0a231"))
 	(global_label "LCD_SDA_R" (shape passive) (at 76.2 58.42 0) (fields_autoplaced yes) (effects (font (size 1 1)) (justify left)) (uuid "d4074b3b-1df1-4ec0-a735-f2b0af7fc035"))
 	(global_label "LCD_DC_R" (shape passive) (at 76.2 48.26 0) (fields_autoplaced yes) (effects (font (size 1 1)) (justify left)) (uuid "1dd934d6-bbda-40bb-b9d2-4dbc6d8453ff"))
-	(global_label "I2C_SDA"
+	(global_label "KIT_SDA"
 		(shape passive)
 		(at 134.62 60.96 180)
 		(effects
@@ -698,9 +698,9 @@
 			)
 			(justify right)
 		)
-		(uuid "3545f808-2be1-4db4-80d4-a53ec1f22021")
+		(uuid "2c599ddf-c0c4-432c-8f21-f637b7a8e6ee")
 	)
-	(global_label "I2C_SCL"
+	(global_label "KIT_SCL"
 		(shape passive)
 		(at 134.62 63.5 180)
 		(effects
@@ -709,7 +709,7 @@
 			)
 			(justify right)
 		)
-		(uuid "cb3921be-7e12-42b2-be98-3e343666d02d")
+		(uuid "f73d1dc8-01a3-4115-ad8a-d8e221c37a06")
 	)
 	(symbol (lib_id "cuprio:GND_GND_down") (at 78.74 134.62 0) (unit 1) (exclude_from_sim no) (in_bom no) (on_board no) (dnp no) (uuid "b47ce5a3-10da-4ee7-8967-62768380acb6")
 		(property "Reference" "#PWR068" (at 78.74 132.969 0) (effects (font (size 1.27 1.27)) hide))

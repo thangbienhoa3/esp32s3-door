@@ -819,6 +819,223 @@
 			(pin passive line (at 0 -6.35 90) (length 3.81) (name "1" (effects (font (size 0.8 0.8)))) (number "1" (effects (font (size 0.8 0.8)))))
 		)
 	)
+		(symbol "LMR33630ADDAR"
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(property "Reference" "U"
+			(at 0 -1.27 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "LMR33630ADDAR"
+			(at 0 1.27 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 0 0 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "https://www.ti.com/lit/ds/symlink/lmr33630.pdf"
+			(at 0 0 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(symbol "LMR33630ADDAR_0_1"
+			(rectangle
+				(start -7.62 7.62)
+				(end 7.62 -7.62)
+				(stroke
+					(width 0.254)
+					(type default)
+				)
+				(fill
+					(type background)
+				)
+			)
+		)
+		(symbol "LMR33630ADDAR_1_1"
+			(pin power_in line
+				(at -12.7 5.08 0)
+				(length 5.08)
+				(name "VIN"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "2"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin input line
+				(at -12.7 2.54 0)
+				(length 5.08)
+				(name "EN"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "3"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin open_collector line
+				(at -12.7 0 0)
+				(length 5.08)
+				(name "PG"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "4"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin power_out line
+				(at -12.7 -2.54 0)
+				(length 5.08)
+				(name "VCC"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "6"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin passive line
+				(at 12.7 5.08 180)
+				(length 5.08)
+				(name "BOOT"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "7"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin output line
+				(at 12.7 2.54 180)
+				(length 5.08)
+				(name "SW"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "8"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin input line
+				(at 12.7 0 180)
+				(length 5.08)
+				(name "FB"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "5"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin power_in line
+				(at -2.54 -12.7 90)
+				(length 5.08)
+				(name "PGND"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "1"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin power_in line
+				(at 2.54 -12.7 90)
+				(length 5.08)
+				(name "PAD"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "9"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+		)
+		(embedded_fonts no)
+	)
 	)
 	(symbol (lib_id "cuprio:WJ15EDGRC-3.81-04P-14-00A") (at 44.45 40.64 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "f9c588cb-04b6-4576-a31b-93de5bf6dd31")
 		(property "Reference" "J4" (at 32.385 34.29 0) (effects (font (size 1 1)) (justify left)))
@@ -842,31 +1059,6 @@
 		(pin "3" (uuid "429d4e81-6957-44fc-84c4-5ba1cffaa665"))
 		(pin "4" (uuid "2497e061-cdd2-4501-a1ad-735768d923bd"))
 		(instances (project "Door_face_terminal" (path "/9e22e299-5bbf-4a0a-8f8b-7523c1fed5d3/e458cf3d-26ce-49c2-919b-cd87ee00576e" (reference "J4") (unit 1))))
-	)
-	(symbol (lib_id "cuprio:AP63205WU-7") (at 69.85 72.39 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "87cf02d4-feb6-4508-a9fd-315c4c92457e")
-		(property "Reference" "U5" (at 61.595 67.31 0) (effects (font (size 1 1)) (justify left)))
-		(property "Value" "AP63205WU-7" (at 64.0753 67.31 0) (effects (font (size 1 1)) (justify left)))
-		(property "Footprint" "cuprio:TSOT-23-6_L2.9-W1.6-P0.95-LS2.8-BL_U5" (at 69.85 72.39 0) (effects (font (size 1 1)) hide))
-		(property "Datasheet" "" (at 69.85 72.39 0) (effects (font (size 1 1)) hide))
-		(property "Description" "" (at 69.85 72.39 0) (effects (font (size 1 1)) hide))
-		(property "MPN" "AP63205WU-7" (at 69.85 72.39 0) (effects (font (size 1 1)) hide))
-		(property "LCSC" "C2071056"
-	(id 0)
-	(at 69.85 72.39 0)
-	(effects
-		(font
-			(size 1.27 1.27)
-		)
-		(hide yes)
-	)
-)
-		(pin "6" (uuid "1d247265-e90c-42f1-bcd8-9a78911bb964"))
-		(pin "2" (uuid "b89d4b71-25b4-41cc-a951-4664d5486aee"))
-		(pin "1" (uuid "2a1dc5c7-25c8-4e49-9606-5c8402e8ad43"))
-		(pin "4" (uuid "b2d5e055-faba-4c1f-bb00-e2f4fa9ca262"))
-		(pin "5" (uuid "c9fa726f-8099-4534-9395-32ac5e60851e"))
-		(pin "3" (uuid "f88da618-748c-4aae-94d0-817aee73bf5d"))
-		(instances (project "Door_face_terminal" (path "/9e22e299-5bbf-4a0a-8f8b-7523c1fed5d3/e458cf3d-26ce-49c2-919b-cd87ee00576e" (reference "U5") (unit 1))))
 	)
 	(symbol (lib_id "cuprio:AMS1117-3.3") (at 191.77 71.12 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "b590fb3c-aac4-427b-8273-aa540bd08d29")
 		(property "Reference" "U3" (at 183.515 67.31 0) (effects (font (size 1 1)) (justify left)))
@@ -946,12 +1138,12 @@
 	)
 	(symbol (lib_id "cuprio:CC0603KRX7R9BB104_2") (at 64.77 116.84 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "7b722ac5-0679-4030-92d1-aeeb59524983")
 		(property "Reference" "C1" (at 67.31 115.57 0) (effects (font (size 0.8 0.8)) (justify left)))
-		(property "Value" "CC0603KRX7R9BB104" (at 67.31 117.475 0) (effects (font (size 0.8 0.8)) (justify left)))
+		(property "Value" "CL10B224KB8NNNC" (at 67.31 117.475 0) (effects (font (size 0.8 0.8)) (justify left)))
 		(property "Footprint" "cuprio:C0603_C1" (at 64.77 116.84 0) (effects (font (size 0.8 0.8)) hide))
 		(property "Datasheet" "" (at 64.77 116.84 0) (effects (font (size 0.8 0.8)) hide))
 		(property "Description" "" (at 64.77 116.84 0) (effects (font (size 0.8 0.8)) hide))
-		(property "MPN" "CC0603KRX7R9BB104" (at 64.77 116.84 0) (effects (font (size 0.8 0.8)) hide))
-		(property "LCSC" "C14663"
+		(property "MPN" "CL10B224KB8NNNC" (at 64.77 116.84 0) (effects (font (size 0.8 0.8)) hide))
+		(property "LCSC" "C64705"
 	(id 0)
 	(at 64.77 116.84 0)
 	(effects
@@ -1168,8 +1360,6 @@
 		(pin "1" (uuid "9a7c7dbc-399a-4c1b-90ca-24f9f8ba799e"))
 		(instances (project "Door_face_terminal" (path "/9e22e299-5bbf-4a0a-8f8b-7523c1fed5d3/e458cf3d-26ce-49c2-919b-cd87ee00576e" (reference "#PWR001") (unit 1))))
 	)
-	(global_label "RS485_A" (shape passive) (at 60.96 43.18 0) (fields_autoplaced yes) (effects (font (size 1 1)) (justify left)) (uuid "f2128ab3-34f3-4851-9f4b-f392c65f7cea"))
-	(global_label "RS485_B" (shape passive) (at 60.96 45.72 0) (fields_autoplaced yes) (effects (font (size 1 1)) (justify left)) (uuid "ad954896-15c5-421a-96e6-d2e6a71bd8ba"))
 	(symbol (lib_id "cuprio:PWR_FLAG_down") (at 57.15 73.66 0) (unit 1) (exclude_from_sim no) (in_bom no) (on_board no) (dnp no) (uuid "53b8103a-8777-45d9-a6f1-7c2837f73cc3")
 		(property "Reference" "#FLG003" (at 57.15 72.39 0) (effects (font (size 1.27 1.27)) hide))
 		(property "Value" "PWR_FLAG" (at 57.15 77.47 0) (effects (font (size 1.27 1.27)) hide))
@@ -1178,39 +1368,15 @@
 		(pin "1" (uuid "44f2cc5f-8d50-424e-8205-4c03a73b82a6"))
 		(instances (project "Door_face_terminal" (path "/9e22e299-5bbf-4a0a-8f8b-7523c1fed5d3/e458cf3d-26ce-49c2-919b-cd87ee00576e" (reference "#FLG003") (unit 1))))
 	)
-	(symbol (lib_id "cuprio:PWR_FLAG_down") (at 57.15 76.2 0) (unit 1) (exclude_from_sim no) (in_bom no) (on_board no) (dnp no) (uuid "d98f81b7-bcc6-4cf1-90b6-6f4d85d8646a")
-		(property "Reference" "#FLG004" (at 57.15 74.93 0) (effects (font (size 1.27 1.27)) hide))
-		(property "Value" "PWR_FLAG" (at 57.15 80.01 0) (effects (font (size 1.27 1.27)) hide))
-		(property "Footprint" "" (at 57.15 76.2 0) (effects (font (size 1.27 1.27)) hide))
-		(property "Datasheet" "" (at 57.15 76.2 0) (effects (font (size 1.27 1.27)) hide))
+	(symbol (lib_id "cuprio:PWR_FLAG_down") (at 148.59 110.49 0) (unit 1) (exclude_from_sim no) (in_bom no) (on_board no) (dnp no) (uuid "d98f81b7-bcc6-4cf1-90b6-6f4d85d8646a")
+		(property "Reference" "#FLG004" (at 148.59 109.22 0) (effects (font (size 1.27 1.27)) hide))
+		(property "Value" "PWR_FLAG" (at 148.59 114.3 0) (effects (font (size 1.27 1.27)) hide))
+		(property "Footprint" "" (at 148.59 110.49 0) (effects (font (size 1.27 1.27)) hide))
+		(property "Datasheet" "" (at 148.59 110.49 0) (effects (font (size 1.27 1.27)) hide))
 		(pin "1" (uuid "b6418ab2-5cf8-490a-bc98-eabf8dadaaf2"))
 		(instances (project "Door_face_terminal" (path "/9e22e299-5bbf-4a0a-8f8b-7523c1fed5d3/e458cf3d-26ce-49c2-919b-cd87ee00576e" (reference "#FLG004") (unit 1))))
 	)
 	(global_label "BST" (shape passive) (at 92.71 86.36 0) (fields_autoplaced yes) (effects (font (size 1 1)) (justify left)) (uuid "a24942ba-0f27-433a-ba90-80203e1314be"))
-	(symbol (lib_id "cuprio:PWR_+5V_left") (at 57.15 76.2 0) (unit 1) (exclude_from_sim no) (in_bom no) (on_board no) (dnp no) (uuid "31e5019b-4746-4f44-ac91-08209f8e598b")
-		(property "Reference" "#PWR002" (at 58.801 76.2 0) (effects (font (size 1.27 1.27)) hide))
-		(property "Value" "+5V" (at 54.6735 76.2 0) (effects (font (size 1 1)) (justify right)))
-		(property "Footprint" "" (at 57.15 76.2 0) (effects (font (size 1.27 1.27)) hide))
-		(property "Datasheet" "" (at 57.15 76.2 0) (effects (font (size 1.27 1.27)) hide))
-		(pin "1" (uuid "883e582f-92ae-4104-853b-938ed6bd4628"))
-		(instances (project "Door_face_terminal" (path "/9e22e299-5bbf-4a0a-8f8b-7523c1fed5d3/e458cf3d-26ce-49c2-919b-cd87ee00576e" (reference "#PWR002") (unit 1))))
-	)
-	(symbol (lib_id "cuprio:GND_GND_right") (at 82.55 71.12 0) (unit 1) (exclude_from_sim no) (in_bom no) (on_board no) (dnp no) (uuid "14e7d4a5-ea10-4fe9-9e30-5dd9d91e28f1")
-		(property "Reference" "#PWR003" (at 80.899 71.12 0) (effects (font (size 1.27 1.27)) hide))
-		(property "Value" "GND" (at 85.0265 71.12 0) (effects (font (size 1 1)) (justify left) hide))
-		(property "Footprint" "" (at 82.55 71.12 0) (effects (font (size 1.27 1.27)) hide))
-		(property "Datasheet" "" (at 82.55 71.12 0) (effects (font (size 1.27 1.27)) hide))
-		(pin "1" (uuid "54116639-b176-43d1-8729-45b38a46a14c"))
-		(instances (project "Door_face_terminal" (path "/9e22e299-5bbf-4a0a-8f8b-7523c1fed5d3/e458cf3d-26ce-49c2-919b-cd87ee00576e" (reference "#PWR003") (unit 1))))
-	)
-	(symbol (lib_id "cuprio:PWR_VIN_right") (at 82.55 76.2 0) (unit 1) (exclude_from_sim no) (in_bom no) (on_board no) (dnp no) (uuid "421fe808-0f33-4e15-a02a-b10eeca39071")
-		(property "Reference" "#PWR004" (at 80.899 76.2 0) (effects (font (size 1.27 1.27)) hide))
-		(property "Value" "VIN" (at 85.0265 76.2 0) (effects (font (size 1 1)) (justify left)))
-		(property "Footprint" "" (at 82.55 76.2 0) (effects (font (size 1.27 1.27)) hide))
-		(property "Datasheet" "" (at 82.55 76.2 0) (effects (font (size 1.27 1.27)) hide))
-		(pin "1" (uuid "fa50238c-44e9-4bdf-9be8-3779677c3b0a"))
-		(instances (project "Door_face_terminal" (path "/9e22e299-5bbf-4a0a-8f8b-7523c1fed5d3/e458cf3d-26ce-49c2-919b-cd87ee00576e" (reference "#PWR004") (unit 1))))
-	)
 	(symbol (lib_id "cuprio:PWR_FLAG_down") (at 179.07 73.66 0) (unit 1) (exclude_from_sim no) (in_bom no) (on_board no) (dnp no) (uuid "2742e1f9-d156-4d93-9507-378acc919166")
 		(property "Reference" "#FLG005" (at 179.07 72.39 0) (effects (font (size 1.27 1.27)) hide))
 		(property "Value" "PWR_FLAG" (at 179.07 77.47 0) (effects (font (size 1.27 1.27)) hide))
@@ -1283,6 +1449,116 @@
 			(justify left)
 		)
 		(uuid "f2d9e741-d2ad-41d7-bc84-31c991d99173")
+	)
+	(global_label "VCC_5V"
+		(shape passive)
+		(at 48.26 78.74 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "aa76ccb5-0fc4-4a65-bca2-7d3425af60ae")
+	)
+	(global_label "GND"
+		(shape passive)
+		(at 48.26 91.44 270)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "b3492b85-2bc5-46d6-91eb-87810a4c0c43")
+	)
+	(global_label "GND"
+		(shape passive)
+		(at 72.39 88.9 270)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "05337975-5833-4d3d-958a-aa168d64fb04")
+	)
+	(global_label "BST"
+		(shape passive)
+		(at 82.55 71.12 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "0fbf9b3e-a145-47d7-bdd3-b442a93eecb5")
+	)
+	(global_label "FB_5V"
+		(shape passive)
+		(at 82.55 76.2 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "4906ae4f-c607-4c55-af68-a103e0356442")
+	)
+	(global_label "+5V"
+		(shape passive)
+		(at 209.55 110.49 90)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "b28defdf-3bcd-4bf9-a8a0-a5962679275a")
+	)
+	(global_label "FB_5V"
+		(shape passive)
+		(at 209.55 123.19 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "6c133f0c-6d7e-4d30-b302-09066a1eed69")
+	)
+	(global_label "GND"
+		(shape passive)
+		(at 209.55 135.89 270)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "ecb7981c-4f56-4e39-96ec-31207fe9423e")
+	)
+	(global_label "RS485_A_IN"
+		(shape passive)
+		(at 60.96 43.18 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "fe8de1d5-ea91-470f-89f1-76f31456632d")
+	)
+	(global_label "RS485_B_IN"
+		(shape passive)
+		(at 60.96 45.72 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "b3c7de88-7080-47a1-b1aa-01b0c06e81cc")
 	)
 	(symbol (lib_id "cuprio:GND_GND_down") (at 64.77 123.19 0) (unit 1) (exclude_from_sim no) (in_bom no) (on_board no) (dnp no) (uuid "024274cf-f685-43bc-9fcb-594fc7901661")
 		(property "Reference" "#PWR010" (at 64.77 121.539 0) (effects (font (size 1.27 1.27)) hide))
@@ -1928,6 +2204,537 @@
 		)
 	)
 )
+	(symbol
+	(lib_name "LMR33630ADDAR")
+	(lib_id "cuprio:LMR33630ADDAR")
+	(at 69.85 76.2 0)
+	(unit 1)
+	(exclude_from_sim no)
+	(in_bom yes)
+	(on_board yes)
+	(dnp no)
+	(uuid "6f582903-c47b-4969-8458-f0f880dd675c")
+	(property "Reference" "U5"
+		(at 69.85 72.39 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+		)
+	)
+	(property "Value" "LMR33630ADDAR"
+		(at 69.85 80.01 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+		)
+	)
+	(property "Footprint" "cuprio:SOIC-8-1EP_3.9x4.9mm_P1.27mm_EP2.95x4.9mm_Mask2.71x3.4mm"
+		(at 69.85 76.2 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(hide yes)
+		)
+	)
+	(property "Datasheet" "~"
+		(at 69.85 76.2 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(hide yes)
+		)
+	)
+	(property "MPN" "LMR33630ADDAR"
+	(id 0)
+	(at 69.85 76.2 0)
+	(effects
+		(font
+			(size 1.27 1.27)
+		)
+		(hide yes)
+	)
+)
+	(property "LCSC" "C841384"
+	(id 1)
+	(at 69.85 76.2 0)
+	(effects
+		(font
+			(size 1.27 1.27)
+		)
+		(hide yes)
+	)
+)
+	(pin "1"
+	(uuid "a0bcd585-6e9d-4947-9c99-8e324364d7f8")
+)
+	(pin "2"
+	(uuid "a5c2a63e-6bbf-4f4a-b4bc-cf97e6939c9a")
+)
+	(pin "3"
+	(uuid "f2ee7b31-a325-49d2-a329-9166279ff75a")
+)
+	(pin "4"
+	(uuid "2238f1a1-1ca7-416f-8b30-50bafa298627")
+)
+	(pin "5"
+	(uuid "487a77c9-a59d-4615-b1c9-5ff6799b0f13")
+)
+	(pin "6"
+	(uuid "59af0ac0-a453-4556-8359-11b4355a704f")
+)
+	(pin "7"
+	(uuid "54482d5f-4bd9-443f-8139-27e88902c29f")
+)
+	(pin "8"
+	(uuid "78a067e9-06e9-45f8-a9d9-73f3db68d5d0")
+)
+	(pin "9"
+	(uuid "2f8bc695-c0c8-449e-91c8-4b523849528d")
+)
+	(instances
+		(project "Door_face_terminal"
+			(path "/9e22e299-5bbf-4a0a-8f8b-7523c1fed5d3/e458cf3d-26ce-49c2-919b-cd87ee00576e"
+				(reference "U5")
+				(unit 1)
+			)
+		)
+		(project "Door_face_terminal"
+			(path "/9e22e299-5bbf-4a0a-8f8b-7523c1fed5d3/e458cf3d-26ce-49c2-919b-cd87ee00576e"
+				(reference "U5")
+				(unit 1)
+			)
+		)
+	)
+)
+	(symbol
+	(lib_name "cuprio:CC0603KRX7R9BB104_2")
+	(lib_id "cuprio:CC0603KRX7R9BB104_2")
+	(at 48.26 85.09 0)
+	(unit 1)
+	(exclude_from_sim no)
+	(in_bom yes)
+	(on_board yes)
+	(dnp no)
+	(uuid "553e1c87-295b-466c-94d5-88062b89964d")
+	(property "Reference" "C27"
+		(at 48.26 81.28 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+		)
+	)
+	(property "Value" "CL10A105KB8NNNC"
+		(at 48.26 88.9 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+		)
+	)
+	(property "Footprint" "cuprio:C0603_C13"
+		(at 48.26 85.09 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(hide yes)
+		)
+	)
+	(property "Datasheet" "~"
+		(at 48.26 85.09 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(hide yes)
+		)
+	)
+	(property "MPN" "CL10A105KB8NNNC"
+	(id 0)
+	(at 48.26 85.09 0)
+	(effects
+		(font
+			(size 1.27 1.27)
+		)
+		(hide yes)
+	)
+)
+	(property "LCSC" "C15849"
+	(id 1)
+	(at 48.26 85.09 0)
+	(effects
+		(font
+			(size 1.27 1.27)
+		)
+		(hide yes)
+	)
+)
+	(pin "1"
+	(uuid "41413114-affe-42b0-b979-a3752caa01b8")
+)
+	(pin "2"
+	(uuid "7f9592be-9775-4875-9d4f-d48d1f4f72b8")
+)
+	(instances
+		(project "Door_face_terminal"
+			(path "/9e22e299-5bbf-4a0a-8f8b-7523c1fed5d3/e458cf3d-26ce-49c2-919b-cd87ee00576e"
+				(reference "C27")
+				(unit 1)
+			)
+		)
+		(project "Door_face_terminal"
+			(path "/9e22e299-5bbf-4a0a-8f8b-7523c1fed5d3/e458cf3d-26ce-49c2-919b-cd87ee00576e"
+				(reference "C27")
+				(unit 1)
+			)
+		)
+	)
+)
+	(symbol
+	(lib_name "cuprio:CC0603KRX7R9BB104_2")
+	(lib_id "cuprio:CC0603KRX7R9BB104_2")
+	(at 167.64 116.84 0)
+	(unit 1)
+	(exclude_from_sim no)
+	(in_bom yes)
+	(on_board yes)
+	(dnp no)
+	(uuid "de407297-2eff-4c72-9162-6ea5ed529ce8")
+	(property "Reference" "C28"
+		(at 167.64 113.03 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+		)
+	)
+	(property "Value" "CL21A226MAQNNNE"
+		(at 167.64 120.65 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+		)
+	)
+	(property "Footprint" "cuprio:C0805_C5"
+		(at 167.64 116.84 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(hide yes)
+		)
+	)
+	(property "Datasheet" "~"
+		(at 167.64 116.84 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(hide yes)
+		)
+	)
+	(property "MPN" "CL21A226MAQNNNE"
+	(id 0)
+	(at 167.64 116.84 0)
+	(effects
+		(font
+			(size 1.27 1.27)
+		)
+		(hide yes)
+	)
+)
+	(property "LCSC" "C45783"
+	(id 1)
+	(at 167.64 116.84 0)
+	(effects
+		(font
+			(size 1.27 1.27)
+		)
+		(hide yes)
+	)
+)
+	(pin "1"
+	(uuid "09112cbb-b8b5-4b3e-851d-296d0cbb4c79")
+)
+	(pin "2"
+	(uuid "99da786b-0de1-4a75-b6bc-4ce66a1b20d6")
+)
+	(instances
+		(project "Door_face_terminal"
+			(path "/9e22e299-5bbf-4a0a-8f8b-7523c1fed5d3/e458cf3d-26ce-49c2-919b-cd87ee00576e"
+				(reference "C28")
+				(unit 1)
+			)
+		)
+		(project "Door_face_terminal"
+			(path "/9e22e299-5bbf-4a0a-8f8b-7523c1fed5d3/e458cf3d-26ce-49c2-919b-cd87ee00576e"
+				(reference "C28")
+				(unit 1)
+			)
+		)
+	)
+)
+	(symbol
+	(lib_name "cuprio:CC0603KRX7R9BB104_2")
+	(lib_id "cuprio:CC0603KRX7R9BB104_2")
+	(at 186.69 116.84 0)
+	(unit 1)
+	(exclude_from_sim no)
+	(in_bom yes)
+	(on_board yes)
+	(dnp no)
+	(uuid "2e80b09a-8cdc-4dc9-b525-d39aff59bc94")
+	(property "Reference" "C29"
+		(at 186.69 113.03 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+		)
+	)
+	(property "Value" "CL21A226MAQNNNE"
+		(at 186.69 120.65 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+		)
+	)
+	(property "Footprint" "cuprio:C0805_C5"
+		(at 186.69 116.84 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(hide yes)
+		)
+	)
+	(property "Datasheet" "~"
+		(at 186.69 116.84 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(hide yes)
+		)
+	)
+	(property "MPN" "CL21A226MAQNNNE"
+	(id 0)
+	(at 186.69 116.84 0)
+	(effects
+		(font
+			(size 1.27 1.27)
+		)
+		(hide yes)
+	)
+)
+	(property "LCSC" "C45783"
+	(id 1)
+	(at 186.69 116.84 0)
+	(effects
+		(font
+			(size 1.27 1.27)
+		)
+		(hide yes)
+	)
+)
+	(pin "1"
+	(uuid "ef2245d4-7f8b-4f9a-acbb-a1b37dc6380c")
+)
+	(pin "2"
+	(uuid "156c7573-9da8-44df-b879-cc81912fddb8")
+)
+	(instances
+		(project "Door_face_terminal"
+			(path "/9e22e299-5bbf-4a0a-8f8b-7523c1fed5d3/e458cf3d-26ce-49c2-919b-cd87ee00576e"
+				(reference "C29")
+				(unit 1)
+			)
+		)
+		(project "Door_face_terminal"
+			(path "/9e22e299-5bbf-4a0a-8f8b-7523c1fed5d3/e458cf3d-26ce-49c2-919b-cd87ee00576e"
+				(reference "C29")
+				(unit 1)
+			)
+		)
+	)
+)
+	(symbol
+	(lib_name "0603WAF4701T5E")
+	(lib_id "cuprio:0603WAF4701T5E")
+	(at 209.55 116.84 180)
+	(unit 1)
+	(exclude_from_sim no)
+	(in_bom yes)
+	(on_board yes)
+	(dnp no)
+	(uuid "da1a8bb8-e2c6-4a94-8445-8941f8589fbe")
+	(property "Reference" "R25"
+		(at 209.55 120.65 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+		)
+	)
+	(property "Value" "0603WAF8202T5E"
+		(at 209.55 113.03 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+		)
+	)
+	(property "Footprint" "cuprio:R0603_R10"
+		(at 209.55 116.84 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(hide yes)
+		)
+	)
+	(property "Datasheet" "~"
+		(at 209.55 116.84 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(hide yes)
+		)
+	)
+	(property "MPN" "0603WAF8202T5E"
+	(id 0)
+	(at 209.55 116.84 0)
+	(effects
+		(font
+			(size 1.27 1.27)
+		)
+		(hide yes)
+	)
+)
+	(property "LCSC" "C23254"
+	(id 1)
+	(at 209.55 116.84 0)
+	(effects
+		(font
+			(size 1.27 1.27)
+		)
+		(hide yes)
+	)
+)
+	(pin "1"
+	(uuid "b063608c-1585-4ccf-9ca8-64dcf26c3e46")
+)
+	(pin "2"
+	(uuid "5a684175-2989-47f3-ab0f-c047c224c827")
+)
+	(instances
+		(project "Door_face_terminal"
+			(path "/9e22e299-5bbf-4a0a-8f8b-7523c1fed5d3/e458cf3d-26ce-49c2-919b-cd87ee00576e"
+				(reference "R25")
+				(unit 1)
+			)
+		)
+		(project "Door_face_terminal"
+			(path "/9e22e299-5bbf-4a0a-8f8b-7523c1fed5d3/e458cf3d-26ce-49c2-919b-cd87ee00576e"
+				(reference "R25")
+				(unit 1)
+			)
+		)
+	)
+)
+	(symbol
+	(lib_name "0603WAF4701T5E")
+	(lib_id "cuprio:0603WAF4701T5E")
+	(at 209.55 129.54 180)
+	(unit 1)
+	(exclude_from_sim no)
+	(in_bom yes)
+	(on_board yes)
+	(dnp no)
+	(uuid "c764cd6b-8d47-4e17-9d2e-6f2ce016abf9")
+	(property "Reference" "R26"
+		(at 209.55 133.35 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+		)
+	)
+	(property "Value" "0603WAF2002T5E"
+		(at 209.55 125.73 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+		)
+	)
+	(property "Footprint" "cuprio:R0603_R10"
+		(at 209.55 129.54 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(hide yes)
+		)
+	)
+	(property "Datasheet" "~"
+		(at 209.55 129.54 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(hide yes)
+		)
+	)
+	(property "MPN" "0603WAF2002T5E"
+	(id 0)
+	(at 209.55 129.54 0)
+	(effects
+		(font
+			(size 1.27 1.27)
+		)
+		(hide yes)
+	)
+)
+	(property "LCSC" "C4184"
+	(id 1)
+	(at 209.55 129.54 0)
+	(effects
+		(font
+			(size 1.27 1.27)
+		)
+		(hide yes)
+	)
+)
+	(pin "1"
+	(uuid "3c086df4-a048-487b-a17c-730c7d82ad97")
+)
+	(pin "2"
+	(uuid "3c1ccfd9-c7c5-4847-a98c-bd1025cac0a7")
+)
+	(instances
+		(project "Door_face_terminal"
+			(path "/9e22e299-5bbf-4a0a-8f8b-7523c1fed5d3/e458cf3d-26ce-49c2-919b-cd87ee00576e"
+				(reference "R26")
+				(unit 1)
+			)
+		)
+		(project "Door_face_terminal"
+			(path "/9e22e299-5bbf-4a0a-8f8b-7523c1fed5d3/e458cf3d-26ce-49c2-919b-cd87ee00576e"
+				(reference "R26")
+				(unit 1)
+			)
+		)
+	)
+)
 	(wire (pts (xy 60.96 38.1) (xy 74.93 38.1)) (stroke (width 0) (type default)) (uuid "a977ac95-7cd4-4582-8b5c-94949e6b9aa2"))
 	(wire (pts (xy 33.02 73.66) (xy 57.15 73.66)) (stroke (width 0) (type default)) (uuid "c79849e0-c201-4e1a-bd7d-78875fb9538f"))
 	(wire (pts (xy 64.77 123.19) (xy 86.36 123.19)) (stroke (width 0) (type default)) (uuid "b47f68dc-f763-4fb2-afec-4f02fc308166"))
@@ -1941,9 +2748,6 @@
 	(wire (pts (xy 92.71 73.66) (xy 109.22 73.66)) (stroke (width 0) (type default)) (uuid "7623b63c-ddb7-4c9b-88fe-2cecb5011073"))
 	(wire (pts (xy 109.22 73.66) (xy 113.03 73.66)) (stroke (width 0) (type default)) (uuid "29cdca4a-66d8-4662-945f-6760f03e541c"))
 	(wire (pts (xy 113.03 73.66) (xy 113.03 74.93)) (stroke (width 0) (type default)) (uuid "f1db095b-22f5-4623-be3a-3e149fab866f"))
-	(wire (pts (xy 57.15 71.12) (xy 52.07 71.12)) (stroke (width 0) (type default)) (uuid "62672c02-61cb-48b8-b420-e76699231a0c"))
-	(wire (pts (xy 52.07 71.12) (xy 52.07 86.36)) (stroke (width 0) (type default)) (uuid "f30181ec-d9c3-40af-913b-ceccf77e8519"))
-	(wire (pts (xy 52.07 86.36) (xy 92.71 86.36)) (stroke (width 0) (type default)) (uuid "85f28e34-73e2-440a-80c5-1bdf3bfc6167"))
 	(wire
 	(pts
 		(xy 58.42 144.78) (xy 83.82 144.78)
@@ -2044,6 +2848,76 @@
 	)
 	(uuid "3a76755e-4e31-462f-b4fd-9a0069c4e315")
 )
+	(wire
+	(pts
+		(xy 148.59 110.49) (xy 167.64 110.49)
+	)
+	(stroke
+		(width 0)
+		(type default)
+	)
+	(uuid "55afb35e-ed9c-4651-8993-1cb715e2347e")
+)
+	(wire
+	(pts
+		(xy 167.64 110.49) (xy 186.69 110.49)
+	)
+	(stroke
+		(width 0)
+		(type default)
+	)
+	(uuid "d5fe3f17-620c-4593-8f23-a575517fb2d9")
+)
+	(wire
+	(pts
+		(xy 148.59 123.19) (xy 167.64 123.19)
+	)
+	(stroke
+		(width 0)
+		(type default)
+	)
+	(uuid "70436805-bd47-4600-89ec-cad1f559612d")
+)
+	(wire
+	(pts
+		(xy 167.64 123.19) (xy 186.69 123.19)
+	)
+	(stroke
+		(width 0)
+		(type default)
+	)
+	(uuid "0ea86209-db2b-4fd9-b728-6547aae0a1ef")
+)
+	(wire
+	(pts
+		(xy 57.15 71.12) (xy 57.15 73.66)
+	)
+	(stroke
+		(width 0)
+		(type default)
+	)
+	(uuid "cafecda9-7de4-40db-8cfa-372e74940a0a")
+)
+	(wire
+	(pts
+		(xy 57.15 78.74) (xy 48.26 78.74)
+	)
+	(stroke
+		(width 0)
+		(type default)
+	)
+	(uuid "de4be6d3-9994-4705-b1d5-ffe072b0faaf")
+)
+	(wire
+	(pts
+		(xy 67.31 88.9) (xy 72.39 88.9)
+	)
+	(stroke
+		(width 0)
+		(type default)
+	)
+	(uuid "c438ac30-2140-44f9-8669-48efb8ef921d")
+)
 	(junction (at 86.36 123.19) (diameter 0) (color 0 0 0 0) (uuid "3e5571f9-cc6a-49cd-9061-913ee97d9e97"))
 	(junction (at 106.68 123.19) (diameter 0) (color 0 0 0 0) (uuid "e49a3cd9-2150-40e8-a408-d6191e3cc186"))
 	(junction (at 128.27 123.19) (diameter 0) (color 0 0 0 0) (uuid "69e86810-beca-4229-afa0-51935d8e63ba"))
@@ -2062,6 +2936,36 @@
 	(diameter 0)
 	(color 0 0 0 0)
 	(uuid "fc340014-8e39-44a6-b58d-d8381afb3523")
+)
+	(junction
+	(at 148.59 110.49)
+	(diameter 0)
+	(color 0 0 0 0)
+	(uuid "45c3dda9-99e7-4492-8be1-a9128624ed1e")
+)
+	(junction
+	(at 167.64 110.49)
+	(diameter 0)
+	(color 0 0 0 0)
+	(uuid "404849e8-323d-4644-b0f6-1d27a3b46697")
+)
+	(junction
+	(at 148.59 123.19)
+	(diameter 0)
+	(color 0 0 0 0)
+	(uuid "e407f21f-f7b2-430d-a4cd-deac4a3ed4ec")
+)
+	(junction
+	(at 167.64 123.19)
+	(diameter 0)
+	(color 0 0 0 0)
+	(uuid "183806bd-a9a6-4cb6-8cba-e6e290879cad")
+)
+	(junction
+	(at 57.15 73.66)
+	(diameter 0)
+	(color 0 0 0 0)
+	(uuid "870e4b27-1096-4eb1-9267-7b727d3e9cda")
 )
 (no_connect
 	(at 83.82 167.64)
@@ -2082,5 +2986,9 @@
 (no_connect
 	(at 109.22 157.48)
 	(uuid "568e07da-293f-4119-b7ec-fef29732613f")
+)
+(no_connect
+	(at 57.15 76.2)
+	(uuid "9172b9a7-880c-45b7-9d41-0e31abe488bb")
 )
 )

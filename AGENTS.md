@@ -2,11 +2,13 @@
 
 ## Project Structure
 
-Open `devkit/Door_face_terminal.kicad_pro` in KiCad 10. The `.kicad_sch` and `.kicad_pcb` files in `devkit/` contain the schematic and board layout. Its library tables point to symbols in `devkit/cuprio.kicad_sym` and footprints in `devkit/cuprio.pretty/`.
+Open `devkit/Door_face_terminal.kicad_pro` in KiCad 10. The `.kicad_sch` and `.kicad_pcb` files in `devkit/` contain the schematic and board layout of the outdoor unit, which connects to an ESP32-P4-NANO kit through two 2×13 ribbon cables (J10, J12). Its library tables point to symbols in `devkit/cuprio.kicad_sym` and footprints in `devkit/cuprio.pretty/`.
 
-- Check `docs/pinmap.md` before changing connections. Update it alongside the schematic and the expected pin assignments in `docs/yeu-cau-kiem-thu.md`.
-- Edit enclosure dimensions in `enclosure/enclosure.py`. Recheck connector cutouts and mounting holes whenever you move those features on the PCB.
+- Check `docs/ky-thuat/pinmap.md` before changing connections. Update it alongside the schematic and the expected pin assignments in `docs/ky-thuat/yeu-cau-kiem-thu.md`.
+- Edit enclosure dimensions in `enclosure/enclosure.py`. It still models the old ESP32-S3-CAM box; the redesign for the P4 kit is Task 6 in `docs/tien-do/ke-hoach-2026-12-30-p4-nano.md`. Recheck connector cutouts and mounting holes whenever you move those features on the PCB.
 - Keep manufacturing exports in `fab/`.
+- Technical references live in `docs/ky-thuat/`, status notes in `docs/tien-do/`.
+- The 3D web page source is in `web/3d-san-pham/nguon/`. `index.html` is build output from `dung.sh` and is not committed.
 
 ## Build and Test
 
@@ -20,7 +22,7 @@ For enclosure work, run `python3 -m pip install manifold3d numpy matplotlib` in 
 
 ## Coding Style and Naming
 
-Use four spaces for Python indentation, `snake_case` for functions and `UPPER_CASE` for dimensions in millimetres. Follow existing net names such as `CAM_XCLK` and `LCD_BL`. Extend the existing design checker for new connections.
+Use four spaces for Python indentation, `snake_case` for functions and `UPPER_CASE` for dimensions in millimetres. Follow existing net names such as `RS485_TX` and `LCD_BL`. Extend the existing design checker for new connections.
 
 ## Commits and Pull Requests
 

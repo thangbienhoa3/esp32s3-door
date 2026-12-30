@@ -24,6 +24,11 @@ Board khoá cửa nhận diện khuôn mặt, kit ESP32-P4-NANO (đổi từ ESP
 - Đường dẫn mặc định của MCP kicad vẫn trỏ vào bản cũ đã xoá: LUÔN truyền schematic_path/pcb_path/output_dir tới `devkit/`.
 - ERC của `devkit/` yếu: mọi chân đang khai là passive, nên 0 lỗi không chứng minh nguồn/đầu ra nối đúng. Phải so netlist với bảng chân.
 
+## Kế hoạch (người dùng chốt 30/12/2026)
+- Chỉ có một file kế hoạch: `docs/tien-do/ke-hoach.md` (việc, lỗi cần sửa, quyết định, nhật ký). Không tạo file kế hoạch, danh sách việc hay danh sách lỗi khác, kể cả khi một skill bảo tạo.
+- Có thay đổi thì sửa mục liên quan và thêm dòng nhật ký có ngày, rồi chạy `docs/tien-do/ke-hoach.py` để dựng lại HTML. Không sửa tay `ke-hoach.html`.
+- Đầu phiên đọc file này. Nếu "Tổng hợp gần nhất" cũ hơn ngày mới nhất trong nhật ký và ngày đó đã qua, tổng hợp lại theo quy tắc ở đầu file trước khi làm việc khác. Người dùng nói "tổng kết ngày" thì tổng hợp ngay.
+
 ## Kiểm tra
 - docs/ky-thuat/pinmap.md phải có trước khi vẽ sơ đồ. (Quy tắc chung ở ../CLAUDE.md ghi docs/pinmap.md; dự án này để ở docs/ky-thuat/.)
 - Xuất `fab/devkit/` rồi chạy `python3 tests/check_devkit.py`; phải kiểm chân kit ↔ net cho toàn bộ màn, cảm ứng, I2C, RS-485, tamper và các chân phải để trống.

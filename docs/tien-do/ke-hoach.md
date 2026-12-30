@@ -1,0 +1,239 @@
+# Kế hoạch chung: khoá cửa nhận diện khuôn mặt
+
+Cập nhật 30/12/2026. Tổng hợp gần nhất: 30/12/2026. **Đây là file kế hoạch duy nhất của dự án.** Việc còn lại, lỗi cần sửa, quyết định và nhật ký đều nằm ở đây. Kết quả kiểm tra board ở [báo cáo](report.md), thiết kế ở [đặc tả](../specs/2026-12-27-tach-relay-vao-trong-nha-design.md), chân ở [bảng chân](../ky-thuat/pinmap.md).
+
+**Tình hình:** Mạch đã vẽ xong, chưa đặt board được. Đổi FB1 (hẹn 31/12/2026) và mua kit làm được ngay. Đo xong dòng của kit mới đặt board, vì có thể phải đổi linh kiện nguồn.
+
+**Cách cập nhật**
+
+1. Có thay đổi thì sửa ngay mục liên quan, rồi thêm một dòng vào [nhật ký](#11-nhật-ký) dưới ngày hôm đó: `Thêm`, `Đổi`, `Bỏ` hoặc `Xong`, kèm mã việc và lý do.
+2. Cuối mỗi ngày tổng hợp một lần, chưa kịp thì làm ngay đầu phiên kế tiếp: soát mục 1 đến 10 cho khớp nhật ký, bỏ ý trùng, chuyển việc xong sang mục 10, chọn lại việc tiếp theo, rút nhật ký của ngày còn vài dòng, ghi lại ngày "Tổng hợp gần nhất".
+3. Không tạo file kế hoạch, danh sách việc hay danh sách lỗi khác. Bản cũ xem trong lịch sử git.
+4. Sửa xong chạy `docs/tien-do/ke-hoach.py` để dựng lại `ke-hoach.html`. Không sửa tay file HTML.
+5. Mã việc gồm tên phần và số nguyên: `MUA` mua và đo, `MACH` mạch, `KIEM` cách kiểm tra, `VO` vỏ hộp, `FW` firmware, `NHA` board trong nhà, `DIEN` cấp điện và thử. Việc mới lấy số kế tiếp trong phần đó. Không đánh số lại, không dùng lại mã đã bỏ. Số không phải thứ tự làm.
+6. Nhắc tới một việc thì viết tên kèm mã, ví dụ "Đổi FB1 (`MACH-1`)". Mã cũ như A13, 7.1 tra ở [bảng đổi mã](#mã-cũ-sang-mã-mới).
+7. Chỉ đánh dấu `[x]` khi có bằng chứng.
+8. Sau tên việc ghi việc đó đang chờ gì, in nghiêng: *Cần bạn mua hoặc chốt.*, *Chờ hàng về để đo.*, *Chờ việc trước xong.* hoặc *Chờ có board.* Không ghi gì là làm được ngay.
+9. Dòng "Tình hình" ở đầu file là tiêu đề của trang HTML: câu đầu là kết luận, sửa mỗi lần tổng hợp. Bản đồ tuyến nằm trong `ke-hoach.mau.html`, chỉ sửa khi thêm hoặc bỏ một chặng lớn.
+
+## 1. Việc tiếp theo
+
+| Thứ tự | Việc | Ai làm | Chờ gì |
+|---|---|---|---|
+| 1 | Đổi FB1 (`MACH-1`), hẹn 31/12/2026, xuất lại `fab/devkit/` | Claude | Không |
+| 2 | Mua kit, màn, hai cáp dẹt (`MUA-1`, `MUA-3`, `MUA-4`) | Người dùng | Không |
+| 3 | Dựng khối thô hộp mới (`VO-1`) | Claude, người dùng duyệt | Không |
+| 4 | Firmware phần thử được trên máy tính (`FW-1` đến `FW-3`, `FW-7`) | Claude | Không |
+| 5 | Đo dòng và điện áp của kit khi tải nặng (`MACH-3`, `MACH-4`, `MACH-6`) | Người dùng | Kit |
+| 6 | Đặt board | Người dùng | Việc 1 và 5, chốt cách nạp USB (`MACH-2`), xưởng xác nhận thông số (`MACH-12`) |
+
+## 2. Quyết định đã chốt
+
+| Ngày | Quyết định |
+|---|---|
+| Trước 30/12/2026 | Mở khoá bằng khuôn mặt và PIN. Relay ở board trong nhà, nối RS-485. Không Wi-Fi, không Bluetooth. Có bộ lưu điện 12 V, chìa ngoài, gạt tay trong |
+| 28/12/2026 | Đăng ký khuôn mặt bằng webcam laptop trong nhà. KiCad là bản gốc, Cuprio chỉ mô phỏng |
+| 29/12/2026 | Kit ESP32-P4-NANO mua rời, nối bằng hai cáp dẹt. Hộp dài, mỏng, kit ở trên, PCB ở dưới. Có khung chống cắm ngược |
+| 30/12/2026 | U5 là LMR33630 ra 5,1 V. D3 là SSL34. R11 nối tiếp tụ 1 nF |
+| 30/12/2026 | Camera OV5647 bản 70° thường, không đèn hồng ngoại. Cửa không cần chạy trong tối hoàn toàn |
+| 30/12/2026 | Chống ảnh giả bằng phần mềm: quay đầu ngẫu nhiên (bắt buộc) và mô hình AI (thử nghiệm). Không mua cảm biến ToF hay module nhận diện rời |
+
+## 3. Mua và đo
+
+- [ ] **MUA-1. Mua kit ESP32-P4-NANO.** *Cần bạn mua hoặc chốt.* Mua rời, không mua bộ KIT-A vì camera của bộ đó quá hẹp (ống kính 6 mm, phải đứng cách khoảng 0,9 m).
+- [x] **MUA-2. Mua camera OV5647.** Người dùng báo đã mua ngày 30/12/2026, bản 70° thường, không đèn hồng ngoại. Hàng về thì đo và thử ở `MUA-6`.
+- [ ] **MUA-3. Mua hai cáp dẹt 2×13.** *Cần bạn mua hoặc chốt.* Đo đầu IDC có vướng giắc loa cạnh P1 không.
+- [ ] **MUA-4. Mua màn MSP3526.** *Cần bạn mua hoặc chốt.* Chọn đúng 3.5 inch, cảm ứng điện dung, có cổng cáp dẹt 14 chân (link shop ghi 2.8/3.2/3.5 và "Mps4031"). Đo màn thật: bo 55,5 × 98 mm, lỗ 49,5 × 92 mm, thứ tự 14 chân so với J3.
+- [ ] **MUA-5. Đo phích và công tắc.** *Chờ hàng về để đo.* Phích J4, công tắc tamper, đường kính dây, jack và vỏ cầu chì.
+- [ ] **MUA-6. Đo kit và cáp thật.** *Chờ hàng về để đo.* Thứ tự chân và chiều rãnh của hai cáp dẹt, đầu IDC có vướng giắc loa ở P1 không, dòng tiêu thụ của kit, độ nét camera ở 50–70 cm. Với camera, xem thêm: tiêu cự khoảng 3,6 mm, có kính lọc hồng ngoại, bo khoảng 25 × 24 mm, cáp 15 chân, ảnh lúc thiếu sáng (thiếu thì thêm đèn trắng).
+- [x] **MUA-7. Tìm datasheet camera `OV5647`.** Xong 30/12/2026: [bản sơ bộ 1.0](../datasheets/camera/OV5647_datasheet_v1.0.pdf), 140 trang, tải từ UCTRONICS. Dòng tiêu thụ trong đó còn để trống (TBD, bảng 8-3), nên vẫn phải đo ở `MUA-8`. Bản này không có bản vẽ bo camera, đo trên hàng thật ở `MUA-6`.
+- [ ] **MUA-8. Chạy thử màn, camera và nhận diện cùng lúc trên kit.** *Chờ hàng về để đo.* Phím dưới 100 ms, camera từ 10 hình/giây, nhận người trong 2 giây. Đo dòng 5 V của kit lúc đó.
+
+## 4. Trước khi đặt board
+
+**Còn chặn việc đặt board:** Đổi FB1 (`MACH-1`) làm được ngay. Ba lỗi nguồn (`MACH-3`, `MACH-4`, `MACH-6`) cần số đo dòng thật của kit, vì có thể phải đổi linh kiện. Cần chọn cách nạp USB (`MACH-2`). Sửa mạch xong phải xuất lại `fab/devkit/` và so lại Gerber, file khoan (`KIEM-5`).
+
+### Mạch
+
+- [ ] **MACH-1. Đổi FB1 vì không đủ dòng định mức.** Phát hiện 30/12/2026 khi có datasheet. FB1 `GZ2012D101TF` chỉ chịu 800 mA, tính ở mức bề mặt nóng thêm 20 °C ([datasheet](../datasheets/nguon/FB1_GZ2012D101TF_C1015.pdf), mục 5.3.3). Toàn bộ dòng 12 V vào U5 đi qua FB1: bảng tải thử lên tới 0,909 A, CT-07 cho phép 0,95 A, U7 giới hạn tới 1,05 A. Cần đổi sang hạt ferrite 0805 chịu từ 1,5 A trở lên, giữ footprint; ưu tiên khoảng 100 Ω ở 100 MHz như cũ. **Người dùng hẹn sửa ngày 31/12/2026.** Các bước: chọn mã còn hàng ở JLCPCB và lưu datasheet; đổi Value, MPN, LCSC trong sơ đồ và PCB qua MCP kicad; sửa mã FB1 trong `yeu-cau-kiem-thu.md` và điện trở FB1 trong `tests/logic.py`; chạy ERC, DRC; xuất lại `fab/devkit/`; chạy `check_devkit.py` và `logic.py`.
+- [ ] **MACH-2. Cắm USB vào kit khi chưa có 12 V.** *Cần bạn mua hoặc chốt.* Kit có điện, còn U6 và màn thì không, dòng có thể chạy ngược qua chân tín hiệu. Suy luận từ netlist, chưa đo. `logic.py` mô phỏng riêng ca chỉ cắm USB: dòng ngược về +5V 2,9 mA, +5V nổi 2,10 V. Tạm thời cấp 12 V trước, hoặc rút hai cáp dẹt ở phía PCB rồi mới nạp.
+- [ ] **MACH-3. 5 V tại kit có thể thấp.** *Chờ hàng về để đo.* U5 ra 5,1 V, D3 (SSL34) sụt tối đa 0,45 V ở 3 A nên kit nhận khoảng 4,65 V, thấp hơn nữa khi tải nhảy. IC nguồn trên kit cần ít nhất 4,5 V (MP1658 tr. 3). Mô phỏng Cuprio 30/12/2026 (ép điện áp ở `KIT_5V`): 4,71 V khi kit lấy 1,06 A, 4,67 V khi lấy 2,0 A, chưa tính cáp dẹt và lúc tải nhảy. Đo tại chân 5 V của kit khi tải nặng (CT-12 trong đặc tả). Tải nhảy từ 0,50 lên 1,80 A: `simulate.py` cho 4,784 V trước D3, trừ sụt áp D3 thì đầu cáp chỉ còn khoảng 4,41 V, **dưới mức 4,5 V**. Số này ghép hai mô hình, chưa tính cáp và tụ trên kit.
+- [ ] **MACH-4. Có thể không lên nguồn khi kit kéo tải nặng.** *Chờ hàng về để đo.* Một lần mô phỏng Cuprio với nguồn giới hạn 2 A và tải 2 A cho +5V chỉ 3,2 V; nguồn 3 A hoặc tải 1,7 A thì bình thường. Chạy lại cùng ngày: trạng thái sụp lặp lại khi tính tĩnh, nhưng mô phỏng bật nguồn từ 0 V thì +5V lên đủ 5,11 V, kể cả nguồn chỉ cho 1 A và tải 2 A. Vậy có hai trạng thái, và chỉ có thể rơi vào trạng thái sụp khi 12 V đang chạy mà tụt sâu. Ở đầu vào 9 V, giới hạn 1 A, tải 2 A thì không lên được, vì cần khoảng 1,25 A. `logic.py` cũng cho kết quả xấu khi yêu cầu 2 A: nguồn 9 V thì kit chỉ còn 3,68 V, nguồn 12 V thì dòng vào 0,989 A, vượt CT-07 (0,95 A). Mô hình không có việc U7 ngắt rồi thử lại. Vẫn phải thử trên board thật.
+- [ ] **MACH-5. Nguồn yếu và tải nặng.** *Chờ hàng về để đo.* Đã thêm [bảng tải thử theo điện áp J4](../specs/2026-12-27-tach-relay-vao-trong-nha-design.md#tải-thử-trước-khi-có-số-đo-phần-cứng) và ca quá tải 9 V, 12 V. Giữ R24 ở 12 kΩ. Mức thử liên tục tối đa cho +5V: 1,30 A ở 9 đến dưới 12 V, 1,80 A ở 12 đến dưới 13 V, 2,00 A ở 13 đến 15 V. Chưa xác định tải thực của kit, cần đo đồng thời CT-07 và CT-12.
+- [ ] **MACH-6. Nhiệt nguồn.** *Chờ hàng về để đo.* Mô phỏng Cuprio 30/12/2026 trên board có đủ PCB, không khí 60 °C, +5V 2 A (gồm +3V3 0,3 A, kit 1,7 A qua D3): D3 124 °C; U5 109 °C (111 °C trên board nhập từ KiCad) và U3 104 °C, mức đặt ra 110 °C. **Đã đổi D3 từ SS34 (125 °C) sang SSL34 (150 °C)**, cùng vỏ, dư khoảng 26 °C ([datasheet](../datasheets/nguon/D3_SSL34_C382787.pdf) tr. 1). Datasheet tr. 2 còn giảm dòng cho phép khi vỏ trên 100 °C: ở 125 °C chỉ còn 1,5 A, nên phải đo nhiệt vỏ D3. Đã thử thêm đồng quanh D3: vẫn 107 °C ở mặt board, nên không thêm. Kit lấy 1,06 A thì D3 100 °C, U3 98 °C, U5 91 °C. +3V3 lên 0,5 A thì U3 121 °C. Số cũ tính từ sơ đồ (U3 111 và 144 °C, U5 84 °C, chưa có D3) bỏ. Nhiệt D3 khai tay 0,75 W (1,7 A × 0,44 V) vì Cuprio không tự tính dòng qua D3. CT-06 đã hạ từ 0,5 xuống 0,37 A; ở mức này U3 khoảng 111 °C, quá mức đặt ra 1 °C. U5 không còn dư ở 2 A. Ở mức thử 1,80 A với nguồn 12 V: D3 khoảng 117 °C, U3 và U5 khoảng 102 °C. Dòng tải vẫn là giả định: đo dòng thật của kit, màn, camera rồi so với CT-05 và CT-06 trong [đặc tả](../specs/2026-12-27-tach-relay-vao-trong-nha-design.md).
+- [ ] **MACH-7. Tụ X5R ở vùng nóng.** *Chờ có board.* Các tụ Samsung mã `CL..A` là X5R, chỉ bảo đảm tới 85 °C. Ở ca nặng nhất (hộp 60 °C, +5V 2 A), mặt board quanh U5, L1 mô phỏng khoảng 99 đến 103 °C, nên C2, C4, C5, C27, C28, C29 có thể quá mức này. Có từ trước, không do đổi trở 30/12/2026. Đo nhiệt khi có board; nếu quá thì đổi sang X7R hoặc giảm tải.
+- [ ] **MACH-8. 12V_IN gần U7 (mức thấp).** *Chờ có board.* Mô phỏng 30/12/2026 trên board có đủ PCB: ở 12 V, 0,93 A, Cuprio báo 12V_IN dao động gấp 1,2 lần mức 5% ở khoảng 140 kHz, vì trước U7 chỉ có C26 1 µF. Cuprio coi U7 là tải, còn thật ra U7 chỉ cho dòng đi qua và C3 10 µF nằm ngay sau nó, nên có thể báo quá. Chưa sửa mạch; đo khi có board, hoặc thêm tụ 10 µF 50 V nếu còn sửa PCB. Lần chạy chỉ có sơ đồ không báo lỗi này vì chưa có dây đồng. Nhiễu dội về nguồn 12 V của U5 ở 2 A nằm đúng mức giới hạn (0 dB dư); Cuprio khuyên thêm 10 µF ở `VIN`.
+- [ ] **MACH-9. Tụ đầu ra U3.** *Chờ có board.* C25 ở đầu ra U3 là tụ gốm 22 µF, datasheet AMS1117 tr. 4 ghi tụ tantalum. Đo xem U3 có dao động không.
+- [ ] **MACH-10. Ghi tên hai công tắc tamper lên sơ đồ và PCB.** J6 là tamper sau (tường), J7 là tamper trước (nắp): đã ghi vào `pinmap.md`, chưa ghi lên sơ đồ và mặt in PCB. Tấm gá và chỗ gắn hai công tắc trong `enclosure/` là của hộp cũ cho kit S3, chưa in thử; hộp P4 phải vẽ lại.
+- [ ] **MACH-12. Xác nhận thông số với xưởng.** *Cần bạn mua hoặc chốt.* Via 0,6/0,3, lỗ tản nhiệt 0,2 mm dưới U7, dây và khe 0,2, dày 1,6 mm.
+
+### Cách kiểm tra
+
+- [ ] **KIEM-1. ERC chưa bắt được lỗi nguồn.** ERC coi phần lớn chân là passive, nên 0 lỗi không chứng minh nguồn và đầu ra nối đúng. Khai loại chân; giá trị, cực tính và điện áp kéo lên kiểm bằng script.
+- [ ] **KIEM-2. Phép kiểm DRC đang tắt.** Bề rộng dây theo từng net nay do `tests/check_devkit.py` kiểm (DR-06), và DR-04 chặn việc tắt thêm phép kiểm DRC. Còn 9 phép DRC đang tắt, chưa xét từng phép có nên bật lại không, trước hết là luật courtyard.
+- [ ] **KIEM-3. Phạm vi dùng Cuprio bản 8.** [Cuprio bản 8](https://cuprio.dev/app/connect/ffdca114-6f15-44bf-8ae6-3356dfc95e7b) dùng để mô phỏng điện. Bản này còn pad nhiệt U7 cũ và chữ in trước khi sửa. Dùng file KiCad và Gerber trong `fab/devkit/` để kiểm gia công. Không dùng gói sản xuất của Cuprio bản 8.
+- [ ] **KIEM-4. Phần Cuprio không mô phỏng được.** *Chờ có board.* Cuprio vẽ được lúc bật nguồn (`scope: startup`) nhưng không có phần U7 giới hạn dòng, và không giả lập firmware bản này; điện áp các đường nguồn tính như không tải, trừ khi đặt `load: full`. Khai `loads` và `watts` thì phần nhiệt, sụt áp dây và tải tăng đột ngột tính được. Vẫn phải đo trên board thật.
+- [ ] **KIEM-5. Hai chỗ script chưa kiểm được.** *Cần bạn mua hoặc chốt.* Chập hai net chỉ dựa vào DRC; hình trong Gerber và file khoan chưa được `check_devkit.py` so với PCB. Chờ người dùng duyệt thành yêu cầu, xem "Đề xuất thêm" trong `yeu-cau-kiem-thu.md`. Đã so tay ngày 30/12/2026 trên đúng bản PCB hiện tại (SHA-256 `f933d056…`): 8 lớp Gerber khớp, 297/297 lỗ khớp vị trí và đường kính ([bước 5.4](../kiem-thu/2026-12-30-mach-p4-nano.html#gate56)). Sửa mạch thì phải so lại.
+- [ ] **KIEM-6. Soát cuối.** *Chờ việc trước xong.* Ghi kết quả, kích thước hộp mới và phần chưa thử vào `report.md` và đặc tả; soát toàn bộ thay đổi; hỏi người dùng trước khi commit.
+
+### Đã xong nhưng còn phải nhớ
+
+- [x] **MACH-11. Board ngoài không có bảo vệ quá dòng.** Xong 29/12/2026 trên sơ đồ và PCB, người dùng duyệt: U7 `TPS26600PWPR` (LCSC C544399; C202261 là bản `PWPT`, cùng chip khác cuộn), HTSSOP-16, thay cho D2, kèm C26 và R24. ERC 0, DRC 0 lỗi, 0 dây hở. Chưa đo trên board thật. Nguồn: TI SLVSDG2G.
+  - Thứ tự: J4 → D4 → tụ 1 µF 50 V (`CL10A105KB8NNNC`, đã có trong BOM) → IC → 12V_P (C3, FB1 giữ nguyên).
+  - `ILIM`: 12 kΩ 1% xuống RTN, giới hạn 0,95–1,05 A (tr. 7).
+  - `UVLO` nối vào IN. **Không nối RTN**: ngưỡng có sẵn là 14,25–15,75 V, board 12 V sẽ không lên điện (tr. 7, 19).
+  - `OVP` nối RTN: ngắt ở 31–34 V, dưới mức làm việc 36 V của U5 (tr. 7).
+  - `MODE` để hở: quá dòng 4 ms thì ngắt, thử lại sau 540 ms (tr. 21–23). `dVdT`, `IMON`, `FLT`, `SHDN` để hở. Datasheet không viết rõ việc để hở `SHDN`; suy từ hình 69 và áp tự có 2,7 V (tr. 7, 37).
+  - **RTN và pad giữa là một đảo đồng riêng, không được nối GND**: nối vào thì mất chống ngược cực và IC hỏng khi đấu ngược (tr. 26, 37).
+  - Mô phỏng Cuprio (board riêng `082330fc-82de-4b8e-9efc-7759499dc545`, bản 9): 0 lỗi ở tải thường. Cuprio không mô phỏng được việc U7 ngắt dòng, quá áp, đấu ngược. Khi có board, thử bằng nguồn chỉnh được: đấu ngược cực, tăng tải qua 1 A, chập 12V_P.
+  - Không bảo vệ được khi chập trước IC (J4, D4, dây), nên demo riêng hộp ngoài vẫn cần cầu chì 1 A trên dây dương.
+
+## 5. Vỏ hộp
+
+**Sửa:** `enclosure/enclosure.py`, `enclosure/render.py`, `docs/ky-thuat/camera-placement.md`. **Dựng lại:** các file STL, PNG, GLB trong `enclosure/`
+
+Hộp mới dài và mỏng (người dùng chốt 29/12): kit nằm trên, PCB nằm dưới, cùng tựa vào lưng hộp. Kích thước ước tính **78 × 188 × 44 mm** (hộp cũ 78,4 × 140,2 × 49). Nếu xếp kit chồng lên PCB thì hộp khoảng 78 × 140 × 65 mm và kit nằm ngay trên mạch nguồn nóng.
+
+- [ ] **VO-1. Dựng khối thô kiểu dài và mỏng.** Xuất ảnh mặt trước và mặt cắt. **Cho người dùng xem trước khi vẽ chi tiết.**
+- [ ] **VO-2. Viết khối kiểm va chạm trước.** *Chờ việc trước xong.* Theo file STEP của Waveshare (z = 0 là mặt trên kit):
+  - Bo 50 × 50 × 1,6. Bốn lỗ 2,7 mm, cách nhau 45,10 × 45,09, tâm cách mép 2,45.
+  - RJ45 cao 13,63, thò ra 1,12. USB-A cao 14,45, thò ra 1,65. USB-C cao 3,25, thò ra 1,2. Mặt dưới sâu thêm 2,2.
+  - Đầu cáp IDC trên kit: lấy tạm 38 × 6,1 mm, đo lại theo cáp mua được.
+  - Chạy với đế cũ: `check()` phải báo va chạm.
+- [ ] **VO-3. Đặt kit xoay 90° ngược chiều kim đồng hồ.** *Chờ việc trước xong.* P1 ở dưới, sát PCB, chân 1 bên trái. USB-C quay sang vách trái, RJ45 và USB-A quay sang vách phải. P1 nối J10, P2 nối J12, hai cáp lồng nhau, không vặn.
+- [ ] **VO-4. Dời nửa dưới của hộp.** *Chờ việc trước xong.* `OFF_Y` tăng khoảng 48 mm. Các hằng số tuyệt đối ở nửa dưới (jack, cầu chì, cút nối, dây 12 V, J6, J7, lỗ cáp, lỗ tường dưới, vít khoá, đế âm) cộng cùng khoảng dời đó, không gõ lại từng số.
+- [ ] **VO-5. Trụ đỡ kit và khe gió.** *Chờ việc trước xong.* Bốn trụ đỡ kit cao khoảng 4 mm, vít M2,5, liền với đế. Vách trái chừa chỗ rút cáp USB-C khi mở nắp. Khe gió đặt cả ở vùng kit lẫn vùng U3, U5. Camera chỉ giữ ảnh ổn định tới 50 °C, chạy được tới 70 °C ([datasheet](../datasheets/camera/OV5647_datasheet_v1.0.pdf) bảng 8-2), trong khi ca nóng nhất đang tính là hộp 60 °C, nên đặt camera xa vùng nguồn.
+- [ ] **VO-6. Khung chống cắm ngược phía kit.** *Chờ hàng về để đo.* Người dùng chốt 29/12. Khung in rời, bắt chung 4 vít của kit, ôm hàng chân P1 và P2, có rãnh nhận gờ của đầu cáp IDC nên xoay 180° không vào được. In nổi `P1`, `P2` và dấu chân 1. Tính cả rào nối cao ở P1 và giắc loa sát bên. Cáp P1 ngắn hơn cáp P2, không với tới P2. Chỉ chốt kích thước sau khi đo đầu cáp và kit thật. **Đạt khi:** mô hình đầu cáp xoay 180° va vào khung, cắm đúng thì không.
+- [ ] **VO-7. Chỗ gắn camera.** *Chờ việc trước xong.* Bỏ khung giữ OV5640 và tản nhiệt. Làm chỗ bắt bo camera khoảng 25 × 24 mm (đo hàng thật) trên nắp, lỗ ống kính theo bản vẽ hoặc hàng thật. Cáp 15 chân, dài khoảng 15 cm, từ cổng CAM của kit; phần dư gấp gọn sau camera.
+- [ ] **VO-8. Đường cáp màn.** *Chờ việc trước xong.* Màn giữ nguyên cách bắt. Tính lại đường cáp màn 80 mm vì không còn đi vòng qua kit S3; không vừa thì đổi độ dài cáp, không dời J3.
+- [ ] **VO-9. Chiều cao gắn hộp và góc nhìn.** *Chờ việc trước xong.* Trong `camera-placement.md`, tính lại chiều cao gắn hộp và góc nhìn theo camera đã chọn.
+- [ ] **VO-10. Dựng lại file in và xem ảnh.** *Chờ việc trước xong.* Chạy `enclosure.py`, `render.py`, `glb.py`. Xem ảnh mặt trước, mặt lưng, mặt dưới, mở nắp, cắt dọc.
+
+**Đạt khi:** không va chạm giữa mọi khối, treo hộp và mở nắp không kẹt, dây 12 V cách công tắc tamper ít nhất 3 mm, cả hai cáp dẹt có đường đi thật trong mô hình.
+
+[Bản phác 30/12/2026](../ky-thuat/phac-vo-p4.pdf) là 78,4 × 188,2 × 48,2 mm, chưa kiểm va chạm, chưa dùng để in. File in và ảnh của hộp cũ đã xoá; cần thì chạy lại `enclosure.py`, `render.py`, `glb.py`.
+
+### Phần của hộp cũ sẽ dùng lại
+
+- **Ba phần in:** tấm gá, đế, nắp. Treo vào hai móc trên rồi ngả đáy vào tường, khoá bằng hai vít M3 ở cạnh dưới. Demo chỉ cần chỗ bắt vít.
+- **Tamper:** J6 tì vào miếng rời của tấm gá, J7 bị chốt trên nắp đè. Lỗ vít công tắc là rãnh 3 mm: nới vít, đẩy tới khi nghe tách, đẩy thêm 0,3 mm rồi siết.
+- **Cáp tường:** qua lỗ ở lưng hộp có gioăng, siết dây rút, để dư khoảng 15 cm. Không đi chung ống với điện 220 V.
+- **Jack nguồn `DC-022B-2.0`** (LCSC C319097, 30 V 2 A): lỗ tròn 8,4 mm ở cạnh dưới, góc trái. Hỏi đường kính ren trước khi in. Bắt J7 trước rồi mới gắn jack. Jack chỉ để demo; lắp lên tường thì tháo dây jack khỏi J4 rồi mới nối cáp tường.
+- **Cầu chì 5×20:** gối đỡ nhận vỏ tới 13 mm, chừa dài 50 mm. Chưa chọn mã.
+- **Dây 12 V:** đi hết ở nửa trái, cách công tắc tamper ít nhất 3 mm, buộc 5 dây rút 2,5 × 100 mm. Không cần hàn: jack và vỏ cầu chì có sẵn dây, nối bằng cút cần gạt, đầu cos pin rỗng ở J4. Nhãn `12V+`, `GND`, `J6`, `J7`.
+- **Công tắc `D2F-01L`** chỉ có chân hàn: nhờ tiệm hàn sẵn dây vào COM và NO, đầu kia là đầu PH 2,0 mm 2 chân.
+- **Cáp màn:** 14 sợi, 0,5 mm, dài 80 mm, tiếp điểm cùng mặt (LCSC C5371209). Tính lại độ dài theo hộp mới. Cáp 30 cm kèm theo màn là loại khác, không dùng.
+
+Đo trước khi in: khoảng cách lỗ đế âm (đang lấy 83,5 mm), phích J4, đường kính cáp, gioăng và dây, công tắc thật. Hộp có khe gió, không chống nước.
+
+Khi mua màn: link shop ghi 2.8/3.2/3.5 và "Mps4031". Phải chọn đúng 3.5 inch, cảm ứng điện dung, có cổng cáp dẹt 14 chân.
+
+## 6. Firmware P4
+
+Viết mới. Mã xem trước camera cho ESP32-S3 đã xoá ngày 30/12/2026, còn trong git (`c9ce105`).
+
+**Sửa:** `firmware/`. **Dùng lại, không sửa:** `~/IoT/firmware/kit-console/core/` (nhận diện, tư thế mặt, kho mẫu)
+
+Máy đã có ESP-IDF 5.4.3, bộ biên dịch RISC-V và model nhận diện bản P4 trong `~/IoT/.local/face-smoke-session/`.
+
+- [ ] **FW-1. Đổi target sang `esp32p4`.** Flash 16 MB, bật PSRAM, console UART0. Bản chip v3.x cần ESP-IDF mới hơn (Waveshare khuyên 5.5.4); chưa biết kit thuộc bản nào, nên build bằng 5.4.3 trước và ghi rõ.
+- [ ] **FW-2. Khai chân trong `main/board.h`.** Mọi GPIO theo bảng chân. Thêm phép kiểm vào `tests/test_checkers.py`: số trong `board.h` phải trùng `pinmap.md`. Lúc khởi động: GPIO54 thấp để tắt Wi-Fi, `RS485_DE` (GPIO53) thấp để không phát lên cáp.
+- [ ] **FW-3. Phần lõi thử được trên máy tính.** Viết test trước:
+  - `tamper_classify(int mv)`: ngưỡng 720, 1000, 1400 mV, cần 3 lần đọc giống nhau để chống dội tiếp điểm. Đọc GPIO20 bằng ATTEN2.
+  - `pin_entry`: 6 chữ số, xoá được, tự xoá khi hết giờ. Hộp ngoài không tự xét PIN đúng hay sai; board trong nhà giữ quyền đó.
+- [ ] **FW-4. Trình điều khiển màn, cảm ứng, tamper, RS-485.** *Chờ việc trước xong.* Màn ST7796 qua SPI bắt đầu 20 MHz (`esp_lcd_st7796`), cảm ứng FT6336U ở địa chỉ 0x38, đèn nền GPIO5 mức cao là sáng, tamper qua ADC ATTEN2, RS-485 bán song công với DE tự động.
+- [ ] **FW-5. Chạy camera OV5647.** *Chờ việc trước xong.* Dùng `esp_video` 2.6 và `esp_cam_sensor` 2.7, chế độ 800 × 640, RAW8, 50 hình/giây. Xoay ảnh theo chiều gắn trong hộp.
+- [ ] **FW-6. Phát hiện và nhận diện mặt.** *Chờ việc trước xong.* Dùng model P4, nối với lõi của `kit-console`. Trỏ đường dẫn tới `~/IoT`, **không chép mã sang repo này vì repo công khai**.
+- [ ] **FW-7. Chống ảnh giả, lớp 1: quay đầu ngẫu nhiên.** Viết test trước, phần chọn yêu cầu và xét kết quả phải chạy được trên máy tính. Dùng `face_pose` của `kit-console`.
+  - Màn hình đưa ra chuỗi yêu cầu ngẫu nhiên (trái, phải, nhìn thẳng), mỗi yêu cầu có hạn vài giây. Sai hướng, quá hạn hoặc mất mặt thì làm lại từ đầu với chuỗi mới.
+  - Kiểm vẫn là cùng một người suốt chuỗi, để không đổi ảnh giữa chừng được. Đạt lớp 1 vẫn phải nhập PIN.
+- [ ] **FW-8. Chống ảnh giả, lớp 2: mô hình AI.** *Cần bạn mua hoặc chốt.* **Thử nghiệm, không chặn các bước sau.** Mô hình [Silent-Face-Anti-Spoofing](https://github.com/minivision-ai/Silent-Face-Anti-Spoofing) (Apache 2.0, ảnh vào 80 × 80, khoảng 0,43 triệu tham số). Chuyển sang ONNX rồi ESP-DL bằng `esp-ppq`. Chưa ai thử trên P4 trong dự án này.
+  - Đo thời gian chạy và độ chính xác trước và sau khi lượng tử hoá. Tác giả ghi kết quả đổi theo camera và ánh sáng, nên có thể phải huấn luyện thêm bằng ảnh từ OV5647.
+  - Không kịp hoặc không đạt thì tắt lớp này, giữ lớp 1 và PIN.
+- [ ] **FW-9. Giao diện trên màn hình.** *Chờ việc trước xong.* Xem trước camera, trạng thái khuôn mặt, bàn phím PIN, cảnh báo tamper.
+- [ ] **FW-10. Build sạch, chạy hết test trên máy.** *Chờ việc trước xong.* Viết danh sách thử khi có kit: từng chân, màn, cảm ứng, camera, tốc độ nhận diện, dòng điện. Khi có kit, thử giả mạo: ảnh in, ảnh trên điện thoại, video trên điện thoại, người thật, mỗi loại 20 lần. Ghi tỉ lệ lọt và tỉ lệ từ chối nhầm.
+
+**Đạt khi:** `idf.py build` thành công cho `esp32p4`, test trên máy đạt hết. Để đợt sau: giao thức mã hoá với board trong nhà, đăng ký người dùng từ laptop. Không dùng ToF hay module nhận diện rời (người dùng chốt 30/12/2026).
+
+## 7. Board trong nhà
+
+- [ ] **NHA-1. Vẽ board trong nhà.** Chưa vẽ. Gồm relay khoá, xét PIN và khoá sau 5 lần sai, nhận lệnh qua RS-485. Thiết kế ở [đặc tả](../specs/2026-12-27-tach-relay-vao-trong-nha-design.md). Trở cuối RS-485 làm theo `NHA-3`.
+- [ ] **NHA-2. Giao thức mã hoá với hộp ngoài.** *Chờ việc trước xong.* Kèm đăng ký người dùng từ laptop.
+- [ ] **NHA-3. Trở phân cực RS-485 ở board trong (chưa vẽ).** *Chờ việc trước xong.* Mức thấp. Board ngoài đã có C24 nối tiếp R11, nên với 390 Ω lúc rảnh còn ít nhất 0,417 V so với ngưỡng 0,200 V. Board trong phải làm giống vậy: trở cuối 120 Ω nối tiếp tụ 1 nF. Nếu không có tụ thì chỉ còn 0,222 V.
+
+## 8. Khi có board
+
+### Lần cấp điện đầu tiên
+
+Chưa làm được ngày 30/12, chờ có board và kit thật. Mục đích: phát hiện cáp sai hoặc ngược trước khi 5 V chạm tới chip.
+
+- [ ] **DIEN-1. Cấp 12 V khi chưa nối kit.** *Chờ có board.* Cấp 12 V bằng nguồn chỉnh được, giới hạn khoảng 0,2 A. Đo `KIT_5V` ở J10 chân 2, 4 và J12 chân 1: khoảng 4,5–5 V.
+- [ ] **DIEN-2. Đo thông mạch hai sợi cáp.** *Chờ có board.* Tắt nguồn trước. Cần đúng: chân 1 với 1, 26 với 26; 5 V không thông với GND.
+- [ ] **DIEN-3. Đo điện ở đầu cáp phía kit.** *Chờ có board.* Cắm cáp vào PCB, **chưa cắm vào kit**. Bật nguồn, đo ở đầu cáp phía kit: 5 V chỉ có ở lỗ 2, 4 của cáp P1 và lỗ 1 của cáp P2.
+- [ ] **DIEN-4. Nối kit, nâng dần giới hạn dòng.** *Chờ có board.* Tắt nguồn, cắm vào kit qua khung chống ngược. Bật lại, nâng dần giới hạn dòng, theo dõi dòng và nhiệt. Đo 5 V ở chân kit khi tải nặng.
+- [ ] **DIEN-5. Kiểm phích J4.** *Chờ có board.* Đo dây ở phích J4 đúng thứ tự 12V, GND, A, B; thử phích có xoay ngược được không. Về sau chỉ rút cắm cả phích, và chỉ tháo cáp dẹt ở phía PCB.
+
+### Sau khi lên điện
+
+- [ ] **DIEN-6. Đo `RS485_TX` tại U6.4 khi dùng cáp thật.** *Chờ có board.* Mức thấp. Mục UART của [hướng dẫn P4](../ky-thuat/quy-tac-espressif.md#uart-spi-và-usb) khuyên dùng UART1–4 và không yêu cầu trở nối tiếp TX. Chỉ cân nhắc thêm trở nếu có rung hoặc nhiễu.
+- [ ] **DIEN-7. Xem sóng SPI của màn.** *Chờ có board.* Mức thấp. [SPI-01 của P4](../ky-thuat/quy-tac-espressif.md#uart-spi-và-usb) khuyến nghị lọc xung sát nguồn phát. `LCD_SCL` có R19 33 Ω nhưng chưa có tụ xuống GND. R19 nằm trên PCB, cách chip bằng cả đoạn cáp dẹt. Chạy 20 MHz trước, xem sóng rồi mới tăng.
+- [ ] **DIEN-8. Thử công tắc tamper thật.** *Chờ hàng về để đo.* Mạch nay cho ít nhất 1,85 mA qua mỗi công tắc (trước là 0,08 mA). D2F-01L cần 1 mA ở 5 V (datasheet tr. 2); mức khoảng 1,56 mA ở 3,2 V là suy từ đồ thị tr. 5, Omron không vẽ vùng dưới 5 V.
+- [ ] **DIEN-9. Đo lúc bộ lưu điện 12 V chuyển nguồn.** *Chờ có board.* Để biết có cần chip giám sát nguồn không.
+- [ ] **DIEN-10. Đo nhiệt và sụt áp khi đóng hộp.** *Chờ có board.* Nhiệt U3, U5, sụt áp, và 5 V tại chân kit.
+- [ ] **DIEN-11. Hộp chưa thử chống nước.** *Chờ có board.* Hộp có khe gió.
+
+### Cắm điện cho demo
+
+- Chỉ demo hộp ngoài: adapter 12 V một chiều, 2 A, dương ở giữa, cầu chì 1 A trên dây dương, vào J4 chân 1 (+) và 2 (−). Demo cả bộ trong nhà và khoá: 12 V 3 A, cắm vào bộ trong nhà.
+- Không dùng adapter AC, 15 V trở lên hoặc sạc laptop: D4 dẫn từ 16,7 V.
+- Cấp 12 V trước, cắm USB sau; cất thì rút USB trước (`MACH-2`).
+- Lần đầu cấp điện: làm đủ `DIEN-1` đến `DIEN-5` trong [mục 8](#lần-cấp-điện-đầu-tiên).
+
+## 9. Rủi ro khác
+
+- **Cáp dẹt cắm ngược hoặc đổi P1 với P2:** 5 V chạm GND, `LDO_VO4` hoặc vào thẳng GPIO32, có thể hỏng chip. Đầu trên PCB có rãnh chống ngược, đầu trên kit thì không. F1, F2 không bảo vệ chỗ này. Đo thông mạch trước khi cấp điện.
+- **5 V tại kit sát ngưỡng.** U5 thấp nhất 4,94 V, trừ D3 (SSL34) tối đa 0,45 V ở 3 A còn 4,49 V, chưa trừ cáp. IC nguồn 3,3 V của kit cần ít nhất 4,5 V (MP1658 tr. 3), ngưỡng bật tối đa 4,35 V (tr. 4). Dòng thật nhỏ hơn 3 A nên sụt ít hơn. Giữ D3, đo ở chân 5 V của kit khi tải nặng.
+- **Dòng của kit chưa biết.** Espressif yêu cầu nguồn 3,3 V ít nhất 380 mA cho riêng chip và bộ nhớ, chưa gồm ESP32-C6, mạng dây và camera.
+- **Đầu cáp IDC sẽ vướng giắc loa ở P1.** Theo file STEP, giắc loa chỉ cách hàng chân 0,7 mm và cao 4,7 mm, trong khi đầu IDC dài hơn hàng chân khoảng 2,3 mm mỗi bên (ước tính). Cách xử lý: cắm thêm rào nối cao 2×13 để nâng đầu cáp, hoặc dùng đầu DuPont 2×13. Hộp đã chừa thêm chiều sâu cho cách đầu. PCB không phải sửa.
+- **SPI của màn đi qua cáp dẹt.** Bắt đầu 20 MHz, cáp ngắn, rồi tăng dần.
+- **Kích thước hộp là ước tính** tới khi kiểm va chạm xong (`VO-2`, `VO-10`). Chiều cao đầu cáp IDC và bo camera chưa đo trên hàng thật.
+- **Firmware chưa chạy trên kit.** Build được không chứng minh màn, camera hay nhận diện chạy đúng. Chưa biết bản chip trên kit.
+
+## 10. Đã xong
+
+- [x] **Vẽ mạch P4** (30/12/2026): 52 linh kiện, 201 chân. ERC 0, DRC 0 lỗi và 0 dây hở, kiểm tự động 52/52. Xem [báo cáo](report.md) và [kiểm mạch 30/12](../kiem-thu/2026-12-30-mach-p4-nano.html).
+- [x] **Trang 3D** (30/12/2026).
+- [x] **Lỗi đã đóng (mã cũ, không có mã mới):** vành đồng U7.17, A1, A5, A6, A8, A12, B3, C1, C6, D1, D2, E6. Mục chỉ thuộc kit S3 đã bỏ: E1, E2, E3, E8, E11, E12, C7b.
+
+### Trang 3D
+
+https://www.vuquangthang.xyz/3d-san-pham/ đã theo mạch P4 từ ngày 30/12/2026, chạy trên Worker Cloudflare `esp32s3-door-3d`. Vỏ hộp trên trang là bản phác. Cách dựng và kiểm ở [thiết kế trang](../specs/2026-12-30-trang-cua-3d-design.md). Sửa mạch hoặc hộp thì phải xuất lại hình rồi dựng lại, trang không tự cập nhật.
+
+## 11. Nhật ký
+
+### 30/12/2026
+
+- **Xong:** vẽ mạch P4, trang 3D.
+- **Thêm:** đổi FB1 (`MACH-1`), vì FB1 chỉ chịu 800 mA; phải xong trước khi đặt board.
+- **Đổi:** camera sang OV5647 bản 70° thường, vì không cần chạy trong tối hoàn toàn (mục 2, 3).
+- **Thêm:** chống ảnh giả hai lớp bằng phần mềm (`FW-7`, `FW-8`); bài thử giả mạo ở `FW-10`.
+- **Bỏ:** cảm biến ToF. Sai số ở 50 cm từ ±2,5 đến ±5,5 cm, ngang độ nhô của mũi ([datasheet](https://www.st.com/resource/en/datasheet/vl53l5cx.pdf) tr. 23).
+- **Đổi:** gộp ba file `ke-hoach-2026-12-30-p4-nano`, `viec-con-lai`, `loi-can-sua` vào file này.
+- **Đổi:** mã việc về một kiểu, tên phần kèm số, vì mã cũ có ba kiểu và trùng tên linh kiện (C2, C4, C5, L1). Mỗi việc chuyển về đúng mục của phần mình.
+- **Đổi:** trang HTML sang giao diện bản đồ tuyến (mẫu A), người dùng chốt.
+- **Xong:** datasheet `OV5647` (`MUA-7`). Thêm giới hạn nhiệt của camera vào `VO-5`.
+- **Xong:** mua camera (`MUA-2`), người dùng báo. Phần kiểm hàng chuyển sang `MUA-6`.
+
+### Mã cũ sang mã mới
+
+Đổi ngày 30/12/2026. Các mã mới không có ở đây là việc trước đó chưa có mã.
+
+| Phần | Mã cũ → mã mới |
+|---|---|
+| Mua và đo | E13 → `MUA-6`, E5 → `MUA-7` |
+| Mạch | A13 → `MACH-1`, A2 → `MACH-2`, A10 → `MACH-3`, A11 → `MACH-4`, C6b → `MACH-6`, C6c → `MACH-7`, C8 → `MACH-8`, E7 → `MACH-9`, E10 → `MACH-10`, A7 → `MACH-11` |
+| Cách kiểm tra | C2 → `KIEM-1`, C3 → `KIEM-2`, C4 → `KIEM-3`, C5 → `KIEM-4`, C7 → `KIEM-5`, Task 9 → `KIEM-6` |
+| Vỏ hộp (Task 6) | 6.1 → `VO-1`, 6.2 → `VO-2`, 6.3 → `VO-3`, 6.4 → `VO-4`, 6.5 → `VO-5`, 6.5b → `VO-6`, 6.6 → `VO-7`, 6.7 → `VO-8`, 6.8 → `VO-9`, 6.9 → `VO-10` |
+| Firmware (Task 7) | B5 → `FW-2`, B4 → `FW-3`, B1 và B2 → `FW-4`, 7.1 → `FW-1`, 7.2 → `FW-2`, 7.3 → `FW-3`, 7.4 → `FW-4`, 7.5 → `FW-5`, 7.6 → `FW-6`, 7.6a → `FW-7`, 7.6b → `FW-8`, 7.7 → `FW-9`, 7.8 → `FW-10` |
+| Board trong nhà | A9 → `NHA-3` |
+| Cấp điện và thử | L1 → `DIEN-1`, L2 → `DIEN-2`, L3 → `DIEN-3`, L4 → `DIEN-4`, L5 → `DIEN-5`, A3 → `DIEN-6`, A4 → `DIEN-7`, E9 → `DIEN-8`, E4 → `DIEN-9` |

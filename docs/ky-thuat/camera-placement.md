@@ -2,7 +2,7 @@
 
 Start with the **lens 1,550 mm above the floor**, facing straight out from a vertical wall. Stand **at least 540 mm from the lens**. These are calculated values for an OV5647 module with a 3.6 mm lens. Nothing has been measured on real hardware, so do not drill from this page yet.
 
-**The box in `enclosure/` does not fit this design.** It was drawn for the ESP32-S3-CAM kit and the OV5640. The new long, thin box (kit above, PCB below, estimated 78 × 188 × 44 mm) is Task 6 of [the plan](../tien-do/ke-hoach-2026-12-30-p4-nano.md). Lens position, wall-hole positions and lid angle will be added here once it is drawn.
+**The box in `enclosure/` does not fit this design.** It was drawn for the ESP32-S3-CAM kit and the OV5640. The new long, thin box (kit above, PCB below, estimated 78 × 188 × 44 mm) is tasks `VO-1` to `VO-10` of [the plan](../tien-do/ke-hoach.md). Lens position, wall-hole positions and lid angle will be added here once it is drawn.
 
 ## Calculate height and tilt
 
@@ -43,4 +43,4 @@ MSP3526, 3.5-inch ST7796U with capacitive touch, 55.5 × 98 board, four M3 holes
 
 ## Live preview
 
-There is no preview for this hardware yet. The code in `firmware/` targets the ESP32-S3 and an ST7789 screen. The ESP32-P4 port is Task 7 of the plan.
+There is no preview for this hardware yet. The code in `firmware/` targets the ESP32-S3 and an ST7789 screen. The ESP32-P4 port is tasks `FW-1` to `FW-10` of the plan.

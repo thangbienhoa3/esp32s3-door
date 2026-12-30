@@ -37,7 +37,7 @@ Cuprio ước tính theo giá JLCPCB ngày 30/12/2026, chưa gồm vận chuyể
 
 - Chưa có board, kit, màn hay camera thật để đo.
 - Hộp mới chưa vẽ, firmware cho P4 chưa viết, trang 3D chưa đổi.
-- Các mục còn mở: [lỗi cần sửa](loi-can-sua.md) và [việc còn lại](viec-con-lai.md).
+- Các mục còn mở: [kế hoạch chung](ke-hoach.md).
 
 ## Rủi ro
 

@@ -1,32 +1,33 @@
 # Báo cáo board Door face terminal
 
-Cập nhật 29/12/2026. Board ngoài của khoá cửa nhận diện khuôn mặt: `devkit/Door_face_terminal`, PCB 2 lớp 60 × 80 mm, cắm bo kit ESP32-S3-CAM N16R8. Báo cáo của mạch cũ có relay còn trong lịch sử git (`ed8d68c`).
+Cập nhật 30/12/2026. Board ngoài của khoá cửa nhận diện khuôn mặt: `devkit/Door_face_terminal`, PCB 2 lớp 60 × 80 mm, nối với kit ESP32-P4-NANO bằng hai cáp dẹt 2×13. Sơ đồ và PCB đã vẽ xong, **chưa đặt hàng**. Hộp, firmware và trang 3D vẫn theo kit cũ. Báo cáo của mạch dùng ESP32-S3-CAM còn trong lịch sử git (`e4c4214`).
 
 ## Cấu hình
 
 - **Màn:** MSP3526, 3.5 inch, 320 × 480, ST7796U, cảm ứng điện dung FT6336U, cấp 3,3 V.
-- **Camera:** OV5640 lấy nét tự động, Seeed 114993115, cấp 2,8 V.
-- **Nguồn:** 12 V vào J4, qua D4 và U7 (TPS26600), xuống 5 V (U5), 3,3 V (U3), 2,8 V (U4).
-- **Ra bộ trong nhà:** RS-485 (U6). Relay khoá nằm ở bộ trong nhà.
-- **Tamper:** hai công tắc, đọc chung bằng ADC ở GPIO2.
-- **Hộp:** 78,4 × 140,2 × 49,0 mm, ba phần in.
+- **Camera:** OV5647 tiêu cự 3,6 mm, cắm thẳng cổng CSI của kit, không qua PCB.
+- **Nguồn:** 12 V vào J4, qua D4 và U7 (TPS26600, giới hạn khoảng 1 A), xuống 5,1 V (U5, LMR33630), 3,3 V (U3).
+- **Ra bộ trong nhà:** RS-485 (U6) qua cầu chì tự phục hồi F1, F2. Relay khoá nằm ở bộ trong nhà.
+- **Tamper:** hai công tắc, đọc chung bằng ADC ở GPIO20.
 
 ## Kết quả kiểm tra
 
-- `python3 tests/check_devkit.py`: 38/40 mã đạt, 0 lỗi, 2 cảnh báo. Footprint R22, C23 (không lắp) lệch thư viện; mức cao từ camera thấp nhất 2,470 V, ESP32 cần 2,475 V.
-- ERC 0 lỗi, DRC 0 lỗi, 0 dây hở. ERC đang coi mọi chân là passive, nên không chứng minh được nguồn và đầu ra nối đúng; phần này do script so với bảng chân.
-- `enclosure/enclosure.py`: không va chạm, dây 12 V cách công tắc tamper 4,6 mm (yêu cầu 3 mm).
+Chi tiết ở [báo cáo 30/12/2026](../kiem-thu/2026-12-30-mach-p4-nano.html).
+
+- `python3 tests/check_devkit.py`: 35/36 mã đạt, 0 lỗi, 1 cảnh báo DR-03 (7 footprint lệch thư viện: R22, C23 không lắp; C5, C28, C29, R25, R26 do sửa chữ in, pad không đổi).
+- ERC 0 lỗi, DRC 0 lỗi, 0 dây hở. ERC coi phần lớn chân là passive, nên không chứng minh được nguồn và đầu ra nối đúng; phần này do script so với bảng chân.
+- Mô phỏng có PCB, trong hộp 60 °C, +5V 2 A (gồm +3V3 0,3 A, kit 1,7 A): D3 khoảng 124 °C (đã đổi sang SSL34, chịu 150 °C), U5 từ 109 đến 111 °C (mức đặt ra 110 °C), U3 khoảng 105 °C. Dòng tải là giả định; phải đo dòng kit và nhiệt D3 khi có board.
 
 ## Chưa làm, chưa kiểm
 
-- Chưa có board, màn hay hộp thật để đo. Kích thước màn lấy từ bản vẽ của hãng.
-- Firmware chưa viết cho màn và mạch này.
+- Chưa có board, kit, màn hay camera thật để đo.
+- Hộp mới chưa vẽ, firmware cho P4 chưa viết, trang 3D chưa đổi.
 - Các mục còn mở: [lỗi cần sửa](loi-can-sua.md) và [việc còn lại](viec-con-lai.md).
 
 ## Rủi ro
 
-- **USB và 12 V:** cắm USB vào kit khi chưa có 12 V thì dòng có thể chạy ngược vào U6, màn, camera. Cấp 12 V trước.
-- **Nhiệt:** ở tải nặng giả định, U5 lên khoảng 144 °C theo mô phỏng, vượt mức 125 °C. Phải đo dòng thật.
-- **Cắm kit:** cắm lệch một lỗ thì 5 V chạm GND.
+- **Cáp dẹt cắm ngược ở phía kit:** 5 V có thể vào thẳng GPIO và làm hỏng chip. Đo thông mạch trước khi cấp điện.
+- **5 V tại kit:** ước tính khoảng 4,6 V, sát mức 4,5 V mà kit cần.
+- **USB và 12 V:** cắm USB vào kit khi chưa có 12 V thì dòng có thể chạy ngược vào U6 và màn. Cấp 12 V trước.
 - **Khoá cửa:** chỉ dùng khoá 12 V một chiều ở bộ trong nhà, không đưa điện 220 V vào hộp nào.
-- **Thông số xưởng cần người dùng xác nhận:** via 0,6/0,3 mm, dây và khe từ 0,2 mm, dày 1,6 mm.
+- **Thông số xưởng cần người dùng xác nhận:** via 0,6/0,3 mm, lỗ tản nhiệt 0,2 mm dưới U7, dây và khe từ 0,2 mm, dày 1,6 mm.

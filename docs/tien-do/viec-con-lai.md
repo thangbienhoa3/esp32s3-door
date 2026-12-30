@@ -1,36 +1,41 @@
 # Việc còn lại
 
-Cập nhật 29/12/2026. Mạch đang dùng là `devkit/Door_face_terminal`, màn là `MSP3526` 3.5 inch. Lỗi mạch và firmware ghi ở [lỗi cần sửa](loi-can-sua.md), chân ở [bảng chân](../ky-thuat/pinmap.md). Ghi chú của các bản trước (màn 2,8 và 4 inch, board Cuprio r31 đến r60) còn trong lịch sử git (`ed8d68c`).
+Cập nhật 30/12/2026. Mạch đang dùng là `devkit/Door_face_terminal` cho kit ESP32-P4-NANO. Thứ tự làm theo [kế hoạch 30/12](ke-hoach-2026-12-30-p4-nano.md): mạch xong tới Task 5; tiếp theo là hộp, firmware, trang 3D. Lỗi ghi ở [lỗi cần sửa](loi-can-sua.md), chân ở [bảng chân](../ky-thuat/pinmap.md).
 
-## Trước khi in hộp
+## Mua và đo
 
+- Kit ESP32-P4-NANO mua rời, không mua bộ KIT-A vì camera của bộ đó quá hẹp.
+- Camera OV5647 tiêu cự 3,6 mm, bo 25 × 24 mm, cáp 15 chân. Thử nét ở 50–70 cm.
+- Hai cáp dẹt 2×13. Đo đầu IDC có vướng giắc loa cạnh P1 không.
 - Đo màn thật: bo 55,5 × 98 mm, lỗ 49,5 × 92 mm, thứ tự 14 chân so với J3.
-- Đo camera thật: điện áp, chiều tiếp xúc của cáp, tiêu cự và góc nhìn.
 - Đo phích J4, công tắc tamper, đường kính dây, jack và vỏ cầu chì.
 
 ## Trước khi đặt board
 
-- Chạy thử màn, camera và nhận diện cùng lúc trên kit: phím dưới 100 ms, camera từ 10 hình/giây, nhận người trong 2 giây.
-- Xử lý các mục còn mở trong [lỗi cần sửa](loi-can-sua.md), trước hết là A2 và C7.
-- Xác nhận với xưởng: via 0,6/0,3, dây và khe 0,2, dày 1,6 mm.
+- Chạy thử màn, camera và nhận diện cùng lúc trên kit: phím dưới 100 ms, camera từ 10 hình/giây, nhận người trong 2 giây. Đo dòng 5 V của kit lúc đó.
+- Xử lý các mục còn mở trong [lỗi cần sửa](loi-can-sua.md), trước hết là A2, A10 và C7.
+- Xác nhận với xưởng: via 0,6/0,3, lỗ tản nhiệt 0,2 mm dưới U7, dây và khe 0,2, dày 1,6 mm.
 - Khai loại chân nguồn và đầu ra để ERC có tác dụng, xét bật lại luật courtyard trong DRC.
-- Sửa mạch thì xuất lại `fab/devkit/` rồi chạy `python3 tests/check_devkit.py`.
 
 ## Firmware
 
-Hiện chỉ có xem trước camera, viết cho màn ST7789 và mạch cũ, chưa dùng được với board này.
+Mã hiện có chỉ xem trước camera trên ESP32-S3, không dùng được với kit P4.
 
-- Màn ST7796, cảm ứng FT6336U, đèn nền mức cao là sáng.
-- Bàn phím PIN 6 số, khoá sau 5 lần sai.
+- Màn ST7796, cảm ứng FT6336U, đèn nền GPIO5 mức cao là sáng.
+- Camera OV5647 qua `esp_video`.
+- Bàn phím PIN 6 số. Board trong nhà xét PIN và khoá sau 5 lần sai.
 - Nhận diện khuôn mặt, yêu cầu quay đầu ngẫu nhiên.
-- RS-485 ở GPIO19/20, tamper đọc ADC GPIO2, console sang UART0.
+- RS-485 ở GPIO2 (TX), 3 (RX), 53 (DE); tamper đọc ADC GPIO20.
 
 ## Khi có board
 
-- Đo nhiệt U3, U5 khi đóng hộp, sụt áp, và điện áp camera.
+- Làm đủ các bước L1–L5 "Lần cấp điện đầu tiên" trong kế hoạch trước khi nối kit.
+- Đo nhiệt U3, U5 khi đóng hộp, sụt áp, và 5 V tại chân kit.
 - Hộp có khe gió, chưa thử chống nước.
 
-## Vỏ hộp có tấm gá, tamper và dây âm tường
+## Vỏ hộp cũ (cho kit ESP32-S3-CAM)
+
+Hộp trong `enclosure/` không chứa được kit P4. Người dùng đã chốt làm lại: dài, mỏng, kit ở trên, PCB ở dưới, ước tính 78 × 188 × 44 mm (Task 6 của [kế hoạch 30/12](ke-hoach-2026-12-30-p4-nano.md)). Phần dưới giữ lại vì tấm gá, tamper, jack và dây 12 V sẽ dùng lại; kích thước tổng và số đo cáp màn thì không.
 
 Hộp thành ba phần in: `plate.stl` (tấm gá), `base.stl` (đế), `lid.stl` (nắp). Kích thước **78,4 × 140,2 × 49,0 mm**. Người dùng chốt: demo chỉ cần chỗ bắt vít, chưa lắp vít.
 
@@ -70,13 +75,13 @@ Người dùng chốt màn 3.5 inch cảm ứng điện dung. Mã dùng để v�
 
 ## Cắm điện cho demo
 
-Trang có bốn tab: giới thiệu, mô hình 3D, sơ đồ nguyên lý (7 trang) và mạch in (10 lớp), nét vẽ lấy từ SVG do KiCad xuất. Sửa mạch thì xuất lại SVG rồi chạy `web/3d-san-pham/nguon/dung.sh`. Địa chỉ công khai: https://www.vuquangthang.xyz/3d-san-pham/, chạy trên Worker Cloudflare `esp32s3-door-3d`, đưa bản mới lên qua MCP cloudflare. Đổi hình hộp thì chạy `web/3d-san-pham/nguon/chup_anh.cjs` để chụp lại ảnh tab Giới thiệu trước khi dựng.
+**Trang này còn theo kit cũ, không dùng để đấu dây cho mạch P4.** Trang có bốn tab: giới thiệu, mô hình 3D, sơ đồ nguyên lý (7 trang) và mạch in (10 lớp), nét vẽ lấy từ SVG do KiCad xuất. Sửa mạch thì xuất lại SVG rồi chạy `web/3d-san-pham/nguon/dung.sh`. Địa chỉ công khai: https://www.vuquangthang.xyz/3d-san-pham/, chạy trên Worker Cloudflare `esp32s3-door-3d`, đưa bản mới lên qua MCP cloudflare. Đổi hình hộp thì chạy `web/3d-san-pham/nguon/chup_anh.cjs` để chụp lại ảnh tab Giới thiệu trước khi dựng.
 
 Trang [mô hình 3D](https://www.vuquangthang.xyz/3d-san-pham/), nút **Cắm điện**: thử adapter, cách đấu dây, và 9 bước cắm điện thật lần đầu.
 
 - Chỉ demo hộp ngoài: adapter 12 V một chiều, 2 A, dương ở giữa, cầu chì 1 A trên dây dương, cắm vào jack ở cạnh dưới hộp, dây trong hộp tới J4 chân 1 (+) và 2 (−). Demo cả bộ trong nhà và khoá: 12 V 3 A, cắm vào bộ trong nhà.
 - Không dùng adapter AC, 15 V trở lên hoặc sạc laptop: D4 dẫn từ 16,7 V.
 - Cấp 12 V trước, cắm USB sau; cất thì rút USB trước (lỗi A2).
-- Dựng lại 29/12/2026 theo mạch có U7, J12: có điện thì trang tự lại gần board, dòng chạy theo đường đồng thật, kèm số ampe từng chặng. Dòng tải là giả định.
+- Trang đang chạy là bản 29/12/2026, theo kit ESP32-S3-CAM và mạch cũ, chưa đổi sang P4: có điện thì trang tự lại gần board, dòng chạy theo đường đồng thật, kèm số ampe từng chặng. Dòng tải là giả định.
 - Trang diễn cảnh cắm jack, cắm ổ điện, cầu chì đứt, màn hình bật và hai công tắc tamper đóng mở. Nội dung trên màn là minh hoạ, firmware chưa viết.
 - Kết quả tính từ netlist và datasheet, chưa đo trên board thật. Logic ở `web/3d-san-pham/nguon/dien_tinh.js`, kiểm bằng `node web/3d-san-pham/nguon/thu_dien.mjs`.

@@ -12,7 +12,7 @@ import check_devkit as c
 GOC = pathlib.Path(__file__).resolve().parent.parent
 NET, PCB = (f"fab/devkit/{c.FILE[k]}" for k in ("net", "pcb"))
 YC = "docs/ky-thuat/yeu-cau-kiem-thu.md"
-NEN = (set(), {"TT-08", "DR-03"})  # KC-02: lỗi đã biết của bản hiện tại
+NEN = (set(), {"DR-03"})  # KC-02: lỗi đã biết của bản hiện tại
 
 
 def edit_xml(p, ham):
@@ -156,8 +156,9 @@ def swap_pins(b, ref, n1, n2):
 
 
 # Chép riêng từ sơ đồ kit, không lấy từ script: script thiếu chân thì bài kiểm phải thấy
-CHAN_CAM = [("J10", "13", "GPIO3"), ("J10", "14", "GPIO46"),
-            *((j, p, g) for j in ("J11", "J12") for p, g in (("11", "GPIO37"), ("12", "GPIO36"), ("13", "GPIO35"), ("14", "GPIO0"), ("15", "GPIO45")))]
+CHAN_CAM = [*(("J10", p, g) for p, g in (("1", "3V3"), ("8", "GPIO37"), ("10", "GPIO38"), ("17", "3V3"), ("18", "GPIO24"), ("19", "GPIO25"), ("26", "GPIO36"))),
+            *(("J12", p, g) for p, g in (("2", "LDO_VO4"), ("5", "3V3"), ("6", "GPIO0"), ("8", "GPIO1"), ("12", "GPIO6"), ("13", "GPIO54"), ("15", "GPIO47"), ("16", "GPIO48"),
+                                         ("17", "GPIO46"), ("19", "GPIO45"), ("20", "C6 RX"), ("21", "C6 IO12"), ("22", "C6 TX"), ("23", "C6 IO13"), ("24", "C6 IO9")))]
 
 
 def mark_dnp(b, ref):
@@ -276,13 +277,13 @@ def mismatch_footprint(b):
 
 
 def pin_on_two_nets(b):
-    edit_xml(b.d / NET, lambda r: ET.SubElement(next(n for n in r.find("nets") if n.get("name") == "GND"), "node", ref="J10", pin="4"))
+    edit_xml(b.d / NET, lambda r: ET.SubElement(next(n for n in r.find("nets") if n.get("name") == "GND"), "node", ref="J10", pin="3"))
 
 
 def pin_on_two_nets_pcb(b):
     def edit(r):
         s = next(s for l in r.iter() if c.local_tag(l) == "LayerFeature" and l.get("layerRef") == "F.Cu" for s in l if s.get("net") == "GND")
-        ET.SubElement(s, "PinRef", componentRef="J10", pin="4")
+        ET.SubElement(s, "PinRef", componentRef="J10", pin="3")
     edit_xml(b.d / PCB, edit)
 
 
@@ -314,25 +315,24 @@ LOI = [
     ("DB-01", "PCB thừa một linh kiện", lambda b: b.replace_text(PCB, 'refDes="H1"', 'refDes="X1"')),
     ("DB-01 DB-03 SX-03", "PCB có hai R3", lambda b: b.replace_text(PCB, 'refDes="H1"', 'refDes="R3"')),
     ("DB-02", "PCB nối R14.2 vào +5V, sơ đồ đúng", lambda b: b.set_pcb_net("R14", "2", "+5V")),
-    ("DB-02 BC-01", "Sơ đồ đổi camera D0, PCB chưa cập nhật", lambda b: b.set_schematic_net("J10", "17", "CAM_Y3")),
-    ("DB-02", "J10.4 mặt dưới khác net mặt trên", lambda b: b.set_pcb_net("J10", "4", "CAM_SIOC", "B.Cu")),
-    ("DB-02", "J10.4 mặt trên không có net", lambda b: b.set_pcb_net("J10", "4", None, "F.Cu")),
-    ("DB-02 BC-01", "J10.4 thuộc hai net trên sơ đồ", lambda b: pin_on_two_nets(b)),
-    ("DB-02 BC-01", "J10.4 thuộc hai net ở cả sơ đồ lẫn PCB", lambda b: (pin_on_two_nets(b), pin_on_two_nets_pcb(b))),
+    ("DB-02 BC-01", "Sơ đồ đổi chân LCD_DC, PCB chưa cập nhật", lambda b: b.set_schematic_net("J10", "22", "LCD_SCL_R")),
+    ("DB-02", "J10.3 mặt dưới khác net mặt trên", lambda b: b.set_pcb_net("J10", "3", "KIT_SCL", "B.Cu")),
+    ("DB-02", "J10.3 mặt trên không có net", lambda b: b.set_pcb_net("J10", "3", None, "F.Cu")),
+    ("DB-02 BC-01", "J10.3 thuộc hai net trên sơ đồ", lambda b: pin_on_two_nets(b)),
+    ("DB-02 BC-01", "J10.3 thuộc hai net ở cả sơ đồ lẫn PCB", lambda b: (pin_on_two_nets(b), pin_on_two_nets_pcb(b))),
     ("DB-03", "PCB dùng MPN khác", lambda b: b.replace_text(PCB, "R3_0603WAF5600T5E", "R3_0603WAF5601T5E")),
     ("DB-03", "PCB dùng footprint khác", lambda b: mismatch_footprint(b)),
     ("DB-03", "Trường MPN trên PCB khác Value", lambda b: edit_xml(b.d / PCB, lambda r: b.set_pcb_mpn(r, "R13", "0603WAF4702T5E"))),
     ("DB-04 DB-02 BC-01 BC-02", "Netlist mất một chân", lambda b: b.set_schematic_net("C17", "2", None)),
-    ("BC-01", "Đảo camera D0 với D1", lambda b: (b.set_net("J10", "17", "CAM_Y3"), b.set_net("J10", "15", "CAM_Y2"))),
+    ("BC-01", "Đảo LCD_SCL với LCD_DC", lambda b: (b.set_net("J10", "21", "LCD_DC_R"), b.set_net("J10", "22", "LCD_SCL_R"))),
     ("BC-01", "Đảo RS-485 A với B ở J4", lambda b: swap_rs485_ab(b)),
-    ("BC-01 TT-02 TT-03 TT-05 TT-06 TT-01", "Đầu ra U3 nối vào +5V", lambda b: (b.set_net("U3", "2", "+5V"), b.set_net("U3", "4", "+5V"))),
+    ("BC-01 TT-02 TT-03 TT-06 TT-01", "Đầu ra U3 nối vào +5V", lambda b: (b.set_net("U3", "2", "+5V"), b.set_net("U3", "4", "+5V"))),
     ("BC-01", "J3.14 (SD_CS) phải để trống", lambda b: b.set_net("J3", "14", "GND")),
     ("BC-02 DB-01 DB-02 GT-02 SX-01 SX-02 SX-07", "Thêm R99 ngoài bảng", lambda b: add_part(b)),
-    ("BC-04 BC-01", "J12 khác J11", lambda b: b.set_net("J12", "6", "LCD_CS")),
-    ("GT-01 TT-02 TT-03 TT-04 TT-05 TT-06 TT-01", "U3 thành bản 5 V", lambda b: b.set_mpn("U3", "AMS1117-5.0")),
+    ("GT-01 TT-02 TT-03 TT-04 TT-06 TT-01", "U3 thành bản 5 V", lambda b: b.set_mpn("U3", "AMS1117-5.0")),
     ("GT-01 GT-02 TT-02", "R12 thành 10 MΩ", lambda b: b.set_mpn("R12", "0603WAF1005T5E")),
     ("GT-01 DB-03 SX-01 SX-02 SX-07", "Trường MPN khác Value", lambda b: edit_part_field(b, "D5", "MPN", "SM05")),
-    ("GT-02", "Bảng và mạch cùng ghi MPN 100 Ω cho trở 10 kΩ", lambda b: b.set_mpn("R9", "0603WAF1000T5E", "10 kΩ")),
+    ("GT-02", "Bảng và mạch cùng ghi MPN 100 Ω cho trở 10 kΩ", lambda b: b.set_mpn("R10", "0603WAF1000T5E", "10 kΩ")),
     ("GT-02", "Tụ 100 pF ghi là 100 nF", lambda b: b.set_mpn("C17", "CC0603KRX7R9BB101", "100 nF")),
     ("GT-03 BC-01", "C17 hai đầu cùng GND", lambda b: b.set_net("C17", "1", "GND")),
     ("BC-01", "Pad giữa U7 nối GND", lambda b: b.set_net("U7", "17", "GND")),
@@ -341,18 +341,15 @@ LOI = [
     ("GT-04 BC-01", "D3 ngược", lambda b: swap_pins(b, "D3", "KIT_5V", "+5V")),
     ("GT-05 BC-01", "R14 kéo lên +5V", lambda b: b.set_net("R14", "2", "+5V")),
     ("GT-05 BC-01", "R14 kéo lên 12 V", lambda b: b.set_net("R14", "2", "12V_IN")),
-    ("GT-05 BC-01 TT-07", "SIOD (J10) kéo lên KIT_5V", lambda b: b.set_net("R6", "2", "KIT_5V")),
+    ("GT-05 BC-01", "KIT_SDA kéo lên KIT_5V", lambda b: (b.set_net("R14", "1", "KIT_SDA"), b.set_net("R14", "2", "KIT_5V"))),
     ("GT-05 BC-01", "LCD_SCL kéo lên +5V, qua trở 33 Ω", lambda b: (b.set_net("R15", "1", "LCD_SCL"), b.set_net("R15", "2", "+5V"))),
-    ("GT-06", "Hai mã LCSC cho cùng một MPN", lambda b: edit_part_field(b, "R8", "LCSC", "C1")),
-    ("GT-06", "Một mã LCSC cho hai MPN", lambda b: edit_part_field(b, "U4", "LCSC", "C6186")),
+    ("GT-06", "Hai mã LCSC cho cùng một MPN", lambda b: edit_part_field(b, "R10", "LCSC", "C1")),
+    ("GT-06", "Một mã LCSC cho hai MPN", lambda b: edit_part_field(b, "U6", "LCSC", "C6186")),
     ("TT-02", "R12 = 200 Ω, trùng mức với J7", lambda b: b.set_mpn("R12", "0603WAF2000T5E", "200 Ω")),
     ("TT-02", "R12 = 261 Ω, vừa dưới 100 mV", lambda b: b.set_mpn("R12", "0603WAF2610T5E", "261 Ω")),
     ("TT-03 SX-07", "C21 = 22 µF", lambda b: b.set_mpn("C21", "CL21A226MAQNNNE", "22 µF")),
     ("TT-04 BC-01", "U3 lấy nguồn từ +3V3", lambda b: b.set_net("U3", "3", "+3V3")),
-    ("TT-05 BC-01", "U4 lấy nguồn từ +2V8", lambda b: b.set_net("U4", "1", "+2V8")),
     ("TT-06 BC-01", "U6 lấy nguồn từ +5V", lambda b: b.set_net("U6", "8", "+5V")),
-    ("TT-06 BC-01", "U6 lấy nguồn từ +2V8", lambda b: b.set_net("U6", "8", "+2V8")),
-    ("TT-07 BC-01", "SIOD kéo lên +3V3", lambda b: b.set_net("R6", "2", "+3V3")),
     ("TT-09 GT-01", "D4 thành loại 14 V", lambda b: b.set_mpn("D4", "SMBJ14CA")),
     ("DR-01", "ERC có một vi phạm", lambda b: edit_report(b, "erc", lambda d: d["sheets"][-1]["violations"].append({"type": "pin_not_connected", "severity": "warning"}))),
     ("DR-01", "Báo cáo ERC mất trang Tamper", lambda b: edit_report(b, "erc", lambda d: d.update(sheets=[s for s in d["sheets"] if s["path"] != "/Tamper/"]))),
@@ -370,7 +367,7 @@ LOI = [
     ("DR-05 DR-06", "Mất dây SW", lambda b: edit_traces(b, "SW", lambda cha, x: cha.remove(x))),
     ("DR-05", "Pad R14.2 dịch xa khỏi dây", lambda b: move_pad(b, "R14", "2")),
     ("DR-06", "Dây +5V còn 0,2 mm", lambda b: set_trace_width(b, "+5V", 0.2)),
-    ("DR-06", "Một dây tín hiệu 0,19 mm", lambda b: set_trace_width(b, "CAM_Y2", 0.19, 1)),
+    ("DR-06", "Một dây tín hiệu 0,19 mm", lambda b: set_trace_width(b, "LCD_CS", 0.19, 1)),
     ("SX-01", "BOM ghi sai trị số R13", lambda b: b.edit_csv_row("bom", "R13", Value="0603WAF4702T5E")),
     ("SX-01", "BOM thiếu C25", lambda b: b.edit_csv_row("bom", "C25", xoa=True)),
     ("SX-01", "BOM lặp C25", lambda b: b.edit_csv_row("bom", "C25", lap=True)),
@@ -392,7 +389,7 @@ LOI = [
     ("SX-04 SX-02", "R22 bị đổi thành có lắp", lambda b: unmark_dnp(b, "R22")),
     ("SX-05 GT-01", "C3 là tụ 25 V trên 12V_P", lambda b: b.set_mpn("C3", "CL31A106KAHNNNE")),
     ("SX-05 GT-01", "C23 là tụ 25 V trên SNUB", lambda b: b.set_mpn("C23", "CL10B102KA8NNNC")),
-    ("SX-05 GT-01", "C4 là tụ 10 V, chưa gấp đôi 5,05 V", lambda b: b.set_mpn("C4", "CL21A226MPQNNNE")),
+    ("SX-05 GT-01", "C4 là tụ 10 V, chưa gấp đôi 5,28 V", lambda b: b.set_mpn("C4", "CL21A226MPQNNNE")),
     ("SX-05 BC-01", "C17 nối vào net lạ, không biết điện áp", lambda b: b.set_net("C17", "1", "NET_LA")),
     ("SX-05 GT-01", "C2 là tụ 6,3 V trên đường 12 V", lambda b: b.set_mpn("C2", "CL31A106KQHNNNE")),
     ("SX-05 GT-01", "C2 là tụ 25 V, chưa gấp đôi 15 V", lambda b: b.set_mpn("C2", "CL31A106KAHNNNE")),
@@ -412,28 +409,40 @@ LOI = [
     ("SX-08", "File khoan ghi đơn vị inch", lambda b: b.replace_text("fab/devkit/" + c.KHOAN, "METRIC", "INCH")),
     ("SX-08", "File khoan thiếu một lỗ", lambda b: b.replace_text("fab/devkit/" + c.KHOAN, "X173.5Y-93.0\n", "")),
     ("SX-08", "Mất file khoan", lambda b: (b.d / "fab/devkit" / c.KHOAN).unlink()),
-    *((f"BC-03 BC-01{'' if j == 'J10' else ' BC-04'}", f"{g} ({j}.{p}) bị nối vào GND", lambda b, j=j, p=p: b.set_net(j, p, "GND"))
+    *(("BC-03 BC-01", f"{g} ({j}.{p}) bị nối vào GND", lambda b, j=j, p=p: b.set_net(j, p, "GND"))
       for j, p, g in CHAN_CAM),
     ("GT-05 BC-01", "R14 kéo lên net lạ VCC_5V", lambda b: b.set_net("R14", "2", "VCC_5V")),
     ("GT-05 BC-01", "R14 kéo lên net lạ VCC_5V0", lambda b: b.set_net("R14", "2", "VCC_5V0")),
     ("BC-01", "R14 kéo lên net lạ VCC_2.8V, GT-05 không được báo nhầm", lambda b: b.set_net("R14", "2", "VCC_2.8V")),
     ("GT-05 GT-04 BC-01", "R14 lên +5V qua diode D3", lambda b: (b.set_net("R14", "2", "X1"), b.set_net("D3", "1", "X1"))),
     ("TT-02 BC-01 TT-01", "J6.1 nối +3V3 thay vì GND", lambda b: b.set_net("J6", "1", "+3V3")),
-    ("TT-02 BC-01 BC-04 TT-01", "GPIO21 nối chung TAMPER", lambda b: b.set_net("J12", "18", "TAMPER")),
-    ("TT-02 BC-01 TT-01", "R9 nối nhầm vào TSW1", lambda b: b.set_net("R9", "1", "TSW1")),
-    ("TT-02 BC-01 TT-01", "R9 nối nhầm vào TSW2", lambda b: b.set_net("R9", "1", "TSW2")),
+    ("TT-02 BC-01 TT-01", "GPIO53 nối chung TAMPER", lambda b: b.set_net("J12", "14", "TAMPER")),
+    ("TT-02 BC-01 TT-01", "R10 nối nhầm vào TSW1", lambda b: b.set_net("R10", "1", "TSW1")),
+    ("TT-02 BC-01 TT-01", "R10 nối nhầm vào TSW2", lambda b: b.set_net("R10", "1", "TSW2")),
     ("TT-02 TT-03 SX-01 SX-02 SX-04 TT-01", "R3 đánh dấu không lắp", lambda b: mark_dnp(b, "R3")),
-    ("TT-07 SX-01 SX-02 SX-04", "R6 không lắp", lambda b: mark_dnp(b, "R6")),
-    ("TT-06 TT-02 TT-03 TT-04 TT-05 SX-01 SX-02 SX-04 TT-01", "U3 không lắp", lambda b: mark_dnp(b, "U3")),
-    ("TT-04 BC-01", "Chân hồi tiếp U5 nối +3V3", lambda b: b.set_net("U5", "1", "+3V3")),
+    ("TT-06 TT-02 TT-03 TT-04 SX-01 SX-02 SX-04 TT-01", "U3 không lắp", lambda b: mark_dnp(b, "U3")),
+    ("TT-04 BC-01", "Chân hồi tiếp U5 nối +3V3", lambda b: b.set_net("U5", "5", "+3V3")),
+    ("TT-04", "R26 = 30 kΩ, +5V chỉ còn 4,3 V", lambda b: b.set_mpn("R26", "0603WAF3002T5E", "30 kΩ")),
+    ("BC-01", "Chân EN của U5 nối GND", lambda b: b.set_net("U5", "3", "GND")),
+    ("BC-01", "J4.3 bỏ qua cầu chì F1", lambda b: b.set_net("J4", "3", "RS485_A")),
+    ("BC-01 BC-03 GT-05 TT-01 TT-02", "J10 đảo hàng chẵn với hàng lẻ", lambda b: swap_j10_rows(b)),
+    ("BC-01 BC-03", "RS485_TX nằm ở GPIO46 (nguồn VO4)", lambda b: (b.set_net("J12", "17", "RS485_TX"), b.set_net("J12", "11", "GND"))),
+    ("BC-01 BC-03", "KIT_5V vào LDO_VO4", lambda b: b.set_net("J12", "2", "KIT_5V")),
     ("TT-09 BC-01", "Nguồn vào J4.1 bỏ qua D4", lambda b: b.set_net("J4", "1", "12V_P")),
-    ("TT-08 GT-01 GT-02", "FB4 thành 10 kΩ", lambda b: b.set_mpn("FB4", "0603WAF1002T5E")),
 ]
 
 
 def swap_rs485_ab(b):
-    b.set_net("J4", "3", "RS485_B")
-    b.set_net("J4", "4", "RS485_A")
+    b.set_net("J4", "3", "RS485_B_IN")
+    b.set_net("J4", "4", "RS485_A_IN")
+
+
+def swap_j10_rows(b):
+    """Đổi net chân 2k−1 với 2k, như khi đặt footprint đảo hàng."""
+    net = {x.get("pin"): n.get("name") for n in ET.parse(b.d / NET).getroot().find("nets") for x in n.findall("node") if x.get("ref") == "J10"}
+    for k in range(1, 27, 2):
+        for a, x in ((k, k + 1), (k + 1, k)):
+            b.set_net("J10", str(a), net[str(x)])
 
 
 # Hình tự vẽ, biết trước đáp án: số nhóm chân tách rời
@@ -540,7 +549,7 @@ class CheckerTests(unittest.TestCase):
                 ma = ma.split()
                 bo = {m[1:] for m in ma if m[0] == "-"}
                 them = {m for m in ma if m[0] != "-"}
-                canh = {m for m in them if m in ("TT-03", "TT-08")}
+                canh = {m for m in them if m == "TT-03"}
                 loi, nhe = kq
                 if doi_net and "DR-05" not in them:
                     loi.discard("DR-05")  # pad đổi net mà dây chưa đi lại, nên đồng luôn đứt
@@ -598,26 +607,12 @@ class CheckerTests(unittest.TestCase):
         """Dịch số liệu IC quanh ngưỡng: ngay trong thì đạt, ngay ngoài thì đỏ."""
         for ma, ic, trong, ngoai in (
                 ("TT-03", "AMS1117-3.3", (2.01, 3.3), (2.0, 3.3)),
-                ("TT-04", "AP63205WU-7", (4.70, 5), (4.69, 5)),
-                ("TT-05", "AMS1117-3.3", (3.08, 3.3), (3.07, 3.3)),
+                ("TT-04", "LMR33630ADDAR", (0.934, 1.015), (0.933, 1.015)),
                 ("TT-06", "AMS1117-3.3", (3.14, 3.46), (3.13, 3.46)),
-                ("TT-06", "AMS1117-3.3", (3.14, 3.46), (3.14, 3.47)),
-                ("TT-07", "ME6211C28M5G-N", (2.8, 3.0), (2.8, 3.01)),
-                ("TT-08", "ME6211C28M5G-N", (2.76, 2.8), (2.74, 2.8))):
+                ("TT-06", "AMS1117-3.3", (3.14, 3.46), (3.14, 3.47))):
             for v, do in ((trong, False), (ngoai, True)):
                 with self.subTest(ma=ma, v=v), mock.patch.dict(c.IC_NGUON, {ic: v}):
                     self.assertEqual(bool(c.run_checks(GOC)[1][ma]), do)
-
-    def test_kc03_tt08_clears_with_enough_voltage(self):
-        b = self.make_copy()
-        b.set_net("FB4", "1", "+3V3")
-        self.assertNotIn("TT-08", set.union(*b.run_checker()))
-
-    def test_kc03_tt08_10k_is_not_0_ohm(self):
-        b = self.make_copy()
-        b.set_mpn("FB4", "0603WAF1002T5E")
-        b.run_checker()
-        self.assertIn("TT-08 không tính được", b.in_ra)
 
     def test_kc03_dr03(self):
         for ten, ham, canh in (("sạch", lambda d: d["violations"].clear(), False),
@@ -629,10 +624,10 @@ class CheckerTests(unittest.TestCase):
                 self.assertEqual("DR-03" in b.run_checker()[1], canh, b.in_ra)
 
     def test_neck_2_mm(self):
-        """+5V đang có 1,1 mm dây 0,3 mm (chân hồi tiếp U5). Tổng quá 2 mm mới là lỗi."""
+        """+5V không có đoạn thắt nào. Thêm đoạn 0,3 mm: tổng quá 2 mm mới là lỗi."""
         import xml.etree.ElementTree as E
         goc = E.parse(GOC / PCB).getroot()
-        for them, do in ((0.8, False), (1.0, True)):
+        for them, do in ((1.9, False), (2.1, True)):
             hinh, rong = c.copper.read_copper(goc)
             rong["+5V"][0.3] += them
             with self.subTest(them), mock.patch.object(c.copper, "read_copper", return_value=(hinh, rong)):
@@ -648,7 +643,7 @@ class CheckerTests(unittest.TestCase):
 
     def test_kc03_every_code_has_fault(self):
         muc = c.read_requirements(GOC)[0]
-        rieng = {"NG-01", "NG-02", "NG-03", "TT-01", "TT-08", "DR-03"}  # có bài riêng ở trên và dưới
+        rieng = {"NG-01", "NG-02", "NG-03", "TT-01", "DR-03"}  # có bài riêng ở trên và dưới
         self.assertEqual(set(muc), {m.split()[0] for m, *_ in LOI} | rieng)
 
     def test_kc05_missing_empty_broken_files(self):

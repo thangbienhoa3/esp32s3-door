@@ -1,7 +1,7 @@
 {
     "$schema": "https://schemas.kicad.org/erc.v1.json",
     "coordinate_units": "mm",
-    "date": "2026-12-29T12:06:08",
+    "date": "2026-12-30T14:18:36",
     "ignored_checks": [
         {
             "description": "Global label only appears once in the schematic",
@@ -35,11 +35,6 @@
         {
             "path": "/12 V input and 5 V/",
             "uuid_path": "/9e22e299-5bbf-4a0a-8f8b-7523c1fed5d3/e458cf3d-26ce-49c2-919b-cd87ee00576e",
-            "violations": []
-        },
-        {
-            "path": "/Camera/",
-            "uuid_path": "/9e22e299-5bbf-4a0a-8f8b-7523c1fed5d3/75aa436c-8c40-47a3-9ee1-404760a71627",
             "violations": []
         },
         {

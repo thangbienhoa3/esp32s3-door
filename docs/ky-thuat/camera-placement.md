@@ -1,10 +1,8 @@
-# Camera placement and live preview
+# Camera placement
 
-Start with the **lens 1,550 mm above the floor**, facing straight out from a vertical wall. Stand **500 mm from the lens**. These are prototype dimensions for the assumptions below. Measure the actual camera before drilling.
+Start with the **lens 1,550 mm above the floor**, facing straight out from a vertical wall. Stand **at least 540 mm from the lens**. These are calculated values for an OV5647 module with a 3.6 mm lens. Nothing has been measured on real hardware, so do not drill from this page yet.
 
-![Closed case](../../enclosure/product.png)
-
-The [assembly](../../enclosure/product.glb) combines the KiCad board and printable shells with a simplified camera, screen and screen cable, with the lid lifted. See also the [front view without the lid](../../enclosure/product-cable.png). Screws, the camera ribbon and adhesive are omitted. See the [cross-sections](../../enclosure/preview.png) for mounting points.
+**The box in `enclosure/` does not fit this design.** It was drawn for the ESP32-S3-CAM kit and the OV5640. The new long, thin box (kit above, PCB below, estimated 78 × 188 × 44 mm) is Task 6 of [the plan](../tien-do/ke-hoach-2026-12-30-p4-nano.md). Lens position, wall-hole positions and lid angle will be added here once it is drawn.
 
 ## Calculate height and tilt
 
@@ -19,47 +17,30 @@ For lens height H, desired face centre F and horizontal distance D, use
 | 1,500 | 1,550 | 500 | +5.7° |
 | 1,450 | 1,550 | 500 | +11.3° |
 
-The supplied lid holds the lens square to the wall. Use the first row. For another height, tilt the whole box with a separate wedge or reposition it. Tilting only the lens may clip the image.
+Hold the lens square to the wall and use the first row. For another height, tilt the whole box with a separate wedge or reposition it. Tilting only the lens may clip the image.
 
 ## Check the field of view
 
-Camera: OV5640 autofocus, Seeed 114993115 (module MJY5OAF-F3M-V1, [drawing](https://files.seeedstudio.com/wiki/OV5640_for_ESP32S3_sense/OV5640_Datasheet.pdf)). Mount it in portrait, cable to the right, so the image's positive X axis points down. EFL 3.29 mm on a 3.63 × 2.72 mm array gives 69° diagonal, **57.8° along the long axis** and 45° across. This assumes the capture mode uses the full array.
+Camera: OV5647, 3.6 mm fixed-focus lens, 25 × 24 mm board, 15-way ribbon straight into the kit's CSI port. In portrait, a 3.63 × 2.72 mm array gives **53.5° along the long axis** and 41.4° across. This assumes the capture mode uses the full array; the planned 800 × 640 mode may crop it.
 
-With a level camera, visible height = 1.103D and width = 0.827D. Pixel values are for a 480 × 640 portrait frame.
+With a level camera, visible height = 1.008D and width = 0.756D.
 
-| Distance | Visible width × height | 170 mm face width | Face-centre tolerance vertically |
+| Distance | Visible width × height | Face share of width | Face-centre tolerance vertically |
 |---:|---:|---:|---:|
-| 400 | 331 × 441 | 247 px | ±101 mm |
-| 500 | 414 × 552 | 197 px | ±156 mm |
-| 650 | 538 × 717 | 152 px | ±238 mm |
-| 700 | 579 × 772 | 141 px | ±266 mm |
+| 400 | 302 × 403 | 56% | ±82 mm |
+| 500 | 378 × 504 | 45% | ±132 mm |
+| 540 | 408 × 544 | 42% | ±152 mm |
+| 650 | 491 × 655 | 35% | ±208 mm |
+| 700 | 529 × 706 | 32% | ±233 mm |
 
-The required half-height is 150 + 120 = 270 mm, so the minimum distance for this range is 270 / 0.5515 = **490 mm**. Without autofocus the module is specified sharp only from 1,000 mm, so trigger autofocus at arm's length (600–700 mm).
+The required half-height is 150 + 120 = 270 mm, so the minimum distance for this range is 270 / 0.504 = **536 mm**. The 6 mm camera in Waveshare's KIT-A bundle needs about 900 mm, so do not use it.
 
-Tape a ruler to a wall and measure the visible span S at distance D in the actual preview. Substitute 2 atan(S / (2D)) for the assumed angle. Check the four corners for lens obstruction with the lid on.
+The lens is fixed focus. Check sharpness at 500–700 mm before drawing the lid. Tape a ruler to a wall and measure the visible span S at distance D in the actual preview, then substitute 2 atan(S / (2D)) for the assumed angle. Check the four corners for lens obstruction with the lid on.
 
-## Case and display
+## Screen
 
-The case measures 78.4 × 140.2 × 49.0. The lens centre is 39.2 from the left and 18 from the top. At the recommended height, mark the top edge at 1,568 and the display centre at 1,488. The screen centre is 62 below the lens, a 7° downward glance at 500. The four wall holes in the mounting plate are at (13, 30), (65.4, 30), (13, 118) and (65.4, 118), plus one at (40, 123) for the tamper tab, measured from the top left **as viewed from the front**. Check the printed plate against the wall first.
+MSP3526, 3.5-inch ST7796U with capacitive touch, 55.5 × 98 board, four M3 holes on 49.5 × 92. Mount it upright, FPC port P2 at the top. P2 connects to J3 with a 14-way, 0.5 mm FFC with contacts on the same side at both ends. The 80 mm length was chosen for the old box and must be checked again. **Supply this screen with 3.3 V only**, as J3 does: at 5 V its pull-ups would raise the touch lines to about 3.8 V. Check pins 1 and 2 with a meter before power-up. See [the pin map](pinmap.md).
 
-- Screen: MSP3526, 3.5-inch ST7796U with capacitive touch, 55.5 × 98 board, four M3 holes on 49.5 × 92. It is mounted upright, FPC port P2 at the top, pin header unused at the bottom. Connect P2 to J3 with an 80 mm, 14-way, 0.5 mm FFC with contacts on the same side at both ends. J3 is an Omron XF2M-1415-1A (x = 130, mouth y = 118.4, facing the ESP32 kit). With the lid closed the cable makes one U-turn, minimum radius 9. **Supply this screen with 3.3 V only**, as J3 does: at 5 V its pull-ups would raise the touch lines to about 3.8 V. Check pins 1 and 2 with a meter before power-up. See [the pin map](pinmap.md).
-- Camera body 8.5 × 8.5 × 5.4 in an 8.9 holder open to the right; lens opening 7.5. The whole module is 70.5 long, 62 from body edge to cable end. That fits J2 (centre y = 58.8, mouth x = 156.9). With the ribbon connected, open the lid no more than 40° (limited by the 80 mm screen cable).
-- The ribbon contacts face up at J2 after the U-turn: use the dual-sided Omron [XF2M-2415-1A](https://omronfs.omron.com/en_US/ecb/products/pdf/en-xf2m.pdf). Check pin 1 with a meter before power-up.
-- Camera I/O runs at 2.8 V (OV5640 maximum 3.0 V) and pin 10 connects only to a capacitor, because the sensor generates its own 1.5 V core.
-- The screen takes four M3 × 6 screws. Retain the camera with thin electronics-grade adhesive on its inactive border, and stick the supplied 7 × 6 × 7 heat sink on its back.
-- At 0.5 A the 5 V to 3.3 V regulator dissipates (5 − 3.3) × 0.5 = 0.85 W. The new copper area helps spread heat. Check temperature and supply droop with the lid closed at maximum backlight and intended load. No thermal or USB impedance measurements have been made.
+## Live preview
 
-## Run the preview
-
-**This firmware still targets the old board:** an ST7789 screen and inverted backlight. It must be ported to ST7796 before use with the MSP3526; see B1–B3 in [the defect list](../tien-do/loi-can-sua.md).
-
-With ESP-IDF 5.4.3 activated, run from the repository root on a dedicated prototype. Flashing replaces the installed application.
-
-```sh
-cd firmware
-idf.py set-target esp32s3
-idf.py build
-idf.py -p /dev/cu.usbmodemXXXX flash monitor
-```
-
-The preview runs continuously without storing or transmitting frames. It uses the ST7789 axis swap for a mirror view. Check orientation with a printed letter and confirm colours before securing the sensor. The demo has no access-control functions.
+There is no preview for this hardware yet. The code in `firmware/` targets the ESP32-S3 and an ST7789 screen. The ESP32-P4 port is Task 7 of the plan.

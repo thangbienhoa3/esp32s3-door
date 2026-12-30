@@ -3,7 +3,7 @@
 left to right direction
 node "Ngoài cửa" as OUT {
   component "Màn hình, camera" as UI
-  component "Board ngoài ESP32-S3" as S3
+  component "Board ngoài ESP32-P4" as S3
   component "Hai công tắc tamper" as TAMPER
   component "Ổ chìa" as KEY
 }

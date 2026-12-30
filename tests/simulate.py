@@ -44,7 +44,7 @@ def self_check():
     assert abs(run_spice("V1 a 0 3\nR1 a b 1k\nR2 b 0 2k")["v(b)"][0] - 2) < 1e-6
     r = run_spice("V1 a 0 PWL(0 0 1n 1)\nR1 a b 1k\nC1 b 0 1u", "tran 1u 1m")
     assert abs(r["v(b)"][-1] - 0.63212) < 1e-3
-    assert resistance("R3") == 560 and resistance("R22") == 10 and abs(capacitance("C23") - 1e-9) < 1e-15 and abs(capacitance("C6") - 1e-7) < 1e-13 and resistance("R26") == 24300 and abs(V5_MIN - 4.958) < 2e-3
+    assert resistance("R3") == 560 and resistance("R22") == 10 and abs(capacitance("C23") - 1e-9) < 1e-15 and abs(capacitance("C6") - 1e-7) < 1e-13 and resistance("R26") == 20000 and abs(V5_MIN - 4.943) < 2e-3
 
 
 NG = (0.72, 1.00, 1.40)   # ngưỡng firmware đề xuất, loi-can-sua B4

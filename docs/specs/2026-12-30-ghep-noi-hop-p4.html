@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ghép nối hộp khoá cửa</title>
+<meta name="claude:search" content="Bản mẫu 3D cách ghép và đi dây trong hộp khoá cửa dùng ESP32-P4-NANO. Xoay mô hình, bấm từng bước lắp, chọn một sợi cáp để xem nó nối đâu với đâu. Có bảng nhãn dây, thứ tự bốn dây ngoài tường và các chỗ dễ cắm nhầm. Dạng hướng dẫn lắp ráp tương tác.">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#161616);--ink:light-dark(#0d0d0d,#f2f2f0);--phu:light-dark(#555,#b4b4b0);--nen:light-dark(#ecebe6,#232322);--ke:light-dark(#dcdcd8,#3a3a38);--nut:light-dark(#0d0d0d,#f2f2f0);--nutchu:light-dark(#fff,#0d0d0d)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;text-align:left}
+:focus-visible{outline:3px solid #2b6fb3;outline-offset:2px}
+.tren{display:grid;grid-template-columns:minmax(0,1fr) 390px;height:min(100vh,860px);min-height:620px}
+#khung{position:relative;background:var(--nen);overflow:hidden}
+canvas{display:block;width:100%;height:100%;touch-action:pan-y;cursor:grab}canvas:active{cursor:grabbing}
+#dau span{position:absolute;left:0;top:0;padding:3px 10px;border-radius:6px;background:var(--bg);color:var(--ink);font-size:13px;font-weight:600;white-space:nowrap;pointer-events:none;box-shadow:0 1px 5px #0004}
+#zoom{position:absolute;right:12px;top:12px;display:grid;gap:4px}#zoom button{width:44px;height:44px;border-radius:8px;background:var(--bg);font-size:22px;text-align:center}
+#cho{position:absolute;inset:0;display:grid;place-items:center;color:var(--phu);padding:24px;text-align:center}
+#day{position:absolute;left:12px;right:12px;bottom:12px;display:flex;flex-wrap:wrap;gap:6px}
+#day button{display:flex;align-items:center;gap:8px;min-height:44px;padding:0 14px;border-radius:8px;background:var(--bg);font-size:14px;font-weight:600}
+#day i,td i{flex:none;display:inline-block;width:14px;height:14px;border-radius:3px;border:1px solid #0004}
+#day button[aria-pressed=true]{background:var(--nut);color:var(--nutchu)}
+aside{padding:28px 28px 20px;display:flex;flex-direction:column;overflow:auto}
+h1{font-size:32px;line-height:1.1;letter-spacing:-.02em;font-weight:600;margin:0 0 18px;text-wrap:balance}
+h2{font-size:26px;line-height:1.2;letter-spacing:-.01em;font-weight:600;margin:0 0 12px;text-wrap:balance}
+h3{font-size:19px;line-height:1.3;margin:0 0 8px}p{margin:0 0 12px;max-width:70ch}.phu{color:var(--phu)}
+#noi{flex:1}#noi ul{margin:0;padding-left:20px}#noi li{margin:0 0 8px}#nhom{color:var(--phu);font-size:14px;margin:0 0 4px}
+#thanh{display:flex;gap:4px;margin:14px 0}#thanh button{flex:1;height:44px;padding:0;display:grid;align-items:center}#thanh button::before{content:"";height:6px;border-radius:3px;background:var(--ke)}#thanh button.qua::before{background:var(--nut)}#thanh .cua{margin-left:0}
+.hai{display:flex;gap:8px}.hai button{flex:1;min-height:48px;border-radius:10px;text-align:center;font-weight:600;background:var(--nen)}.hai #toi{background:var(--nut);color:var(--nutchu)}.hai button:disabled{opacity:.4;cursor:default}
+section{padding:clamp(28px,4vw,56px) max(5vw,16px)}section>*{max-width:1180px;margin-inline:auto}section:nth-of-type(even){background:var(--nen)}
+.scroll{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:15px}
+th{text-align:left;font-weight:600;color:var(--phu);padding:8px 14px 8px 0;border-bottom:1px solid var(--ke)}
+td{padding:11px 14px 11px 0;border-bottom:1px solid var(--ke);vertical-align:top}
+.ten{display:inline-flex;align-items:center;gap:8px;font-weight:700;min-height:28px;padding:0;white-space:nowrap}button.ten{text-decoration:underline;text-underline-offset:3px}
+.chan{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin:18px auto}
+.chan div{padding:14px;border-radius:8px;background:var(--bg)}.chan b{display:block;font-size:20px}.chan span{display:block;height:10px;border-radius:5px;margin:10px 0;border:1px solid #0003}
+@media(max-width:900px){.tren{display:block;height:auto}#khung{height:54vh;min-height:400px}aside{padding:22px 16px}h1{font-size:28px}#day{gap:4px;left:8px;right:8px;bottom:8px}#day button{padding:0 10px;font-size:13px}}
+@media(max-width:700px){table{font-size:14px}.chan{grid-template-columns:repeat(2,minmax(0,1fr))}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--ke)}.stack td{border:0;padding:3px 0;padding-left:7em}.stack td::before{content:attr(data-l);float:left;width:6.5em;margin-left:-7em;color:var(--phu)}}
+</style></head><body>
+<div class="tren">
+ <div id="khung"><canvas id="c" aria-label="Mô hình 3D hộp khoá cửa, kéo để xoay"></canvas><p id="cho">Đang tải mô hình 3D…</p><div id="dau"></div><div id="zoom"><button id="gan" aria-label="Phóng to">+</button><button id="xa" aria-label="Thu nhỏ">−</button></div><div id="day" role="group" aria-label="Chọn một sợi dây để xem đường đi"></div></div>
+ <aside><h1>Ghép nối hộp khoá cửa</h1><div id="noi" aria-live="polite"><p id="nhom"></p><h3 id="ten"></h3><div id="ta"></div></div><div id="thanh"></div><div class="hai"><button id="lui">Lùi</button><button id="toi">Bước tiếp</button></div></aside>
+</div>
+<section><h2>Thợ ở cửa chỉ đấu bốn dây, không mở nắp</h2>
+<p>Mọi cáp trong hộp cắm sẵn ở nhà. Từ J4 có một đuôi dây ngắn chui ra lưng hộp, cuối đuôi là phích xanh bốn cực. Thợ vặn bốn lõi cáp tường vào nửa phích còn lại rồi đẩy hai nửa vào nhau. Hai nửa phích dán cùng bảng màu này.</p>
+<div class="chan" id="chan"></div>
+<p class="phu">Màu lõi theo cáp mạng CAT5e là đề xuất. Hai đôi xanh lá và nâu không dùng: gập lại, bọc ống co nhiệt. Đo đúng 12 V và đúng cực ở phích trước khi nối vào hộp.</p></section>
+<section><h2>Mỗi sợi một tên, hai đầu dán cùng một nhãn</h2>
+<p>Người cắm chỉ cần tìm chỗ có cùng tên. Màu giúp nhìn nhanh, chữ mới là dấu chính. Trên cáp thật chỉ nhãn có màu; mô hình tô cả sợi cho dễ thấy.</p>
+<div class="scroll"><table class="stack"><thead><tr><th>Nhãn</th><th>Đầu này</th><th>Đầu kia</th><th>Loại dây</th><th>Đường đi và chỗ giữ</th></tr></thead><tbody id="bang"></tbody></table></div>
+<p style="margin-top:16px">Mặt trong nắp dán một tờ sơ đồ in đúng bảng này, để người sửa sau không cần tìm tài liệu.</p></section>
+<section><h2>Sáu chỗ dễ cắm nhầm và cách chặn</h2>
+<div class="scroll"><table class="stack"><thead><tr><th>Chỗ</th><th>Nếu nhầm</th><th>Cách chặn</th></tr></thead><tbody id="nham"></tbody></table></div></section>
+<section><h2>Mô hình này chắc tới đâu</h2>
+<p>Vị trí đầu cắm trên PCB lấy từ file KiCad ngày 30/12/2026. Kích thước kit đo trên hình của Waveshare, sai khoảng 0,5 mm. Hộp 78 × 188 × 44 mm vẫn là ước tính, chưa chạy kiểm va chạm.</p>
+<p>Chưa đo trên hàng thật: đầu cáp dẹt P1 có vướng giắc loa của kit không (nếu vướng thì thêm rào nâng), vòng cáp P1 chỉ rộng khoảng 5 mm, chiều cắm cáp ở cổng CAM, và công tắc. Khung chống cắm ngược chỉ chốt sau khi đo. Phích nối dây với dây ở lưng hộp chưa chọn mã.</p></section>
+<script src="https://cdn.jsdelivr.net/npm/three@0.147.0/build/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.147.0/examples/js/controls/OrbitControls.js"></script>
+<script>
+{
+const $=i=>document.getElementById(i);
+// Toạ độ hộp (mm): x sang phải, y từ mép trên xuống, z từ lưng ra trước. PCB = KiCad - (119, 65) + (9.2, 57.2).
+const W=78.4,L=188.2,H=41.8,KX=17.8,KY=4.5;
+const DAY=[
+ {id:'P1',mau:'#2f6fd0',a:'Hàng chân P1 trên kit',b:'Đầu cắm có chữ P1 trên PCB (J10)',loai:'Cáp dẹt 26 sợi, ngắn',di:'Vòng nhỏ ở khe giữa kit và PCB, nằm dưới cáp P2'},
+ {id:'P2',mau:'#e0761a',a:'Hàng chân P2 trên kit',b:'Đầu cắm có chữ P2 trên PCB (J12)',loai:'Cáp dẹt 26 sợi, dài',di:'Phủ thẳng qua mặt kit, thanh kẹp ngang giữ cả hai cáp dẹt'},
+ {id:'MÀN',mau:'#0f9a9a',a:'Cổng cáp ở mép trên màn',b:'J3 trên PCB',loai:'Cáp dẹt 14 sợi, 80 mm',di:'Vòng chữ S ngay sau màn, không gấp nếp'},
+ {id:'CAM',mau:'#c2378f',a:'Cổng CAM trên kit',b:'Bo camera trên nắp',loai:'Cáp dẹt 15 sợi, 150 mm',di:'Gập 45° một lần, vòng ở khoang trái, phần dư xếp phẳng sau camera'},
+ {id:'J6',mau:'#d9b400',a:'J6 trên PCB',b:'Công tắc phía tường',loai:'Hai sợi mềm, phích PH 2 chân',di:'Rãnh bên phải, cài kẹp mỗi 30 mm'},
+ {id:'J7',mau:'#3a9a3f',a:'J7 trên PCB',b:'Công tắc phía nắp',loai:'Hai sợi mềm, phích PH 2 chân',di:'Rãnh bên phải, chung kẹp với J6'},
+ {id:'J4',mau:'#d02f2f',a:'J4 trên PCB',b:'Phích xanh ở lưng hộp',loai:'Bốn sợi trong một ống bọc',di:'Đi thẳng xuống lỗ lưng, siết dây rút vào cột giữ'},
+ {id:'DEMO',mau:'#7a4a2a',a:'J4 trên PCB, chân 1 và 2',b:'Jack 12 V ở cạnh dưới hộp',loai:'Hai sợi đỏ đen, cầu chì 1 A trên dây đỏ',di:'Rãnh bên trái. Chỉ dùng khi demo, thay chỗ đuôi dây J4'},
+];
+const RA='Ráp máy ở nhà, làm một lần',CUA='Lắp tại cửa, việc của thợ';
+const BUOC=[
+ {n:'Toàn cảnh',t:'Toàn bộ dây khi bỏ nắp',ta:['Cáp dẹt đi giữa, dây công tắc đi rãnh phải, dây 12 V demo đi rãnh trái. Ba nhóm không cắt ngang nhau.','Kéo để xoay. Bấm tên một sợi ở dưới mô hình để xem riêng sợi đó.','Màn và camera vẽ mờ ở đúng vị trí khi đóng nắp.'],cam:[-95,40,330,0,0]},
+ {n:RA,t:'Bắt kit và PCB vào đế',ta:['Kit nằm trên, xoay cho cổng USB-C sang trái: bốn vít M2,5.','PCB nằm dưới, chữ P1 và P2 ở phía kit: ba vít M3.'],cam:[-130,70,310,0,0]},
+ {n:RA,t:'Lắp khung chống cắm ngược',ta:['Khung vàng ôm hai hàng chân của kit, in nổi chữ P1, P2 và dấu chân 1.','Kit không có rãnh chống ngược, nên không được bỏ khung này.'],cam:[-70,110,210,0,50]},
+ {n:RA,t:'Cắm cáp P1 trước',ta:['Cáp ngắn, cắm P1 vào P1. Sọc đỏ nằm bên trái ở cả hai đầu.','Cáp này nằm dưới nên phải cắm trước.'],cam:[-120,60,190,0,35]},
+ {n:RA,t:'Cắm cáp P2 rồi cài thanh kẹp',ta:['Cáp dài, cắm P2 vào P2, phủ lên trên cáp P1. Sọc đỏ vẫn bên trái.','Cài thanh kẹp ngang ở khe giữa hai bo.','Đo thông mạch chân 1 với 1, 26 với 26 trước khi cấp điện.'],cam:[-130,60,220,0,35]},
+ {n:RA,t:'Cắm hai công tắc chống cạy',ta:['J6 là công tắc phía tường, J7 là công tắc phía nắp.','Hai dây đi xuống theo rãnh bên phải, ấn vào kẹp.','J5 để trống, đã có nhãn che.'],cam:[110,30,260,8,-25]},
+ {n:RA,t:'Cắm đuôi dây J4 ra lưng hộp',ta:['Phích xanh cắm vào J4, bốn dây chui qua lỗ lưng có gioăng cao su.','Siết dây rút vào cột giữ, để kéo cáp tường không kéo tới PCB.'],cam:[150,-60,190,5,-45]},
+ {n:RA,t:'Nối camera, nối màn, đóng nắp',ta:['Móc nắp vào mép trên. Cắm cáp CAM trước.','Hé đáy nắp 15°, luồn tay từ dưới lên cắm cáp MÀN vào J3 rồi gạt khoá.','Đóng nắp, siết hai vít M3 ở cạnh dưới.','Muốn mở hẳn nắp thì phải rút cáp MÀN ở J3 trước.'],cam:[-260,-10,170,0,0]},
+ {n:CUA,t:'Bắt tấm gá lên tường',ta:['Kéo cáp từ đế âm qua lỗ của tấm gá, để dư khoảng 15 cm.','Bắt vít tường, hai móc nằm phía trên.'],cam:[-150,60,300,0,0]},
+ {n:CUA,t:'Đấu bốn dây vào phích xanh',ta:['Vặn bốn lõi theo bảng màu dán trên phích.','Đo 12 V ở phích rồi ngắt điện.','Đẩy phích vào đuôi dây ở lưng hộp. Không phải mở nắp.'],cam:[-330,60,95,0,-15,22]},
+ {n:CUA,t:'Treo hộp và siết hai vít',ta:['Nhét phích và dây dư vào đế âm.','Móc hộp vào hai móc trên, ngả đáy vào tường.','Siết hai vít M3 ở cạnh dưới, bật điện.'],cam:[-250,60,230,0,0]},
+];
+const MAU_DAY=[['1','12 V','Cam','#e8760c'],['2','GND','Trắng cam','linear-gradient(90deg,#fff 0 25%,#e8760c 25% 50%,#fff 50% 75%,#e8760c 75%)'],['3','RS-485 A','Xanh dương','#1f5fc4'],['4','RS-485 B','Trắng xanh dương','linear-gradient(90deg,#fff 0 25%,#1f5fc4 25% 50%,#fff 50% 75%,#1f5fc4 75%)']];
+$('chan').innerHTML=MAU_DAY.map(([n,s,m,c])=>`<div>Chân ${n}<b>${s}</b><span style="background:${c}"></span>${m}</div>`).join('');
+$('bang').innerHTML=DAY.map(d=>`<tr><td data-l="Nhãn"><button class="ten" data-d="${d.id}"><i style="background:${d.mau}"></i>${d.id}</button></td><td data-l="Đầu này">${d.a}</td><td data-l="Đầu kia">${d.b}</td><td data-l="Loại dây">${d.loai}</td><td data-l="Đường đi">${d.di}</td></tr>`).join('');
+$('nham').innerHTML=[
+ ['Cáp P1 và P2 cùng 26 chân','Đổi hai cáp hoặc xoay ngược: 5 V chạm GND hoặc vào thẳng chip, có thể hỏng kit','Khung vàng chặn xoay ngược. Cáp P1 đặt ngắn, không với tới P2. Nhãn hai đầu và đo thông mạch trước khi cấp điện'],
+ ['Màn cũng có cổng tên P2','Tưởng cáp P2 nối với màn','Cáp màn chỉ mang nhãn MÀN; dán nhãn MÀN đè lên chữ P2 trên màn. Hai loại đầu cắm khác nhau nên không cắm lọt'],
+ ['Kit có hai cổng giống nhau, LCD và CAM','Cắm camera vào LCD thì không có hình','Che cổng LCD bằng nhãn KHÔNG CẮM'],
+ ['J6 và J7 cùng loại 2 chân','Không hỏng, nhưng báo sai: cạy tường thành mở nắp','Hai màu nhãn khác nhau, dây cắt vừa đúng độ dài'],
+ ['J5 còn trống cạnh J6','Người sửa tưởng quên cắm dây','Nắp che có chữ ĐỂ TRỐNG'],
+ ['Demo và cáp tường cùng dùng J4','Hai nguồn 12 V nối chung','Chỉ có một đầu J4: phải rút dây này mới cắm được dây kia'],
+].map(r=>`<tr>${r.map((c,i)=>`<td data-l="${['Chỗ','Nếu nhầm','Cách chặn'][i]}">${i?c:`<b>${c}</b>`}</td>`).join('')}</tr>`).join('');
+
+let buoc=0,chon=null;
+$('day').innerHTML=DAY.map(d=>`<button data-d="${d.id}" aria-pressed="false"><i style="background:${d.mau}"></i>${d.id}</button>`).join('');
+$('thanh').innerHTML=BUOC.map((b,i)=>`<button data-b="${i}" aria-label="${i?`Bước ${i}: `:''}${b.t}" title="${b.t}"></button>`).join('');
+
+let ve3d=()=>{};
+function ve(){
+ const b=BUOC[buoc],d=DAY.find(x=>x.id===chon);
+ $('nhom').textContent=d?'Đang xem một sợi':buoc?`Bước ${buoc}/${BUOC.length-1} · ${b.n}`:b.n;
+ $('ten').textContent=d?`Dây ${d.id}`:b.t;
+ $('ta').innerHTML=d?`<ul><li>${d.a}</li><li>${d.b}</li></ul><p style="margin-top:12px">${d.loai}. ${d.di}.</p>`:`<ul>${b.ta.map(t=>`<li>${t}</li>`).join('')}</ul>`;
+ document.querySelectorAll('#day button').forEach(e=>e.setAttribute('aria-pressed',e.dataset.d===chon));
+ document.querySelectorAll('#thanh button').forEach((e,i)=>{e.className=i<=buoc?'qua':'';i===buoc?e.setAttribute('aria-current','step'):e.removeAttribute('aria-current')});
+ $('lui').disabled=!buoc;$('toi').disabled=buoc===BUOC.length-1;$('toi').textContent=buoc?'Bước tiếp':'Bắt đầu lắp';
+ ve3d();
+}
+document.addEventListener('click',e=>{
+ const d=e.target.closest('[data-d]'),b=e.target.closest('[data-b]');
+ if(d){chon=chon===d.dataset.d?null:d.dataset.d;if(chon)buoc=0;if(d.closest('table')){$('khung').scrollIntoView({block:'start'})}ve()}
+ else if(b){buoc=+b.dataset.b;chon=null;ve()}
+});
+$('lui').onclick=()=>{buoc--;chon=null;ve()};$('toi').onclick=()=>{buoc++;chon=null;ve()};
+ve();
+
+if(!window.THREE||!THREE.OrbitControls)$('cho').textContent='Không tải được thư viện 3D. Phần chữ và các bảng vẫn dùng được.';
+else try{
+const T=THREE,V=(x,y,z)=>new T.Vector3(x-W/2,L/2-y,z-20);
+const re=new T.WebGLRenderer({canvas:$('c'),antialias:true,alpha:true});re.setPixelRatio(Math.min(devicePixelRatio,2));
+const sc=new T.Scene(),cam=new T.PerspectiveCamera(36,1,10,2000),ct=new T.OrbitControls(cam,$('c'));
+ct.enablePan=false;ct.enableZoom=false;ct.minDistance=120;ct.maxDistance=700;
+$('khung').addEventListener('wheel',e=>{if(e.ctrlKey||e.metaKey){e.preventDefault();cam.position.sub(ct.target).multiplyScalar(1+e.deltaY*.004).clampLength(120,700).add(ct.target)}},{passive:false});
+const phong=k=>{if(dich)dich.xong=true;cam.position.sub(ct.target).multiplyScalar(k).clampLength(120,700).add(ct.target)};$('gan').onclick=()=>phong(.8);$('xa').onclick=()=>phong(1.25);
+sc.add(new T.HemisphereLight(0xffffff,0x8a8a86,.85));const den=new T.DirectionalLight(0xffffff,.6);den.position.set(-120,180,300);sc.add(den);
+const may=new T.Group(),nap=new T.Group(),tuong=new T.Group();sc.add(may,tuong);may.add(nap);
+nap.position.copy(V(W/2,0,H)); // bản lề ở mép trên nắp
+const m=(c,o=1)=>new T.MeshLambertMaterial({color:c,transparent:o<1,opacity:o,depthWrite:o===1,side:T.DoubleSide});
+const phan=[]; // {o, tu: hiện từ bước, den: tới bước, day}
+const nhom=(tu,den=99,day=null,cha=may)=>{const o=new T.Group();cha.add(o);phan.push({o,tu,den,day});return o};
+function hop(g,x0,y0,z0,x1,y1,z1,c,o){const h=new T.Mesh(new T.BoxGeometry(x1-x0,y1-y0,z1-z0),typeof c==='object'?c:m(c,o));h.position.copy(V((x0+x1)/2,(y0+y1)/2,(z0+z1)/2));g.add(h);return h}
+function tru(g,x,y,z0,z1,r,c){const h=new T.Mesh(new T.CylinderGeometry(r,r,z1-z0,20),m(c));h.rotation.x=Math.PI/2;h.position.copy(V(x,y,(z0+z1)/2));g.add(h);return h}
+function chuNhat(x0,y0,x1,y1,r){const s=new T.Shape(),a=x0-W/2,b=x1-W/2,c=L/2-y1,d=L/2-y0;s.moveTo(a+r,c);s.lineTo(b-r,c);s.quadraticCurveTo(b,c,b,c+r);s.lineTo(b,d-r);s.quadraticCurveTo(b,d,b-r,d);s.lineTo(a+r,d);s.quadraticCurveTo(a,d,a,d-r);s.lineTo(a,c+r);s.quadraticCurveTo(a,c,a+r,c);return s}
+function tam(g,s,z0,z1,mat){const h=new T.Mesh(new T.ExtrudeGeometry(s,{depth:z1-z0,bevelEnabled:false,curveSegments:10}),mat);h.position.z=z0-20;g.add(h);return h}
+function vien(g,h){const e=new T.LineSegments(new T.EdgesGeometry(h.geometry,25),new T.LineBasicMaterial({color:0x55555a}));e.position.copy(h.position);g.add(e)}
+function nhan(g,chu,w,hh,mau,chuMau='#fff'){const k=document.createElement('canvas');k.width=w*24;k.height=hh*24;const x=k.getContext('2d');x.fillStyle=mau;x.fillRect(0,0,k.width,k.height);x.fillStyle=chuMau;let f=hh*17;x.textAlign='center';x.textBaseline='middle';do{x.font=`700 ${f}px Inter,Arial,sans-serif`;f-=4}while(x.measureText(chu).width>k.width*.9&&f>10);x.fillText(chu,k.width/2,k.height*.54);const t=new T.CanvasTexture(k);t.anisotropy=8;const p=new T.Mesh(new T.PlaneGeometry(w,hh),new T.MeshBasicMaterial({map:t,side:T.DoubleSide,transparent:true}));g.add(p);return p}
+const dat=(p,x,y,z)=>{p.position.copy(V(x,y,z));return p};
+
+// Đế
+const de=nhom(0),DEN=0x4a4b4f;
+{const s=chuNhat(0,0,W,L,8),lo=new T.Path();lo.absarc(53.5-W/2,L/2-156,4.75,0,Math.PI*2);s.holes.push(lo);tam(de,s,0,2.2,m(0x6b6c70));
+ const v=chuNhat(0,0,W,L,8);v.holes.push(chuNhat(2.2,2.2,W-2.2,L-2.2,6));const t=tam(de,v,2.2,H,m(DEN,.2));vien(de,t);
+ for(const y of [150,165])hop(de,70.5,y,2.2,76.2,y+2.5,12,DEN);
+ hop(de,47.5,157.8,2.2,59.5,162.8,17,DEN); // cột giữ cáp
+ hop(de,11.6,54.7,2.2,14.4,57,31,DEN);hop(de,72,54.7,2.2,74.8,57,31,DEN); // hai trụ thanh kẹp
+ for(const y of [140,157])hop(de,6,y,2.2,20,y+5,14,DEN);
+ const c=nhan(de,'CÔNG TẮC',26,4,'#4a4b4f');dat(c,74.6,122,12.4);c.rotation.z=-Math.PI/2;const d=nhan(de,'12 V',14,4,'#4a4b4f');dat(d,5.4,128,12.4);d.rotation.z=-Math.PI/2}
+// Kit ESP32-P4-NANO, xoay 90° ngược chiều kim đồng hồ
+const kit=nhom(1);for(const x of [2.45,47.55])for(const y of [2.45,47.55]){tru(de,KX+x,KY+y,2.2,6.2,2.8,DEN);tru(kit,KX+x,KY+y,7.8,9.4,2.3,0xc9c9c4)}
+{const k=(a,b,c,d,h,mau)=>hop(kit,KX+a,KY+b,7.8,KX+c,KY+d,7.8+h,mau);
+ hop(kit,KX,KY,6.2,KX+50,KY+50,7.8,0x1c1d20);k(-1.2,20.4,6.6,29.7,3.25,0xb9bcc0);k(29.4,27.4,51.1,43.8,13.6,0xb9bcc0);k(33,19.4,51.6,25.9,14.4,0xc9ccd0);k(34,5.7,50,18.5,3,0x9a9da1);
+ k(.4,38.4,22.4,43.2,4,0x2f3034);k(.4,31,22.4,35.7,4,0xe8e6dd);k(15,16,25.5,26.8,1,0x3a3b40);
+ k(5,44.7,39,49.7,2.5,0x111113);k(5,.3,39,5.3,2.5,0x111113);
+ const n=nhan(kit,'KHÔNG CẮM',18,3.6,'#f2f2ee','#b3261e');dat(n,KX+11.4,KY+40.8,12);const t=nhan(kit,'USB-C',8,3,'#1c1d20');dat(t,KX+11,KY+25,8.1)}
+// PCB
+const pcb=nhom(1),B=(x,y)=>[x-109.8,y-7.8];
+hop(pcb,9.2,57.2,7.2,69.2,137.2,8.8,0x14603f);
+for(const [x,y] of [[122.5,109.5],[173.5,93],[175,141]]){const [a,b]=B(x,y);tru(de,a,b,2.2,7.2,3.4,DEN);tru(pcb,a,b,8.8,10.6,2.8,0xc9c9c4)}
+for(const [x,y,w,h,z,c] of [[149.55,70.6,40.9,9.2,9,0x26272b],[145.25,85.6,40.9,9.2,9,0x26272b],[149,136.3,11,5,2,0xe8e6dd],[127.6,124,6,6,4.5,0x55565a],[125,96,3.5,6.7,1.8,0x1d1d20],[125.6,132.6,4.9,3.9,1.6,0x1d1d20],[139,135.6,5,4.4,1.1,0x1d1d20],[166.5,123,4.9,3.9,1.6,0x1d1d20],[130.6,116,2.6,4.3,2.2,0x1d1d20],[139.4,142,4.6,3.6,2.3,0x1d1d20],[166.6,114.6,10,4.8,6,0xe8e6dd],[169,107.8,4.5,6,6,0xe8e6dd],[169,99,4.5,6,6,0xe8e6dd],[163.3,137.4,16.2,9.2,9,0x2f9b48]]){const [a,b]=B(x,y);hop(pcb,a-w/2,b-h/2,8.8,a+w/2,b+h/2,8.8+z,c)}
+{const n=nhan(pcb,'J5 ĐỂ TRỐNG',14,4,'#f2f2ee','#222');dat(n,56.8,106.8,15.2);
+ for(const [t,x,y] of [['P1',15.6,62.8],['P2',11.6,77.8]])dat(nhan(pcb,t,6,4,'#14603f'),x,y,9);}
+// Khung chống cắm ngược
+const kg=nhom(2);for(const [y0,y1,t] of [[KY-.4,KY+6.4,'P2'],[KY+43.6,KY+50.4,'P1']]){const a=KX+2.6,b=KX+41.4,v=0xe9c21d;hop(kg,a-1.6,y0,9.4,a,y1,17,v);hop(kg,b,y0,9.4,b+1.6,y1,17,v);hop(kg,a,t==='P1'?y1-1:y0,9.4,b,t==='P1'?y1:y0+1,17,v);hop(kg,KX,y0,9.4,a,y1,11,v);hop(kg,b,y0,9.4,KX+50,y1,11,v);dat(nhan(kg,t,6,4.4,'#e9c21d','#111'),KX+45.4,(y0+y1)/2,17.1).position.z=11.2-20}
+
+// Dải cáp dẹt: đường tâm + hướng bề ngang
+const daiDuong=ps=>new T.CatmullRomCurve3(ps.map(p=>V(...p)),false,'centripetal');
+function dai(g,cv,rong,mau,ngang=[1,0,0],soc=true){
+ const n=90,u=new T.Vector3(...ngang),them=(lech,r,c,dz)=>{const pos=[],idx=[],ps=cv.getSpacedPoints(n);ps.forEach((p,i)=>{const t=ps[Math.min(i+1,n)].clone().sub(ps[Math.max(i-1,0)]).normalize(),no=new T.Vector3().crossVectors(u,t).multiplyScalar(dz);for(const s of [-1,1]){const q=p.clone().add(no).addScaledVector(u,lech+s*r/2);pos.push(q.x,q.y,q.z)}if(i<n){const k=i*2;idx.push(k,k+1,k+2,k+1,k+3,k+2)}});const b=new T.BufferGeometry();b.setAttribute('position',new T.Float32BufferAttribute(pos,3));b.setIndex(idx);b.computeVertexNormals();g.add(new T.Mesh(b,m(c)))};
+ them(0,rong,mau,0);if(soc)for(const s of [-1,1])them(-rong/2+1,1.4,'#c01818',s*.25)}
+const ong=(g,ps,r,mau)=>{const cv=daiDuong(ps);g.add(new T.Mesh(new T.TubeGeometry(cv,120,r,10),m(mau)));return cv};
+const mau=id=>DAY.find(d=>d.id===id).mau;
+const D={};
+function dauIDC(g,x,y,z0,z1,id){hop(g,x-19,y-3.05,z0,x+19,y+3.05,z1,0x303136);dat(nhan(g,id,24,5.4,mau(id)),x,y,z1+.15)}
+// P1, P2
+{const g=nhom(3,99,'P1');const cv=daiDuong([[39.8,53.5,15],[39.8,55.3,21],[39.8,57.4,27],[39.8,59.6,25],[39.8,60,19.5]]);dai(g,cv,33,mau('P1'));dauIDC(g,39.8,KY+47.2,10.4,17.5,'P1');dauIDC(g,39.8,62.8,12.5,22.6,'P1');D.P1=cv.getLength()}
+{const g=nhom(4,99,'P2');const cv=daiDuong([[39.8,9.6,15],[39.8,13,21.5],[39.7,20,24],[39.2,42,24.5],[38,55,29.6],[37,65,28.6],[36,72.5,24.5],[35.5,75,19.5]]);dai(g,cv,33,mau('P2'));dauIDC(g,39.8,KY+2.8,10.4,17.5,'P2');dauIDC(g,35.45,77.8,12.5,22.6,'P2');D.P2=cv.getLength()}
+hop(nhom(4),11.6,54.7,31,74.8,57,33.4,0xe9c21d);
+// Công tắc J6, J7
+const ct1=nhom(0);hop(ct1,39.6,169,3.5,52.4,176,9.3,0x3a3b40);hop(ct1,25,170.4,13,31.4,183.2,19,0x3a3b40);
+for(const [id,y,lan,cuoi] of [['J7',91.2,71.6,[[60,167.5,15],[42,167,15],[29,168.5,15],[28.4,171,15.5]]],['J6',100,73.6,[[66,171.5,9],[58,172.5,7],[52,172.5,6.5]]]]){const g=nhom(5,99,id);for(const s of [-.8,.8])ong(g,[[59.2,y+s,16],[61.5,y+s,18.5],[66,y+s,17],[lan+s*.3,y+6+s,14],[lan+s*.5,130,13],[lan+s*.5,158,13],...cuoi.map(p=>[p[0],p[1]+s,p[2]])],.65,s<0?mau(id):0x222225);
+ hop(g,57,y-2.8,12,61.4,y+2.8,16.6,0xf2f0e6);const c={J6:'J6 TƯỜNG',J7:'J7 NẮP'}[id];dat(nhan(g,c,19,5,mau(id),id==='J6'?'#111':'#fff'),47,y,17);dat(nhan(g,c,19,5,mau(id),id==='J6'?'#111':'#fff'),id==='J6'?62:16.5,id==='J6'?178.5:173,20)}
+// J4: đuôi dây ra lưng hộp, hoặc dây demo
+const M4=['#e8760c','#f3d3b4','#1f5fc4','#b9cdec'],PX=i=>53.5+(i-1.5)*3.81;
+const phich=(g,z,c=0x2f9b48)=>{hop(g,45.4,137.4,z-4,61.6,148,z+5,c)};
+{const g=nhom(6,99,'J4');phich(g,13.5);dat(nhan(g,'J4',15,6,mau('J4')),53.5,142.7,18.7);
+ M4.forEach((c,i)=>ong(g,[[PX(i),148,13],[53.5+(i-1.5)*2,152,12.5],[53.5+(i-1.5)*1.3,155.4,8],[53.5+(i-1.5)*1.3,156,0],[53.5+(i-1.5)*1.3,156,-12],[PX(i),156,-20]],.75,c));
+ hop(g,48,154.6,13.4,59,163.4,14.6,0xf2f2ee);hop(g,45.4,151,-32,61.6,161,-20,0x2f9b48);const n=nhan(g,'J4',15,6,mau('J4'));dat(n,53.5,150.9,-26);n.rotation.x=-Math.PI/2;const k=nhan(g,'J4',10,8,mau('J4'));dat(k,45.3,156,-26);k.rotation.y=-Math.PI/2}
+{const g=nhom(6,99,'DEMO');phich(g,13.5);dat(nhan(g,'DEMO 12 V',15,6,mau('DEMO')),53.5,142.7,18.7);
+ ong(g,[[12.5,182,22],[10,176,22],[12,169,21],[13,164,21]],.9,'#d02f2f');ong(g,[[13,114,21],[14.5,109.5,21.5],[20,110,20],[22.5,120,17],[23,145,15],[28,153.5,14],[42,154,14],[PX(0),152.5,13.4],[PX(0),148,13]],.9,'#d02f2f');ong(g,[[17,182,22],[21,174,18],[23,162,15],[29,156.6,14],[46,156.8,14],[PX(1),154,13.4],[PX(1),148,13]],.9,'#1d1d20');
+ const f=new T.Mesh(new T.CylinderGeometry(5.5,5.5,50,20),m(0x2b2c30));f.position.copy(V(13,139,21));g.add(f);dat(nhan(g,'CẦU CHÌ 1 A',26,5,mau('DEMO')),13,139,26.7).rotation.z=-Math.PI/2;
+ const j=new T.Mesh(new T.CylinderGeometry(4.2,4.2,10,20),m(0x1d1d20));j.position.copy(V(14.9,186,22));g.add(j);dat(nhan(g,'DEMO 12 V',18,5,mau('DEMO')),33,180,24)}
+
+// Nắp: toạ độ con tính từ bản lề, nên đặt trong nhóm lùi lại
+const nt=new T.Group();nt.position.copy(nap.position).negate();nap.add(nt);
+const vo=nhom(7,99,null,nt),man=nhom(7,99,null,nt);
+{const s=chuNhat(0,0,W,L,8);s.holes.push(chuNhat(14.4,90.6,64,164.7,1));const o=new T.Path();o.absarc(0,L/2-30,4.5,0,Math.PI*2);s.holes.push(o);vien(vo,tam(vo,s,H,44,m(0x3a3b3f)));
+ hop(man,11.45,81,35.7,66.95,179,37.3,0x1b4d8f);hop(man,12,87.5,37.3,66.4,172.5,H-.2,0x15161a);hop(man,33.5,87.8,33.6,44.9,92.5,35.7,0xe8e6dd);const g=nhan(man,'14:32',30,14,'#15161a');dat(g,39.2,120,H-.05);
+ hop(man,26.7,18,36,51.7,42,37.2,0x14603f);hop(man,26.7,21,34,30.7,39,36,0xe8e6dd);tru(man,39.2,30,37.2,43,4,0x111113);dat(nhan(man,'CAM',12,5,mau('CAM')),43,30,35.8)}
+// Cáp MÀN: đường cong Bezier dài đúng 73 mm (80 trừ hai đầu cắm)
+const ma=nhom(7,99,'MÀN'),ca=nhom(7,99,'CAM'),TU_DO=73;
+function quay(x,y,z,g){const a=g*Math.PI/180,dy=y,dz=z-H;return [x,dy*Math.cos(a)-dz*Math.sin(a),H+dy*Math.sin(a)+dz*Math.cos(a)]}
+function cong(g,h){const p=quay(39.2,87.8,34.6,g),q=quay(39.2,87.8-h,34.6,g);return new T.CubicBezierCurve3(V(...p),V(...q),V(39.2,125.6-h,9.8),V(39.2,125.6,9.8))}
+// Đóng nắp: phần dư xếp chữ S (k là độ sâu chữ S) để không chạm cáp P2; mở 15°: đường Bezier. Ở giữa thì nội suy.
+const chuS=k=>daiDuong([[87.8,34.6],[84.6,34.2],[82.8,31.4],[85.5,28.6],[96,27.4],[105+k,26],[108+k,22.5],[105+k,19.5],[107-k,15.5],[112,11.4],[119,10],[125.6,9.8]].map(p=>[39.2,...p]));
+const tim=(f,a,b)=>{for(let i=0;i<24;i++){const h=(a+b)/2;f(h).getLength()<TU_DO?a=h:b=h}return f(a)};
+const DONG=tim(chuS,-6,14),MO=tim(h=>cong(15,h),0,140),duongMan=g=>g<=0?DONG:g>=15?MO:new T.CatmullRomCurve3(DONG.getSpacedPoints(24).map((p,i)=>p.lerp(MO.getPointAt(i/24),g/15)));
+let gocMax=0;while(gocMax<60&&cong(gocMax,8).getLength()<TU_DO)gocMax+=.5;
+function xoaCon(g){while(g.children.length){const o=g.children.pop();o.parent=null;o.geometry.dispose();o.material.map?.dispose();o.material.dispose()}}
+function nhanTren(g,cv,t,id,w){const p=cv.getPointAt(t),ta=cv.getTangentAt(t),x=new T.Vector3(1,0,0);let y=ta.clone();if(y.y<0)y.negate();let z=new T.Vector3().crossVectors(x,y);const n=nhan(g,id,w,4.6,mau(id));n.quaternion.setFromRotationMatrix(new T.Matrix4().makeBasis(x,y,z));n.position.copy(p).addScaledVector(z,.4)}
+let gocNap=0;
+function capNap(){
+ xoaCon(ma);const cv=duongMan(gocNap);dai(ma,cv,7.5,mau('MÀN'),[1,0,0],false);nhanTren(ma,cv,.14,'MÀN',12);nhanTren(ma,cv,.84,'MÀN',12);D.MAN=cv.getLength();
+ xoaCon(ca);const c1=daiDuong([[29.2,37.9,11.5],[29.2,37.9,14]]);dai(ca,c1,16,mau('CAM'),[1,0,0],false);
+ const t=new T.BufferGeometry().setFromPoints([V(21.2,37.9,14),V(37.2,37.9,14),V(21.2,21.9,14)]);t.computeVertexNormals();ca.add(new T.Mesh(t,m(mau('CAM'))));
+ const q=(x,z)=>quay(x,29.9,z,gocNap),c2=daiDuong([[21.2,29.9,14],[12,29.9,14.4],[6.5,29.9,19],[9,29.9,26.5],[20,29.9,28.6],q(56,29),q(60,30.6),q(56,32),q(26,32.2),q(22.6,33.6),q(27,35)]);dai(ca,c2,16,mau('CAM'),[0,1,0],false);D.CAM=c2.getLength()+16;
+ const n=nhan(ca,'CAM',12,5,mau('CAM'));dat(n,...q(40,33));const k=nhan(ca,'CAM',11,5,mau('CAM'));dat(k,14.4,29.9,28.4+0);
+}
+capNap();
+
+// Tường, tấm gá, cáp tường
+const tg=nhom(8,99,null,tuong);
+{const s=chuNhat(-36,-22,W+36,L+22,2);s.holes.push(chuNhat(9,60,69,166,3));tam(tg,s,-16,-4.2,m(0xd9d3c6,.55));
+ const h=chuNhat(9,60,69,166,3);h.holes.push(chuNhat(11,62,67,164,2));tam(tg,h,-58,-6,m(0x8a8f96,.4));
+ const p=chuNhat(3,3,W-3,L-3,6),lo=chuNhat(43,148,64,164,3);p.holes.push(lo);vien(tg,tam(tg,p,-4,0,m(0x8f9196)));
+ for(const x of [20,58.4])hop(tg,x-5,4,0,x+5,9,3.5,0x8f9196);for(const x of [13,65.4])for(const y of [30,166])tru(tg,x,y,-.2,1.2,3.6,0xc9c9c4)}
+const capT=[nhom(8,8,'J4',tuong),nhom(9,9,'J4',tuong),nhom(10,99,'J4',tuong)];
+[[[53.5,110,-54],[53.5,135,-48],[53.5,152,-30],[54,157,0],[55,164,26],[56,178,40]],[[53.5,110,-54],[53.5,138,-48],[53.5,155,-28],[53.5,156,6],[53.5,156,22]],[[53.5,85,-54],[53.5,112,-53],[53.5,140,-55],[53.5,154,-54],[53.5,156,-46]]].forEach((ps,i)=>{const g=capT[i],e=ps[ps.length-1];ong(g,ps,2.7,0x3c6ea8);if(i){M4.forEach((c,k)=>ong(g,[[e[0],e[1],e[2]-1],[53.5+(k-1.5)*2.4,156,e[2]+2],[PX(k),156,e[2]+5]],.75,c));hop(g,45.4,151,e[2]+4,61.6,161,e[2]+14,0x2f9b48);const n=nhan(g,'J4',9,8,mau('J4'));dat(n,45.3,156,e[2]+9);n.rotation.y=-Math.PI/2}else M4.forEach((c,k)=>ong(g,[[56,178,40],[56+(k-1.5)*2,181,43],[56+(k-1.5)*3.6,187,46]],.75,c))});
+
+// Nhãn hai đầu khi chọn một sợi
+const HAI={P1:[[39.8,51.7,18],[39.8,62.8,23]],P2:[[39.8,7.3,18],[35.4,77.8,23]],'MÀN':[[39.2,87.8,34],[39.2,125.6,10]],CAM:[[29,41,12],[50,20,36]],J6:[[59.2,100,17],[46,172,9]],J7:[[59.2,91.2,17],[28.4,176,19]],J4:[[53.5,140,18],[53.5,156,-30]],DEMO:[[53.5,140,18],[14.9,186,22]]};
+const it=matchMedia('(prefers-reduced-motion:reduce)').matches;
+let dich=null,gocDen=0,xaDen=0;
+const mo=(o,a)=>o.traverse(x=>{if(!x.material)return;const t=x.material;t.userData.o??=t.opacity;t.userData.d??=t.depthWrite;t.opacity=t.userData.o*a;t.transparent=t.opacity<1||!!t.map;t.depthWrite=a===1&&t.userData.d});
+ve3d=()=>{
+ const tc=buoc===0,cu=dich;
+ for(const p of phan){let h=tc?(p.o.parent!==tuong):buoc>=p.tu&&buoc<=p.den;
+  if(p.day==='DEMO')h=chon==='DEMO';if(p.day==='J4'&&chon==='DEMO')h=false;
+  if(p.o===vo&&tc)h=false;if(p.o===man&&chon&&chon!=='MÀN'&&chon!=='CAM')h=false;
+  if(h&&!p.o.visible&&!it&&buoc===p.tu&&p.o.parent===may&&!p.day)p.o.position.z=55;
+  p.o.visible=h;mo(p.o,p.o===man&&tc?.1:chon&&p.day!==chon?(p.day?.1:p.o===de||p.o===pcb||p.o===kit?.45:.3):1)}
+ gocDen=buoc===7?15:0;xaDen=buoc===9?88:0;may.visible=buoc!==8;
+ const [x,y,z,tx,ty,tz=0]=chon==='J4'?[250,-30,60,0,-45,-22]:chon==='DEMO'?[-70,-60,250,-5,-45]:BUOC[buoc].cam,k=Math.max(1,.86/cam.aspect);
+ dich={p:new T.Vector3(tx+(x-tx)*k,ty+(y-ty)*k,tz+(z-tz)*k),t:new T.Vector3(tx,ty,tz)};
+ if(!cu||it){cam.position.copy(dich.p);ct.target.copy(dich.t);gocNap=gocDen;may.position.z=xaDen;nap.rotation.x=-gocNap*Math.PI/180;capNap();dich.xong=true}
+ $('dau').innerHTML=chon?DAY.filter(d=>d.id===chon).map(d=>`<span>${d.a}</span><span>${d.b}</span>`).join(''):'';
+};
+ct.addEventListener('start',()=>{if(dich)dich.xong=true});
+let co='';
+function khung(){
+ const r=$('khung').getBoundingClientRect(),s=r.width+'x'+r.height;
+ if(s!==co){co=s;re.setSize(r.width,r.height,false);cam.aspect=r.width/r.height;cam.setViewOffset(r.width,r.height,0,r.width<700?34:24,r.width,r.height);cam.updateProjectionMatrix();dich=null;ve3d()}
+ if(dich&&!dich.xong){cam.position.lerp(dich.p,.09);ct.target.lerp(dich.t,.09);if(cam.position.distanceTo(dich.p)<.5)dich.xong=true}
+ for(const p of phan)if(p.o.position.z)p.o.position.z=p.o.position.z<.1?0:p.o.position.z*.88;
+ if(Math.abs(gocNap-gocDen)>.05){gocNap+=(gocDen-gocNap)*.1;if(Math.abs(gocNap-gocDen)<=.05)gocNap=gocDen;nap.rotation.x=-gocNap*Math.PI/180;capNap();if(chon)ve3d()}
+ may.position.z+=(xaDen-may.position.z)*.1;
+ ct.update();re.render(sc,cam);
+ [...$('dau').children].forEach((e,i)=>{const p=V(...HAI[chon][i]).add(may.position).project(cam),x=(p.x+1)/2*r.width,y=(1-p.y)/2*r.height,w=e.offsetWidth;e.style.transform=`translate(${Math.max(6,Math.min(r.width-w-6,x+14))}px,${Math.max(6,y-14+(i?16:-16))}px)`});
+ requestAnimationFrame(khung);
+}
+window.kiem=()=>({...D,gocMax,buoc,chon,yMin:[DONG,MO].map(c=>Math.min(...c.getSpacedPoints(60).map(p=>L/2-p.y)))});
+console.assert(Math.abs(D.MAN-TU_DO)<.5,'Cáp màn lệch độ dài',D.MAN);console.assert(L/2-Math.max(...DONG.getSpacedPoints(60).map(p=>p.y))>81,'Cáp màn chạm cáp P2 khi đóng nắp');console.assert(D.CAM<=146,'Cáp camera thiếu',D.CAM);console.assert(gocMax>=15,'Nắp không mở được 15°',gocMax);
+$('cho').remove();khung();
+}catch(e){console.error(e);$('cho')&&($('cho').textContent='Trình duyệt không vẽ được 3D. Phần chữ và các bảng vẫn dùng được.')}
+}
+</script></body></html>

@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Hộp trong nhà khoá cửa</title>
+<meta name="claude:search" content="Bản mẫu 3D hộp trong nhà của khoá cửa: bố trí kit ESP32-S3, relay, mạng dây, RS-485 và đồng hồ. Xoay mô hình, bấm từng bước lắp, chọn một sợi dây để xem đường đi. Có bảng đầu nối, bảng chân, tải nguồn 12 V và các điểm an toàn. Dạng hướng dẫn lắp ráp tương tác.">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#161616);--ink:light-dark(#0d0d0d,#f2f2f0);--phu:light-dark(#555,#b4b4b0);--nen:light-dark(#ecebe6,#232322);--ke:light-dark(#dcdcd8,#3a3a38);--nut:light-dark(#0d0d0d,#f2f2f0);--nutchu:light-dark(#fff,#0d0d0d)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;text-align:left}
+:focus-visible{outline:3px solid #2b6fb3;outline-offset:2px}
+.tren{display:grid;grid-template-columns:minmax(0,1fr) 390px;height:min(100vh,860px);min-height:620px}
+#khung{position:relative;background:var(--nen);overflow:hidden}
+canvas{display:block;width:100%;height:100%;touch-action:pan-y;cursor:grab}canvas:active{cursor:grabbing}
+#dau span{position:absolute;left:0;top:0;padding:3px 10px;border-radius:6px;background:var(--bg);color:var(--ink);font-size:13px;font-weight:600;white-space:nowrap;pointer-events:none;box-shadow:0 1px 5px #0004}
+#zoom{position:absolute;right:12px;top:12px;display:grid;gap:4px}#zoom button{width:44px;height:44px;border-radius:8px;background:var(--bg);font-size:22px;text-align:center}
+#cho{position:absolute;inset:0;display:grid;place-items:center;color:var(--phu);padding:24px;text-align:center}
+#day{position:absolute;left:12px;right:12px;bottom:12px;display:flex;flex-wrap:wrap;gap:6px}
+#day button{display:flex;align-items:center;gap:8px;min-height:44px;padding:0 14px;border-radius:8px;background:var(--bg);font-size:14px;font-weight:600}
+#day i,td i{flex:none;display:inline-block;width:14px;height:14px;border-radius:3px;border:1px solid #0004}
+#day button[aria-pressed=true]{background:var(--nut);color:var(--nutchu)}
+aside{padding:28px 28px 20px;display:flex;flex-direction:column;overflow:auto}
+h1{font-size:32px;line-height:1.1;letter-spacing:-.02em;font-weight:600;margin:0 0 18px;text-wrap:balance}
+h2{font-size:26px;line-height:1.2;letter-spacing:-.01em;font-weight:600;margin:0 0 12px;text-wrap:balance}
+h3{font-size:19px;line-height:1.3;margin:0 0 8px}p{margin:0 0 12px;max-width:70ch}.phu{color:var(--phu)}
+#noi{flex:1}#noi ul{margin:0;padding-left:20px}#noi li{margin:0 0 8px}#nhom{color:var(--phu);font-size:14px;margin:0 0 4px}
+#thanh{display:flex;gap:4px;margin:14px 0}#thanh button{flex:1;height:44px;padding:0;display:grid;align-items:center}#thanh button::before{content:"";height:6px;border-radius:3px;background:var(--ke)}#thanh button.qua::before{background:var(--nut)}#thanh .cua{margin-left:0}
+.hai{display:flex;gap:8px}.hai button{flex:1;min-height:48px;border-radius:10px;text-align:center;font-weight:600;background:var(--nen)}.hai #toi{background:var(--nut);color:var(--nutchu)}.hai button:disabled{opacity:.4;cursor:default}
+section{padding:clamp(28px,4vw,56px) max(5vw,16px)}section>*{max-width:1180px;margin-inline:auto}section:nth-of-type(even){background:var(--nen)}
+.scroll{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:15px}
+th{text-align:left;font-weight:600;color:var(--phu);padding:8px 14px 8px 0;border-bottom:1px solid var(--ke)}
+td{padding:11px 14px 11px 0;border-bottom:1px solid var(--ke);vertical-align:top}
+.ten{display:inline-flex;align-items:center;gap:8px;font-weight:700;min-height:28px;padding:0;white-space:nowrap}button.ten{text-decoration:underline;text-underline-offset:3px}
+.chan{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin:18px auto}
+.chan div{padding:14px;border-radius:8px;background:var(--bg)}.chan b{display:block;font-size:20px}.chan span{display:block;height:10px;border-radius:5px;margin:10px 0;border:1px solid #0003}
+@media(max-width:900px){.tren{display:block;height:auto}#khung{height:54vh;min-height:400px}aside{padding:22px 16px}h1{font-size:28px}#day{gap:4px;left:8px;right:8px;bottom:8px}#day button{padding:0 10px;font-size:13px}}
+@media(max-width:700px){table{font-size:14px}.chan{grid-template-columns:repeat(2,minmax(0,1fr))}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--ke)}.stack td{border:0;padding:3px 0;padding-left:7em}.stack td::before{content:attr(data-l);float:left;width:6.5em;margin-left:-7em;color:var(--phu)}}
+.nhomDay{display:flex;flex-wrap:wrap;gap:4px;align-items:center;width:100%}.nhomDay>span{font-size:13px;font-weight:600;padding:2px 8px;border-radius:6px;background:var(--bg)}#day button{padding:0 11px}
+.dong{display:flex;height:64px;border-radius:8px;overflow:hidden;margin:16px auto 8px;max-width:1180px}.dong div{padding:10px 12px;color:#fff;font-size:14px;font-weight:600;line-height:1.3}a{color:inherit}
+@media(max-width:900px){#khung{height:56vh;min-height:430px}.nhomDay{flex-wrap:nowrap;overflow-x:auto}.nhomDay>*{flex:none}#day button{padding:0 8px;gap:5px}}
+</style></head><body>
+<div class="tren">
+ <div id="khung"><canvas id="c" aria-label="Mô hình 3D hộp trong nhà, kéo để xoay"></canvas><p id="cho">Đang tải mô hình 3D…</p><div id="dau"></div><div id="zoom"><button id="gan" aria-label="Phóng to">+</button><button id="xa" aria-label="Thu nhỏ">−</button></div><div id="day" role="group" aria-label="Chọn một sợi dây để xem đường đi"></div></div>
+ <aside><h1>Hộp trong nhà</h1><div id="noi" aria-live="polite"><p id="nhom"></p><h3 id="ten"></h3><div id="ta"></div></div><div id="thanh"></div><div class="hai"><button id="lui">Lùi</button><button id="toi">Bước tiếp</button></div></aside>
+</div>
+<section><h2>Năm dây ra ngoài, năm kiểu đầu cắm khác nhau</h2>
+<p>Hộp có hai nắp. Thợ chỉ mở nắp dưới để cắm năm đầu này; nắp trên che phần mạch vẫn đóng. Số chân và cỡ phích khác nhau nên không cắm nhầm chỗ được.</p>
+<div class="scroll"><table class="stack"><thead><tr><th>Nhãn</th><th>Nối tới</th><th>Kiểu đầu</th><th>Thứ tự chân, từ trái</th><th>Dây</th></tr></thead><tbody id="ngoai"></tbody></table></div></section>
+<section><h2>Trong hộp: nửa trái 12 V, nửa phải tín hiệu</h2>
+<p>Một vách ngăn tách dây khoá và mạch hạ áp khỏi kit và cổng mạng. Mỗi bó dây bọc ống lưới, hai đầu dán cùng nhãn.</p>
+<div class="scroll"><table class="stack"><thead><tr><th>Nhãn</th><th>Từ</th><th>Tới</th><th>Các sợi (số là GPIO)</th></tr></thead><tbody id="trong"></tbody></table></div></section>
+<section><h2>Nguồn 12 V có thể thiếu khi mọi thứ cùng chạy</h2>
+<p>Cộng mức lớn nhất được khoảng 2,15 A, còn đặc tả đang ghi bộ lưu điện từ 2 A. Hộp ngoài bình thường ước tính 0,5 A, nhưng chưa đo với kit mới. Nên chọn bộ lưu điện 12 V loại 3 A.</p>
+<div class="dong"><div style="width:44.2%;background:#1f5fc4">Hộp ngoài<br>0,95 A</div><div style="width:46.5%;background:#a83232">Khoá, tối đa 5 giây<br>1 A</div><div style="width:9.3%;background:#55585e;padding-inline:4px">0,2 A</div></div>
+<p class="phu">Đoạn cuối, 0,2 A, là phần mạch trong nhà. Các số là giới hạn hoặc ước tính trong đặc tả.</p></section>
+<section><h2>Các điểm an toàn</h2>
+<div class="scroll"><table class="stack"><thead><tr><th>Rủi ro</th><th>Cách chặn</th></tr></thead><tbody id="antoan"></tbody></table></div></section>
+<section><h2>Mô hình này chắc tới đâu</h2>
+<p>Bảng chân và yêu cầu lấy từ đặc tả. Kích thước module là cỡ thường gặp, chưa đo hàng thật, nên hộp 156 × 164 × 38 mm chỉ là ước tính và chưa kiểm va chạm. Trị số cầu chì 3 A và cỡ dây là đề xuất.</p>
+<p>Chưa chọn mã: bộ lưu điện, khoá, đế cọc vít cho kit, module RS-485 3,3 V có chân DE. Chưa thử việc relay có đứng yên khi bật nguồn. <a href="https://claude.ai/artifact/3GU83eHp4SCoTiBzcDc4fa">Xem hộp ngoài cửa</a>.</p></section>
+<script src="https://cdn.jsdelivr.net/npm/three@0.147.0/build/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.147.0/examples/js/controls/OrbitControls.js"></script>
+<script>
+{
+const $=i=>document.getElementById(i);
+// Toạ độ hộp (mm): x sang phải, y từ mép trên xuống, z từ lưng ra trước.
+const W=156,L=164,H=36;
+const DAY=[
+ {id:'KHOÁ',mau:'#d02f2f',r:1,a:'Khoá điện trên cửa',b:'Hai chân, cỡ lớn 5,08 mm',c:'12 V qua relay, GND',d:'Hai sợi mềm từ 0,5 mm², để chùng ở bản lề'},
+ {id:'NGUỒN',mau:'#e0761a',r:1,a:'Bộ lưu điện 12 V',b:'Ba chân',c:'12 V, GND, báo mất điện',d:'Hai sợi từ 0,5 mm²; sợi thứ ba lấy 12 V ở trước bộ lưu điện'},
+ {id:'HỘP NGOÀI',mau:'#1f5fc4',r:1,a:'Phích J4 của hộp ngoài cửa',b:'Bốn chân 3,81 mm',c:'12 V, GND, A, B',d:'CAT5e: cam, trắng cam, xanh dương, trắng xanh dương. Vào từ lỗ lưng'},
+ {id:'CỬA',mau:'#3a9a3f',r:1,a:'Công tắc từ trên khung cửa',b:'Hai chân, cỡ nhỏ 3,81 mm',c:'Tín hiệu, GND',d:'Hai sợi nhỏ, không phân cực'},
+ {id:'LAN',mau:'#6b7078',r:1,a:'Router hoặc laptop',b:'RJ45',c:'Dây mạng thường',d:'Dây mạng bấm sẵn'},
+ {id:'12V',mau:'#b5521b',a:'Bo đấu dây, sau cầu chì 3 A',b:'Mạch hạ áp 5 V',d:'12 V, GND'},
+ {id:'COM·NO',mau:'#8f1d1d',a:'Bo đấu dây',b:'Cọc vít relay',d:'COM nhận 12 V, NO ra khoá; NC để trống'},
+ {id:'5V',mau:'#d9b400',a:'Mạch hạ áp',b:'Đế kit, góc trên',d:'5 V, GND'},
+ {id:'RELAY',mau:'#c2378f',a:'Đế kit',b:'Module relay',d:'21, 5 V, GND; trở 10k kéo 21 xuống GND'},
+ {id:'MẠNG',mau:'#0f9a9a',a:'Đế kit',b:'Module W5500',d:'10, 11, 12, 13, 14, 2, 3,3 V, GND; dài dưới 10 cm'},
+ {id:'GIỜ',mau:'#7a4a2a',a:'Đế kit',b:'Đồng hồ DS3231',d:'8, 9, 3,3 V, GND'},
+ {id:'RS485',mau:'#2f6fd0',a:'Đế kit',b:'Module RS-485, rồi A và B ra bo đấu dây',d:'4, 5, 6, 3,3 V, GND; trở 10k kéo 6 xuống GND'},
+ {id:'NÚT',mau:'#77902a',a:'Đế kit',b:'Bo nút, đèn, còi',d:'16, 7, 15, 5 V, GND'},
+ {id:'BÁO',mau:'#4d5bb0',a:'Bo đấu dây',b:'Đế kit, hai bên',d:'1 (cửa), 17 (mất điện), 3,3 V, GND'},
+];
+const RA='Ráp hộp, làm một lần',CUA='Lắp trên tường';
+const BUOC=[
+ {n:'Toàn cảnh',t:'Bên trong khi mở cả hai nắp',ta:['Bên trái vách là phần 12 V: hạ áp và relay khoá. Bên phải là kit, mạng, đồng hồ.','Hàng dưới là năm đầu ra ngoài. Không có điện 220 V trong hộp.','Kéo để xoay. Bấm tên một dây ở dưới mô hình để xem riêng.'],cam:[-70,70,400,0,-20]},
+ {n:RA,t:'Bắt các bo vào đế',ta:['Relay nằm trên đầu KHOÁ, module mạng nằm sát cổng LAN, module RS-485 nằm trên đầu HỘP NGOÀI: dây ngắn nhất.','Cổng USB của kit quay lên trên, chỉ cắm được khi đã mở nắp trên.'],cam:[-70,90,360,0,0]},
+ {n:RA,t:'Nối 12 V và 5 V trước',ta:['Dây 12 V chạy sát vách trái, dây 5 V chạy dọc mép trên.','Chưa cắm kit: cấp 12 V, đo đúng 5 V ở đế kit rồi mới cắm.'],cam:[-130,60,300,-20,10]},
+ {n:RA,t:'Nối các bó tín hiệu',ta:['Sáu bó, mỗi bó đi một rãnh, dán nhãn hai đầu.','Cấp điện nhiều lần, nghe relay: không được kêu tách khi khởi động.'],cam:[110,60,320,15,10]},
+ {n:RA,t:'Đóng nắp trên',ta:['Nắp trên móc ở mép trên, hai vít nằm dưới nắp nhỏ nên mặt trước không thấy vít.','Nắp không mang dây nào: nút, đèn và còi bắt vào đế, nên nhấc nắp ra là xong.'],cam:[-90,60,370,0,0]},
+ {n:CUA,t:'Bắt hộp lên tường',ta:['Đặt cạnh cửa, lỗ lưng trùng lỗ cáp xuyên tường, để cáp hộp ngoài không lộ ra.','Chỉ mở khoang dưới từ đây trở đi.'],cam:[-70,30,390,0,-10]},
+ {n:CUA,t:'Cắm HỘP NGOÀI, CỬA và LAN',ta:['Chưa cấp điện. Cắm ba đầu tín hiệu trước.','Siết dây vào thanh lược, để kéo dây không kéo tới phích.'],cam:[60,-80,280,15,-55]},
+ {n:CUA,t:'Cắm KHOÁ, sau cùng mới cắm NGUỒN',ta:['Diode dập xung phải lắp ngay tại khoá.','Rút adapter khi cắm. Kiểm đúng cực rồi mới bật điện.'],cam:[-90,-80,280,-15,-55]},
+ {n:CUA,t:'Đậy nắp dưới',ta:['Siết hai vít ở cạnh dưới. Tấm che phẳng rộng bằng hộp phủ bốn dây đi xuống, nên không thấy dây.','Đèn sáng đều là bình thường, nháy chậm là đang chạy pin, nháy nhanh là báo động.'],cam:[-110,50,390,0,-20]},
+];
+const o1=(d,l)=>`<td data-l="${l}"><button class="ten" data-d="${d.id}"><i style="background:${d.mau}"></i>${d.id}</button></td>`,o2=(l,t)=>`<td data-l="${l}">${t}</td>`;
+$('ngoai').innerHTML=DAY.filter(d=>d.r).map(d=>`<tr>${o1(d,'Nhãn')+o2('Nối tới',d.a)+o2('Kiểu đầu',d.b)+o2('Thứ tự',d.c)+o2('Dây',d.d)}</tr>`).join('');
+$('trong').innerHTML=DAY.filter(d=>!d.r).map(d=>`<tr>${o1(d,'Nhãn')+o2('Từ',d.a)+o2('Tới',d.b)+o2('Các sợi',d.d)}</tr>`).join('');
+$('antoan').innerHTML=[
+ ['Điện 220 V trong hộp','Không có. Adapter và bộ lưu điện nằm ngoài hộp, chỉ 12 V một chiều đi vào'],
+ ['Chập dây ngoài cửa','Cầu chì tự phục hồi 1,1 A riêng cho nhánh hộp ngoài, phần trong nhà vẫn chạy'],
+ ['Chập trong hộp','Cầu chì tổng 3 A ngay sau đầu NGUỒN, thay được khi mở nắp dưới'],
+ ['Cắm ngược cực 12 V','Diode chống ngược và TVS trên bo đấu dây'],
+ ['Khoá tự mở khi khởi động hoặc treo','Relay kích mức cao, GPIO21 có trở kéo xuống, dùng chân NO: mất điện là khoá'],
+ ['Người trong nhà bị kẹt','Cần gạt tay ở mặt trong khoá mở được mà không cần điện'],
+ ['Pin lithium nóng','Bộ lưu điện là loại bán sẵn có mạch bảo vệ, đặt ngoài hộp, chỗ thoáng, không bọc kín'],
+ ['Pin đồng hồ bị sạc','Nhiều module DS3231 có mạch sạc: phải ngắt mạch đó khi dùng CR2032'],
+ ['USB và 12 V cùng cấp cho kit','Diode Schottky trên dây 5 V. Chưa có diode thì rút NGUỒN trước khi cắm USB'],
+ ['Báo mất điện sai','Bộ lưu điện phải có âm đầu vào và âm đầu ra thông nhau. Đo trước khi mua số lượng'],
+].map(([a,b])=>`<tr><td data-l="Rủi ro"><b>${a}</b></td>${o2('Cách chặn',b)}</tr>`).join('');
+
+let buoc=0,chon=null;
+const nut=d=>`<button data-d="${d.id}" aria-pressed="false"><i style="background:${d.mau}"></i>${d.id}</button>`;
+$('day').innerHTML=`<div class="nhomDay"><span>Ra ngoài</span>${DAY.filter(d=>d.r).map(nut).join('')}</div><div class="nhomDay"><span>Trong hộp</span>${DAY.filter(d=>!d.r).map(nut).join('')}</div>`;
+$('thanh').innerHTML=BUOC.map((b,i)=>`<button data-b="${i}" aria-label="${i?`Bước ${i}: `:''}${b.t}" title="${b.t}"></button>`).join('');
+let ve3d=()=>{};
+function ve(){
+ const b=BUOC[buoc],d=DAY.find(x=>x.id===chon);
+ $('nhom').textContent=d?'Đang xem một dây':buoc?`Bước ${buoc}/${BUOC.length-1} · ${b.n}`:b.n;
+ $('ten').textContent=d?`Dây ${d.id}`:b.t;
+ $('ta').innerHTML=d?`<ul><li>${d.a}</li><li>${d.b}</li></ul><p style="margin-top:12px">${d.c?d.c+'. ':''}${d.d}.</p>`:`<ul>${b.ta.map(t=>`<li>${t}</li>`).join('')}</ul>`;
+ document.querySelectorAll('#day button').forEach(e=>e.setAttribute('aria-pressed',e.dataset.d===chon));
+ document.querySelectorAll('#thanh button').forEach((e,i)=>{e.className=i<=buoc?'qua':'';i===buoc?e.setAttribute('aria-current','step'):e.removeAttribute('aria-current')});
+ $('lui').disabled=!buoc;$('toi').disabled=buoc===BUOC.length-1;$('toi').textContent=buoc?'Bước tiếp':'Bắt đầu lắp';
+ ve3d();
+}
+document.addEventListener('click',e=>{
+ const d=e.target.closest('[data-d]'),b=e.target.closest('[data-b]');
+ if(d){chon=chon===d.dataset.d?null:d.dataset.d;if(chon)buoc=0;if(d.closest('table'))$('khung').scrollIntoView({block:'start'});ve()}
+ else if(b){buoc=+b.dataset.b;chon=null;ve()}
+});
+$('lui').onclick=()=>{buoc--;chon=null;ve()};$('toi').onclick=()=>{buoc++;chon=null;ve()};
+ve();
+
+if(!window.THREE||!THREE.OrbitControls)$('cho').textContent='Không tải được thư viện 3D. Phần chữ và các bảng vẫn dùng được.';
+else try{
+const T=THREE,V=(x,y,z)=>new T.Vector3(x-W/2,L/2-y,z-20);
+const re=new T.WebGLRenderer({canvas:$('c'),antialias:true,alpha:true});re.setPixelRatio(Math.min(devicePixelRatio,2));
+const sc=new T.Scene(),cam=new T.PerspectiveCamera(36,1,10,2000),ct=new T.OrbitControls(cam,$('c'));
+ct.enablePan=false;ct.enableZoom=false;ct.minDistance=120;
+$('khung').addEventListener('wheel',e=>{if(e.ctrlKey||e.metaKey){e.preventDefault();cam.position.sub(ct.target).multiplyScalar(1+e.deltaY*.004).clampLength(120,1100).add(ct.target)}},{passive:false});
+const phong=k=>{if(dich)dich.xong=true;cam.position.sub(ct.target).multiplyScalar(k).clampLength(120,1100).add(ct.target)};$('gan').onclick=()=>phong(.8);$('xa').onclick=()=>phong(1.25);
+sc.add(new T.HemisphereLight(0xffffff,0x8a8a86,.85));const den=new T.DirectionalLight(0xffffff,.6);den.position.set(-120,180,300);sc.add(den);
+const may=new T.Group(),nap=new T.Group(),tuong=new T.Group();sc.add(may,tuong);may.add(nap);
+nap.position.copy(V(W/2,0,H)); // bản lề ở mép trên nắp
+const m=(c,o=1)=>new T.MeshLambertMaterial({color:c,transparent:o<1,opacity:o,depthWrite:o===1,side:T.DoubleSide});
+const phan=[]; // {o, tu: hiện từ bước, den: tới bước, day}
+const nhom=(tu,den=99,day=null,cha=may)=>{const o=new T.Group();cha.add(o);phan.push({o,tu,den,day});return o};
+function hop(g,x0,y0,z0,x1,y1,z1,c,o){const h=new T.Mesh(new T.BoxGeometry(x1-x0,y1-y0,z1-z0),typeof c==='object'?c:m(c,o));h.position.copy(V((x0+x1)/2,(y0+y1)/2,(z0+z1)/2));g.add(h);return h}
+function tru(g,x,y,z0,z1,r,c){const h=new T.Mesh(new T.CylinderGeometry(r,r,z1-z0,20),m(c));h.rotation.x=Math.PI/2;h.position.copy(V(x,y,(z0+z1)/2));g.add(h);return h}
+function chuNhat(x0,y0,x1,y1,r){const s=new T.Shape(),a=x0-W/2,b=x1-W/2,c=L/2-y1,d=L/2-y0;s.moveTo(a+r,c);s.lineTo(b-r,c);s.quadraticCurveTo(b,c,b,c+r);s.lineTo(b,d-r);s.quadraticCurveTo(b,d,b-r,d);s.lineTo(a+r,d);s.quadraticCurveTo(a,d,a,d-r);s.lineTo(a,c+r);s.quadraticCurveTo(a,c,a+r,c);return s}
+function tam(g,s,z0,z1,mat){const h=new T.Mesh(new T.ExtrudeGeometry(s,{depth:z1-z0,bevelEnabled:false,curveSegments:10}),mat);h.position.z=z0-20;g.add(h);return h}
+function vien(g,h){const e=new T.LineSegments(new T.EdgesGeometry(h.geometry,25),new T.LineBasicMaterial({color:0x55555a}));e.position.copy(h.position);g.add(e)}
+function nhan(g,chu,w,hh,mau,chuMau='#fff'){const k=document.createElement('canvas');k.width=w*24;k.height=hh*24;const x=k.getContext('2d');x.fillStyle=mau;x.fillRect(0,0,k.width,k.height);x.fillStyle=chuMau;let f=hh*17;x.textAlign='center';x.textBaseline='middle';do{x.font=`700 ${f}px Inter,Arial,sans-serif`;f-=4}while(x.measureText(chu).width>k.width*.9&&f>10);x.fillText(chu,k.width/2,k.height*.54);const t=new T.CanvasTexture(k);t.anisotropy=8;const p=new T.Mesh(new T.PlaneGeometry(w,hh),new T.MeshBasicMaterial({map:t,side:T.DoubleSide,transparent:true}));g.add(p);return p}
+const dat=(p,x,y,z)=>{p.position.copy(V(x,y,z));return p};
+
+const daiDuong=ps=>new T.CatmullRomCurve3(ps.map(p=>V(...p)),false,'centripetal');
+
+const mau=id=>DAY.find(d=>d.id===id).mau;
+// Đế
+const VO=0xb9b8b2,de=nhom(0);
+{const s=chuNhat(0,0,W,L,10),lo=new T.Path();lo.absarc(62-W/2,L/2-147,6,0,Math.PI*2);s.holes.push(lo);tam(de,s,0,2.2,m(0xd6d5cf));
+ const v=chuNhat(0,0,W,L,10);v.holes.push(chuNhat(2.2,2.2,W-2.2,L-2.2,8));vien(de,tam(de,v,2.2,H,m(VO,.28)));
+ hop(de,47.6,11,2.2,49.2,38,24,VO);hop(de,47.6,45,2.2,49.2,100,24,VO); // vách 12 V | tín hiệu, chừa khe cho dây RELAY
+ hop(de,2.2,110,14,117,111.6,H,VO);hop(de,117,110,24,W-2.2,111.6,H,VO); // vách khoang đấu dây, bắc qua bo
+ hop(de,6,151,2.2,W-6,155,8,VO);
+ for(let i=0;i<9;i++)hop(de,-.1,20+i*8,12,.3,24+i*8,26,0x55565a),hop(de,W-.3,20+i*8,12,W+.1,24+i*8,26,0x55565a);
+ hop(de,75,-.1,13,91,.3,22,0x55565a);dat(nhan(de,'USB-C',10,3.4,'#b9b8b2','#222'),83,5,2.6)}
+// Các bo: [x0,y0,x1,y1, màu]
+const bo=nhom(1),Z=5,bang=(x0,y0,x1,y1,c)=>{for(const x of [x0+3,x1-3])for(const y of [y0+3,y1-3])tru(de,x,y,2.2,Z,2.4,VO);hop(bo,x0,y0,Z,x1,y1,Z+1.6,c)},k=(a,b,c,d,h,mu,z=Z+1.6)=>hop(bo,a,b,z,c,d,z+h,mu),chu=(t,x,y,z,w,c='#26272b',h=4)=>dat(nhan(bo,t,w,h,c),x,y,z);
+bang(5,10,45,31,0x1d4f91);k(10,13,20,24,9,0x55565a);k(24,14,36,26,7,0x303136);chu('HẠ ÁP 5 V',24,28.6,6.8,18,'#1d4f91',3.6);
+bang(10,46,36,96,0x1d4f91);k(13,60,33,80,16,0x2b6cc4);k(12,86,34,95,10,0x2f9b48);k(18,46.5,28,50,8,0x1d1d20);chu('RELAY KHOÁ',23,70,22.8,17,'#2b6cc4',4.6);
+bang(52,8,115,80,0x26272b);k(52.5,15,59,76,9,0x2f9b48);k(108,15,114.5,76,9,0x2f9b48);k(70.8,10,96.2,73,1.6,0x111113,14);k(74.5,52,92.5,72,3.2,0xb9bcc0,15.6);k(74,8.6,81,16,3.2,0xb9bcc0,15.6);k(86,8.6,93,16,3.2,0xb9bcc0,15.6);chu('ESP32-S3',83.5,62,19,15,'#8b8f94',4.4);
+bang(124,8,146,46,0x1d4f91);tru(bo,135,30,6.6,11,10,0xc9ccd0);chu('PIN ĐỒNG HỒ',135,14,7,18,'#1d4f91',3.8);
+bang(122,66,150,121,0x9c2b2b);k(128,100,144,121.5,13.5,0xb9bcc0);k(127,67,145,72,8,0x1d1d20);chu('MẠNG W5500',136,86,7,22,'#9c2b2b',4.4);
+bang(62,86,107,101,0x1d4f91);k(80,90,86,96,1.8,0x1d1d20);k(63,88,69,99,8,0x2f9b48);chu('RS-485',94,93.5,7,12,'#1d4f91',4);
+// Bo đấu dây: cầu chì, PTC, diode và năm đầu ra
+bang(5,103,112,126,0x14603f);k(43,104,49.5,125,7,0xd9d5c4);chu('3 A',46.2,114.5,13.8,6,'#222',4);k(74,106,79,108.5,5,0xe0a020);
+for(const [a,b,h] of [[8,21,11],[25,38,9],[54,70,9],[82,90,9]])k(a,115,b,126,h,0x2f9b48);
+// Bo nút, đèn, còi: đứng cao sát nắp, không nối dây vào nắp
+hop(bo,64,87,24,106,100,25.4,0x14603f);for(const x of [66,104])tru(de,x,103,2.2,24,2,VO);
+const DEN_LED=tru(bo,72,93.5,25.4,H+2.4,1.8,0x39b54a);tru(bo,85,93.5,25.4,H+3,5,0xf4f4f1);tru(bo,99,93.5,25.4,33,5.5,0x1d1d20);
+// Dây đi vuông góc, bo góc
+const D={},HAI={};
+function vuong(ps,r=4){const c=new T.CurvePath(),v=ps.map(p=>V(...p));let a=v[0];for(let i=1;i<v.length;i++){if(i===v.length-1){c.add(new T.LineCurve3(a,v[i]));break}const t=v[i].clone().sub(a).normalize(),n=v[i+1].clone().sub(v[i]),q=Math.min(r,v[i].distanceTo(a)*.49,n.length()*.49);n.normalize();const x=v[i].clone().addScaledVector(t,-q),y=v[i].clone().addScaledVector(n,q);c.add(new T.LineCurve3(a,x));c.add(new T.QuadraticBezierCurve3(x,v[i].clone(),y));a=y}return c}
+const day=(g,ps,r,c)=>{const cv=vuong(ps);g.add(new T.Mesh(new T.TubeGeometry(cv,140,r,10),m(c)));return cv.getLength()};
+function boDay(id,tu,ps,r,nhans,them){const g=nhom(tu,99,id);D[id]=day(g,ps,r,mau(id));them?.forEach(p=>day(g,p,r*.6,mau(id)));for(const [x,y,z,w=14] of nhans)dat(nhan(g,id,w,4.6,mau(id),id==='5V'?'#111':'#fff'),x,y,z);HAI[id]=[ps[0],ps[ps.length-1]];return g}
+boDay('12V',2,[[7.5,105,10],[7.5,99,10],[7.5,38,10],[7.5,29,10]],1.5,[[12.5,101.5,13,9],[12.5,35.5,13,9]]);
+boDay('COM·NO',2,[[15,114,12],[15,104,14],[15,95,14]],1.8,[[24,99.5,16,15]]);
+boDay('5V',2,[[43,20,10],[46.4,20,10],[46.4,5.5,8],[111,5.5,8],[111,20,17]],1.3,[[41,14,12,8],[104,10.5,17.5,8]]);
+boDay('RELAY',3,[[55,28.6,16.4],[50.8,28.6,16.4],[50.8,41.5,14],[23,41.5,14],[23,48,14.6]],1.4,[[59.5,31.5,18.5,13],[33,41.5,16.5,13]]);
+boDay('MẠNG',3,[[111,28,16.4],[119,28,18],[119,58,18],[136,58,18],[136,69,15]],2.1,[[104,26,17.5,13],[137,61,20.6,13]],[[[55,63,16.4],[50.9,63,12],[50.9,83,12],[119,83,12],[119,60,16]]]);
+boDay('GIỜ',3,[[111,41,16.4],[117,41,11],[126,41,10]],1.4,[[105,41,17.5,9],[130.5,42.5,11.6,9]]);
+boDay('RS485',3,[[111,63,16.4],[117,63,11],[117,93.5,10],[105,93.5,10]],1.6,[[104,65,17.5,13],[75,98.5,12,13]],[[[66,97,13],[62,104,12],[62,114,12]]]);
+boDay('NÚT',3,[[111,55,16.4],[118.5,55,23],[118.5,91,24],[104,91,27]],1.5,[[105,54,17.5,10],[111,97,27,10]]);
+boDay('BÁO',3,[[72,114,10],[72,103,9],[56,103,9],[51.4,99,9],[51.4,68,12],[55,68,16.4]],1.4,[[74,104.5,11,9],[60,71,17.5,9]],[[[51.4,84.5,9],[116,84.5,9],[116,50,14],[111,50,16.4]]]);
+// Dây ra ngoài: phích, lõi màu, vỏ cáp qua thanh lược rồi ra cạnh dưới
+const M4=['#e8760c','#f3d3b4','#1f5fc4','#b9cdec'];
+function raNgoai(id,tu,x0,x1,loi,buocChan){const g=nhom(tu,99,id),x=(x0+x1)/2;hop(g,x0,126,7,x1,137,16,0x2f9b48);dat(nhan(g,id,Math.max(12,x1-x0+4),4.8,mau(id)),x,131.5,16.3);
+ loi.forEach((c,i)=>{const px=x+(i-(loi.length-1)/2)*buocChan;day(g,[[px,137,11],[px,141,11],[x+(i-(loi.length-1)/2)*1.6,146,11]],.85,c)});
+ const ps=id==='HỘP NGOÀI'?[[x,145,11],[x,147.5,8],[x,147,-28]]:[[x,145,11],[x,205,11]];day(g,ps,id==='CỬA'?2:2.7,mau(id));HAI[id]=[[x,131,16],ps[ps.length-1]];if(id!=='HỘP NGOÀI')hop(g,x-4,151.6,11,x+4,154.4,14.6,0xf2f2ee);return g}
+const dich_=[['KHOÁ',7,8,21,['#d02f2f','#1d1d20'],5,'RA KHOÁ'],['NGUỒN',7,25,38,['#d02f2f','#1d1d20','#e0c020'],4,'TỪ LƯU ĐIỆN'],['HỘP NGOÀI',6,54,70,M4,3.8,''],['CỬA',6,82,90,['#f2f2ee','#7a7d82'],3.8,'CÔNG TẮC CỬA']];
+dich_.forEach(([id,tu,a,b,l,p,t],i)=>{const g=raNgoai(id,tu,a,b,l,p);if(t)dat(nhan(g,t,24,5,mau(id)),(a+b)/2,i%2?199:191,14.2)});
+{const g=nhom(6,99,'LAN');hop(g,130,121.5,9,142,138,18,0xdfe3e6);dat(nhan(g,'LAN',12,4.8,mau('LAN')),136,130,18.3);day(g,[[136,138,13],[136,205,13]],2.8,mau('LAN'));hop(g,132,151.6,13,140,154.4,16.6,0xf2f2ee);dat(nhan(g,'RA ROUTER',22,5,mau('LAN')),136,191,16.4);HAI.LAN=[[136,130,18],[136,205,13]]}
+// Hai nắp
+const nTren=nhom(4),nDuoi=nhom(8),TR=0xf1f0eb;
+{const s=chuNhat(0,0,W,110,10);for(const [x,r] of [[72,2.2],[85,5.4]]){const o=new T.Path();o.absarc(x-W/2,L/2-93.5,r,0,Math.PI*2);s.holes.push(o)}for(let i=-2;i<3;i++){const o=new T.Path();o.absarc(99+i*2.6-W/2,L/2-93.5,.7,0,Math.PI*2);s.holes.push(o)}vien(nTren,tam(nTren,s,H,H+2.2,m(TR)));
+ const q=chuNhat(0,110.6,W,L,10);vien(nDuoi,tam(nDuoi,q,H,H+2.2,m(TR)));vien(nDuoi,hop(nDuoi,1,L,0,W-1,L+44,18,0xe4e2da))}
+const tg=nhom(5);tam(tg,chuNhat(-60,-50,W+60,L+60,2),-10,-.2,m(0xe3ddd0,.75));
+
+const it=matchMedia('(prefers-reduced-motion:reduce)').matches;let dich=null;
+const mo=(o,a)=>o.traverse(x=>{if(!x.material)return;const t=x.material;t.userData.o??=t.opacity;t.userData.d??=t.depthWrite;t.opacity=t.userData.o*a;t.transparent=t.opacity<1||!!t.map;t.depthWrite=a===1&&t.userData.d});
+ve3d=()=>{
+ const tc=buoc===0,cu=dich;
+ for(const p of phan){let h=buoc>=p.tu;if(tc)h=p.o!==nTren&&p.o!==nDuoi&&p.o!==tg;
+  if(h&&!p.o.visible&&!it&&buoc===p.tu&&!p.day&&p.o!==tg)p.o.position.z=55;
+  p.o.visible=h;mo(p.o,chon&&p.day!==chon?(p.day?.08:.45):1)}
+ const ng=DAY.find(d=>d.id===chon),[x,y,z,tx,ty]=chon==='HỘP NGOÀI'?[170,-150,240,0,-45]:ng?.r?[-40,-70,330,0,-50]:ng?[-50,60,330,0,10]:BUOC[buoc].cam,k=Math.max(1,1.12/cam.aspect);
+ dich={p:new T.Vector3(tx+(x-tx)*k,ty+(y-ty)*k,z*k),t:new T.Vector3(tx,ty,0)};
+ if(!cu||it){cam.position.copy(dich.p);ct.target.copy(dich.t);dich.xong=true}
+ $('dau').innerHTML=ng?(ng.r?[ng.b,ng.a]:[ng.a,ng.b]).map(t=>`<span>${t}</span>`).join(''):'';
+};
+ct.maxDistance=1100;ct.addEventListener('start',()=>{if(dich)dich.xong=true});
+let co='';
+function khung(){
+ const r=$('khung').getBoundingClientRect(),s=r.width+'x'+r.height;
+ if(s!==co){co=s;re.setSize(r.width,r.height,false);cam.aspect=r.width/r.height;cam.setViewOffset(r.width,r.height,0,r.width<700?48:48,r.width,r.height);cam.updateProjectionMatrix();dich=null;ve3d()}
+ if(dich&&!dich.xong){cam.position.lerp(dich.p,.09);ct.target.lerp(dich.t,.09);if(cam.position.distanceTo(dich.p)<.5)dich.xong=true}
+ for(const p of phan)if(p.o.position.z)p.o.position.z=p.o.position.z<.1?0:p.o.position.z*.88;
+ ct.update();re.render(sc,cam);
+ [...$('dau').children].forEach((e,i)=>{const p=V(...HAI[chon][i]).project(cam),x=(p.x+1)/2*r.width,y=(1-p.y)/2*r.height,w=e.offsetWidth;e.style.transform=`translate(${Math.max(6,Math.min(r.width-w-6,x+14))}px,${Math.max(6,Math.min(r.height-150,y-14+(i?16:-16)))}px)`});
+ requestAnimationFrame(khung);
+}
+window.kiem=()=>({...D,buoc,chon});
+console.assert(D['MẠNG']<100,'Bó MẠNG dài quá 10 cm',D['MẠNG']);console.assert(DAY.every(d=>HAI[d.id]),'Có dây chưa vẽ');
+$('cho').remove();khung();
+}catch(e){console.error(e);$('cho')&&($('cho').textContent='Trình duyệt không vẽ được 3D. Phần chữ và các bảng vẫn dùng được.')}
+}
+</script></body></html>

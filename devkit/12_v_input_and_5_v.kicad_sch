@@ -2583,7 +2583,7 @@
 			)
 		)
 	)
-	(property "Value" "0603WAF1003T5E"
+	(property "Value" "0603WAF8202T5E"
 		(at 209.55 113.03 0)
 		(effects
 			(font
@@ -2609,7 +2609,7 @@
 			(hide yes)
 		)
 	)
-	(property "MPN" "0603WAF1003T5E"
+	(property "MPN" "0603WAF8202T5E"
 	(id 0)
 	(at 209.55 116.84 0)
 	(effects
@@ -2619,7 +2619,7 @@
 		(hide yes)
 	)
 )
-	(property "LCSC" "C25803"
+	(property "LCSC" "C23254"
 	(id 1)
 	(at 209.55 116.84 0)
 	(effects
@@ -2668,7 +2668,7 @@
 			)
 		)
 	)
-	(property "Value" "0603WAF2432T5E"
+	(property "Value" "0603WAF2002T5E"
 		(at 209.55 125.73 0)
 		(effects
 			(font
@@ -2694,7 +2694,7 @@
 			(hide yes)
 		)
 	)
-	(property "MPN" "0603WAF2432T5E"
+	(property "MPN" "0603WAF2002T5E"
 	(id 0)
 	(at 209.55 129.54 0)
 	(effects
@@ -2704,7 +2704,7 @@
 		(hide yes)
 	)
 )
-	(property "LCSC" "C23348"
+	(property "LCSC" "C4184"
 	(id 1)
 	(at 209.55 129.54 0)
 	(effects

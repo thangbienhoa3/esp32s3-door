@@ -607,7 +607,7 @@ class CheckerTests(unittest.TestCase):
         """Dịch số liệu IC quanh ngưỡng: ngay trong thì đạt, ngay ngoài thì đỏ."""
         for ma, ic, trong, ngoai in (
                 ("TT-03", "AMS1117-3.3", (2.01, 3.3), (2.0, 3.3)),
-                ("TT-04", "LMR33630ADDAR", (0.934, 1.015), (0.933, 1.015)),
+                ("TT-04", "LMR33630ADDAR", (0.937, 1.015), (0.936, 1.015)),
                 ("TT-06", "AMS1117-3.3", (3.14, 3.46), (3.13, 3.46)),
                 ("TT-06", "AMS1117-3.3", (3.14, 3.46), (3.14, 3.47))):
             for v, do in ((trong, False), (ngoai, True)):

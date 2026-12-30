@@ -144,13 +144,13 @@
 		(path "/9e22e299-5bbf-4a0a-8f8b-7523c1fed5d3/e458cf3d-26ce-49c2-919b-cd87ee00576e/da1a8bb8-e2c6-4a94-8445-8941f8589fbe"
 			(reference "R25")
 			(unit 1)
-			(value "0603WAF1003T5E")
+			(value "0603WAF8202T5E")
 			(footprint "cuprio:R0603_R10")
 		)
 		(path "/9e22e299-5bbf-4a0a-8f8b-7523c1fed5d3/e458cf3d-26ce-49c2-919b-cd87ee00576e/c764cd6b-8d47-4e17-9d2e-6f2ce016abf9"
 			(reference "R26")
 			(unit 1)
-			(value "0603WAF2432T5E")
+			(value "0603WAF2002T5E")
 			(footprint "cuprio:R0603_R10")
 		)
 		(path "/9e22e299-5bbf-4a0a-8f8b-7523c1fed5d3/e458cf3d-26ce-49c2-919b-cd87ee00576e/7b722ac5-0679-4030-92d1-aeeb59524983"

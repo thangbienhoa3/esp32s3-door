@@ -120,8 +120,8 @@ Nguồn: hướng dẫn MSP3526 tr. 4–5. Chân 15, 16 là tai hàn vỏ.
 | C28 | CL21A226MAQNNNE | 22 µF | +5V | GND | như C4 |
 | C29 | CL21A226MAQNNNE | 22 µF | +5V | GND | như C4 |
 | C27 | CL10A105KB8NNNC | 1 µF | VCC_5V | GND | LMR33630 tr. 5: tụ 1 µF ở chân VCC |
-| R25 | 0603WAF1003T5E | 100 kΩ | +5V | FB_5V | Hồi tiếp, LMR33630 tr. 21. +5V = 1 V × (1 + R25/R26) = 5,115 V, người dùng chốt 30/12/2026 |
-| R26 | 0603WAF2432T5E | 24,3 kΩ | FB_5V | GND | như R25 |
+| R25 | 0603WAF8202T5E | 82 kΩ | +5V | FB_5V | Hồi tiếp, LMR33630 tr. 20: khuyên 100 kΩ, trở nhỏ hơn ít nhiễu hơn. +5V = 1 V × (1 + R25/R26) = 5,10 V, người dùng chốt 5,1 V ngày 30/12/2026. Chọn cặp 82/20 kΩ vì cả hai là loại basic của JLCPCB |
+| R26 | 0603WAF2002T5E | 20 kΩ | FB_5V | GND | như R25 |
 | R22 | 0603WAF100JT5E | 10 Ω | SW | SNUB | Dập nhiễu, thiết kế |
 | C23 | CL10B102KB8NNNC | 1 nF | SNUB | GND | Dập nhiễu, thiết kế |
 | C7 | CL21A106KAYNNNE | 10 µF | +5V | GND | Đầu vào U3, thiết kế |
@@ -163,14 +163,14 @@ Nguồn: hướng dẫn MSP3526 tr. 4–5. Chân 15, 16 là tai hàn vỏ.
 
 ## 5. Tính toán, trường hợp xấu nhất
 
-Đầu vào: trở `F` ±1%; +3V3 từ 3,201 đến 3,399 V (AMS1117 tr. 2); +5V từ 4,958 đến 5,277 V (VFB 0,985–1,015 V: LMR33630 tr. 7; R25, R26 ±1%). Trị số R lấy từ MPN trong netlist, không gõ tay.
+Đầu vào: trở `F` ±1%; +3V3 từ 3,201 đến 3,399 V (AMS1117 tr. 2); +5V từ 4,943 đến 5,261 V (VFB 0,985–1,015 V: LMR33630 tr. 7; R25, R26 ±1%). Trị số R lấy từ MPN trong netlist, không gõ tay.
 
 | Mã | Yêu cầu | Hiện tại | Mức |
 |---|---|---|---|
 | TT-01 | Cả bốn trạng thái tamper không rơi vào khoảng 1,4–2,0 V. Giữ mức của ESP32-S3; ADC của ESP32-P4 ở ATTEN2 đo tới 1,9 V, sai số ±12 mV (datasheet tr. 90) | Đạt, cao nhất 1,201 V khi J6 nhấn, J7 nhả | Chặn |
 | TT-02 | Hai trạng thái tamper liền nhau cách nhau ít nhất 100 mV | Đạt, nhỏ nhất 194 mV | Chặn |
 | TT-03 | Khi cả hai công tắc nhả, TAMPER vượt 2,0 V trước khi EN của kit lên (R3 × C21 so với 10 kΩ ∥ 10 kΩ và 1 µF + 100 nF trên kit P4) | Đạt, khoảng 0,07 ms so với 6,8 ms | Cảnh báo |
-| TT-04 | U3 đủ áp vào: 4,958 V trừ sụt áp tối đa 1,3 V phải lớn hơn 3,399 V. Nguồn: AMS1117 tr. 3 | Đạt, dư 0,26 V | Chặn |
+| TT-04 | U3 đủ áp vào: 4,943 V trừ sụt áp tối đa 1,3 V phải lớn hơn 3,399 V. Nguồn: AMS1117 tr. 3 | Đạt, dư 0,24 V | Chặn |
 | TT-06 | +3V3 nằm trong 3,3 V ±5% của U6. Nguồn: SP3485 tr. 2 | Đạt | Chặn |
 | TT-09 | Nguồn vào cao nhất không quá 15 V, mức chịu liên tục của D4. Nguồn: SMBJ15CA tr. 2 | Giới hạn 15 V, người dùng chốt ngày 28/12/2026; đo bộ nguồn thật | Chặn |
 

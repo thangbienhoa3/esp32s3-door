@@ -39,7 +39,7 @@ DA_TAT = {"erc": {"single_global_label", "four_way_junction", "simulation_model_
                   "footprint_filters_mismatch", "pth_inside_courtyard", "npth_inside_courtyard", "footprint_type_mismatch"}}
 RONG_KHAC, THAT_MAX = 0.2, 2.0  # mm (DR-06)
 # Điện áp cao nhất của net có tụ (SX-05)
-AP_MAX = {"GND": 0, "12V_IN": 15, "12V_P": 15, "VIN": 15, "SNUB": 15, "+5V": 5.277, "+3V3": 3.399, "LCD_VCC": 3.399, "TAMPER": 3.399,
+AP_MAX = {"GND": 0, "12V_IN": 15, "12V_P": 15, "VIN": 15, "SNUB": 15, "+5V": 5.261, "+3V3": 3.399, "LCD_VCC": 3.399, "TAMPER": 3.399,
           "VCC_5V": 5.5, "RS485_TERM": 15, "RS485_B": 15}  # VCC: LMR33630 tr. 6; RS485_*: đấu nhầm 12 V
 AP_BST = 6.0  # BST so với SW, LMR33630 tr. 6 cho tối đa 5,5 V
 AP_SAMSUNG = {"R": 4, "Q": 6.3, "P": 10, "O": 16, "A": 25, "L": 35, "B": 50, "C": 100}

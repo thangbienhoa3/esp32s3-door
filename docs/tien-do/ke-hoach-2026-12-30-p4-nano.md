@@ -215,13 +215,15 @@ Máy đã có ESP-IDF 5.4.3, bộ biên dịch RISC-V và model nhận diện b�
 
 **Sửa:** `web/3d-san-pham/nguon/`. Làm sau Task 5 và Task 6.
 
-- [ ] **8.1** `du_lieu.py`: đọc bảng chân mới, số net kit theo bảng mới thay cho 28, bỏ J2, bỏ đường 2,8 V, `KIT_5V` vào J10 chân 2, `DX, DY` theo hộp mới.
-- [ ] **8.2** `trang.js`: vẽ kit P4-NANO bằng khối đơn giản theo số đo ở 6.2, thêm hai cáp dẹt, camera cắm thẳng vào kit. Không nhúng file STEP 25 MB.
-- [ ] **8.3** `dien_tinh.js`, `dien.js`, `thu_dien.mjs`: bỏ nguồn 2,8 V, camera tính vào dòng của kit. Sửa test trước.
-- [ ] **8.4** `trang.html`, `banve.js`, `ban_ve.py`: sửa chữ về ESP32-S3, OV5640, J2, J11, kích thước hộp, cách cắm kit; bỏ trang sơ đồ camera.
-- [ ] **8.5** Xuất lại SVG sơ đồ và lớp mạch, mô hình board từ KiCad. Chạy `chup_anh.cjs`, rồi `dung.sh`.
-- [ ] **8.6** Chạy `thu_dien.mjs` và `thu_tab.cjs`. Chụp bốn tab ở 375px và 1440px, sửa lỗi hiển thị.
-- [ ] **8.7** Cho người dùng xem bản trên máy. Chỉ đưa lên `vuquangthang.xyz` khi người dùng bảo.
+- [x] **8.1** `du_lieu.py`: đọc bảng chân mới, số net kit theo bảng mới thay cho 28, bỏ J2, bỏ đường 2,8 V, `KIT_5V` vào J10 chân 2, `DX, DY` theo hộp mới.
+- [x] **8.2** `trang.js`: vẽ kit P4-NANO bằng khối đơn giản theo số đo ở 6.2, thêm hai cáp dẹt, camera cắm thẳng vào kit. Không nhúng file STEP 25 MB.
+- [x] **8.3** `dien_tinh.js`, `dien.js`, `thu_dien.mjs`: bỏ nguồn 2,8 V, camera tính vào dòng của kit. Sửa test trước.
+- [x] **8.4** `trang.html`, `banve.js`, `ban_ve.py`: sửa chữ về ESP32-S3, OV5640, J2, J11, kích thước hộp, cách cắm kit; bỏ trang sơ đồ camera.
+- [x] **8.5** Xuất lại SVG sơ đồ và lớp mạch, mô hình board từ KiCad. Chạy `chup_anh.cjs`, rồi `dung.sh`.
+- [x] **8.6** Chạy `thu_dien.mjs` và `thu_tab.cjs`. Chụp bốn tab ở 375px và 1440px, sửa lỗi hiển thị.
+- [x] **8.7** Cho người dùng xem bản trên máy. Chỉ đưa lên `vuquangthang.xyz` khi người dùng bảo.
+
+Làm rộng hơn dự tính theo yêu cầu ngày 30/12: tab 3D thành cánh cửa hai mặt, kit dùng mô hình STEP đã giảm còn 2,1 MB (thay cho khối đơn giản ở 8.2). Xem `docs/specs/2026-12-30-trang-cua-3d-design.md`. Vỏ hộp trên trang là bản phác, Task 6 xong thì vẽ lại.
 
 **Đạt khi:** không còn chữ hay hình của kit S3 và OV5640, mọi dây trên trang khớp netlist mới.
 
@@ -243,7 +245,7 @@ Chưa làm được ngày 30/12, chờ có board và kit thật. Mục đích: p
 
 ## Rủi ro còn lại, phải đo trước khi đặt board
 
-- **5 V tại kit sát ngưỡng.** U5 thấp nhất 4,96 V, trừ D3 (SSL34) tối đa 0,45 V ở 3 A còn 4,51 V, chưa trừ cáp. IC nguồn 3,3 V của kit cần ít nhất 4,5 V (MP1658 tr. 3), ngưỡng bật tối đa 4,35 V (tr. 4). Dòng thật nhỏ hơn 3 A nên sụt ít hơn. Giữ D3, đo ở chân 5 V của kit khi tải nặng.
+- **5 V tại kit sát ngưỡng.** U5 thấp nhất 4,94 V, trừ D3 (SSL34) tối đa 0,45 V ở 3 A còn 4,49 V, chưa trừ cáp. IC nguồn 3,3 V của kit cần ít nhất 4,5 V (MP1658 tr. 3), ngưỡng bật tối đa 4,35 V (tr. 4). Dòng thật nhỏ hơn 3 A nên sụt ít hơn. Giữ D3, đo ở chân 5 V của kit khi tải nặng.
 - **U5 quá nóng khi tải nặng: đã xử lý.** Đổi sang LMR33630, mô phỏng có PCB từ 109 đến 111 °C ở 2 A trong hộp 60 °C (mạch cũ khoảng 144 °C). Nóng nhất là D3, khoảng 124 °C, nên đã đổi sang SSL34 chịu 150 °C. Dòng tải vẫn là giả định.
 - **Dòng của kit chưa biết.** Espressif yêu cầu nguồn 3,3 V ít nhất 380 mA cho riêng chip và bộ nhớ, chưa gồm ESP32-C6, mạng dây và camera.
 - **Camera của bộ KIT-A quá hẹp.** Waveshare ghi ống kính 6 mm, góc chéo 43°. Để thấy mặt người cao thấp khác nhau (vùng cao 540 mm) phải đứng cách khoảng 0,9 m. Loại OV5647 tiêu cự 3,6 mm chỉ cần khoảng 0,54 m. Người dùng đã chốt loại 3,6 mm, bo 25 × 24 mm, cáp 15 chân: mua kit rời, không mua KIT-A. Thử nét ở 50–70 cm vì loại này lấy nét cố định.

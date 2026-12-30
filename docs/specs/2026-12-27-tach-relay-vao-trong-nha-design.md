@@ -662,7 +662,7 @@ Ký hiệu linh kiện theo mạch trong `devkit/`: `U3` là `AMS1117-3.3`, `U5`
 
 [Mô phỏng ngày 30/12/2026](../kiem-thu/2026-12-30-mach-p4-nano.html) có tính lớp đồng của PCB, nhưng dòng tải và nhiệt của `D3` là giả định. Ca nặng nhất là hộp 60 °C, `+5V` tải 2 A, gồm `+3V3` 0,3 A và kit 1,7 A qua `D3`. Khi đó `U5` từ 109 đến 111 °C tùy lần dựng board mô phỏng, ngang mức CT-02, còn `U3` khoảng 105 °C, đạt CT-03. `D3` khoảng 124 °C. Loại `SS34` cũ chỉ chịu 125 °C, nên ngày 30/12/2026 đổi sang `SSL34` cùng vỏ, chịu 150 °C ([SSL34](https://www.lcsc.com/product-detail/C382787.html) tr. 1). Khi kit chỉ lấy 1,06 A thì `D3` khoảng 100 °C. Khi `+3V3` lấy 0,37 A, đúng mức CT-06, `U3` khoảng 111 °C, ngang mức CT-03. Lấy 0,5 A thì `U3` khoảng 121 °C. Phải đo dòng kit, dòng `+3V3` và nhiệt `D3`, `U3`, `U5` trong hộp.
 
-Khi tải `+5V` nhảy từ 0,5 lên 2,1 A, ca xấu nhất còn 4,76 V, đạt CT-09. CT-12 chưa chắc đạt: `D3` sụt tối đa 0,45 V ở 3 A nên kit nhận khoảng 4,65 V khi `+5V` là 5,1 V, và ca xấu nhất có thể dưới 4,5 V.
+Khi tải `+5V` nhảy từ 0,5 lên 2,1 A, ca xấu nhất còn 4,75 V, đạt CT-09. CT-12 chưa chắc đạt: `D3` sụt tối đa 0,45 V ở 3 A nên kit nhận khoảng 4,65 V khi `+5V` là 5,1 V, và ca xấu nhất có thể dưới 4,5 V.
 
 Nếu số đo không đạt CT-05, CT-06 hoặc CT-12 thì phải giảm tải hoặc sửa mạch nguồn, rồi đo lại.
 

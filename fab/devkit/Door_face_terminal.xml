@@ -2,7 +2,7 @@
 <export version="E">
   <design>
     <source>/Users/vuquangthang/pcb/esp32s3-door/devkit/Door_face_terminal.kicad_sch</source>
-    <date>2026-12-30T14:18:41</date>
+    <date>2026-12-30T14:57:27</date>
     <tool>Eeschema 10.0.8</tool>
     <sheet number="1" name="/" tstamps="/">
       <title_block>
@@ -609,18 +609,18 @@
       </units>
     </comp>
     <comp ref="R25">
-      <value>0603WAF1003T5E</value>
+      <value>0603WAF8202T5E</value>
       <footprint>cuprio:R0603_R10</footprint>
       <fields>
-        <field name="MPN">0603WAF1003T5E</field>
-        <field name="LCSC">C25803</field>
+        <field name="MPN">0603WAF8202T5E</field>
+        <field name="LCSC">C23254</field>
         <field name="Footprint">cuprio:R0603_R10</field>
         <field name="Datasheet"/>
         <field name="Description"/>
       </fields>
       <libsource lib="" part="0603WAF4701T5E" description=""/>
-      <property name="MPN" value="0603WAF1003T5E"/>
-      <property name="LCSC" value="C25803"/>
+      <property name="MPN" value="0603WAF8202T5E"/>
+      <property name="LCSC" value="C23254"/>
       <property name="Sheetname" value="12 V input and 5 V"/>
       <property name="Sheetfile" value="12_v_input_and_5_v.kicad_sch"/>
       <sheetpath names="/12 V input and 5 V/" tstamps="/e458cf3d-26ce-49c2-919b-cd87ee00576e/"/>
@@ -635,18 +635,18 @@
       </units>
     </comp>
     <comp ref="R26">
-      <value>0603WAF2432T5E</value>
+      <value>0603WAF2002T5E</value>
       <footprint>cuprio:R0603_R10</footprint>
       <fields>
-        <field name="MPN">0603WAF2432T5E</field>
-        <field name="LCSC">C23348</field>
+        <field name="MPN">0603WAF2002T5E</field>
+        <field name="LCSC">C4184</field>
         <field name="Footprint">cuprio:R0603_R10</field>
         <field name="Datasheet"/>
         <field name="Description"/>
       </fields>
       <libsource lib="" part="0603WAF4701T5E" description=""/>
-      <property name="MPN" value="0603WAF2432T5E"/>
-      <property name="LCSC" value="C23348"/>
+      <property name="MPN" value="0603WAF2002T5E"/>
+      <property name="LCSC" value="C4184"/>
       <property name="Sheetname" value="12 V input and 5 V"/>
       <property name="Sheetfile" value="12_v_input_and_5_v.kicad_sch"/>
       <sheetpath names="/12 V input and 5 V/" tstamps="/e458cf3d-26ce-49c2-919b-cd87ee00576e/"/>

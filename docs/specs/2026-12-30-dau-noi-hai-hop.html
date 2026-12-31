@@ -134,7 +134,7 @@ hang(1110,'1','','5V');hang(1134,'3, 4, 7, 10, 18…','','GND');noi(`M${KT} 1134
 hang(1230,'2, 4','','5V');noi(`M250 1110H${JX}M680 1110V1230H${JX}M${KT} 1110H${KK}M${KT} 1230H${KK}`,'5V','KIT_5V','U5 qua diode D3 tới J12 chân 1 và J10 chân 2, 4, cấp cho kit');diot(330,1110,'D3 SSL34');nut_(680,1110);
 // J3: [chân J3, tên trên màn, chân J10, GPIO, net, trở nối tiếp]
 const J3=[[3,'LCD_CS',23,'GPIO32','LCD_CS',''],[4,'LCD_RST',15,'GPIO21','LCD_RES',''],[5,'LCD_RS',22,'GPIO27','LCD_DC','R21'],[6,'SDI',24,'GPIO33','LCD_SDA','R20'],[7,'SCK',21,'GPIO26','LCD_SCL','R19'],[8,'LED',11,'GPIO5','LCD_BL',''],[10,'CTP_SCL',7,'GPIO23','I2C_SCL',''],[11,'CTP_RST',15,'GPIO21','LCD_RES',''],[12,'CTP_SDA',16,'GPIO22','I2C_SDA',''],[13,'CTP_INT',12,'GPIO4','TOUCH_INT','']];
-khoi(440,1250,190,318,'J3');khoi(34,1250,216,318,'Màn MSP3526','3,5 inch, chỉ cấp 3,3 V');s1+=tx(345,1262,'Cáp MÀN 14 sợi','text-anchor="middle" font-weight="700"');
+khoi(440,1250,190,318,'J3');khoi(34,1250,216,318,'Màn MSP4031','4,0 inch, chỉ cấp 3,3 V');s1+=tx(345,1262,'Cáp MÀN 14 sợi','text-anchor="middle" font-weight="700"');
 chanP(250,1300,'1 VCC');chanT(440,1300,'1');co(630,1300,'3V3');noi('M250 1300H440','3V3','LCD_VCC','3,3 V qua FB2 tới J3 chân 1, VCC của màn');chanP(250,1324,'2 GND');chanT(440,1324,'2');co(630,1324,'GND');noi('M250 1324H440','GND','GND màn','J3 chân 2 tới GND của màn');
 J3.forEach(([j,t,c,g,n,r],i)=>{const y=1348+i*23;chanP(250,y,j+' '+t);chanT(440,y,j);const doi=j===11;if(!doi)hang(y,c,'',g);
  if(j===4)noi(`M250 ${y}H440M630 ${y}H${JX}M${KT} ${y}H${KK}M250 ${1348+7*23}H440M630 ${1348+7*23}H690V${y}`,'TH',n,`${g} của kit, J10 chân ${c}, J3 chân 4 và 11: reset chung cho màn và cảm ứng`),nut_(690,y);

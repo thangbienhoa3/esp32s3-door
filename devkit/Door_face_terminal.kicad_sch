@@ -1,182 +1,268 @@
 (kicad_sch
-	(version 20231120)
-	(generator "cuprio")
-	(generator_version "1.0")
+	(version 20260306)
+	(generator "eeschema")
+	(generator_version "10.0")
 	(uuid "9e22e299-5bbf-4a0a-8f8b-7523c1fed5d3")
 	(paper "A3")
-	(title_block (title "Door_face_terminal") (rev "v1") (company "Made with Cuprio"))
+	(title_block
+		(title "Door_face_terminal")
+		(rev "v1")
+		(company "Made with Cuprio")
+	)
 	(lib_symbols)
-	(text "Door_face_terminal: one sheet per block of the design. Nets join across sheets by name (global labels and power symbols)." (exclude_from_sim no) (at 25.4 25.4 0) (effects (font (size 1.524 1.524)) (justify left bottom)) (uuid "8dda142b-7fa2-43d9-86a8-cfccec0d6018"))
-	(sheet (at 25.4 38.1) (size 63.5 12.7) (fields_autoplaced yes) (stroke (width 0.1524) (type solid)) (fill (color 0 0 0 0.0000)) (uuid "e458cf3d-26ce-49c2-919b-cd87ee00576e")
-		(property "Sheetname" "12 V input and 5 V" (at 25.4 37.3884 0) (effects (font (size 1.27 1.27)) (justify left bottom)))
-		(property "Sheetfile" "12_v_input_and_5_v.kicad_sch" (at 25.4 51.3846 0) (effects (font (size 1.27 1.27)) (justify left top)))
-		(instances (project "Door_face_terminal" (path "/9e22e299-5bbf-4a0a-8f8b-7523c1fed5d3" (page "2"))))
+	(text "Door_face_terminal: one sheet per block of the design. Nets join across sheets by name (global labels and power symbols)."
+		(exclude_from_sim no)
+		(at 25.4 25.4 0)
+		(effects
+			(font
+				(size 1.524 1.524)
+			)
+			(justify left bottom)
+		)
+		(uuid "8dda142b-7fa2-43d9-86a8-cfccec0d6018")
 	)
-	(sheet (at 203.2 38.1) (size 63.5 12.7) (fields_autoplaced yes) (stroke (width 0.1524) (type solid)) (fill (color 0 0 0 0.0000)) (uuid "4c1a99ad-fde6-4ac2-865a-cd27dfcfb890")
-		(property "Sheetname" "Processor" (at 203.2 37.3884 0) (effects (font (size 1.27 1.27)) (justify left bottom)))
-		(property "Sheetfile" "processor.kicad_sch" (at 203.2 51.3846 0) (effects (font (size 1.27 1.27)) (justify left top)))
-		(instances (project "Door_face_terminal" (path "/9e22e299-5bbf-4a0a-8f8b-7523c1fed5d3" (page "4"))))
+	(sheet
+		(at 114.3 68.58)
+		(size 63.5 12.7)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(stroke
+			(width 0.1524)
+			(type solid)
+		)
+		(fill
+			(color 0 0 0 0)
+		)
+		(uuid "2531acea-7e4c-453a-9443-5470a5ad13e6")
+		(property "Sheetname" "Screen and touch"
+			(at 114.3 67.8684 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left bottom)
+			)
+		)
+		(property "Sheetfile" "screen_and_touch.kicad_sch"
+			(at 114.3 81.8646 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(instances
+			(project "Door_face_terminal"
+				(path "/9e22e299-5bbf-4a0a-8f8b-7523c1fed5d3"
+					(page "6")
+				)
+			)
+		)
 	)
-	(sheet (at 25.4 68.58) (size 63.5 12.7) (fields_autoplaced yes) (stroke (width 0.1524) (type solid)) (fill (color 0 0 0 0.0000)) (uuid "34eb2546-5c21-424f-8fdb-a4d293fb799a")
-		(property "Sheetname" "RS-485" (at 25.4 67.8684 0) (effects (font (size 1.27 1.27)) (justify left bottom)))
-		(property "Sheetfile" "rs-485.kicad_sch" (at 25.4 81.8646 0) (effects (font (size 1.27 1.27)) (justify left top)))
-		(instances (project "Door_face_terminal" (path "/9e22e299-5bbf-4a0a-8f8b-7523c1fed5d3" (page "5"))))
+	(sheet
+		(at 25.4 68.58)
+		(size 63.5 12.7)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(stroke
+			(width 0.1524)
+			(type solid)
+		)
+		(fill
+			(color 0 0 0 0)
+		)
+		(uuid "34eb2546-5c21-424f-8fdb-a4d293fb799a")
+		(property "Sheetname" "RS-485"
+			(at 25.4 67.8684 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left bottom)
+			)
+		)
+		(property "Sheetfile" "rs-485.kicad_sch"
+			(at 25.4 81.8646 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(instances
+			(project "Door_face_terminal"
+				(path "/9e22e299-5bbf-4a0a-8f8b-7523c1fed5d3"
+					(page "5")
+				)
+			)
+		)
 	)
-	(sheet (at 114.3 68.58) (size 63.5 12.7) (fields_autoplaced yes) (stroke (width 0.1524) (type solid)) (fill (color 0 0 0 0.0000)) (uuid "2531acea-7e4c-453a-9443-5470a5ad13e6")
-		(property "Sheetname" "Screen and touch" (at 114.3 67.8684 0) (effects (font (size 1.27 1.27)) (justify left bottom)))
-		(property "Sheetfile" "screen_and_touch.kicad_sch" (at 114.3 81.8646 0) (effects (font (size 1.27 1.27)) (justify left top)))
-		(instances (project "Door_face_terminal" (path "/9e22e299-5bbf-4a0a-8f8b-7523c1fed5d3" (page "6"))))
+	(sheet
+		(at 203.2 68.58)
+		(size 63.5 12.7)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(stroke
+			(width 0.1524)
+			(type solid)
+		)
+		(fill
+			(color 0 0 0 0)
+		)
+		(uuid "45e8a1c1-85b5-4643-9096-556bed919973")
+		(property "Sheetname" "Tamper"
+			(at 203.2 67.8684 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left bottom)
+			)
+		)
+		(property "Sheetfile" "tamper.kicad_sch"
+			(at 203.2 81.8646 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(instances
+			(project "Door_face_terminal"
+				(path "/9e22e299-5bbf-4a0a-8f8b-7523c1fed5d3"
+					(page "7")
+				)
+			)
+		)
 	)
-	(sheet (at 203.2 68.58) (size 63.5 12.7) (fields_autoplaced yes) (stroke (width 0.1524) (type solid)) (fill (color 0 0 0 0.0000)) (uuid "45e8a1c1-85b5-4643-9096-556bed919973")
-		(property "Sheetname" "Tamper" (at 203.2 67.8684 0) (effects (font (size 1.27 1.27)) (justify left bottom)))
-		(property "Sheetfile" "tamper.kicad_sch" (at 203.2 81.8646 0) (effects (font (size 1.27 1.27)) (justify left top)))
-		(instances (project "Door_face_terminal" (path "/9e22e299-5bbf-4a0a-8f8b-7523c1fed5d3" (page "7"))))
+	(sheet
+		(at 203.2 38.1)
+		(size 63.5 12.7)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(stroke
+			(width 0.1524)
+			(type solid)
+		)
+		(fill
+			(color 0 0 0 0)
+		)
+		(uuid "4c1a99ad-fde6-4ac2-865a-cd27dfcfb890")
+		(property "Sheetname" "Processor"
+			(at 203.2 37.3884 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left bottom)
+			)
+		)
+		(property "Sheetfile" "processor.kicad_sch"
+			(at 203.2 51.3846 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(instances
+			(project "Door_face_terminal"
+				(path "/9e22e299-5bbf-4a0a-8f8b-7523c1fed5d3"
+					(page "4")
+				)
+			)
+		)
+	)
+	(sheet
+		(at 25.4 38.1)
+		(size 63.5 12.7)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(stroke
+			(width 0.1524)
+			(type solid)
+		)
+		(fill
+			(color 0 0 0 0)
+		)
+		(uuid "e458cf3d-26ce-49c2-919b-cd87ee00576e")
+		(property "Sheetname" "12 V input and 5 V"
+			(at 25.4 37.3884 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left bottom)
+			)
+		)
+		(property "Sheetfile" "12_v_input_and_5_v.kicad_sch"
+			(at 25.4 51.3846 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(instances
+			(project "Door_face_terminal"
+				(path "/9e22e299-5bbf-4a0a-8f8b-7523c1fed5d3"
+					(page "2")
+				)
+			)
+		)
 	)
 	(symbol_instances
-		(path "/9e22e299-5bbf-4a0a-8f8b-7523c1fed5d3/45e8a1c1-85b5-4643-9096-556bed919973/b4b605ea-e82a-4411-a49b-df650650f80a"
-			(reference "R3")
+		(path "/9e22e299-5bbf-4a0a-8f8b-7523c1fed5d3/e458cf3d-26ce-49c2-919b-cd87ee00576e/075b855c-292d-4bc8-887f-389b2b7028f6"
+			(reference "FB1")
 			(unit 1)
-			(value "0603WAF5600T5E")
-			(footprint "cuprio:R0603_R3")
-		)
-		(path "/9e22e299-5bbf-4a0a-8f8b-7523c1fed5d3/45e8a1c1-85b5-4643-9096-556bed919973/48b0ef99-5a9f-4a07-aff4-56cde6db06e6"
-			(reference "R12")
-			(unit 1)
-			(value "0603WAF3000T5E")
-			(footprint "cuprio:R0603_R12")
-		)
-		(path "/9e22e299-5bbf-4a0a-8f8b-7523c1fed5d3/45e8a1c1-85b5-4643-9096-556bed919973/b9c55ba1-7196-471c-8d29-f8c758faecd9"
-			(reference "R13")
-			(unit 1)
-			(value "0603WAF2000T5E")
-			(footprint "cuprio:R0603_R13")
-		)
-		(path "/9e22e299-5bbf-4a0a-8f8b-7523c1fed5d3/2531acea-7e4c-453a-9443-5470a5ad13e6/1307bc32-f5ba-41f8-8657-38ac621b9b45"
-			(reference "J5")
-			(unit 1)
-			(value "B4B-PH-K-S(LF)(SN)")
-			(footprint "cuprio:JST_PH_B4B-PH-K_1x04_P2.00mm_Vertical")
-		)
-		(path "/9e22e299-5bbf-4a0a-8f8b-7523c1fed5d3/e458cf3d-26ce-49c2-919b-cd87ee00576e/47848e17-a24a-4519-8f2e-ebad0ba9a3b4"
-			(reference "U7")
-			(unit 1)
-			(value "TPS26600PWPR")
-			(footprint "cuprio:HTSSOP-16-1EP_4.4x5mm_P0.65mm_EP3.4x5mm_Mask2.66x2.46mm_ThermalVias")
-		)
-		(path "/9e22e299-5bbf-4a0a-8f8b-7523c1fed5d3/e458cf3d-26ce-49c2-919b-cd87ee00576e/ef354b40-1f1d-4874-95e7-52e1323e3cc4"
-			(reference "C26")
-			(unit 1)
-			(value "CL10A105KB8NNNC")
-			(footprint "cuprio:C0603_C13")
-		)
-		(path "/9e22e299-5bbf-4a0a-8f8b-7523c1fed5d3/e458cf3d-26ce-49c2-919b-cd87ee00576e/f00a1e16-43e5-4a6c-99ab-8f03583d68ce"
-			(reference "#PWR103")
-			(unit 1)
-			(value "12V_IN")
-			(footprint "")
-		)
-		(path "/9e22e299-5bbf-4a0a-8f8b-7523c1fed5d3/e458cf3d-26ce-49c2-919b-cd87ee00576e/59ee712c-b263-4901-bac9-3a8f634c4928"
-			(reference "#PWR104")
-			(unit 1)
-			(value "12V_P")
-			(footprint "")
-		)
-		(path "/9e22e299-5bbf-4a0a-8f8b-7523c1fed5d3/e458cf3d-26ce-49c2-919b-cd87ee00576e/2e3d1568-0280-499d-9d8f-752fc6700f01"
-			(reference "#PWR105")
-			(unit 1)
-			(value "GND")
-			(footprint "")
-		)
-		(path "/9e22e299-5bbf-4a0a-8f8b-7523c1fed5d3/e458cf3d-26ce-49c2-919b-cd87ee00576e/bf80c651-914b-44f0-a7c1-3fcf94b1e3bc"
-			(reference "#PWR106")
-			(unit 1)
-			(value "GND")
-			(footprint "")
-		)
-		(path "/9e22e299-5bbf-4a0a-8f8b-7523c1fed5d3/e458cf3d-26ce-49c2-919b-cd87ee00576e/7e8875b9-f3f4-43f3-977d-42361475ed55"
-			(reference "R24")
-			(unit 1)
-			(value "0603WAF1202T5E")
-			(footprint "cuprio:R0603_R6")
-		)
-		(path "/9e22e299-5bbf-4a0a-8f8b-7523c1fed5d3/4c1a99ad-fde6-4ac2-865a-cd27dfcfb890/21d04206-44de-427f-aef6-a5076a54e9e6"
-			(reference "J10")
-			(unit 1)
-			(value "ZX-IDC2.54-2-13PZZ")
-			(footprint "cuprio:IDC-Header_2x13_P2.54mm_Vertical")
-		)
-		(path "/9e22e299-5bbf-4a0a-8f8b-7523c1fed5d3/4c1a99ad-fde6-4ac2-865a-cd27dfcfb890/06288ecc-4756-47ca-8699-e5876109cf17"
-			(reference "J12")
-			(unit 1)
-			(value "ZX-IDC2.54-2-13PZZ")
-			(footprint "cuprio:IDC-Header_2x13_P2.54mm_Vertical")
-		)
-		(path "/9e22e299-5bbf-4a0a-8f8b-7523c1fed5d3/4c1a99ad-fde6-4ac2-865a-cd27dfcfb890/01aa9588-dc46-432b-9ab2-33c6965e046c"
-			(reference "D3")
-			(unit 1)
-			(value "SSL34")
-			(footprint "cuprio:SMA_L4.3-W2.6-LS5.2-RD_D3")
-		)
-		(path "/9e22e299-5bbf-4a0a-8f8b-7523c1fed5d3/e458cf3d-26ce-49c2-919b-cd87ee00576e/6f582903-c47b-4969-8458-f0f880dd675c"
-			(reference "U5")
-			(unit 1)
-			(value "LMR33630ADDAR")
-			(footprint "cuprio:SOIC-8-1EP_3.9x4.9mm_P1.27mm_EP2.95x4.9mm_Mask2.71x3.4mm")
-		)
-		(path "/9e22e299-5bbf-4a0a-8f8b-7523c1fed5d3/e458cf3d-26ce-49c2-919b-cd87ee00576e/553e1c87-295b-466c-94d5-88062b89964d"
-			(reference "C27")
-			(unit 1)
-			(value "CL10A105KB8NNNC")
-			(footprint "cuprio:C0603_C13")
-		)
-		(path "/9e22e299-5bbf-4a0a-8f8b-7523c1fed5d3/e458cf3d-26ce-49c2-919b-cd87ee00576e/de407297-2eff-4c72-9162-6ea5ed529ce8"
-			(reference "C28")
-			(unit 1)
-			(value "CL21A226MAQNNNE")
-			(footprint "cuprio:C0805_C5")
-		)
-		(path "/9e22e299-5bbf-4a0a-8f8b-7523c1fed5d3/e458cf3d-26ce-49c2-919b-cd87ee00576e/2e80b09a-8cdc-4dc9-b525-d39aff59bc94"
-			(reference "C29")
-			(unit 1)
-			(value "CL21A226MAQNNNE")
-			(footprint "cuprio:C0805_C5")
-		)
-		(path "/9e22e299-5bbf-4a0a-8f8b-7523c1fed5d3/e458cf3d-26ce-49c2-919b-cd87ee00576e/da1a8bb8-e2c6-4a94-8445-8941f8589fbe"
-			(reference "R25")
-			(unit 1)
-			(value "0603WAF8202T5E")
-			(footprint "cuprio:R0603_R10")
-		)
-		(path "/9e22e299-5bbf-4a0a-8f8b-7523c1fed5d3/e458cf3d-26ce-49c2-919b-cd87ee00576e/c764cd6b-8d47-4e17-9d2e-6f2ce016abf9"
-			(reference "R26")
-			(unit 1)
-			(value "0603WAF2002T5E")
-			(footprint "cuprio:R0603_R10")
-		)
-		(path "/9e22e299-5bbf-4a0a-8f8b-7523c1fed5d3/e458cf3d-26ce-49c2-919b-cd87ee00576e/7b722ac5-0679-4030-92d1-aeeb59524983"
-			(reference "C1")
-			(unit 1)
-			(value "CL10B224KB8NNNC")
-			(footprint "cuprio:C0603_C1")
-		)
-		(path "/9e22e299-5bbf-4a0a-8f8b-7523c1fed5d3/34eb2546-5c21-424f-8fdb-a4d293fb799a/af3f4754-04a4-4fd2-be91-e1768fbbd4c6"
-			(reference "C24")
-			(unit 1)
-			(value "CL10B102KB8NNNC")
-			(footprint "cuprio:C0603_C13")
-		)
-		(path "/9e22e299-5bbf-4a0a-8f8b-7523c1fed5d3/34eb2546-5c21-424f-8fdb-a4d293fb799a/55c5fddf-b497-46db-8e8a-379875cfea1c"
-			(reference "F1")
-			(unit 1)
-			(value "BSMD1206-020-30V")
-			(footprint "cuprio:Fuse_1206_3216Metric")
-		)
-		(path "/9e22e299-5bbf-4a0a-8f8b-7523c1fed5d3/34eb2546-5c21-424f-8fdb-a4d293fb799a/85090bbc-81ec-4a8d-94a8-91319c477a74"
-			(reference "F2")
-			(unit 1)
-			(value "BSMD1206-020-30V")
-			(footprint "cuprio:Fuse_1206_3216Metric")
+			(value "MPZ2012S101AT000")
+			(footprint "cuprio:L0805_FB1")
 		)
 )
-	(sheet_instances (path "/" (page "1")))
+	(sheet_instances
+		(path "/"
+			(page "1")
+		)
+	)
+	(embedded_fonts no)
 )

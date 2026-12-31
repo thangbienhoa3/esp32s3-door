@@ -5,7 +5,7 @@ Bảng này mô tả mạch nối với kit ESP32-P4-NANO (đổi ngày 30/12/20
 Nguồn đối chiếu:
 - Sơ đồ ESP32-P4-NANO (netlist trong PDF) và hình chân của Waveshare: hai nguồn khớp nhau.
 - Datasheet ESP32-P4 v0.7: nguồn của từng GPIO, chân strapping (GPIO34–38), ADC.
-- Bản vẽ và hướng dẫn của màn `MSP3526`: xem [datasheet](../datasheets/README.md).
+- Bản vẽ và hướng dẫn của màn `MSP4031`: xem [datasheet](../datasheets/README.md).
 
 ## Kit: J10 và J12
 
@@ -47,9 +47,9 @@ Kit gắn trụ đỡ trong vỏ hộp. J10 nối thẳng chân 1–26 sang **P1
 - GPIO53 còn bật mạch loa trên kit, có sẵn trở 10 kΩ kéo xuống. Không cắm loa.
 - `KIT_5V` vào J10 chân 2, 4 và J12 chân 1.
 
-## J3: màn MSP3526, 3.5 inch cảm ứng điện dung
+## J3: màn MSP4031, 4.0 inch cảm ứng điện dung
 
-ST7796U (SPI) và FT6336U (I2C, địa chỉ 0x38). J3 là đầu cáp dẹt 14 chân 0,5 mm `XF2M-1415-1A`, tâm x = 130, miệng y = 118,4 quay lên phía kit, chân 1 bên phải. Nối sang cổng `P2` của màn bằng cáp dẹt 80 mm, tiếp điểm cùng mặt.
+ST7796S (SPI) và FT6336U (I2C, địa chỉ 0x38). J3 là đầu cáp dẹt 14 chân 0,5 mm `XF2M-1415-1A`, tâm x = 130, miệng y = 118,4 quay lên phía kit, chân 1 bên phải. Nối sang cổng `P2` của màn bằng cáp dẹt 80 mm, tiếp điểm cùng mặt.
 
 | J3 | Màn | Net | GPIO |
 |---|---|---|---|
@@ -69,7 +69,7 @@ ST7796U (SPI) và FT6336U (I2C, địa chỉ 0x38). J3 là đầu cáp dẹt 14 
 | 14 | SD_CS | — | |
 | 15, 16 | tai hàn vỏ | GND | |
 
-- **Chỉ cấp 3,3 V cho màn.** Trở trên màn kéo CTP_SCL và CTP_SDA lên VCC, nên cấp 5 V thì GPIO22 và GPIO23 chịu khoảng 3,8 V, vượt mức 3,6 V. Hãng ghi điện áp làm việc 5 V, nhưng phần hỏi đáp (tr. 11) cho phép cấp 3,3 V; độ sáng ở 3,3 V chưa đo.
+- **Chỉ cấp 3,3 V cho màn.** Trở trên màn kéo CTP_SCL và CTP_SDA lên VCC, nên cấp 5 V thì GPIO22 và GPIO23 chịu khoảng 3,8 V, vượt mức 3,6 V. Hãng ghi 5,0/3,3 V, khuyên dùng 5 V (tr. 6, 9): cấp 3,3 V thì đèn nền hơi tối, độ sáng chưa đo.
 - Trước khi cấp điện, đo thông mạch chân 1 và chân 2 giữa J3 và màn.
 
 ## Camera

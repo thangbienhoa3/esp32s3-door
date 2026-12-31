@@ -138,3 +138,18 @@ def connected_groups(hs):
         if h.chan:
             nhom[find_root(i)].add(f"{h.chan[0]}.{h.chan[1]}")
     return sorted(nhom.values(), key=len, reverse=True)
+
+
+def touching_nets(hinh):
+    """[(net a, net b, lớp, (x, y))] của các hình khác net chạm nhau trên cùng lớp; mỗi cặp net ghi một chỗ."""
+    ds = sorted(((h, n) for n, hs in hinh.items() for h in hs), key=lambda x: x[0].hop[0])
+    ra, mo = {}, []
+    for h, n in ds:
+        mo = [x for x in mo if x[0].hop[2] >= h.hop[0]]
+        for k, m in mo:
+            cap = tuple(sorted((m, n)))
+            if m != n and cap not in ra and touches(k, h, 0):
+                nho = min((k, h), key=lambda x: len(x.pts))
+                ra[cap] = (*cap, "/".join(sorted(k.lop & h.lop)), nho.pts[0])
+        mo.append((h, n))
+    return list(ra.values())

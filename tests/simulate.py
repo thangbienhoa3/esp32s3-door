@@ -3,8 +3,11 @@ Trị số R, C, L lấy từ MPN trong fab/devkit/Door_face_terminal.xml. Dòng
 import itertools, json, pathlib, random, re, subprocess, sys, tempfile
 import xml.etree.ElementTree as ET
 from concurrent.futures import ThreadPoolExecutor
+from requirements_p4 import read_catalog
 
 GOC = pathlib.Path(__file__).resolve().parent.parent
+adc_design = read_catalog(GOC)["ADC-03"]["design"]
+NG, ADC = adc_design["thresholds_v"], adc_design["error_v"]
 MPN = {c.get("ref"): c.findtext("value") for c in ET.parse(GOC / "fab/devkit/Door_face_terminal.xml").getroot().iter("comp")}
 
 
@@ -47,8 +50,6 @@ def self_check():
     assert resistance("R3") == 560 and resistance("R22") == 10 and abs(capacitance("C23") - 1e-9) < 1e-15 and abs(capacitance("C6") - 1e-7) < 1e-13 and resistance("R26") == 20000 and abs(V5_MIN - 4.943) < 2e-3
 
 
-NG = (0.72, 1.00, 1.40)   # ngưỡng firmware đề xuất, loi-can-sua B4
-ADC = 0.012               # ESP32-P4 datasheet tr. 90, ATTEN2
 TT = ("Cả hai nhấn", "Chỉ J7 nhấn", "Chỉ J6 nhấn", "Cả hai nhả")
 
 
@@ -209,7 +210,7 @@ def main():
     viec = {
         "tamper": (tamper_levels, [dict(led=x) for x in ("", "do", "xanh", "do_len_3v3")]),
         "hot_plug": (hot_plug, list(itertools.product((12, 12.6), (0.5e-6, 1.5e-6, 3e-6), (0.4, 1.0), (True, False)))),
-        "load_step_5v": (load_step_5v, [(fc, C_5V * k, 0.5, i1) for fc in (25e3, FC_U5) for k in (0.4, 0.6, 0.9) for i1 in (1.1, 2.1)]),
+        "load_step_5v": (load_step_5v, [(fc, C_5V * k, 0.5, i1) for fc in (25e3, FC_U5) for k in (0.4, 0.6, 0.9) for i1 in (1.1, 1.3, 1.8, 2.0, 2.1)]),
         "switch_node": (switch_node, [(t, c, v) for v in (12, 12.6) for t, c in (("Không lắp", 0), ("1 nF", capacitance("C23")), ("470 pF", 470e-12), ("330 pF", 330e-12))]),
         "rs485_idle": (rs485_idle, [{}]),
         "rs485_transmit": (rs485_transmit, [2, 20]),

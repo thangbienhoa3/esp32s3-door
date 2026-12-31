@@ -8,11 +8,12 @@
 set -e
 N=$(cd "$(dirname "$0")" && pwd); T=$(cd "$2" && pwd)
 PYTHONDONTWRITEBYTECODE=1 uv run --no-project --with numpy python "$N/du_lieu.py" "$T/du-lieu.json"
+uv run --no-project --with manifold3d --with numpy python -B "$N/vo.py" "$T/vo.json"
 cp "$1" "$T/board.glb"; cp "$3" "$T/kit.glb"; cp "$N"/*.js "$T/"
 uv run --no-project --with numpy python -B "$N/ban_ve.py" "$T/so-do" "$T/lop" "$T/ban-ve.json"
 node "$N/thu_dien.mjs"; node "$N/thu_tamper.mjs"
 node "$N/mat_board.cjs" "$T/lop" "$N/../../../fab/devkit/gerber/Door_face_terminal.drl" "$T"
-cd "$T" && npx esbuild trang.js --bundle --minify --format=iife --charset=utf8 --loader:.glb=binary --loader:.webp=dataurl --alias:du-lieu=./du-lieu.json --alias:ban-ve=./ban-ve.json --alias:board=./board.glb --alias:kit=./kit.glb --outfile=ma.js --log-level=warning
+cd "$T" && npx esbuild trang.js --bundle --minify --format=iife --charset=utf8 --loader:.glb=binary --loader:.webp=dataurl --alias:du-lieu=./du-lieu.json --alias:ban-ve=./ban-ve.json --alias:board=./board.glb --alias:kit=./kit.glb --alias:vo=./vo.json --outfile=ma.js --log-level=warning
 uv run --no-project --with pillow python - "$N/trang.html" ma.js "$N/../index.html" "${4:-$N/anh}" <<'P'
 import base64, re, sys
 from pathlib import Path

@@ -19,7 +19,8 @@ Ngày 30/12/2026. Người dùng đã duyệt. Trang giữ khung cũ bốn tab; 
 | Kit P4-NANO | File STEP của Waveshare, đã giảm chi tiết |
 | Màn, camera, công tắc | Vẽ theo kích thước của hãng, chưa đo hàng thật |
 | Module trong nhà | Vẽ theo kích thước thường gặp, chưa đo |
-| Vỏ hai hộp | Bản phác 30/12/2026, chưa in thử |
+| Vỏ hộp ngoài, đường cáp, vị trí vít | `enclosure/enclosure.py` qua `vo.py`, chưa in thử |
+| Vỏ hộp trong nhà | Bản phác 30/12/2026, chưa in thử |
 | Tường, cửa, khoá, bộ lưu điện | Minh hoạ |
 
 Khi mở nắp hoặc tách lớp, cáp được vẽ dài hơn thật (cáp màn thật dài 80 mm). Trang có ghi điều này.

@@ -255,7 +255,7 @@
 <tr role="row">
 <td role="cell" data-label="Khối"><div>Hạ áp 12 V xuống 5,1 V</div></td>
 <td role="cell" data-label="Linh kiện"><div><code>LMR33630ADDAR</code> (<code>U5</code>)</div></td>
-<td role="cell" data-label="Yêu cầu"><div>Cấp <code>+5V</code> tối đa khoảng 2 A, vì <code>U7</code> giới hạn dòng 12 V</div></td>
+<td role="cell" data-label="Yêu cầu"><div>Giới hạn tải theo điện áp thực tại J4 và dòng qua U7, xem CT-05 và CT-07</div></td>
 </tr>
 <tr role="row">
 <td role="cell" data-label="Khối"><div>Nguồn 3,3 V</div></td>
@@ -289,7 +289,7 @@
 </tr>
 </tbody>
 </table></div></div>
-<p>Màn <code>MSP3526</code> 3.5 inch nhận hình qua SPI, cảm ứng qua I²C. Màn phải dùng 3,3 V, vì điện trở trên màn kéo I²C lên đúng điện áp nguồn: cấp 5 V thì chân kit chịu khoảng 3,8 V, vượt mức 3,6 V. Trước khi cấp điện, phải đo thông mạch chân 1 và chân 2 giữa <code>J3</code> và màn.</p>
+<p>Màn <code>MSP4031</code> 4.0 inch nhận hình qua SPI, cảm ứng qua I²C. Màn phải dùng 3,3 V, vì điện trở trên màn kéo I²C lên đúng điện áp nguồn: cấp 5 V thì chân kit chịu khoảng 3,8 V, vượt mức 3,6 V. Trước khi cấp điện, phải đo thông mạch chân 1 và chân 2 giữa <code>J3</code> và màn.</p>
 <h3>Chân của kit</h3>
 <div class="card"><div class="table-wrap"><table class="stack" role="table">
 <thead role="rowgroup">
@@ -1179,7 +1179,7 @@
 </tbody>
 </table></div></div>
 <h2 id="vo-hop">Ảnh hưởng tới vỏ hộp</h2>
-<p>Hộp trong <code>enclosure/</code> vẫn là bản cho kit ESP32-S3-CAM và không dùng được với mạch mới. Người dùng đã chốt làm lại theo kiểu dài và mỏng: kit ở trên, PCB ở dưới, cùng tựa vào lưng hộp. Kích thước ước tính 78 × 188 × 44 mm, chưa kiểm va chạm. Hộp mới phải đạt các điều kiện sau:</p>
+<p>Hộp trong <code>enclosure/</code> vẫn là bản cho kit ESP32-S3-CAM và không dùng được với mạch mới. Người dùng đã chốt làm lại theo kiểu dài và mỏng: kit ở trên, PCB ở dưới, cùng tựa vào lưng hộp. <a href="../ky-thuat/phac-vo-p4.pdf">Bản phác 30/12/2026</a> là 78,4 × 188,2 × 48,2 mm, chưa kiểm va chạm. Hộp mới phải đạt các điều kiện sau:</p>
 <ul class="plain">
 <li>Có bốn trụ đỡ kit và khung chặn cắm ngược cáp dẹt ở phía kit.</li>
 <li>Không có lỗ USB-C ra ngoài. Muốn nạp board ngoài qua USB thì phải mở nắp. Người bảo trì phải chuyển board trong sang <code>MAINTENANCE</code> trước, nếu không sẽ có báo động.</li>
@@ -1277,7 +1277,7 @@
 <td role="cell" data-label="Mã" style="white-space: nowrap"><div>CT-01</div></td>
 <td role="cell" data-label="Hạng mục"><div>Không khí trong hộp</div></td>
 <td role="cell" data-label="Mức phải đạt"><div>Tối đa 60 °C khi không khí bên ngoài 45 °C</div></td>
-<td role="cell" data-label="Căn cứ"><div>Màn chịu tới 70 °C: <a href="../datasheets/man-hinh/MSP3526_specification.pdf">MSP3526</a> tr. 6. Chip ESP32-P4 chịu tới 85 °C: <a href="../datasheets/esp32/ESP32-P4_datasheet_v0.7.pdf">ESP32-P4</a> tr. 89. Chưa có mức của cả bo kit</div></td>
+<td role="cell" data-label="Căn cứ"><div>Màn <strong>không đạt mức này</strong>: hãng chỉ cho tấm nền chạy tới 50 °C, <a href="../datasheets/man-hinh/MSP4031_specification.pdf">MSP4031</a> tr. 5. Người dùng vẫn chọn màn này ngày 31/12/2026 (<code>MUA-9</code>), nên không lắp nơi nắng chiếu. Chip ESP32-P4 chịu tới 85 °C: <a href="../datasheets/esp32/ESP32-P4_datasheet_v0.7.pdf">ESP32-P4</a> tr. 89. Chưa có mức của cả bo kit</div></td>
 </tr>
 <tr role="row">
 <td role="cell" data-label="Mã" style="white-space: nowrap"><div>CT-02</div></td>
@@ -1299,9 +1299,9 @@
 </tr>
 <tr role="row">
 <td role="cell" data-label="Mã" style="white-space: nowrap"><div>CT-05</div></td>
-<td role="cell" data-label="Hạng mục"><div>Dòng <code>+5V</code> chạy liên tục, gồm cả phần cấp cho <code>U3</code></div></td>
-<td role="cell" data-label="Mức phải đạt"><div>Tối đa 2,0 A</div></td>
-<td role="cell" data-label="Căn cứ"><div>Ở 12 V, <code>U7</code> giới hạn dòng vào nên <code>+5V</code> chỉ lấy được khoảng 2,1 A. Riêng <code>U5</code> chịu 3 A: <a href="../datasheets/nguon/U5_LMR33630ADDAR_C841384.pdf">LMR33630</a> tr. 1</div></td>
+<td role="cell" data-label="Hạng mục"><div>Dòng <code>+5V</code> liên tục, gồm cả phần cấp cho U3</div></td>
+<td role="cell" data-label="Mức phải đạt"><div>Trần 2,0 A, đồng thời phải đạt CT-02, CT-03 và CT-07</div></td>
+<td role="cell" data-label="Căn cứ"><div>Dùng bảng tải thử bên dưới. Không mặc định cấp được 2 A trong toàn dải CT-08</div></td>
 </tr>
 <tr role="row">
 <td role="cell" data-label="Mã" style="white-space: nowrap"><div>CT-06</div></td>
@@ -1313,13 +1313,13 @@
 <td role="cell" data-label="Mã" style="white-space: nowrap"><div>CT-07</div></td>
 <td role="cell" data-label="Hạng mục"><div>Dòng 12 V vào board</div></td>
 <td role="cell" data-label="Mức phải đạt"><div>Dưới 0,95 A</div></td>
-<td role="cell" data-label="Căn cứ"><div><code>U7</code> với <code>R24</code> 12 kΩ bắt đầu giới hạn trong khoảng 0,95–1,05 A: <a href="../datasheets/nguon/TPS2660_eFuse-12V.pdf">TPS2660</a> tr. 7</div></td>
+<td role="cell" data-label="Căn cứ"><div><code>U7</code> với <code>R24</code> 12 kΩ bắt đầu giới hạn trong khoảng 0,95–1,05 A: <a href="../datasheets/nguon/TPS2660_eFuse-12V.pdf">TPS2660</a> tr. 7. <code>FB1</code> chịu 4 A (<a href="../datasheets/nguon/FB1_MPZ2012S101AT000_C15957.pdf">datasheet</a> tr. 1)</div></td>
 </tr>
 <tr role="row">
 <td role="cell" data-label="Mã" style="white-space: nowrap"><div>CT-08</div></td>
-<td role="cell" data-label="Hạng mục"><div>Điện áp 12 V tại đầu vào board</div></td>
-<td role="cell" data-label="Mức phải đạt"><div>Từ 9 V đến 15 V</div></td>
-<td role="cell" data-label="Căn cứ"><div><code>D4</code> chịu liên tục 15 V: <a href="../datasheets/nguon/D4_SMBJ15CA_C19077570.pdf">SMBJ15CA</a> tr. 2. Mức 9 V theo bài thử Cáp ở mục Kiểm thử</div></td>
+<td role="cell" data-label="Hạng mục"><div>Điện áp tại J4 khi có tải</div></td>
+<td role="cell" data-label="Mức phải đạt"><div>9–15 V</div></td>
+<td role="cell" data-label="Căn cứ"><div>D4 chịu liên tục 15 V. Khi sụt áp trên cáp, lấy mức thấp nhất đo được tại J4 để chọn tải thử</div></td>
 </tr>
 <tr role="row">
 <td role="cell" data-label="Mã" style="white-space: nowrap"><div>CT-09</div></td>
@@ -1341,9 +1341,20 @@
 </tr>
 </tbody>
 </table></div></div>
-<p><a href="../kiem-thu/2026-12-30-mach-p4-nano.html">Mô phỏng ngày 30/12/2026</a> có tính lớp đồng của PCB, nhưng dòng tải và nhiệt của <code>D3</code> là giả định. Ca nặng nhất là hộp 60 °C, <code>+5V</code> tải 2 A, gồm <code>+3V3</code> 0,3 A và kit 1,7 A qua <code>D3</code>. Khi đó <code>U5</code> từ 109 đến 111 °C tùy lần dựng board mô phỏng, ngang mức CT-02, còn <code>U3</code> khoảng 105 °C, đạt CT-03. <code>D3</code> khoảng 124 °C. Loại <code>SS34</code> cũ chỉ chịu 125 °C, nên ngày 30/12/2026 đổi sang <code>SSL34</code> cùng vỏ, chịu 150 °C (<a href="https://www.lcsc.com/product-detail/C382787.html">SSL34</a> tr. 1). Khi kit chỉ lấy 1,06 A thì <code>D3</code> khoảng 100 °C. Khi <code>+3V3</code> lấy 0,37 A, đúng mức CT-06, <code>U3</code> khoảng 111 °C, ngang mức CT-03. Lấy 0,5 A thì <code>U3</code> khoảng 121 °C. Phải đo dòng kit, dòng <code>+3V3</code> và nhiệt <code>D3</code>, <code>U3</code>, <code>U5</code> trong hộp.</p>
+<p><a href="../kiem-thu/2026-12-30-mach-p4-nano.html">Mô phỏng ngày 30/12/2026</a> có tính lớp đồng của PCB, nhưng dòng tải và nhiệt của <code>D3</code> là giả định. Ca nặng nhất là hộp 60 °C, <code>+5V</code> tải 2 A, gồm <code>+3V3</code> 0,3 A và kit 1,7 A qua <code>D3</code>. Khi đó <code>U5</code> từ 109 đến 111 °C tùy lần dựng board mô phỏng, ngang mức CT-02, còn <code>U3</code> khoảng 105 °C, đạt CT-03. <code>D3</code> khoảng 124 °C. Loại <code>SS34</code> cũ chỉ chịu 125 °C, nên ngày 30/12/2026 đổi sang <code>SSL34</code> cùng vỏ, chịu 150 °C (<a href="../datasheets/nguon/D3_SSL34_C382787.pdf">SSL34</a> tr. 1). Khi kit chỉ lấy 1,06 A thì <code>D3</code> khoảng 100 °C. Khi <code>+3V3</code> lấy 0,37 A, đúng mức CT-06, <code>U3</code> khoảng 111 °C, ngang mức CT-03. Lấy 0,5 A thì <code>U3</code> khoảng 121 °C. Phải đo dòng kit, dòng <code>+3V3</code> và nhiệt <code>D3</code>, <code>U3</code>, <code>U5</code> trong hộp.</p>
 <p>Khi tải <code>+5V</code> nhảy từ 0,5 lên 2,1 A, ca xấu nhất còn 4,75 V, đạt CT-09. CT-12 chưa chắc đạt: <code>D3</code> sụt tối đa 0,45 V ở 3 A nên kit nhận khoảng 4,65 V khi <code>+5V</code> là 5,1 V, và ca xấu nhất có thể dưới 4,5 V.</p>
-<p>Nếu số đo không đạt CT-05, CT-06 hoặc CT-12 thì phải giảm tải hoặc sửa mạch nguồn, rồi đo lại.</p>
+<h3 id="tai-thu">Tải thử trước khi có số đo phần cứng</h3>
+<p>Giữ R24 ở 12 kΩ. <a href="https://www.ti.com/lit/ds/symlink/tps2660.pdf#page=7">TI quy định ngưỡng giới hạn 0,95–1,05 A</a>. Ở 9 V, ngân sách theo CT-07 chỉ có 8,55 W ngay cả khi bỏ qua tổn hao. Tải 5,1 V × 2 A cần 10,2 W.</p>
+<div class="card"><div class="table-wrap"><table class="stack" role="table">
+<thead role="rowgroup"><tr role="row"><th role="columnheader">Điện áp thấp nhất tại J4</th><th role="columnheader">Tải thử tổng +5V</th><th role="columnheader">Phần của kit nếu U3 lấy 0,30 A</th><th role="columnheader">Dòng vào Cuprio</th><th role="columnheader">Dòng vào ngspice</th></tr></thead>
+<tbody role="rowgroup">
+<tr role="row"><td role="cell" data-label="Điện áp thấp nhất tại J4"><div>9 đến dưới 12 V</div></td><td role="cell" data-label="Tải thử tổng +5V"><div>1,30 A</div></td><td role="cell" data-label="Phần của kit nếu U3 lấy 0,30 A"><div>1,00 A</div></td><td role="cell" data-label="Dòng vào Cuprio"><div>0,793 A</div></td><td role="cell" data-label="Dòng vào ngspice"><div>0,859 A</div></td></tr>
+<tr role="row"><td role="cell" data-label="Điện áp thấp nhất tại J4"><div>12 đến dưới 13 V</div></td><td role="cell" data-label="Tải thử tổng +5V"><div>1,80 A</div></td><td role="cell" data-label="Phần của kit nếu U3 lấy 0,30 A"><div>1,50 A</div></td><td role="cell" data-label="Dòng vào Cuprio"><div>0,828 A</div></td><td role="cell" data-label="Dòng vào ngspice"><div>0,887 A</div></td></tr>
+<tr role="row"><td role="cell" data-label="Điện áp thấp nhất tại J4"><div>13 đến 15 V</div></td><td role="cell" data-label="Tải thử tổng +5V"><div>2,00 A</div></td><td role="cell" data-label="Phần của kit nếu U3 lấy 0,30 A"><div>1,70 A</div></td><td role="cell" data-label="Dòng vào Cuprio"><div>0,852 A</div></td><td role="cell" data-label="Dòng vào ngspice"><div>0,909 A</div></td></tr>
+</tbody>
+</table></div></div>
+<p>Các số trên là kết quả ở đầu dưới mỗi khoảng điện áp nguồn mô phỏng. Cả hai mô hình có sụt áp trước J4. Ở 15 V và 2 A, dòng vào lần lượt là 0,738 và 0,783 A. Cuprio dùng PCB bản 8 ở 60 °C và công suất D3 ước tính bằng 0,44 V nhân dòng kit. ngspice dùng hiệu suất U5 giả định 90%. Ở 12 V và 2 A, Cuprio cho 0,924 A còn ngspice cho 0,989 A, vượt CT-07. Vì vậy chỉ thử 1,80 A liên tục ở 12 V trước khi có số đo.</p>
+<p>Đây là các điểm thử đề xuất. Mạch chưa có cơ chế tự giảm tải theo bảng. Nếu nguồn có thể tụt tới 9 V, kiểm với mức 1,30 A cho cả chu kỳ. Đo đồng thời dòng J4, nhiệt U3/U5 và điện áp sau cáp khi bật camera, màn hình và nhận diện. Nếu không đạt CT-02, CT-03, CT-05 đến CT-10 hoặc CT-12 thì giảm tải hoặc sửa nguồn rồi đo lại.</p>
 <p>Lõi chip không đo trực tiếp được nên bài thử đo vỏ. Lõi <code>U5</code> chỉ nóng hơn mặt trên của vỏ khoảng 4,3 °C cho mỗi watt chip tỏa ra (LMR33630 tr. 7). Lõi <code>U3</code> nóng hơn vỏ khoảng 15 °C/W × 0,67 W = 10 °C (AMS1117 tr. 3).</p>
 <h2 id="muc-17">Kiểm thử</h2>
 <div class="card"><div class="table-wrap"><table class="stack" role="table">

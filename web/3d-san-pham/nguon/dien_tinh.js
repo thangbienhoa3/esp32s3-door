@@ -4,7 +4,7 @@
 // D5 SM712 tr. 1: làm việc tới 12 V. U6 SP3485 tr. 2: chịu tối đa ±15 V. F1, F2 BSMD1206-020-30V: giữ 0,2 A, ngắt 0,46 A.
 export const TVS_CHIU = 15, TVS_DAN = 16.7, RS_CHIU = 12, SUT_DIODE = 0.4, RA_U5 = 5.1;
 export const U7_NGAT = 0.95, U7_OM = 0.15, HIEU_SUAT = 0.9;   // hiệu suất U5 là ước lượng
-// Ampe của từng tải, GIẢ ĐỊNH, chưa đo (docs/tien-do/loi-can-sua.md C6b). Camera lấy điện từ kit nên nằm trong phần của kit.
+// Ampe của từng tải, GIẢ ĐỊNH, chưa đo (docs/tien-do/ke-hoach.md MACH-6). Camera lấy điện từ kit nên nằm trong phần của kit.
 export const TAI = { duTinh: { kit: 0.8, man: 0.2, rs: 0.1 }, nang: { kit: 1.7, man: 0.2, rs: 0.1 } };
 /** Dòng ở từng chặng. U3 là ổn áp tuyến tính nên dòng vào bằng dòng ra; U5 đổi áp nên phía 12 V ít ampe hơn. */
 export function dongChang(tai, v) { const t = TAI[tai], v33 = t.man + t.rs, v5 = t.kit + v33; return { ...t, v33, v5, vao: v5 * RA_U5 / (v * HIEU_SUAT) }; }

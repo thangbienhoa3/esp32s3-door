@@ -1,4 +1,4 @@
-"""Kiểm `devkit/` theo docs/ky-thuat/yeu-cau-kiem-thu.md (nhóm 1–5, 7, 8). Chỉ đọc file xuất trong fab/devkit/.
+"""Kiểm `devkit/` theo docs/ky-thuat/yeu-cau-kiem-thu.md (nhóm 1–8, phần tĩnh). Chỉ đọc file xuất trong fab/devkit/.
 
 Kiểm:                  python3 tests/check_devkit.py
 Ngay sau khi xuất lại: python3 tests/check_devkit.py --ghi-ma
@@ -9,6 +9,7 @@ import xml.etree.ElementTree as ET
 from collections import Counter, defaultdict
 
 import copper
+from requirements_p4 import CATALOG, P4_DOC, TEST_DOC, P4_STATIC, P4_MANUAL, read_catalog, sync_rows
 from copper import KHONG_NET, local_tag
 
 TEN = "Door_face_terminal"
@@ -20,7 +21,10 @@ LOP = {"-F_Cu.gtl": "Copper,L1,Top", "-B_Cu.gbl": "Copper,L2,Bot", "-F_Mask.gts"
        "-F_Paste.gtp": "Paste,Top", "-F_Silkscreen.gto": "Legend,Top", "-B_Silkscreen.gbo": "Legend,Bot", "-Edge_Cuts.gm1": "Profile,NP"}
 GERBER = [f"gerber/{TEN}{x}" for x in LOP]
 KHOAN, VIEC = f"gerber/{TEN}.drl", f"gerber/{TEN}-job.gbrjob"
-BO_XUAT = [*FILE.values(), *GERBER, KHOAN, VIEC]
+XUAT_KICAD = [*FILE.values(), *GERBER, KHOAN, VIEC]
+# File đặt hàn ở JLCPCB, --ghi-ma sinh ra từ netlist và file vị trí (SX-09)
+JLC_BOM, JLC_CPL = f"{TEN}-bom-jlcpcb.csv", f"{TEN}-cpl-jlcpcb.csv"
+BO_XUAT = [*XUAT_KICAD, JLC_BOM, JLC_CPL]
 NGUON_VAO_MAX = 15.0  # người dùng chốt 28/12/2026
 LO_VIT = {"H1", "H2", "H3"}
 # Điện áp ra (thấp nhất, cao nhất) theo MPN. Trang datasheet: xem mục 5 của file yêu cầu
@@ -47,7 +51,7 @@ AP_YAGEO = {"5": 6.3, "6": 10, "7": 16, "8": 25, "9": 50, "0": 100}
 # Điện áp kẹp theo loại, SMBJ tr. 2 (SX-06)
 KEP = {"SMBJ12CA": 19.9, "SMBJ13CA": 21.5, "SMBJ14CA": 23.2, "SMBJ15CA": 24.4, "SMBJ16CA": 26.0, "SMBJ17CA": 27.6, "SMBJ18CA": 29.2, "SMBJ19CA": 30.8, "SMBJ20CA": 32.4, "SMBJ22CA": 35.5}
 # (mẫu MPN, đầu tên footprint) (SX-07)
-CO = [(r"0603WA", "R0603"), (r"CL10|CC0603", "C0603"), (r"CL21", "C0805"), (r"CL31", "C1206"), (r"GZ2012", "L0805"),
+CO = [(r"0603WA", "R0603"), (r"CL10|CC0603", "C0603"), (r"CL21", "C0805"), (r"CL31", "C1206"), (r"MPZ2012", "L0805"),
       (r"SSL34$", "SMA_"), (r"SMBJ", "SMB_"), (r"SM712$", "SOT-23-3_"), (r"AMS1117-", "SOT-223-3_"),
       (r"LMR33630ADDA", "SOIC-8-1EP_3.9x4.9mm"), (r"SP3485EN-L", "SOIC-8_U"), (r"TPS26600PWP", "HTSSOP-16-1EP_4.4x5mm"), (r"SWPA6045S", "IND-SMD_L6.0-W6.0_SWPA6045S"),
       (r"XF2M-1415-1A", "FPC-SMD_14P-P0.50_XF2M-1415-1A"),
@@ -59,10 +63,14 @@ class CannotCompute(Exception):
     pass
 
 
-def is_high_voltage_net(n):
-    """Net nguồn trên 3,3 V, nhận theo tên: 5V, 5V0, 4V2, 4.2V đều đọc ra số; từ 4 V trở lên là cao."""
+def nominal_voltage(n):
+    """Đọc tên nguồn như 5V, 5V0, 4V2, 4.2V."""
     ap = [float(a if "." in a else f"{a}.{b}0") for a, b in re.findall(r"(\d+(?:\.\d+)?)V(\d*)", n)]
-    return n in ("VIN", "VBUS", "SW", "BST", "SNUB") or max(ap, default=0) >= 4
+    return max(ap, default=0)
+
+
+def is_high_voltage_net(n):
+    return n in ("VIN", "VBUS", "SW", "BST", "SNUB") or nominal_voltage(n) >= 4
 
 
 def sha256_of(p):
@@ -75,7 +83,7 @@ def source_files(root):
     for d in ("devkit", "fab/devkit"):
         for p in sorted((root / d).rglob("*")):
             r = str(p.relative_to(root))
-            tu_sinh = d == "devkit" and (p.suffix in (".kicad_prl", ".lck") or "-backups/" in r)
+            tu_sinh = d == "devkit" and (p.suffix in (".kicad_prl", ".lck") or "-backups/" in r or "/.history/" in r)
             if p.is_file() and not tu_sinh and p.name != ".DS_Store" and r != f"fab/devkit/{MA}":
                 ra[r] = p
     return ra
@@ -87,7 +95,7 @@ def unexpected_files(fs):
 
 def record_hashes(root):
     fs = source_files(root)
-    xuat = [root / "fab/devkit" / f for f in BO_XUAT]
+    xuat = [root / "fab/devkit" / f for f in XUAT_KICAD]
     thieu = [p.name for p in xuat if not p.is_file()]
     if thieu:
         sys.exit(f"Chưa ghi mã: thiếu {', '.join(thieu)}")
@@ -97,7 +105,26 @@ def record_hashes(root):
     cu = [p.name for p in xuat if p.stat().st_mtime < moi_nhat]
     if cu:
         sys.exit(f"Chưa ghi mã: {', '.join(cu)} cũ hơn file thiết kế. Xuất lại qua MCP trước")
+    if thieu := write_jlc(root):
+        sys.exit(f"Chưa ghi mã: thiếu mã LCSC ở {', '.join(thieu)}")
     write_hashes(root)
+
+
+def write_jlc(root):
+    """Ghi BOM và file vị trí theo mẫu JLCPCB, chỉ gồm linh kiện cần lắp. Trả về các linh kiện thiếu mã LCSC."""
+    fab = root / "fab/devkit"
+    lk = {r: x for r, x in read_netlist(fab / FILE["net"])[0].items() if x["lap"]}
+    pos = read_csv(fab / FILE["pos"], "Ref")
+    nhom = defaultdict(list)
+    for r, x in lk.items():
+        nhom[x["MPN"] or "", re.sub(r"_[A-Z]+\d+$", "", x["fp"].split(":")[-1]), x["LCSC"] or ""].append(r)
+    bom = [(m, ",".join(sorted(rs, key=lambda r: (r.rstrip("0123456789"), len(r), r))), fp, ma) for (m, fp, ma), rs in nhom.items()]
+    for f, dau, hang in ((JLC_BOM, ("Comment", "Designator", "Footprint", "JLCPCB Part #"), sorted(bom, key=lambda h: h[1])),
+                         (JLC_CPL, ("Designator", "Mid X", "Mid Y", "Layer", "Rotation"),
+                          [(h["Ref"], h["PosX"], h["PosY"], h["Side"].capitalize(), h["Rot"]) for h in pos])):
+        with (fab / f).open("w", newline="", encoding="utf-8") as o:
+            csv.writer(o).writerows([dau, *hang])
+    return sorted(r for r, x in lk.items() if not x["LCSC"])
 
 
 def write_hashes(root):
@@ -257,12 +284,57 @@ def tamper_levels(r3, r12, r13, vdd=IC_NGUON["AMS1117-3.3"]):
     return ra
 
 
+def p4_wiring(parts, nets, rules):
+    errors = defaultdict(list)
+    counts = Counter(n for names in nets.values() for n in names)
+    for code in sorted(P4_STATIC):
+        design = rules[code]["design"]
+        groups = design.get("pins", {})
+        for target, pins in groups.items():
+            for pin in pins.split():
+                ref, number = pin.split(".")
+                names = nets.get((ref, number), set())
+                if not parts.get(ref, {}).get("lap"):
+                    errors[code].append(f"{ref} thiếu hoặc không lắp")
+                if target == "-":
+                    if len(names) != 1 or not all(n.startswith("unconnected-") and counts[n] == 1 for n in names):
+                        errors[code].append(f"{pin} phải để trống, thấy {sorted(names)}")
+                elif names != {target}:
+                    errors[code].append(f"{pin} cần {target}, thấy {sorted(names)}")
+        for ref, value in design.get("values_si", {}).items():
+            actual = decode_mpn(parts.get(ref, {}).get("MPN"))
+            if not actual or actual[0] != ref[0] or not math.isclose(actual[1], value):
+                errors[code].append(f"{ref} cần {value:g} {'F' if ref[0] == 'C' else 'Ω'}")
+    return errors
+
+
+def adc_thresholds(levels, design):
+    thresholds, error = design["thresholds_v"], design["error_v"]
+    errors = []
+    states = ("cả hai nhấn", "chỉ J7 nhấn", "chỉ J6 nhấn", "cả hai nhả")
+    for state, low, high in zip(states, (0, *thresholds), (*thresholds, math.inf)):
+        a, b = levels[state]
+        # Khi cả hai nhả, ADC có thể bão hòa nhưng vẫn phải vượt ngưỡng cuối.
+        if not (low <= a - error and a <= b and b + error < high):
+            errors.append(f"{state}: {a:.3f}–{b:.3f} V ±{error*1000:g} mV vượt khoảng [{low:g}, {high:g}) V")
+    return errors
+
+
 def run_checks(root):
     """Trả về (muc, loi, xong): mức của từng mã, lỗi theo mã, các mã đã kiểm."""
     root = pathlib.Path(root)
     fab = root / "fab/devkit"
     loi, xong = defaultdict(list), set()
-    muc, chan, mpn, tri, rong_min = read_requirements(root)
+    doc = CATALOG
+    try:
+        rules = read_catalog(root)
+        for doc in (P4_DOC, TEST_DOC):
+            loi["NG-01"] += sync_rows(root / doc, rules)
+        muc, chan, mpn, tri, rong_min = read_requirements(root)
+    except (OSError, ValueError, TypeError, IndexError, OverflowError, StopIteration) as e:
+        loi["NG-01"].append(f"{doc}: {e}")
+        return {"NG-01": "Chặn"}, loi, {"NG-01"}
+    muc.update({code: r["severity"] for code, r in rules.items() if "static" in r["verification"]})
 
     # 1. Nguồn gốc
     xong |= {"NG-01", "NG-02", "NG-03"}
@@ -368,6 +440,8 @@ def run_checks(root):
             if is_high_voltage_net(n):
                 loi["GT-05"].append(f"{k[0]}.{k[1]} ({n1[k]}) tới {n}, qua {qua}")
             elif n not in ("GND", "+3V3"):
+                if nominal_voltage(n) > 3.3:
+                    loi["PWR-04"].append(f"{k[0]}.{k[1]} tới {n}, qua {qua}")
                 hang += noi[n]
     cap = [(lk[r]["MPN"], lk[r]["LCSC"]) for r in sorted(lk) if lk[r]["LCSC"]]
     for i, ten in ((0, "MPN"), (1, "LCSC")):
@@ -421,6 +495,8 @@ def run_checks(root):
             raise CannotCompute(f"không có số liệu cho {ref} = {lk.get(ref, {}).get('MPN')}")
 
     def tamper_ranges():
+        if net_s.get(("J10", "13")) != {"TAMPER"} or ("J10", "13") not in n1:
+            raise CannotCompute("GPIO20 ở J10.13 không nhận TAMPER")
         require_only_pins("TAMPER", 4, {"J10.13"})  # ba trở và tụ lọc
         require_only_pins("TSW1", 1, {"J6.2"})
         require_only_pins("TSW2", 1, {"J7.2"})
@@ -471,6 +547,23 @@ def run_checks(root):
         except CannotCompute as e:
             loi[ma].append(f"không tính được: {e}")
 
+    # 6. Phần tĩnh của hướng dẫn ESP32-P4 trên bo ngoài.
+    xong.update(P4_STATIC)
+    loi.update(p4_wiring(lk, net_s, rules))
+    loi["PWR-04"] += loi["GT-05"]
+    try:
+        require_part("U3", "AMS1117-3.3")
+        vmax = supply_range("+3V3")[1]
+        limit = rules["PWR-04"]["design"]["max_v"]
+        if vmax > limit:
+            loi["PWR-04"].append(f"U3 lên tới {vmax:g} V, quá {limit:g} V với GPIO cấp 3,3 V")
+    except CannotCompute as e:
+        loi["PWR-04"].append(f"không kiểm được nguồn kéo lên: {e}")
+    try:
+        loi["ADC-03"] += adc_thresholds(tamper_ranges(), rules["ADC-03"]["design"])
+    except CannotCompute as e:
+        loi["ADC-03"].append(f"không tính được: {e}")
+
     # 7. ERC, DRC và đồng
     xong |= {f"DR-0{i}" for i in range(1, 7)}
     erc, drc = du.get("erc"), du.get("drc")
@@ -514,7 +607,7 @@ def run_checks(root):
             loi[m].append(f"không tính được: {type(e).__name__}: {e}")
 
     # 8. File gửi xưởng
-    xong |= {f"SX-0{i}" for i in range(1, 9)}
+    xong |= {f"SX-0{i}" for i in range(1, 10)}
     ten_fp = lambda r: lk[r]["fp"].split(":")[-1]
     if "bom" in du:
         bom = [(r.strip(), h) for h in du["bom"] for r in h["Refs"].split(",")]
@@ -576,6 +669,15 @@ def run_checks(root):
         loi["SX-08"] += [f"lỗ {d} mm: file khoan {khoan[d]}, PCB {lo[d]}" for d in sorted(set(khoan) | set(lo), key=str) if khoan[d] != lo[d]]
     except (OSError, ValueError) as e:
         loi["SX-08"].append(f"{KHOAN}: {type(e).__name__}: {e}")
+    try:
+        bom = Counter((r, h["Comment"], h["JLCPCB Part #"]) for h in read_csv(fab / JLC_BOM, "Designator") for r in h["Designator"].split(","))
+        can = Counter((r, x["MPN"] or "", x["LCSC"] or "") for r, x in lk.items() if x["lap"])
+        loi["SX-09"] += [f"{JLC_BOM}: {' '.join(x)} không khớp sơ đồ" for x in sorted((bom - can) + (can - bom))]
+        cpl = Counter((h["Designator"], h["Mid X"], h["Mid Y"], h["Layer"].lower(), h["Rotation"]) for h in read_csv(fab / JLC_CPL, "Designator"))
+        can = Counter((h["Ref"], h["PosX"], h["PosY"], h["Side"], h["Rot"]) for h in du.get("pos", []))
+        loi["SX-09"] += [f"{JLC_CPL}: {' '.join(x)} không khớp file vị trí" for x in sorted((cpl - can) + (can - cpl))]
+    except (OSError, KeyError, ValueError) as e:
+        loi["SX-09"].append(f"file JLCPCB: {type(e).__name__}: {e}")
     return muc, loi, xong
 
 
@@ -601,7 +703,9 @@ def main():
     for m in sorted(chan | canh):
         for l in loi[m] or ["chưa kiểm được"]:
             print(f"{'LỖI     ' if m in chan else 'CẢNH BÁO'} {m} {l}")
-    print(f"{'KHÔNG ĐẠT' if chan else 'ĐẠT'}: {len(set(muc) - chan - canh)}/{len(muc)} mã đạt, {len(chan)} lỗi, {len(canh)} cảnh báo. Chưa kiểm nhóm 6 và 9–11.")
+    print(f"{'KHÔNG ĐẠT' if chan else 'ĐẠT'}: {len(set(muc) - chan - canh)}/{len(muc)} mã đạt, {len(chan)} lỗi, {len(canh)} cảnh báo. Chưa kiểm nhóm 9–11.")
+    print(f"P4: {len(P4_STATIC & xong - chan - canh)}/{len(P4_STATIC)} phép kiểm tĩnh đạt. Chưa tự động kiểm {len(P4_MANUAL)} mục: {', '.join(sorted(P4_MANUAL))}.")
+    print("Chưa xác nhận phép đo, thiết kế bên trong kit hay cấu hình firmware.")
     sys.exit(bool(chan))
 
 

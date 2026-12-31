@@ -112,7 +112,7 @@ Bo kit ESP32-P4-NANO gắn trên trụ đỡ trong vỏ hộp, không cắm th�
 |---|---|---|
 | Đầu nối cáp ra trong nhà, `J4` | Cầu đấu rút 4 chân, bước 3,81 mm | Thứ tự 12 V, GND, RS-485 A, RS-485 B |
 | Bảo vệ 12 V | TVS `SMBJ15CA` (`D4`), IC `TPS26600` (`U7`) | Đấu ngược cực không làm hỏng board. Dòng vào bị giới hạn ở khoảng 1 A |
-| Hạ áp 12 V xuống 5,1 V | `LMR33630ADDAR` (`U5`) | Cấp `+5V` tối đa khoảng 2 A, vì `U7` giới hạn dòng 12 V |
+| Hạ áp 12 V xuống 5,1 V | `LMR33630ADDAR` (`U5`) | Giới hạn tải theo điện áp thực tại J4 và dòng qua U7, xem CT-05 và CT-07 |
 | Nguồn 3,3 V | `AMS1117-3.3` (`U3`) | Nuôi màn, RS-485, tamper và đầu cắm `J5`. Kit tự tạo 3,3 V riêng |
 | Cấp nguồn cho kit | Schottky `SSL34` (`D3`) từ `+5V` sang `KIT_5V` | Cắm USB vào kit không đẩy dòng ngược về `+5V` |
 | RS-485 | `SP3485` (`U6`), TVS `SM712`, trở cuối 120 Ω nối tiếp tụ 1 nF, cầu chì tự phục hồi `F1`, `F2` | `DE` và `/RE` nối chung, kéo xuống 10k để không phát lúc khởi động |
@@ -609,7 +609,7 @@ Giới hạn còn lại: ai chạy được mã riêng trên board ngoài và bi
 
 ## Ảnh hưởng tới vỏ hộp
 
-Hộp trong `enclosure/` vẫn là bản cho kit ESP32-S3-CAM và không dùng được với mạch mới. Người dùng đã chốt làm lại theo kiểu dài và mỏng: kit ở trên, PCB ở dưới, cùng tựa vào lưng hộp. Kích thước ước tính 78 × 188 × 44 mm, chưa kiểm va chạm. Hộp mới phải đạt các điều kiện sau:
+Hộp trong `enclosure/` vẫn là bản cho kit ESP32-S3-CAM và không dùng được với mạch mới. Người dùng đã chốt làm lại theo kiểu dài và mỏng: kit ở trên, PCB ở dưới, cùng tựa vào lưng hộp. [Bản phác 30/12/2026](../ky-thuat/phac-vo-p4.pdf) là 78,4 × 188,2 × 48,2 mm, chưa kiểm va chạm. Hộp mới phải đạt các điều kiện sau:
 
 - Có bốn trụ đỡ kit và khung chặn cắm ngược cáp dẹt ở phía kit.
 - Không có lỗ USB-C ra ngoài. Muốn nạp board ngoài qua USB thì phải mở nắp. Người bảo trì phải chuyển board trong sang `MAINTENANCE` trước, nếu không sẽ có báo động.
@@ -652,19 +652,31 @@ Ký hiệu linh kiện theo mạch trong `devkit/`: `U3` là `AMS1117-3.3`, `U5`
 | CT-02 | Lõi `U5` | Tối đa 110 °C | Hãng giới hạn 125 °C: [LMR33630](../datasheets/nguon/U5_LMR33630ADDAR_C841384.pdf) tr. 1. Chừa 15 °C |
 | CT-03 | Lõi `U3` | Tối đa 110 °C | Hãng giới hạn 125 °C: [AMS1117](../datasheets/nguon/U3_AMS1117-3.3_C6186.pdf) tr. 5. Chừa 15 °C |
 | CT-04 | Lưng camera | Phải dưới 60 °C, nên từ 50 °C trở xuống | Giữ mức đặt cho `OV5640`. Chưa có datasheet `OV5647` để đối chiếu |
-| CT-05 | Dòng `+5V` chạy liên tục, gồm cả phần cấp cho `U3` | Tối đa 2,0 A | Ở 12 V, `U7` giới hạn dòng vào nên `+5V` chỉ lấy được khoảng 2,1 A. Riêng `U5` chịu 3 A: [LMR33630](../datasheets/nguon/U5_LMR33630ADDAR_C841384.pdf) tr. 1 |
+| CT-05 | Dòng `+5V` liên tục, gồm cả phần cấp cho U3 | Trần 2,0 A, đồng thời phải đạt CT-02, CT-03 và CT-07 | Dùng bảng tải thử bên dưới. Không mặc định cấp được 2 A trong toàn dải CT-08 |
 | CT-06 | Dòng `+3V3` chạy liên tục | Tối đa 0,37 A | Trong hộp 60 °C, mức này đưa lõi `U3` lên khoảng 110 °C (CT-03). `U3` tỏa (5,1 − 3,3) × 0,37 = 0,67 W. Hãng chỉ bảo đảm tới 1,2 W: [AMS1117](../datasheets/nguon/U3_AMS1117-3.3_C6186.pdf) tr. 3, chú thích 2 |
-| CT-07 | Dòng 12 V vào board | Dưới 0,95 A | `U7` với `R24` 12 kΩ bắt đầu giới hạn trong khoảng 0,95–1,05 A: [TPS2660](../datasheets/nguon/TPS2660_eFuse-12V.pdf) tr. 7 |
-| CT-08 | Điện áp 12 V tại đầu vào board | Từ 9 V đến 15 V | `D4` chịu liên tục 15 V: [SMBJ15CA](../datasheets/nguon/D4_SMBJ15CA_C19077570.pdf) tr. 2. Mức 9 V theo bài thử Cáp ở mục Kiểm thử |
+| CT-07 | Dòng 12 V vào board | Dưới 0,95 A | `U7` với `R24` 12 kΩ bắt đầu giới hạn trong khoảng 0,95–1,05 A: [TPS2660](../datasheets/nguon/TPS2660_eFuse-12V.pdf) tr. 7. `FB1` hiện chỉ chịu 0,80 A ([datasheet](../datasheets/nguon/FB1_GZ2012D101TF_C1015.pdf)), phải đổi trước khi đặt board |
+| CT-08 | Điện áp tại J4 khi có tải | 9–15 V | D4 chịu liên tục 15 V. Khi sụt áp trên cáp, lấy mức thấp nhất đo được tại J4 để chọn tải thử |
 | CT-09 | `+5V`, kể cả lúc tải tăng đột ngột | Từ 4,70 V trở lên | `U3` ra cao nhất 3,399 V, cộng sụt áp tối đa 1,3 V: [AMS1117](../datasheets/nguon/U3_AMS1117-3.3_C6186.pdf) tr. 2–3 |
 | CT-10 | `+3V3` | Từ 3,135 V đến 3,465 V | `U6` cần 3,3 V ±5%: [SP3485](../datasheets/rs485/U6_SP3485EN_C8963.pdf) tr. 2 |
 | CT-12 | `KIT_5V` đo tại chân 5 V của kit khi tải nặng | Từ 4,5 V trở lên | IC nguồn 3,3 V trên kit cần ít nhất 4,5 V: [MP1658](../datasheets/esp32/ESP32-P4-NANO_U3_MP1658.pdf) tr. 3 |
 
-[Mô phỏng ngày 30/12/2026](../kiem-thu/2026-12-30-mach-p4-nano.html) có tính lớp đồng của PCB, nhưng dòng tải và nhiệt của `D3` là giả định. Ca nặng nhất là hộp 60 °C, `+5V` tải 2 A, gồm `+3V3` 0,3 A và kit 1,7 A qua `D3`. Khi đó `U5` từ 109 đến 111 °C tùy lần dựng board mô phỏng, ngang mức CT-02, còn `U3` khoảng 105 °C, đạt CT-03. `D3` khoảng 124 °C. Loại `SS34` cũ chỉ chịu 125 °C, nên ngày 30/12/2026 đổi sang `SSL34` cùng vỏ, chịu 150 °C ([SSL34](https://www.lcsc.com/product-detail/C382787.html) tr. 1). Khi kit chỉ lấy 1,06 A thì `D3` khoảng 100 °C. Khi `+3V3` lấy 0,37 A, đúng mức CT-06, `U3` khoảng 111 °C, ngang mức CT-03. Lấy 0,5 A thì `U3` khoảng 121 °C. Phải đo dòng kit, dòng `+3V3` và nhiệt `D3`, `U3`, `U5` trong hộp.
+[Mô phỏng ngày 30/12/2026](../kiem-thu/2026-12-30-mach-p4-nano.html) có tính lớp đồng của PCB, nhưng dòng tải và nhiệt của `D3` là giả định. Ca nặng nhất là hộp 60 °C, `+5V` tải 2 A, gồm `+3V3` 0,3 A và kit 1,7 A qua `D3`. Khi đó `U5` từ 109 đến 111 °C tùy lần dựng board mô phỏng, ngang mức CT-02, còn `U3` khoảng 105 °C, đạt CT-03. `D3` khoảng 124 °C. Loại `SS34` cũ chỉ chịu 125 °C, nên ngày 30/12/2026 đổi sang `SSL34` cùng vỏ, chịu 150 °C ([SSL34](../datasheets/nguon/D3_SSL34_C382787.pdf) tr. 1). Khi kit chỉ lấy 1,06 A thì `D3` khoảng 100 °C. Khi `+3V3` lấy 0,37 A, đúng mức CT-06, `U3` khoảng 111 °C, ngang mức CT-03. Lấy 0,5 A thì `U3` khoảng 121 °C. Phải đo dòng kit, dòng `+3V3` và nhiệt `D3`, `U3`, `U5` trong hộp.
 
 Khi tải `+5V` nhảy từ 0,5 lên 2,1 A, ca xấu nhất còn 4,75 V, đạt CT-09. CT-12 chưa chắc đạt: `D3` sụt tối đa 0,45 V ở 3 A nên kit nhận khoảng 4,65 V khi `+5V` là 5,1 V, và ca xấu nhất có thể dưới 4,5 V.
 
-Nếu số đo không đạt CT-05, CT-06 hoặc CT-12 thì phải giảm tải hoặc sửa mạch nguồn, rồi đo lại.
+### Tải thử trước khi có số đo phần cứng
+
+Giữ R24 ở 12 kΩ. [TI quy định ngưỡng giới hạn 0,95–1,05 A](https://www.ti.com/lit/ds/symlink/tps2660.pdf#page=7). Ở 9 V, ngân sách theo CT-07 chỉ có 8,55 W ngay cả khi bỏ qua tổn hao. Tải 5,1 V × 2 A cần 10,2 W.
+
+| Điện áp thấp nhất tại J4 | Tải thử tổng +5V | Phần của kit nếu U3 lấy 0,30 A | Dòng vào Cuprio | Dòng vào ngspice |
+|---|---:|---:|---:|---:|
+| 9 đến dưới 12 V | 1,30 A | 1,00 A | 0,793 A | 0,859 A |
+| 12 đến dưới 13 V | 1,80 A | 1,50 A | 0,828 A | 0,887 A |
+| 13 đến 15 V | 2,00 A | 1,70 A | 0,852 A | 0,909 A |
+
+Các số trên là kết quả ở đầu dưới mỗi khoảng điện áp nguồn mô phỏng. Cả hai mô hình có sụt áp trước J4. Ở 15 V và 2 A, dòng vào lần lượt là 0,738 và 0,783 A. Cuprio dùng PCB bản 8 ở 60 °C và công suất D3 ước tính bằng 0,44 V nhân dòng kit. ngspice dùng hiệu suất U5 giả định 90%. Ở 12 V và 2 A, Cuprio cho 0,924 A còn ngspice cho 0,989 A, vượt CT-07. Vì vậy chỉ thử 1,80 A liên tục ở 12 V trước khi có số đo.
+
+Đây là các điểm thử đề xuất. Mạch chưa có cơ chế tự giảm tải theo bảng. Nếu nguồn có thể tụt tới 9 V, kiểm với mức 1,30 A cho cả chu kỳ. Đo đồng thời dòng J4, nhiệt U3/U5 và điện áp sau cáp khi bật camera, màn hình và nhận diện. Nếu không đạt CT-02, CT-03, CT-05 đến CT-10 hoặc CT-12 thì giảm tải hoặc sửa nguồn rồi đo lại.
 
 Lõi chip không đo trực tiếp được nên bài thử đo vỏ. Lõi `U5` chỉ nóng hơn mặt trên của vỏ khoảng 4,3 °C cho mỗi watt chip tỏa ra (LMR33630 tr. 7). Lõi `U3` nóng hơn vỏ khoảng 15 °C/W × 0,67 W = 10 °C (AMS1117 tr. 3).
 

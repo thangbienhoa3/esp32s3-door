@@ -1,0 +1,740 @@
+{
+  "PWR-01": {
+    "name": "Cấp nguồn kit",
+    "severity": "Chặn",
+    "source": "SCH, Power Supply",
+    "requirement": "Nếu dùng một nguồn, Espressif khuyên dùng 3,3 V. Chip cùng flash và PSRAM cần nguồn cấp tối thiểu 380 mA. Tính thêm ngoại vi.",
+    "design": {
+      "note": "**Cần đo.** MP1658 trên kit tạo 3,3 V cho chip. Không lấy 380 mA làm dòng đầu vào 5 V của kit hoặc tải của U3 trên bo ngoài.",
+      "pins": {
+        "KIT_5V": "D3.1 J10.2 J10.4 J12.1",
+        "+5V": "D3.2"
+      }
+    },
+    "verification": {
+      "static": "D3 nối đúng chiều tới J10.2, J10.4 và J12.1",
+      "hardware": "Dòng và áp thực tại kit"
+    }
+  },
+  "PWR-02": {
+    "name": "Lọc đầu vào",
+    "severity": "Chặn",
+    "source": "SCH, Power Supply",
+    "requirement": "Khuyến nghị tụ 10 µF tại mỗi đầu vào nguồn của thiết kế chip.",
+    "design": {
+      "note": "**Cần đo.** J4 là đầu vào 12 V của hệ thống. D4 và C26 {C26} nằm trước U7, C3 {C3} nằm sau U7. Không tính C3 như tụ đặt ngay tại J4. Đo xung cắm nóng và nhiễu trước, sau U7.",
+      "pins": {
+        "12V_IN": "J4.1 D4.1 C26.1 U7.1 U7.2 U7.3",
+        "12V_P": "U7.15 U7.16 C3.1",
+        "GND": "J4.2 D4.2 C26.2 C3.2"
+      },
+      "values_si": {
+        "C26": 1e-06,
+        "C3": 1e-05
+      }
+    },
+    "verification": {
+      "static": "D4 và C26 {C26} trước U7, C3 {C3} sau U7",
+      "hardware": "Xung cắm nóng, nhiễu"
+    }
+  },
+  "PWR-03": {
+    "name": "Tụ từng miền nguồn",
+    "severity": "Chưa phân mức",
+    "source": "SCH, Digital Power Supply",
+    "requirement": "Chọn tụ theo từng miền nguồn. Ví dụ, đặt 0,1 µF gần mỗi chân VDD_HP và 10 µF ở nguồn chính của miền này.",
+    "design": {
+      "note": "**Trên kit.** Các tụ lọc ở U3 và màn không thay thế tụ sát chip P4."
+    },
+    "verification": {
+      "kit": "Đối chiếu tụ từng miền trên sơ đồ và vị trí trên kit"
+    }
+  },
+  "PWR-04": {
+    "name": "Điện áp GPIO",
+    "severity": "Chặn",
+    "source": "DS, DC Characteristics, tr. 89",
+    "requirement": "Giới hạn trên của điện áp đầu vào mức cao là VDD của miền GPIO tương ứng cộng 0,3 V.",
+    "design": {
+      "note": "**Khớp một phần.** GT-05 kiểm đường kéo lên trên bo. Cần đo khi chỉ cấp USB và khi một bên mất nguồn. Kiểm cả trở kéo trên màn và module J5.",
+      "max_v": 3.6
+    },
+    "verification": {
+      "static": "Lần đường kéo lên như GT-05, kể cả vị trí dự phòng chưa lắp. Kiểm thêm tên nguồn trên 3,3 V (ví dụ +3V8), U3 đúng bản 3,3 V và điện áp cực đại của U3 không vượt {max_v} V với GPIO cấp 3,3 V.",
+      "hardware": "Miền nguồn thực tế, cấp USB đơn lẻ, module ngoài"
+    }
+  },
+  "EN-01": {
+    "name": "Đường reset",
+    "severity": "Chưa phân mức",
+    "source": "SCH, Power-up and Reset Timing",
+    "requirement": "Không để CHIP_PU thả nổi. Giữ đường reset ngắn.",
+    "design": {
+      "note": "**Trên kit.** CHIP_PU không ra J10/J12. GPIO54 điều khiển ESP32-C6, không phải reset của P4."
+    },
+    "verification": {
+      "kit": "Kiểm tra kéo mức và đường CHIP_PU trên kit"
+    }
+  },
+  "EN-02": {
+    "name": "Thời gian reset",
+    "severity": "Chưa phân mức",
+    "source": "SCH, Power-up and Reset Timing",
+    "requirement": "Chờ nguồn ổn định ít nhất 50 µs trước khi đưa CHIP_PU lên cao. Khi reset, giữ thấp ít nhất 1 ms. RC 10 kΩ và 1 µF là giá trị tham khảo.",
+    "design": {
+      "note": "**Cần đo.** Kiểm hai khoảng thời gian tại kit. TT-03 chỉ so thời gian lên áp của tamper với mạch RC."
+    },
+    "verification": {
+      "hardware": "Đo độ trễ sau ổn định nguồn và độ rộng xung reset"
+    }
+  },
+  "EN-03": {
+    "name": "Nguồn không ổn định",
+    "severity": "Chưa phân mức",
+    "source": "SCH, Power-up and Reset Timing",
+    "requirement": "Nếu nguồn lên chậm, chập chờn hoặc bật tắt liên tục, cân nhắc IC reset hay watchdog, ngưỡng tham khảo khoảng 3,0 V.",
+    "design": {
+      "note": "**Cần đo.** Thử chuyển nguồn dự phòng và bật lại nhanh. Ngưỡng này áp dụng cho nguồn của chip, không dùng làm ngưỡng cắt J4."
+    },
+    "verification": {
+      "hardware": "Thử nguồn lên chậm, chuyển nguồn và bật lại nhanh"
+    }
+  },
+  "BOOT-01": {
+    "name": "Chân cấu hình",
+    "severity": "Chặn",
+    "source": "SCH, Strapping Pins và DS, Boot Configurations",
+    "requirement": "GPIO34–38 là các chân lấy mẫu cấu hình khi reset. GPIO34 liên quan đến JTAG, GPIO35–38 chọn chế độ khởi động. Giữ cấu hình ít nhất 3 ms sau khi CHIP_PU lên cao.",
+    "design": {
+      "note": "**Khớp.** GPIO34/35 không ra hai đầu cáp. J10.26, J10.8 và J10.10 tương ứng GPIO36, 37, 38 đều để trống theo BC-03.",
+      "pins": {
+        "-": "J10.8 J10.10 J10.26"
+      }
+    },
+    "verification": {
+      "static": "J10.8, J10.10 và J10.26 để trống",
+      "hardware": "Mức chân lúc reset và thời gian giữ"
+    }
+  },
+  "BOOT-02": {
+    "name": "Boot từ flash",
+    "severity": "Chưa phân mức",
+    "source": "SCH, Strapping Pins",
+    "requirement": "GPIO35 ở mức cao để khởi động từ flash. Dự phòng trở kéo lên và tránh tụ lớn tại chân này.",
+    "design": {
+      "note": "**Trên kit.** GPIO0 ở J12.6 không quyết định chế độ boot của P4."
+    },
+    "verification": {
+      "kit": "Kiểm tra GPIO35 khi boot từ flash"
+    }
+  },
+  "IO-01": {
+    "name": "GPIO màn hình",
+    "severity": "Chặn",
+    "source": "SCH, Flash and PSRAM",
+    "requirement": "PSRAM tích hợp trong vỏ chip, không đưa chân ra ngoài. Flash ngoài có nhóm chân riêng.",
+    "design": {
+      "note": "**Khớp.** GPIO32/33 dùng cho LCD_CS và LCD_SDA_R. Không áp dụng giới hạn GPIO33–37 của S3 dùng PSRAM octal.",
+      "pins": {
+        "LCD_CS": "J10.23 J3.3",
+        "LCD_SDA_R": "J10.24"
+      }
+    },
+    "verification": {
+      "static": "GPIO32, GPIO33 ra đúng net màn",
+      "firmware": "Cấu hình chân"
+    }
+  },
+  "IO-02": {
+    "name": "Điều khiển bộ phát RS-485",
+    "severity": "Chặn",
+    "source": "SCH, GPIO và sơ đồ kit. SP3485 Rev. 2.0.2, tr. 2 và 4",
+    "requirement": "Dự án yêu cầu bộ phát RS-485 tắt khi bật nguồn, reset và nạp firmware. DE tích cực mức cao. GPIO53 không có kéo xuống mặc định được ghi trong bảng IO MUX.",
+    "design": {
+      "note": "**Cần đo.** R10 {R10} kéo RS485_DE xuống GND. Đo J12.14 và U6.2/3 khi bật, reset và nạp firmware. GPIO53 còn điều khiển loa trên kit.",
+      "pins": {
+        "RS485_DE": "J12.14 R10.1 U6.2 U6.3",
+        "GND": "R10.2"
+      },
+      "values_si": {
+        "R10": 10000
+      },
+      "gpio": 53
+    },
+    "verification": {
+      "static": "GPIO53 tới U6.2/3 và R10 {R10} xuống GND",
+      "hardware": "Đo U6.3 khi bật, reset và nạp. Khi U6 trong dải nguồn quy định, DE phải ≤ 0,8 V cho tới khi cho phép phát.",
+      "pcb": "DB-02 và DR-05 đối chiếu pad và đường đồng",
+      "simulation": "tests/logic.py, GPIO thả nổi khi khởi động"
+    }
+  },
+  "IO-03": {
+    "name": "Miền VDD_IO_5",
+    "severity": "Chặn",
+    "source": "SCH, GPIO, SDIO và sơ đồ kit",
+    "requirement": "GPIO39–48 thuộc VDD_IO_5. Mức logic phụ thuộc nguồn thực của miền này.",
+    "design": {
+      "note": "**Khớp.** Kit dùng LDO_VO4 cho miền này. Bo ngoài để trống các chân đó và J12.2 theo BC-03.",
+      "pins": {
+        "-": "J12.2 J12.15 J12.16 J12.17 J12.19"
+      }
+    },
+    "verification": {
+      "static": "Để trống LDO_VO4 và các GPIO miền này ra J12",
+      "kit": "Cấu hình nguồn kit"
+    }
+  },
+  "IO-04": {
+    "name": "Chân trở kháng cao",
+    "severity": "Chưa phân mức",
+    "source": "SCH, GPIO",
+    "requirement": "Với chân trở kháng cao, chọn kéo lên hoặc xuống phù hợp để tránh thả nổi.",
+    "design": {
+      "note": "**Chờ firmware.** Đối chiếu thiết bị đang nối trên kit trước khi bật trở kéo nội. Chân trống ở đầu cáp vẫn có thể nối ngoại vi trên kit."
+    },
+    "verification": {
+      "firmware": "Rà cấu hình kéo nội theo ngoại vi trên kit"
+    }
+  },
+  "ADC-01": {
+    "name": "Lọc ADC",
+    "severity": "Chặn",
+    "source": "SCH, ADC",
+    "requirement": "Đặt tụ 0,1 µF từ chân ADC xuống GND, sát chân đo.",
+    "design": {
+      "note": "**Khớp một phần.** C21 {C21} nằm trên TAMPER ở bo ngoài, cách GPIO20 qua cáp J10. Đo nhiễu khi màn và camera cùng chạy.",
+      "pins": {
+        "TAMPER": "C21.1",
+        "GND": "C21.2"
+      },
+      "values_si": {
+        "C21": 1e-07
+      }
+    },
+    "verification": {
+      "static": "C21 {C21} từ TAMPER xuống GND",
+      "hardware": "Nhiễu và ảnh hưởng cáp"
+    }
+  },
+  "ADC-02": {
+    "name": "Kênh ADC",
+    "severity": "Chặn",
+    "source": "SCH, ADC và bảng chân kit",
+    "requirement": "GPIO20 tương ứng ADC1 kênh 4.",
+    "design": {
+      "note": "**Khớp.** TAMPER tới J10.13. Cấu hình ADC1 kênh 4, hiệu chuẩn và đọc lặp để chống dội.",
+      "pins": {
+        "TAMPER": "J10.13"
+      }
+    },
+    "verification": {
+      "static": "TAMPER tới J10.13",
+      "firmware": "Firmware chọn ADC1 kênh 4"
+    }
+  },
+  "ADC-03": {
+    "name": "Phân loại tamper",
+    "severity": "Chặn",
+    "source": "DS, ADC Characteristics, tr. 90",
+    "requirement": "Với ATTEN2, dải hiệu chuẩn 0–1,9 V, sai số ±12 mV theo điều kiện đo của hãng.",
+    "design": {
+      "note": "**Cần đo.** Dùng ngưỡng dự án {thresholds_v} V. Khi cả hai công tắc nhả, khoảng 3,3 V vượt dải đo, chỉ phân loại trên ngưỡng cuối. Khoảng tránh 1,4–2,0 V của TT-01 là tiêu chí dự án, không phải yêu cầu khởi động của P4.",
+      "thresholds_v": [
+        0.72,
+        1.0,
+        1.4
+      ],
+      "error_v": 0.012
+    },
+    "verification": {
+      "static": "So dải dung sai của từng trạng thái với ngưỡng {thresholds_v} V và sai số ±{error_mv} mV. Mức đúng ngưỡng thuộc khoảng phía trên.",
+      "hardware": "Hiệu chuẩn, bão hòa khi cả hai nhả, dội tiếp điểm"
+    }
+  },
+  "UART-01": {
+    "name": "UART nạp",
+    "severity": "Chặn",
+    "source": "SCH, UART",
+    "requirement": "UART0 thường dành cho nạp và ghi log, TX ở GPIO37 và RX ở GPIO38.",
+    "design": {
+      "note": "**Khớp.** Bo ngoài để trống hai chân này. Hướng dẫn P4 không quy định trở 499 Ω cho TX trong mục UART.",
+      "pins": {
+        "-": "J10.8 J10.10"
+      }
+    },
+    "verification": {
+      "static": "Để trống J10.8 và J10.10",
+      "firmware": "UART dùng để nạp và ghi log"
+    }
+  },
+  "UART-02": {
+    "name": "UART ứng dụng",
+    "severity": "Chặn",
+    "source": "SCH, UART",
+    "requirement": "Espressif khuyên dùng UART1–4 cho giao tiếp ứng dụng.",
+    "design": {
+      "note": "**Chờ firmware.** Gán TX GPIO2, RX GPIO3, DE GPIO53. J12.11 đi thẳng tới U6.4. Chỉ cân nhắc thêm trở TX nếu phép đo cho thấy cần giảm rung hoặc nhiễu.",
+      "pins": {
+        "RS485_TX": "J12.11 U6.4",
+        "RS485_RX": "J12.9 U6.1",
+        "RS485_DE": "J12.14"
+      }
+    },
+    "verification": {
+      "static": "TX, RX và DE đúng chân, không đòi trở nối tiếp TX",
+      "hardware": "Chọn UART1–4 và đo dạng sóng"
+    }
+  },
+  "SPI-01": {
+    "name": "Lọc SPI",
+    "severity": "Chặn",
+    "source": "SCH, SPI",
+    "requirement": "Để giảm nhiễu, đặt trở nối tiếp hoặc hạt ferrite và tụ xuống GND trên đường xung, gần chip hoặc module. Nếu đủ chỗ, dự phòng tương tự trên các đường SPI khác.",
+    "design": {
+      "note": "**Khớp một phần.** R19 {R19} nằm giữa J10.21 và J3.7, sau cáp từ kit. Chưa có tụ xuống GND trên đường xung. R20 {R20} và R21 {R21} lần lượt ở đường dữ liệu và D/C.",
+      "pins": {
+        "LCD_SCL_R": "J10.21 R19.1",
+        "LCD_SCL": "R19.2 J3.7",
+        "LCD_SDA_R": "J10.24 R20.1",
+        "LCD_SDA": "R20.2 J3.6",
+        "LCD_DC_R": "J10.22 R21.1",
+        "LCD_DC": "R21.2 J3.5"
+      },
+      "values_si": {
+        "R19": 33,
+        "R20": 33,
+        "R21": 33
+      }
+    },
+    "verification": {
+      "static": "Kiểm hai phía R19/R20/R21 từ J10 đến J3",
+      "hardware": "Vị trí lọc sau cáp, thiếu tụ xung và chất lượng tín hiệu"
+    }
+  },
+  "USB-01": {
+    "name": "Cặp USB",
+    "severity": "Chưa phân mức",
+    "source": "PCB, USB",
+    "requirement": "Đi D+/D− song song, cùng chiều dài, trở kháng vi sai 90 Ω ±10%.",
+    "design": {
+      "note": "**Trên kit.** Bo ngoài không đi dây USB. Không áp dụng thông số này cho cáp SPI màn hình."
+    },
+    "verification": {
+      "kit": "Kiểm tra cặp USB trên PCB kit và stackup"
+    }
+  },
+  "USB-02": {
+    "name": "Chia sẻ chân USB",
+    "severity": "Chặn",
+    "source": "SCH, USB",
+    "requirement": "USB Serial/JTAG mặc định dùng GPIO24/25. USB OTG Full-Speed mặc định dùng GPIO26/27.",
+    "design": {
+      "note": "**Chờ firmware.** Giữ GPIO24/25 cho USB Serial/JTAG. Không bật USB OTG Full-Speed trên GPIO26/27 khi hai chân này đang làm xung và D/C của màn.",
+      "pins": {
+        "-": "J10.18 J10.19",
+        "LCD_SCL_R": "J10.21",
+        "LCD_DC_R": "J10.22"
+      }
+    },
+    "verification": {
+      "static": "GPIO24/25 để trống, GPIO26/27 dành cho màn",
+      "firmware": "Không bật USB trên chân đang chạy LCD"
+    }
+  },
+  "PCB-01": {
+    "name": "Lớp đồng",
+    "severity": "Chưa phân mức",
+    "source": "PCB, bố trí lớp",
+    "requirement": "Espressif hướng dẫn dùng tối thiểu bốn lớp cho bo đặt trực tiếp P4, với mặt phẳng GND liên tục ở lớp 2.",
+    "design": {
+      "note": "**Trên kit.** Bo ngoài hai lớp không đặt chip P4. Cần kiểm riêng đường hồi dòng GND của SPI qua hai đầu nối và cáp."
+    },
+    "verification": {
+      "kit": "Kiểm tra stackup kit và đường hồi dòng SPI qua cáp"
+    }
+  },
+  "PCB-02": {
+    "name": "Nhiễu vô tuyến",
+    "severity": "Chưa phân mức",
+    "source": "SCH, MIPI và PCB, bố trí lớp",
+    "requirement": "Xem xét nhiễu từ tín hiệu tốc độ cao nếu có module vô tuyến.",
+    "design": {
+      "note": "**Trên kit.** ESP32-C6 nằm trên kit. Camera nối thẳng CSI trên kit. Đánh giá nhiễu khi lắp trong vỏ nếu dùng vô tuyến."
+    },
+    "verification": {
+      "hardware": "Đánh giá nhiễu khi bật vô tuyến trong vỏ"
+    }
+  },
+  "PCB-03": {
+    "name": "Vùng anten",
+    "severity": "Chưa phân mức",
+    "source": "Phạm vi dự án và sơ đồ kit",
+    "requirement": "Vùng trống quanh anten phụ thuộc thiết kế anten và module thực tế.",
+    "design": {
+      "note": "**Theo cấu hình.** Không dùng mốc 15 mm của tài liệu S3 làm tiêu chí P4. Nếu bật C6, cần kiểm theo tài liệu của module và vị trí lắp kit."
+    },
+    "verification": {
+      "kit": "Kiểm vùng anten theo module C6 nếu bật vô tuyến"
+    }
+  },
+  "FW-01": {
+    "name": "Tắt C6",
+    "severity": "Chặn",
+    "source": "Sơ đồ kit và bảng chân dự án",
+    "requirement": "Dự án chọn tắt Wi-Fi trên kit khi không dùng.",
+    "design": {
+      "note": "**Chờ firmware.** Điều khiển GPIO54 trên kit để giữ C6 ở trạng thái tắt, xác minh khi reset và sau khởi động. J12.13 vẫn để trống.",
+      "pins": {
+        "-": "J12.13"
+      }
+    },
+    "verification": {
+      "static": "J12.13 không bị bo ngoài kéo mức",
+      "firmware": "GPIO54 có thực sự tắt C6 hay không"
+    }
+  },
+  "NG-01": {
+    "severity": "Chặn",
+    "source": "Dự án, yêu cầu kiểm thử §1",
+    "requirement": "Có đủ và đọc được: netlist sơ đồ (KiCad XML), IPC-2581 của PCB, BOM, file vị trí, báo cáo ERC, báo cáo DRC",
+    "verification": {
+      "static": "tests/check_devkit.py"
+    }
+  },
+  "NG-02": {
+    "severity": "Chặn",
+    "source": "Dự án, yêu cầu kiểm thử §1",
+    "requirement": "Mã SHA-256 của các file thiết kế trong `devkit/` (trừ `.kicad_prl`, khoá `.lck` và thư mục `-backups` do KiCad tự sinh khi mở) khớp danh sách ghi lúc xuất. File nào đổi thì báo tên",
+    "verification": {
+      "static": "tests/check_devkit.py"
+    }
+  },
+  "NG-03": {
+    "severity": "Chặn",
+    "source": "Dự án, yêu cầu kiểm thử §1",
+    "requirement": "Mã SHA-256 của từng file xuất khớp danh sách ghi lúc xuất, không thừa và không thiếu file. Gerber nằm trong `fab/devkit/gerber/`",
+    "verification": {
+      "static": "tests/check_devkit.py"
+    }
+  },
+  "DB-01": {
+    "severity": "Chặn",
+    "source": "Dự án, yêu cầu kiểm thử §2",
+    "requirement": "Tập linh kiện hai bên giống nhau. PCB chỉ được thừa ba lỗ vít H1, H2, H3",
+    "verification": {
+      "static": "tests/check_devkit.py"
+    }
+  },
+  "DB-02": {
+    "severity": "Chặn",
+    "source": "Dự án, yêu cầu kiểm thử §2",
+    "requirement": "Mỗi chân có trên sơ đồ phải có trên PCB và cùng tên net, so cả hai chiều. Mỗi chân chỉ thuộc một net",
+    "verification": {
+      "static": "tests/check_devkit.py"
+    }
+  },
+  "DB-03": {
+    "severity": "Chặn",
+    "source": "Dự án, yêu cầu kiểm thử §2",
+    "requirement": "MPN và footprint của từng linh kiện giống nhau ở hai bên",
+    "verification": {
+      "static": "tests/check_devkit.py"
+    }
+  },
+  "DB-04": {
+    "severity": "Chặn",
+    "source": "Dự án, yêu cầu kiểm thử §2",
+    "requirement": "Số chân so được phải bằng tổng số chân của sơ đồ (hiện là 201). Không được đạt khi so 0 chân",
+    "verification": {
+      "static": "tests/check_devkit.py"
+    }
+  },
+  "BC-01": {
+    "severity": "Chặn",
+    "source": "Dự án, yêu cầu kiểm thử §3",
+    "requirement": "Net của từng chân trong bảng 3.1–3.4 và mục 4 đúng như bảng. `-` là phải để trống",
+    "verification": {
+      "static": "tests/check_devkit.py"
+    }
+  },
+  "BC-02": {
+    "severity": "Chặn",
+    "source": "Dự án, yêu cầu kiểm thử §3",
+    "requirement": "Mọi chân trong netlist đều có trong các bảng. Linh kiện hoặc chân lạ là không đạt",
+    "verification": {
+      "static": "tests/check_devkit.py"
+    }
+  },
+  "BC-03": {
+    "severity": "Chặn",
+    "source": "Sơ đồ kit, J10/J12",
+    "requirement": "Mọi chân ghi `-` ở J10, J12 phải để trống: nguồn 3,3 V và `LDO_VO4` của kit, GPIO39–48 (chạy bằng `LDO_VO4`), GPIO6 và GPIO54 (nối sang ESP32-C6), GPIO34–38 (strapping), chân ESP32-C6. Script giữ danh sách riêng, không lấy từ bảng 3.1. Nguồn: sơ đồ ESP32-P4-NANO, datasheet ESP32-P4 v0.7 tr. 16",
+    "verification": {
+      "static": "tests/check_devkit.py"
+    }
+  },
+  "GT-01": {
+    "severity": "Chặn",
+    "source": "Dự án, yêu cầu kiểm thử §4",
+    "requirement": "MPN của từng linh kiện đúng như bảng dưới",
+    "verification": {
+      "static": "tests/check_devkit.py"
+    }
+  },
+  "GT-02": {
+    "severity": "Chặn",
+    "source": "Dự án, yêu cầu kiểm thử §4",
+    "requirement": "Giải mã trị số ngay từ MPN của R, C (ví dụ `1002` là 10 kΩ, `106` là 10 µF), rồi so với cột Giá trị. Bắt được cả khi bảng ghi sai",
+    "verification": {
+      "static": "tests/check_devkit.py"
+    }
+  },
+  "GT-03": {
+    "severity": "Chặn",
+    "source": "Dự án, yêu cầu kiểm thử §4",
+    "requirement": "Hai đầu một linh kiện hai chân không cùng net",
+    "verification": {
+      "static": "tests/check_devkit.py"
+    }
+  },
+  "GT-04": {
+    "severity": "Chặn",
+    "source": "Dự án, yêu cầu kiểm thử §4",
+    "requirement": "Diode đúng chiều: D3 cực âm ở KIT_5V. Chân 1 là cực âm",
+    "verification": {
+      "static": "tests/check_devkit.py"
+    }
+  },
+  "GT-05": {
+    "severity": "Chặn",
+    "source": "Dự án, yêu cầu kiểm thử §4",
+    "requirement": "Net nối tới GPIO của kit không được có trở kéo lên nguồn trên 3,3 V. Script tự lần qua R, FB, L, D tới net nguồn, không dựa vào bảng. Net nguồn nhận theo tên có từ 4 V trở lên, hoặc VIN, VBUS, SW, BST, SNUB. Theo [datasheet ESP32-P4, tr. 89](https://documentation.espressif.com/esp32-p4_datasheet_en.pdf#page=89), VIH tối đa bằng VDD của miền GPIO tương ứng cộng 0,3 V",
+    "verification": {
+      "static": "tests/check_devkit.py"
+    }
+  },
+  "GT-06": {
+    "severity": "Chặn",
+    "source": "Dự án, yêu cầu kiểm thử §4",
+    "requirement": "Linh kiện có mã LCSC thì cùng một MPN phải cùng một mã, và ngược lại",
+    "verification": {
+      "static": "tests/check_devkit.py"
+    }
+  },
+  "TT-01": {
+    "severity": "Chặn",
+    "source": "DS v0.7, tr. 90 và ngưỡng dự án",
+    "requirement": "Cả bốn trạng thái tamper không rơi vào khoảng 1,4–2,0 V. Đây là khoảng dự phòng của dự án. ADC của ESP32-P4 ở ATTEN2 đo tới 1,9 V, sai số ±12 mV (datasheet tr. 90)",
+    "verification": {
+      "static": "tests/check_devkit.py"
+    }
+  },
+  "TT-02": {
+    "severity": "Chặn",
+    "source": "Dự án, yêu cầu kiểm thử §5",
+    "requirement": "Hai trạng thái tamper liền nhau cách nhau ít nhất 100 mV",
+    "verification": {
+      "static": "tests/check_devkit.py"
+    }
+  },
+  "TT-03": {
+    "severity": "Cảnh báo",
+    "source": "Sơ đồ kit và mạch tamper",
+    "requirement": "Khi cả hai công tắc nhả, TAMPER vượt 2,0 V trước khi EN của kit lên (R3 × C21 so với 10 kΩ ∥ 10 kΩ và 1 µF + 100 nF trên kit P4)",
+    "verification": {
+      "static": "tests/check_devkit.py"
+    }
+  },
+  "TT-04": {
+    "severity": "Chặn",
+    "source": "AMS1117 tr. 3",
+    "requirement": "U3 đủ áp vào: 4,943 V trừ sụt áp tối đa 1,3 V phải lớn hơn 3,399 V. Nguồn: AMS1117 tr. 3",
+    "verification": {
+      "static": "tests/check_devkit.py"
+    }
+  },
+  "TT-06": {
+    "severity": "Chặn",
+    "source": "SP3485 tr. 2",
+    "requirement": "+3V3 nằm trong 3,3 V ±5% của U6. Nguồn: SP3485 tr. 2",
+    "verification": {
+      "static": "tests/check_devkit.py"
+    }
+  },
+  "TT-09": {
+    "severity": "Chặn",
+    "source": "SMBJ15CA tr. 2 và quyết định 28/12/2026",
+    "requirement": "Nguồn vào cao nhất không quá 15 V, mức chịu liên tục của D4. Nguồn: SMBJ15CA tr. 2",
+    "verification": {
+      "static": "tests/check_devkit.py"
+    }
+  },
+  "DR-01": {
+    "severity": "Chặn",
+    "source": "Dự án, yêu cầu kiểm thử §7",
+    "requirement": "ERC không có vi phạm nào ở mọi trang",
+    "verification": {
+      "static": "tests/check_devkit.py"
+    }
+  },
+  "DR-02": {
+    "severity": "Chặn",
+    "source": "Dự án, yêu cầu kiểm thử §7",
+    "requirement": "DRC không có lỗi và không còn dây chưa nối",
+    "verification": {
+      "static": "tests/check_devkit.py"
+    }
+  },
+  "DR-03": {
+    "severity": "Cảnh báo",
+    "source": "Dự án, yêu cầu kiểm thử §7",
+    "requirement": "DRC không có cảnh báo nào ngoài cảnh báo in lụa (`silk_*`)",
+    "verification": {
+      "static": "tests/check_devkit.py"
+    }
+  },
+  "DR-04": {
+    "severity": "Chặn",
+    "source": "Dự án, yêu cầu kiểm thử §7",
+    "requirement": "ERC, DRC chạy với cả mức lỗi và cảnh báo, và không tắt thêm phép kiểm nào ngoài 9 phép của DRC, 4 phép của ERC đang tắt ngày 28/12/2026",
+    "verification": {
+      "static": "tests/check_devkit.py"
+    }
+  },
+  "DR-05": {
+    "severity": "Chặn",
+    "source": "Dự án, yêu cầu kiểm thử §7",
+    "requirement": "Mọi chân cùng net thật sự nối liền bằng đồng. Script tự tính từ hình học dây, via, pad và mảng đồng trong IPC-2581, không dựa vào DRC",
+    "verification": {
+      "static": "tests/check_devkit.py"
+    }
+  },
+  "DR-06": {
+    "severity": "Chặn",
+    "source": "Dự án, yêu cầu kiểm thử §7",
+    "requirement": "Dây của từng net không mảnh hơn bảng dưới. Cho phép đoạn thắt tổng cộng tối đa 2 mm mỗi net",
+    "verification": {
+      "static": "tests/check_devkit.py"
+    }
+  },
+  "SX-01": {
+    "severity": "Chặn",
+    "source": "Dự án, yêu cầu kiểm thử §8",
+    "requirement": "BOM khớp sơ đồ từng linh kiện: MPN, footprint, số lượng, có lắp hay không",
+    "verification": {
+      "static": "tests/check_devkit.py"
+    }
+  },
+  "SX-02": {
+    "severity": "Chặn",
+    "source": "Dự án, yêu cầu kiểm thử §8",
+    "requirement": "File vị trí có đúng các linh kiện cần lắp, mỗi linh kiện một dòng, đúng MPN và footprint",
+    "verification": {
+      "static": "tests/check_devkit.py"
+    }
+  },
+  "SX-03": {
+    "severity": "Chặn",
+    "source": "Dự án, yêu cầu kiểm thử §8",
+    "requirement": "Toạ độ, góc xoay và mặt trong file vị trí khớp PCB. Mọi linh kiện nằm mặt trên",
+    "verification": {
+      "static": "tests/check_devkit.py"
+    }
+  },
+  "SX-04": {
+    "severity": "Chặn",
+    "source": "Dự án, yêu cầu kiểm thử §8",
+    "requirement": "Linh kiện không lắp đúng là R22, C23",
+    "verification": {
+      "static": "tests/check_devkit.py"
+    }
+  },
+  "SX-05": {
+    "severity": "Chặn",
+    "source": "Dự án, yêu cầu kiểm thử §8",
+    "requirement": "Điện áp chịu của mỗi tụ ít nhất gấp đôi điện áp cao nhất đặt lên nó. Mã điện áp: Samsung CL tr. 4, Yageo tr. 2",
+    "verification": {
+      "static": "tests/check_devkit.py"
+    }
+  },
+  "SX-06": {
+    "severity": "Chặn",
+    "source": "SMBJ15CA và LMR33630",
+    "requirement": "D4 kẹp ở tối đa 35 V, dưới mức làm việc cao nhất 36 V của U5. Nguồn: SMBJ tr. 2, LMR33630 tr. 6",
+    "verification": {
+      "static": "tests/check_devkit.py"
+    }
+  },
+  "SX-07": {
+    "severity": "Chặn",
+    "source": "Dự án, yêu cầu kiểm thử §8",
+    "requirement": "Cỡ footprint khớp MPN, ví dụ `CL21` phải là 0805",
+    "verification": {
+      "static": "tests/check_devkit.py"
+    }
+  },
+  "SX-08": {
+    "severity": "Chặn",
+    "source": "Dự án, yêu cầu kiểm thử §8",
+    "requirement": "Đủ 8 lớp Gerber và file khoan, đúng dự án, lớp nào cũng có hình. Số lỗ theo từng đường kính khớp PCB",
+    "verification": {
+      "static": "tests/check_devkit.py"
+    }
+  },
+  "SX-09": {
+    "severity": "Chặn",
+    "source": "Dự án, yêu cầu kiểm thử §8",
+    "requirement": "Hai file đặt hàn ở JLCPCB (`-bom-jlcpcb.csv`, `-cpl-jlcpcb.csv`) chỉ gồm linh kiện cần lắp, đúng MPN và mã LCSC của sơ đồ, đúng toạ độ, mặt và góc của file vị trí. `--ghi-ma` sinh hai file này và từ chối nếu linh kiện cần lắp thiếu mã LCSC",
+    "verification": {
+      "static": "tests/check_devkit.py"
+    }
+  },
+  "KC-01": {
+    "severity": "Chặn",
+    "source": "Dự án, yêu cầu kiểm thử §12",
+    "requirement": "Bản đúng khác (bộ trở tamper 1 kΩ / 510 Ω / 330 Ω trong bản sao) không báo lỗi nào",
+    "verification": {
+      "regression": "tests/test_checkers.py"
+    }
+  },
+  "KC-02": {
+    "severity": "Chặn",
+    "source": "Dự án, yêu cầu kiểm thử §12",
+    "requirement": "Bản hiện tại phải có 0 lỗi và 0 cảnh báo, kể cả DR-03. Mọi thay đổi kết quả phải giải thích được",
+    "verification": {
+      "regression": "tests/test_checkers.py"
+    }
+  },
+  "KC-03": {
+    "severity": "Chặn",
+    "source": "Dự án, yêu cầu kiểm thử §12",
+    "requirement": "Mỗi mã tự động ở nhóm 1–8 có ít nhất một lỗi cài riêng, và lỗi đó phải làm **đúng mã ấy** báo đỏ",
+    "verification": {
+      "regression": "tests/test_checkers.py"
+    }
+  },
+  "KC-04": {
+    "severity": "Chặn",
+    "source": "Dự án, yêu cầu kiểm thử §12",
+    "requirement": "Bảy lỗi đã thử đều bị bắt: U3 thành bản 5 V; R14 lên +5V; D3 ngược; sơ đồ khác PCB; mất C17 trên PCB; U3 nối đầu ra vào +5V. Lỗi thứ bảy: dây +5V còn 0,2 mm (DR-06)",
+    "verification": {
+      "regression": "tests/test_checkers.py"
+    }
+  },
+  "KC-05": {
+    "severity": "Chặn",
+    "source": "Dự án, yêu cầu kiểm thử §12",
+    "requirement": "Thiếu file, file rỗng, XML hỏng: báo lỗi rõ tên file, mã thoát khác 0, không báo đạt",
+    "verification": {
+      "regression": "tests/test_checkers.py"
+    }
+  },
+  "KC-06": {
+    "severity": "Chặn",
+    "source": "Dự án, yêu cầu kiểm thử §12",
+    "requirement": "Cài lỗi trên bản sao trong thư mục tạm. Mã SHA-256 của `devkit/` và `fab/devkit/` không đổi sau khi chạy",
+    "verification": {
+      "regression": "tests/test_checkers.py"
+    }
+  }
+}

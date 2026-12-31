@@ -21,6 +21,12 @@ Run commands from the project root.
 
 For enclosure work, run `python3 -m pip install manifold3d numpy matplotlib` in a virtual environment. Run `python3 enclosure/enclosure.py` to check geometry and regenerate the three STL files, the preview and the KiCad 3D model. Inspect `enclosure/preview.png` for fit.
 
+For requirement changes, edit `docs/ky-thuat/requirements.json` first. Run `python3 tests/requirements_p4.py` to refresh the existing rule rows in both Markdown files. Review the diff, including pin and MPN tables maintained separately. Include the JSON in the first review pass.
+
+## Independent P4 test review
+
+When changing the ESP32-P4 rules or their tests, automatically use one read-only subagent for the two-pass review in section 12 of `docs/ky-thuat/yeu-cau-kiem-thu.md`. Start with a fresh context. Give it the requirements, `docs/ky-thuat/quy-tac-espressif.md`, datasheets and exports first. Ask for expected failures before sharing the implementation. Then have the same agent check the predictions against the scripts on temporary copies and report missed faults, false positives and untested assumptions. The main agent fixes issues and reruns `python3 tests/check_devkit.py` and `python3 tests/test_checkers.py`. If subagents are unavailable, disclose that the independent review is pending.
+
 ## Coding Style and Naming
 
 Use four spaces for Python indentation, `snake_case` for functions and `UPPER_CASE` for dimensions in millimetres. Follow existing net names such as `RS485_TX` and `LCD_BL`. Extend the existing design checker for new connections.

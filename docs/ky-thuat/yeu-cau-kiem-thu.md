@@ -1,11 +1,41 @@
 # Yêu cầu kiểm thử `devkit/`
 
-Soạn ngày 28/12/2026, gồm nhóm 1–5, 7, 8 và 12. Người dùng duyệt ngày 28/12/2026. Đây là chuẩn chung cho người viết script và agent kiểm thử; muốn đổi ngưỡng thì sửa file này trước.
+Soạn ngày 28/12/2026, gồm nhóm 1–5, 7, 8 và 12. Người dùng duyệt ngày 28/12/2026. Ngày 30/12/2026 chuyển các dòng có mã sang [danh mục yêu cầu](requirements.json).
 
 - **Chặn:** không đạt thì không được đặt board. **Cảnh báo:** in ra, người dùng quyết định.
 - Không đọc được, thiếu dữ liệu hoặc gặp thứ không có trong bảng đều tính là **không đạt**, không được bỏ qua.
 - Script chỉ đọc file xuất trong `fab/devkit/`, không gọi KiCad và không phân tích file KiCad. Riêng NG-02 băm nguyên file để so mã.
 - Số trang là trang của file PDF trong `docs/datasheets/`. "Thiết kế" nghĩa là lựa chọn của dự án, không có datasheet bắt buộc, nên cần người dùng soát.
+
+## Nguồn yêu cầu
+
+[Danh mục JSON](requirements.json) dùng mã làm khóa. Có 37 tiêu chí thiết kế chung, 25 quy tắc P4 và 6 tiêu chí kiểm chính bộ test. Mã KC đánh giá script riêng. Trong 25 mục P4 chỉ 15 mục có phần tĩnh, nên tối đa 52 mã được tính trong một lần kiểm thiết kế.
+
+### Cách lập danh mục
+
+- [ISO/IEC/IEEE 29148:2018](https://www.iso.org/standard/72089.html) mô tả quy trình và thông tin cần quản lý trong vòng đời yêu cầu. Dự án tách căn cứ, yêu cầu và cách thực hiện. JSON là lựa chọn của dự án.
+- [NASA Systems Engineering Handbook, phụ lục C và D](https://www.nasa.gov/reference/system-engineering-handbook-appendix/) hướng dẫn viết yêu cầu có thể kiểm chứng và lập ma trận theo mã, nguồn. Giữ nguyên mã khi sửa câu chữ để truy lại lịch sử bằng Git.
+- [ECSS-E-ST-10-02C Rev.1, phụ lục B](https://ecss.nl/standard/ecss-e-st-10-02c-rev-1-verification-1-february-2018/) tách kế hoạch xác minh khỏi bằng chứng và việc kết luận đạt. Dự án áp dụng cách phân biệt này cho kiểm tra thiết kế, phân tích và đo trên bo. Đây là các tài liệu tham khảo phương pháp. Dự án chưa đánh giá sự phù hợp đầy đủ với các tiêu chuẩn.
+
+### Đọc một bản ghi
+
+| Trường | Ý nghĩa |
+|---|---|
+| Khóa ngoài | Mã duy nhất, ví dụ `IO-02`. Dùng mã này để tìm yêu cầu, lỗi và ca thử. |
+| `source` | Tên hoặc ký hiệu tài liệu và vị trí tra cứu. Tra SCH, PCB, DS và kit trong [bảng nguồn P4](quy-tac-espressif.md#nguồn-và-cách-đọc), linh kiện ở [danh sách datasheet](../datasheets/README.md). “Dự án” chỉ tiêu chí do dự án đặt ra. |
+| `requirement` | Điều kiện cần kiểm, khuyến nghị hoặc giới hạn của linh kiện. Phân biệt khuyến nghị với yêu cầu bắt buộc khi xét phạm vi áp dụng. |
+| `severity` | Mức xử lý của script. “Chưa phân mức” giữ các mục thủ công ở trạng thái cần xác minh. Đây không phải thang rủi ro an toàn. |
+| `name`, `design` | Riêng nhóm P4 ghi tên, giải pháp và tham số. `pins` nhóm chân theo net, `-` là từng chân không nối riêng biệt. `values_si` dùng Ω cho R và F cho C. Các trường đuôi `_v` dùng volt. |
+| `verification` | `static` do check_devkit kiểm theo mã, `regression` do test_checkers kiểm. Các khóa `pcb`, `simulation`, `hardware`, `kit`, `firmware` mô tả cách xác minh bổ sung. Có khóa chưa chứng minh đã làm. |
+
+Ví dụ với **IO-02**, dự án cần giữ bộ phát tắt khi khởi động. MaxLinear quy định mức logic DE. Người thiết kế chọn R10 kéo xuống. Kiểm netlist theo IO-02, kiểm pad và đồng theo DB-02 và DR-05, chạy tình huống GPIO thả nổi trong `tests/logic.py`. Để kết luận khi reset, lưu dạng sóng U6.3 kèm nguồn U6, trạng thái kit và phiên bản firmware. Mô hình logic chưa đo được xung ngắn trong lúc nguồn lên.
+
+### Cập nhật
+
+1. Sửa bản ghi JSON, dẫn tài liệu và vị trí cụ thể. Trong ghi chú và mô tả phép kiểm tĩnh P4, dùng `{R10}` để chèn trị số kèm đơn vị, `{thresholds_v}`, `{error_mv}` và `{max_v}` để chèn các số tương ứng. Với mã mới, thêm dòng có mã vào đúng bảng và bổ sung phép kiểm, ca lỗi. Cập nhật riêng bảng chân, MPN, kích thước và thuật toán nếu bị ảnh hưởng.
+2. Chạy `python3 tests/requirements_p4.py` để cập nhật các dòng có mã đã tồn tại trong hai tài liệu. Soát diff trước khi giữ thay đổi. Cột “Hiện tại” của nhóm TT được giữ riêng vì đó là quan sát cũ.
+3. Chạy `python3 tests/check_devkit.py` và `python3 tests/test_checkers.py`. Chạy thêm `python3 tests/logic.py` và `python3 tests/simulate.py` khi thay đổi ngưỡng hay giả định mô phỏng. Tài liệu lệch với nguồn hoặc JSON không hợp lệ sẽ chặn ở NG-01.
+4. Ghi bằng chứng theo mã, phiên bản thiết kế, phương pháp, điều kiện thử và kết quả. Các dòng mô tả trong JSON không tự cập nhật thuật toán Python. Khi thay đổi ý nghĩa yêu cầu cần rà lại mã và ca lỗi theo mục 12.
 
 ## 1. Nguồn gốc dữ liệu
 
@@ -100,7 +130,7 @@ Nguồn: hướng dẫn MSP3526 tr. 4–5. Chân 15, 16 là tai hàn vỏ.
 | GT-02 | Giải mã trị số ngay từ MPN của R, C (ví dụ `1002` là 10 kΩ, `106` là 10 µF), rồi so với cột Giá trị. Bắt được cả khi bảng ghi sai | Chặn |
 | GT-03 | Hai đầu một linh kiện hai chân không cùng net | Chặn |
 | GT-04 | Diode đúng chiều: D3 cực âm ở KIT_5V. Chân 1 là cực âm | Chặn |
-| GT-05 | Net nối tới GPIO của kit không được có trở kéo lên nguồn trên 3,3 V. Script tự lần qua R, FB, L, D tới net nguồn, không dựa vào bảng. Net nguồn nhận theo tên có từ 4 V trở lên, hoặc VIN, VBUS, SW, BST, SNUB. Nguồn: module tr. 27, VIH tối đa VDD + 0,3 V | Chặn |
+| GT-05 | Net nối tới GPIO của kit không được có trở kéo lên nguồn trên 3,3 V. Script tự lần qua R, FB, L, D tới net nguồn, không dựa vào bảng. Net nguồn nhận theo tên có từ 4 V trở lên, hoặc VIN, VBUS, SW, BST, SNUB. Theo [datasheet ESP32-P4, tr. 89](https://documentation.espressif.com/esp32-p4_datasheet_en.pdf#page=89), VIH tối đa bằng VDD của miền GPIO tương ứng cộng 0,3 V | Chặn |
 | GT-06 | Linh kiện có mã LCSC thì cùng một MPN phải cùng một mã, và ngược lại | Chặn |
 
 | Ref | MPN | Giá trị | Chân 1 | Chân 2 | Vai trò, nguồn |
@@ -167,7 +197,7 @@ Nguồn: hướng dẫn MSP3526 tr. 4–5. Chân 15, 16 là tai hàn vỏ.
 
 | Mã | Yêu cầu | Hiện tại | Mức |
 |---|---|---|---|
-| TT-01 | Cả bốn trạng thái tamper không rơi vào khoảng 1,4–2,0 V. Giữ mức của ESP32-S3; ADC của ESP32-P4 ở ATTEN2 đo tới 1,9 V, sai số ±12 mV (datasheet tr. 90) | Đạt, cao nhất 1,201 V khi J6 nhấn, J7 nhả | Chặn |
+| TT-01 | Cả bốn trạng thái tamper không rơi vào khoảng 1,4–2,0 V. Đây là khoảng dự phòng của dự án. ADC của ESP32-P4 ở ATTEN2 đo tới 1,9 V, sai số ±12 mV (datasheet tr. 90) | Đạt, cao nhất 1,201 V khi J6 nhấn, J7 nhả | Chặn |
 | TT-02 | Hai trạng thái tamper liền nhau cách nhau ít nhất 100 mV | Đạt, nhỏ nhất 194 mV | Chặn |
 | TT-03 | Khi cả hai công tắc nhả, TAMPER vượt 2,0 V trước khi EN của kit lên (R3 × C21 so với 10 kΩ ∥ 10 kΩ và 1 µF + 100 nF trên kit P4) | Đạt, khoảng 0,07 ms so với 6,8 ms | Cảnh báo |
 | TT-04 | U3 đủ áp vào: 4,943 V trừ sụt áp tối đa 1,3 V phải lớn hơn 3,399 V. Nguồn: AMS1117 tr. 3 | Đạt, dư 0,24 V | Chặn |
@@ -183,7 +213,39 @@ Mức tamper từ thấp nhất đến cao nhất, và dòng nhỏ nhất qua m�
 
 Công tắc D2F-01L cần tối thiểu 1 mA ở 5 V (datasheet tr. 2). Đường giới hạn ở tr. 5 xấp xỉ 5 mW, suy ra khoảng 1,56 mA ở 3,2 V; phải thử với công tắc thật.
 
+### Thử tải nguồn P4
+
+Chạy `python3 tests/logic.py` với các điểm tải [CT-05 đến CT-08](../specs/2026-12-27-tach-relay-vao-trong-nha-design.md). Kiểm dòng vào dưới 0,95 A và điện áp ở cả ba chân cấp kit. Hai ca đối chứng yêu cầu 2 A kiểm khả năng phát hiện sụt áp ở 9 V và vượt dòng ở 12 V theo mô hình hiệu suất 90%. Khi hai ca này báo đạt, chương trình đã **phát hiện quá tải**. CT-12 vẫn phải đo tại kit sau cáp.
+
+## 6. ESP32-P4
+
+Ngày 30/12/2026 bổ sung kiểm tra tĩnh cho [25 quy tắc P4-NANO](quy-tac-espressif.md). Chạy `python3 tests/check_devkit.py` từ thư mục gốc. Mỗi mã phải xuất hiện đúng một lần trong tài liệu quy tắc. Thiếu file, thiếu mã, trùng mã hay thêm mã chưa phân loại đều báo NG-01.
+
+**15 mục có phần kiểm tự động.** Nếu mạch sai kết nối, thiếu linh kiện cần lắp hoặc sai trị số trong bảng dưới, script trả mã thoát khác 0. Các trị số và cách nối là lựa chọn của dự án. Không dùng kết quả này để kết luận đã đo đạt hướng dẫn của hãng.
+
+| Mã | Phần kiểm tự động | Tham số từ JSON | Phần còn phải xác minh |
+|---|---|---|---|
+| PWR-01 | D3 nối đúng chiều tới J10.2, J10.4 và J12.1 | KIT_5V → D3.1 J10.2 J10.4 J12.1<br>+5V → D3.2 | Dòng và áp thực tại kit |
+| PWR-02 | D4 và C26 1 µF trước U7, C3 10 µF sau U7 | 12V_IN → J4.1 D4.1 C26.1 U7.1 U7.2 U7.3<br>12V_P → U7.15 U7.16 C3.1<br>GND → J4.2 D4.2 C26.2 C3.2<br>C26 1 µF<br>C3 10 µF | Xung cắm nóng, nhiễu |
+| PWR-04 | Lần đường kéo lên như GT-05, kể cả vị trí dự phòng chưa lắp. Kiểm thêm tên nguồn trên 3,3 V (ví dụ +3V8), U3 đúng bản 3,3 V và điện áp cực đại của U3 không vượt 3,6 V với GPIO cấp 3,3 V. | U3 ≤ 3,6 V | Miền nguồn thực tế, cấp USB đơn lẻ, module ngoài |
+| BOOT-01 | J10.8, J10.10 và J10.26 để trống | Để trống J10.8 J10.10 J10.26 | Mức chân lúc reset và thời gian giữ |
+| IO-01 | GPIO32, GPIO33 ra đúng net màn | LCD_CS → J10.23 J3.3<br>LCD_SDA_R → J10.24 | Cấu hình chân |
+| IO-02 | GPIO53 tới U6.2/3 và R10 10 kΩ xuống GND | RS485_DE → J12.14 R10.1 U6.2 U6.3<br>GND → R10.2<br>R10 10 kΩ | Đo U6.3 khi bật, reset và nạp. Khi U6 trong dải nguồn quy định, DE phải ≤ 0,8 V cho tới khi cho phép phát. |
+| IO-03 | Để trống LDO_VO4 và các GPIO miền này ra J12 | Để trống J12.2 J12.15 J12.16 J12.17 J12.19 | Cấu hình nguồn kit |
+| ADC-01 | C21 100 nF từ TAMPER xuống GND | TAMPER → C21.1<br>GND → C21.2<br>C21 100 nF | Nhiễu và ảnh hưởng cáp |
+| ADC-02 | TAMPER tới J10.13 | TAMPER → J10.13 | Firmware chọn ADC1 kênh 4 |
+| ADC-03 | So dải dung sai của từng trạng thái với ngưỡng 0,72 / 1,00 / 1,40 V và sai số ±12 mV. Mức đúng ngưỡng thuộc khoảng phía trên. | 0,72 / 1,00 / 1,40 V ±12 mV | Hiệu chuẩn, bão hòa khi cả hai nhả, dội tiếp điểm |
+| UART-01 | Để trống J10.8 và J10.10 | Để trống J10.8 J10.10 | UART dùng để nạp và ghi log |
+| UART-02 | TX, RX và DE đúng chân, không đòi trở nối tiếp TX | RS485_TX → J12.11 U6.4<br>RS485_RX → J12.9 U6.1<br>RS485_DE → J12.14 | Chọn UART1–4 và đo dạng sóng |
+| SPI-01 | Kiểm hai phía R19/R20/R21 từ J10 đến J3 | LCD_SCL_R → J10.21 R19.1<br>LCD_SCL → R19.2 J3.7<br>LCD_SDA_R → J10.24 R20.1<br>LCD_SDA → R20.2 J3.6<br>LCD_DC_R → J10.22 R21.1<br>LCD_DC → R21.2 J3.5<br>R19 33 Ω<br>R20 33 Ω<br>R21 33 Ω | Vị trí lọc sau cáp, thiếu tụ xung và chất lượng tín hiệu |
+| USB-02 | GPIO24/25 để trống, GPIO26/27 dành cho màn | Để trống J10.18 J10.19<br>LCD_SCL_R → J10.21<br>LCD_DC_R → J10.22 | Không bật USB trên chân đang chạy LCD |
+| FW-01 | J12.13 không bị bo ngoài kéo mức | Để trống J12.13 | GPIO54 có thực sự tắt C6 hay không |
+
+**10 mục không tính vào số đạt.** PWR-03, EN-01, EN-02, EN-03 và BOOT-02 cần kiểm nguồn, reset và cấu hình trên kit. IO-04 cần firmware. USB-01, PCB-01, PCB-02 và PCB-03 cần kiểm thiết kế kit hoặc bố trí cơ khí. Không áp yêu cầu bốn lớp của bo gắn chip P4 cho bo ngoài.
+
 ## 7. ERC, DRC và đồng
+
+KiCad kiểm riêng vành đồng của U7.17 bằng quy tắc `U7 thermal PTH annular ring`. Với 12 lỗ mạ đường kính 0,20 mm, pad tròn 0,60 mm cho vành đồng 0,20 mm. Kiểm tra ngược bằng cách giảm pad còn 0,50 mm trên bản sao, DRC phải báo 12 lỗi. Mức tối thiểu 0,18 mm theo [JLCPCB, PTH annular ring, 2 lớp 1 oz](https://jlcpcb.com/capabilities/Capabilities?type=1).
 
 | Mã | Yêu cầu | Mức |
 |---|---|---|
@@ -219,6 +281,7 @@ Net khác: tối thiểu 0,2 mm, không cho thắt.
 | SX-06 | D4 kẹp ở tối đa 35 V, dưới mức làm việc cao nhất 36 V của U5. Nguồn: SMBJ tr. 2, LMR33630 tr. 6 | Chặn |
 | SX-07 | Cỡ footprint khớp MPN, ví dụ `CL21` phải là 0805 | Chặn |
 | SX-08 | Đủ 8 lớp Gerber và file khoan, đúng dự án, lớp nào cũng có hình. Số lỗ theo từng đường kính khớp PCB | Chặn |
+| SX-09 | Hai file đặt hàn ở JLCPCB (`-bom-jlcpcb.csv`, `-cpl-jlcpcb.csv`) chỉ gồm linh kiện cần lắp, đúng MPN và mã LCSC của sơ đồ, đúng toạ độ, mặt và góc của file vị trí. `--ghi-ma` sinh hai file này và từ chối nếu linh kiện cần lắp thiếu mã LCSC | Chặn |
 
 "Gấp đôi" ở SX-05 là lựa chọn thiết kế, vì tụ gốm mất nhiều điện dung khi áp gần mức chịu. SX-03 chỉ so hai file xuất từ KiCad; góc xoay theo quy ước của xưởng vẫn phải soát trên hình xem trước của xưởng.
 
@@ -227,24 +290,33 @@ Net khác: tối thiểu 0,2 mm, không cho thắt.
 | Mã | Yêu cầu | Mức |
 |---|---|---|
 | KC-01 | Bản đúng khác (bộ trở tamper 1 kΩ / 510 Ω / 330 Ω trong bản sao) không báo lỗi nào | Chặn |
-| KC-02 | Bản hiện tại không có lỗi, chỉ có cảnh báo DR-03. Thêm hoặc bớt lỗi nào đều phải giải thích được | Chặn |
-| KC-03 | Mỗi mã ở nhóm 1–5, 7, 8 có ít nhất một lỗi cài riêng, và lỗi đó phải làm **đúng mã ấy** báo đỏ | Chặn |
+| KC-02 | Bản hiện tại phải có 0 lỗi và 0 cảnh báo, kể cả DR-03. Mọi thay đổi kết quả phải giải thích được | Chặn |
+| KC-03 | Mỗi mã tự động ở nhóm 1–8 có ít nhất một lỗi cài riêng, và lỗi đó phải làm **đúng mã ấy** báo đỏ | Chặn |
 | KC-04 | Bảy lỗi đã thử đều bị bắt: U3 thành bản 5 V; R14 lên +5V; D3 ngược; sơ đồ khác PCB; mất C17 trên PCB; U3 nối đầu ra vào +5V. Lỗi thứ bảy: dây +5V còn 0,2 mm (DR-06) | Chặn |
 | KC-05 | Thiếu file, file rỗng, XML hỏng: báo lỗi rõ tên file, mã thoát khác 0, không báo đạt | Chặn |
 | KC-06 | Cài lỗi trên bản sao trong thư mục tạm. Mã SHA-256 của `devkit/` và `fab/devkit/` không đổi sau khi chạy | Chặn |
 
+### Chạy lại nhóm 6
+
+- `python3 tests/check_devkit.py` kiểm thiết kế hiện tại. Các lỗi đấu dây trên PCB khác sơ đồ còn được kiểm riêng theo DB-02.
+- `python3 tests/test_checkers.py -k test_p4` kiểm danh mục, chân trống, chân thuộc nhiều net, linh kiện và ngưỡng ADC. Lệnh này chỉ chạy các ca nhanh.
+- `python3 tests/test_checkers.py` chạy toàn bộ, kể cả cấy lỗi trên bản sao và đối chiếu tập mã báo lỗi. Chạy lại sau khi sửa quy tắc.
+- `python3 tests/simulate.py` và `python3 tests/logic.py` dùng chung các ngưỡng tamper với bộ kiểm tĩnh. Các ca biên độc lập trong `test_checkers.py` dùng trực tiếp số liệu ở mục 6 để phát hiện sai ngưỡng.
+
 ### Agent kiểm thử độc lập
 
-1. Lượt đầu chỉ nhận file này, datasheet và `fab/devkit/`, chưa được đọc script. Agent tự nghĩ ít nhất 20 lỗi, ghi trước mã nào phải báo đỏ, trong đó có ít nhất 5 lỗi nằm ngoài các mã ở trên.
+Khi Codex sửa quy tắc hoặc test P4, [AGENTS.md](../../AGENTS.md) yêu cầu gọi một subagent chỉ đọc theo hai lượt bên dưới. Các lệnh Python chạy cục bộ và không tự gọi dịch vụ AI.
+
+1. Lượt đầu nhận [JSON](requirements.json), file này, [quy tắc P4](quy-tac-espressif.md), datasheet và `fab/devkit/`, chưa được đọc script. Agent tự nghĩ ít nhất 20 lỗi, ghi trước mã nào phải báo đỏ, trong đó có ít nhất 5 lỗi nằm ngoài các mã ở trên.
 2. Lượt sau mới đọc và chạy script, đối chiếu với dự đoán, rồi tìm mã bị bỏ sót, ngưỡng sai, hoặc phép kiểm không bao giờ đỏ.
 3. Chỉ báo cáo, không sửa script. Sửa xong thì chạy lại toàn bộ.
 
-Đạt khi mọi lỗi mức Chặn thuộc nhóm 1–5, 7, 8 bị bắt và không có báo nhầm trên bản đúng. Lỗi nằm ngoài bảng mà bị lọt thì ghi thành yêu cầu mới để duyệt.
+Đạt khi mọi lỗi mức Chặn thuộc phần tự động của nhóm 1–8 bị bắt và không có báo nhầm trên bản đúng. Lỗi nằm ngoài bảng mà bị lọt thì ghi thành yêu cầu mới để duyệt.
 
 ## Quyết định của người dùng và điểm còn mở
 
 1. **Đã chốt:** nguồn vào không quá 15 V, kể cả lúc bộ lưu điện sạc đầy (TT-09).
-2. **Đã chốt:** hai mức tamper liền nhau cách nhau ít nhất 100 mV (TT-02). Hướng dẫn phần cứng tr. 21: sai số ADC ±10 mV ở ATTEN2 (0–1600 mV), ±50 mV ở ATTEN3, nên firmware phải đọc bằng ATTEN2. Vẫn đo lại khi có board. R3, R12, R13 đã chốt 560 Ω, 300 Ω, 200 Ω ngày 28/12/2026.
+2. **Đã chốt:** hai mức tamper liền nhau cách nhau ít nhất 100 mV (TT-02). Dùng ATTEN2, dải hiệu chuẩn 0–1900 mV, sai số ±12 mV theo [datasheet ESP32-P4, tr. 90](https://documentation.espressif.com/esp32-p4_datasheet_en.pdf#page=90). Khi cả hai công tắc nhả, ADC có thể bão hoà. Chỉ cần phân biệt mức trên ngưỡng 1,40 V. Đo lại trên bo thật.
 3. **C25 là tụ gốm 22 µF, còn datasheet AMS1117 tr. 4 ghi tụ tantalum 22 µF.** Loại ổn áp này có thể dao động với tụ gốm. Đề xuất đo trên board đầu tiên, chưa đặt thành yêu cầu chặn.
 
 ## Đề xuất thêm, chưa duyệt
@@ -259,6 +331,6 @@ Net khác: tối thiểu 0,2 mm, không cho thắt.
 
 ## Chưa bao gồm
 
-- Nhóm 6 (Espressif), firmware và vỏ hộp: đợt sau.
+- Các phép đo và mục thủ công của nhóm 6, firmware và vỏ hộp.
 - Dòng tải thật, nhiệt độ, dòng chạy ngược khi chỉ cắm USB: phải đo.
 - Chiều cáp dẹt, vị trí vật lý của chân 1, vạch cực âm trên footprint: người soát bằng mắt trên hình lắp ráp.

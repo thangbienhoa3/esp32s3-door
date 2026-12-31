@@ -12,6 +12,9 @@ GPIO = {7: ("J10", "3"), 8: ("J10", "5"), 23: ("J10", "7"), 5: ("J10", "11"), 4:
         26: ("J10", "21"), 27: ("J10", "22"), 32: ("J10", "23"), 33: ("J10", "24"), 3: ("J12", "9"), 2: ("J12", "11"), 53: ("J12", "14")}
 MAN = {32: ("3",), 21: ("4", "11"), 27: ("5",), 33: ("6",), 26: ("7",), 5: ("8",), 23: ("10",), 22: ("12",)}
 TX, RX, DE, TAMPER = 2, 3, 53, 20
+# CT-05: tải kit sau D3, ngoài 0,30 A cấp U3.
+KIT_LOADS = ((9, 1.0), (12, 1.5), (13, 1.7), (15, 1.7))
+INPUT_LIMIT = 0.95  # CT-07, TPS26600 với R24 = 12 kΩ
 
 
 def transceiver(k, ro, re_, de, di, a, b, vcc, gnd="0"):
@@ -24,7 +27,7 @@ Bib{k} {b} 0 I=({on}&&(V({de})>1.5)) ? (V({b})-V(b{k}))/15 : V({b})/12k
 Bro{k} {ro} 0 I=({on}&&(V({re_})<1.5)) ? (V({ro})-((V({a})-V({b}))>-0.05 ? V({vcc}) : 0))/50 : V({ro})/1meg"""
 
 
-def circuit(net, nguon=12, gpio={}, cong_tac=(1, 1), trong_nha=None, kit_a=1.7, usb=False):
+def circuit(net, nguon=12, gpio={}, cong_tac=(1, 1), trong_nha=None, kit_a=1.5, usb=False):
     """gpio {chân: 0/1}, chân không ghi thì thả nổi. cong_tac (J6, J7): 1 là đóng. trong_nha: mức bộ trong nhà phát, None là đang nghe."""
     p = lambda ref, *c: " ".join(net.get((ref, x), f"ho_{ref}_{x}".lower()) for x in c)
     m = [".options method=gear"]
@@ -54,7 +57,7 @@ def circuit(net, nguon=12, gpio={}, cong_tac=(1, 1), trong_nha=None, kit_a=1.7, 
     return lambda ref, pin: r[f"v({p(ref, pin)})"][-1] if p(ref, pin) != "0" else 0.0, lambda n: r[f"v({n})"][-1]
 
 
-def scenarios(net):
+def scenarios(net, *, overload=False):
     """Trả [(tên, đạt, số đo)]."""
     cao, thap, ra = lambda v: v > 2.4, lambda v: v < 0.5, []
     def chay(ten, dat, **a):
@@ -68,9 +71,24 @@ def scenarios(net):
     f = lambda **k: "; ".join(f"{a} {b:.2f} V" for a, b in k.items())
     viec = []
     them = lambda ten, dat, **a: viec.append((ten, dat, a))
-    for u in (9, 12, 15):
-        them(f"Nguồn {u} V, kit {1.0 if u == 9 else 1.7} A: đủ 5 V, 3,3 V, kit từ 4,5 V", lambda v, n: (abs(v("U3", "3") - 5.1) < 0.1 and abs(v("U3", "2") - 3.3) < 0.1 and v("J12", "1") >= 4.5 and v("J10", "2") >= 4.5 and v("J3", "1") > 3.2,
-             f(v5=v("U3", "3"), v33=v("U3", "2"), kit=v("J12", "1"), man=v("J3", "1"))), nguon=u, kit_a=1.0 if u == 9 else 1.7)
+
+    def input_amps(v, n):
+        return (n("s") - v("J4", "1")) / 0.1  # Rs
+
+    def power_ok(v, n):
+        amps = input_amps(v, n)
+        ok = (0 < amps < INPUT_LIMIT and abs(v("U3", "3") - 5.1) < 0.1
+              and abs(v("U3", "2") - 3.3) < 0.1 and v("J3", "1") > 3.2
+              and min(v("J12", "1"), v("J10", "2"), v("J10", "4")) >= 4.5)
+        return ok, f"{amps:.3f} A, " + f(v5=v("U3", "3"), v33=v("U3", "2"), kit=v("J12", "1"))
+
+    for u, load in KIT_LOADS:
+        them(f"Nguồn {u} V, kit {load} A: CT-07 và áp tại đầu cáp", power_ok, nguon=u, kit_a=load)
+    if overload:
+        them("Quá tải 9 V, yêu cầu 2 A: phát hiện sụt áp sau D3",
+             lambda v, n: (v("J12", "1") < 4.5, f(kit=v("J12", "1"))), nguon=9, kit_a=1.7)
+        them("Quá tải 12 V, yêu cầu 2 A: phát hiện vượt CT-07 trong mô hình hiệu suất 90%",
+             lambda v, n: (input_amps(v, n) >= INPUT_LIMIT, f"{input_amps(v, n):.3f} A"), nguon=12, kit_a=1.7)
     them("Đấu ngược 12 V: không ra áp âm, không ra 5 V", lambda v, n: (abs(v("U7", "15")) < 0.3 and abs(v("U3", "3")) < 0.3, f(sau_U7=v("U7", "15"), v5=v("U3", "3"))), nguon=-12)
     def usb(v, n):
         nguoc = (n("usb") - v("J12", "1")) / 0.05 - 0.5  # dòng USB trừ phần kit dùng; D3 rò tối đa 5 mA ở 100 °C (SSL34 tr. 1)
@@ -109,9 +127,9 @@ LOI = {"đảo A/B ở U6": swapped(("U6", "6"), ("U6", "7")), "đảo TX/RX": s
        "đảo R25/R26": {**NET, ("R25", "1"): NET[("R26", "1")], ("R25", "2"): NET[("R26", "2")], ("R26", "1"): NET[("R25", "1")], ("R26", "2"): NET[("R25", "2")]}}
 
 if __name__ == "__main__":
-    kq = scenarios(NET)
+    kq = scenarios(NET, overload=True)
+    sot = [t for t, n in LOI.items() if not any(ok is False for _, ok, _ in scenarios(n))]
     for ten, ok, so in kq:
         print("ĐẠT " if ok else "LỖI ", ten, "|", so)
-    sot = [t for t, n in LOI.items() if not any(ok is False for _, ok, _ in scenarios(n))]
     print(f"{sum(bool(k[1]) for k in kq)}/{len(kq)} tình huống đạt; bắt được {len(LOI) - len(sot)}/{len(LOI)} lỗi cấy" + (f", SÓT: {sot}" if sot else ""))
     sys.exit(bool(sot) or not all(k[1] for k in kq))

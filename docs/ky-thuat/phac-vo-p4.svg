@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="420mm" height="297mm" viewBox="0 0 420 297">
+<title>Vỏ ngoài P4 • Bố trí sơ bộ A3</title>
+<style>
+text{font:3.5px Arial,sans-serif;fill:#183345}.h{font:bold 5px Arial}.t{font:bold 8px Arial}.line{stroke:#244459;stroke-width:.35;fill:#f2f6f8}.dim{stroke:#597282;stroke-width:.22;fill:none}.part{fill:#cdf1e6;stroke:#117562;stroke-width:.35}.warn{fill:#a44317}
+</style>
+<rect width="420" height="297" fill="white"/>
+<text x="14" y="15" class="t">Vỏ ngoài ESP32-P4-NANO</text>
+<text x="14" y="23">Bố trí theo mô hình web ngày 30/12/2026   ·   Đơn vị mm   ·   A3 ngang, in 100%   ·   Tỉ lệ 1:1</text>
+<text x="310" y="15" class="h warn">SƠ BỘ   /   CHƯA DÙNG ĐỂ IN 3D</text>
+<path d="M14 29H406M14 254H406" class="dim"/>
+<defs>
+<rect id="body" width="78.4" height="188.2" rx="8" class="line"/>
+<g id="width"><path d="M0 -2V-12M78.4 -2V-12M0 -9H78.4M-1 -8l2 -2M77.4 -8l2 -2" class="dim"/><text x="39.2" y="-10.5" text-anchor="middle">78,4</text></g>
+</defs>
+<g transform="translate(20 58)">
+<text class="h" y="-19">01   Mặt trước</text>
+<use href="#body"/><use href="#width"/>
+<path d="M-2 0H-11M-2 188.2H-11M-8 0V188.2M-9 1l2 -2M-9 189.2l2 -2" class="dim"/>
+<text transform="translate(-10 94) rotate(-90)" text-anchor="middle">188,2</text>
+<circle cx="39.2" cy="30" r="4.6" class="part"/>
+<path d="M39.2 0V188.2M0 30H78.4M0 90.6H78.4" stroke-dasharray="2 1" class="dim"/>
+<text x="39.2" y="43" text-anchor="middle">Ø9,2 dự kiến</text>
+<text x="39.2" y="50" text-anchor="middle">Tâm (39,2 / 30)</text>
+<rect x="14.4" y="90.6" width="49.6" height="74.1" rx="1" class="part"/>
+<g text-anchor="middle"><text x="39.2" y="124" class="h">Cửa màn hình</text><text x="39.2" y="132">49,6 × 74,1</text><text x="39.2" y="141">Góc (14,4 / 90,6)</text></g>
+</g>
+<g transform="translate(117 58)">
+<text class="h" y="-19">02   Mở nắp, nhìn từ trước</text>
+<use href="#body"/><use href="#width"/>
+<rect x="2.2" y="2.2" width="74" height="183.8" rx="5.8" fill="white" stroke="#597282" stroke-width=".25"/>
+<rect x="17.8" y="4.5" width="50" height="50" class="part"/>
+<path d="M2.2 24.9H16.6V34.2H2.2Z" fill="#ffe1c9"/>
+<text x="9.4" y="30.8" text-anchor="middle" class="warn">14,4</text>
+<rect x="16.6" y="24.9" width="7.8" height="9.3" class="line"/>
+<rect x="50.8" y="23.9" width="18.65" height="6.5" class="line"/>
+<rect x="47.2" y="31.9" width="21.72" height="16.4" class="line"/>
+<text x="27" y="18" class="h">P4   50 × 50</text><text x="26" y="31">USB-C</text><text x="53" y="28.4">USB-A</text><text x="52" y="41">RJ45</text>
+<rect x="9.2" y="57.2" width="60" height="80" class="part"/>
+<rect x="18.4" y="59" width="41.7" height="9.9" class="line"/><rect x="18.4" y="71" width="41.7" height="9.9" class="line"/>
+<text x="30" y="65">J10 → P1</text><text x="30" y="77">J12 → P2</text>
+<text x="21" y="104" class="h">PCB   60 × 80</text><text x="16" y="113">Hai bên còn 7 mỗi phía</text>
+<circle cx="53.5" cy="156" r="4.75" class="line"/><text x="12" y="157">Cáp J4   Ø9,5</text>
+<rect x="40" y="169.2" width="12" height="6.6" class="line"/><text x="12" y="174">Công tắc J6</text>
+</g>
+<g transform="translate(214 58)">
+<text class="h" y="-19">03   Mặt sau, đã tháo gá</text>
+<use href="#body"/><use href="#width"/>
+<rect x="14" y="3.4" width="12" height="6.6" rx=".8" class="part"/><rect x="52.4" y="3.4" width="12" height="6.6" rx=".8" class="part"/>
+<text x="20" y="20">Hai khe nhận móc gá</text>
+<text x="9" y="135">Nhìn từ sau, tọa độ X đảo chiều</text>
+<circle cx="24.9" cy="156" r="4.75" class="part"/><text x="33" y="157">Cáp (24,9 / 156)</text>
+<rect x="26.4" y="169.2" width="12" height="6.6" class="part"/><text x="42" y="174">Khe J6</text>
+</g>
+<g transform="translate(315 58)">
+<text class="h" y="-19">04   Chiều sâu, hình chiếu cạnh</text>
+<path d="M-4 -2V-12M44.2 -2V-12M-4 -9H44.2" class="dim"/><text x="17" y="-10.5">48,2</text>
+<rect x="-4" y="3" width="4" height="182.2" class="line"/>
+<rect width="44.2" height="188.2" class="line"/>
+<rect x="2.2" width="39.6" y="2.2" height="183.8" fill="white"/>
+<g class="part"><rect x="6.2" y="4.5" width="1.6" height="50"/><rect x="7.8" y="23.9" width="14.45" height="6.5"/><rect x="7.2" y="57.2" width="1.6" height="80"/><rect x="36" y="18" width="1.2" height="24"/><rect x="37.2" y="25.5" width="6" height="9"/><rect x="35.7" y="81" width="1.6" height="98"/><rect x="37.3" y="87.5" width="4.3" height="85"/></g>
+<path d="M37 19H50M22 27H50M37 94H50M8 120H50M-2 181H50" class="dim"/>
+<text x="51" y="20">Camera</text><text x="51" y="28">USB-A</text><text x="51" y="95">Màn hình</text><text x="51" y="121">PCB</text><text x="51" y="182">Gá 4</text>
+<text x="51" y="153">Lưng 2,2</text><text x="51" y="160">Lòng 39,6</text><text x="51" y="167">Nắp 2,4</text>
+</g>
+<text x="14" y="264" class="h">Mốc đo</text><text x="14" y="272">X sang phải, Y xuống dưới từ góc trên trái của từng hình.</text>
+<text x="14" y="280">Z từ lưng thân ra nắp. Tấm gá nằm ở Z từ −4 đến 0.</text>
+<text x="153" y="264" class="h">Phạm vi</text><text x="153" y="272">Chỉ vẽ các khối chính. Chưa tính dây, trụ, vít và khe gió.</text>
+<text x="153" y="280">Vị trí cổng theo khối ước lượng. Chưa chốt lỗ khoét.</text>
+<text x="304" y="264" class="h">Kiểm tra tỉ lệ khi in giấy</text>
+<path d="M304 274h100M304 271v6M404 271v6" class="dim"/><text x="347" y="281">100 mm</text>
+</svg>

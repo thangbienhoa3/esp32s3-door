@@ -1,8 +1,8 @@
 # Kế hoạch chung: khoá cửa nhận diện khuôn mặt
 
-Cập nhật 30/12/2026. Tổng hợp gần nhất: 30/12/2026. **Đây là file kế hoạch duy nhất của dự án.** Việc còn lại, lỗi cần sửa, quyết định và nhật ký đều nằm ở đây. Kết quả kiểm tra board ở [báo cáo](report.md), thiết kế ở [đặc tả](../specs/2026-12-27-tach-relay-vao-trong-nha-design.md), chân ở [bảng chân](../ky-thuat/pinmap.md).
+Cập nhật 31/12/2026. Tổng hợp gần nhất: 30/12/2026. **Đây là file kế hoạch duy nhất của dự án.** Việc còn lại, lỗi cần sửa, quyết định và nhật ký đều nằm ở đây. Kết quả kiểm tra board ở [báo cáo](report.md), thiết kế ở [đặc tả](../specs/2026-12-27-tach-relay-vao-trong-nha-design.md), chân ở [bảng chân](../ky-thuat/pinmap.md).
 
-**Tình hình:** Mạch đã vẽ xong, chưa đặt board được. Đổi FB1 (hẹn 31/12/2026) và mua kit làm được ngay. Đo xong dòng của kit mới đặt board, vì có thể phải đổi linh kiện nguồn.
+**Tình hình:** Mạch đã vẽ xong, chưa đặt board được. Đề xuất thay FB1 bằng TDK 4 A. Có thể mua kit ngay. Đo xong dòng của kit mới đặt board, vì có thể phải đổi linh kiện nguồn.
 
 **Cách cập nhật**
 
@@ -20,7 +20,7 @@ Cập nhật 30/12/2026. Tổng hợp gần nhất: 30/12/2026. **Đây là file
 
 | Thứ tự | Việc | Ai làm | Chờ gì |
 |---|---|---|---|
-| 1 | Đổi FB1 (`MACH-1`), hẹn 31/12/2026, xuất lại `fab/devkit/` | Claude | Không |
+| 1 | Đổi FB1 (`MACH-1`), ưu tiên TDK C15957, xuất lại `fab/devkit/` | Claude | Không |
 | 2 | Mua kit, màn, hai cáp dẹt (`MUA-1`, `MUA-3`, `MUA-4`) | Người dùng | Không |
 | 3 | Dựng khối thô hộp mới (`VO-1`) | Claude, người dùng duyệt | Không |
 | 4 | Firmware phần thử được trên máy tính (`FW-1` đến `FW-3`, `FW-7`) | Claude | Không |
@@ -55,7 +55,11 @@ Cập nhật 30/12/2026. Tổng hợp gần nhất: 30/12/2026. **Đây là file
 
 ### Mạch
 
-- [ ] **MACH-1. Đổi FB1 vì không đủ dòng định mức.** Phát hiện 30/12/2026 khi có datasheet. FB1 `GZ2012D101TF` chỉ chịu 800 mA, tính ở mức bề mặt nóng thêm 20 °C ([datasheet](../datasheets/nguon/FB1_GZ2012D101TF_C1015.pdf), mục 5.3.3). Toàn bộ dòng 12 V vào U5 đi qua FB1: bảng tải thử lên tới 0,909 A, CT-07 cho phép 0,95 A, U7 giới hạn tới 1,05 A. Cần đổi sang hạt ferrite 0805 chịu từ 1,5 A trở lên, giữ footprint; ưu tiên khoảng 100 Ω ở 100 MHz như cũ. **Người dùng hẹn sửa ngày 31/12/2026.** Các bước: chọn mã còn hàng ở JLCPCB và lưu datasheet; đổi Value, MPN, LCSC trong sơ đồ và PCB qua MCP kicad; sửa mã FB1 trong `yeu-cau-kiem-thu.md` và điện trở FB1 trong `tests/logic.py`; chạy ERC, DRC; xuất lại `fab/devkit/`; chạy `check_devkit.py` và `logic.py`.
+- [ ] **MACH-1. Đổi FB1 vì không đủ dòng định mức.** Phát hiện 30/12/2026 khi có datasheet. FB1 `GZ2012D101TF` chỉ chịu 800 mA, tính ở mức bề mặt nóng thêm 20 °C ([datasheet](../datasheets/nguon/FB1_GZ2012D101TF_C1015.pdf), mục 5.3.3). Toàn bộ dòng 12 V vào U5 đi qua FB1: bảng tải thử lên tới 0,909 A, CT-07 cho phép 0,95 A, U7 giới hạn tới 1,05 A. Giữ cỡ 0805, cần ít nhất 1,5 A.
+  - **Ưu tiên [TDK MPZ2012S101AT000](https://product.tdk.com/en/search/emc/emc/beads/info?part_no=MPZ2012S101AT000) ([C15957](https://jlcpcb.com/partdetail/C15957)).** Chịu 4 A, giữ 100 Ω ở 100 MHz. Dự phòng [TAI-TECH HCB2012KF-121T30](https://jlcpcb.com/partdetail/C356987), 3 A, 120 Ω ở 100 MHz. MCP báo cả hai còn hàng ngày 31/12. Kiểm lại tồn kho trước khi đặt.
+  - **So sánh ngày 31/12/2026.** Cuprio trên board cũ cho 0,928 A qua FB1 khi cấp 12 V, giới hạn 2 A và thêm tải 2 A trên +5V. Cả ba lần thử đều cho điện trở 0,10 Ω, nên dùng ngspice với netlist KiCad và điện trở một chiều tối đa theo datasheet để so sánh. Ở 13 V, kit 1,7 A cộng 0,3 A cho U3, công suất hao trên FB1 cũ (150 mΩ), TAI-TECH (40 mΩ) và TDK (20 mΩ) lần lượt là 125, 33 và 16 mW. Mô hình cũ trong `tests/logic.py` dùng 100 mΩ.
+  - **Giới hạn.** Với TDK, bốn điểm tải CT-05 cho dòng vào 0,780–0,904 A và điện áp đầu cáp 4,72–4,76 V. Khi kit đòi 1,7 A ở nguồn 12 V, dòng vào vẫn tới 0,983 A, vượt 0,95 A. Ở nguồn 9 V cùng tải, đầu cáp chỉ còn 3,85 V tại 12 ms. Đây là mô phỏng, chưa đo nhiệt, nhiễu hay điện áp cuối cáp.
+  - **Còn làm.** Đối chiếu kích thước pad, lưu datasheet, đổi Value, MPN, LCSC trong sơ đồ và PCB qua MCP KiCad. Cập nhật bảng MPN, kiểm tra footprint và điện trở trong `tests/logic.py`. Chạy ERC, DRC, xuất lại `fab/devkit/`, chạy `check_devkit.py` và `logic.py`. Trên board cũ tương thích, đo dòng vào, áp tại kit, nhiệt FB1 và nhiễu khi bật nguồn và khi màn, camera, nhận diện chạy cùng lúc.
 - [ ] **MACH-2. Cắm USB vào kit khi chưa có 12 V.** *Cần bạn mua hoặc chốt.* Kit có điện, còn U6 và màn thì không, dòng có thể chạy ngược qua chân tín hiệu. Suy luận từ netlist, chưa đo. `logic.py` mô phỏng riêng ca chỉ cắm USB: dòng ngược về +5V 2,9 mA, +5V nổi 2,10 V. Tạm thời cấp 12 V trước, hoặc rút hai cáp dẹt ở phía PCB rồi mới nạp.
 - [ ] **MACH-3. 5 V tại kit có thể thấp.** *Chờ hàng về để đo.* U5 ra 5,1 V, D3 (SSL34) sụt tối đa 0,45 V ở 3 A nên kit nhận khoảng 4,65 V, thấp hơn nữa khi tải nhảy. IC nguồn trên kit cần ít nhất 4,5 V (MP1658 tr. 3). Mô phỏng Cuprio 30/12/2026 (ép điện áp ở `KIT_5V`): 4,71 V khi kit lấy 1,06 A, 4,67 V khi lấy 2,0 A, chưa tính cáp dẹt và lúc tải nhảy. Đo tại chân 5 V của kit khi tải nặng (CT-12 trong đặc tả). Tải nhảy từ 0,50 lên 1,80 A: `simulate.py` cho 4,784 V trước D3, trừ sụt áp D3 thì đầu cáp chỉ còn khoảng 4,41 V, **dưới mức 4,5 V**. Số này ghép hai mô hình, chưa tính cáp và tụ trên kit.
 - [ ] **MACH-4. Có thể không lên nguồn khi kit kéo tải nặng.** *Chờ hàng về để đo.* Một lần mô phỏng Cuprio với nguồn giới hạn 2 A và tải 2 A cho +5V chỉ 3,2 V; nguồn 3 A hoặc tải 1,7 A thì bình thường. Chạy lại cùng ngày: trạng thái sụp lặp lại khi tính tĩnh, nhưng mô phỏng bật nguồn từ 0 V thì +5V lên đủ 5,11 V, kể cả nguồn chỉ cho 1 A và tải 2 A. Vậy có hai trạng thái, và chỉ có thể rơi vào trạng thái sụp khi 12 V đang chạy mà tụt sâu. Ở đầu vào 9 V, giới hạn 1 A, tải 2 A thì không lên được, vì cần khoảng 1,25 A. `logic.py` cũng cho kết quả xấu khi yêu cầu 2 A: nguồn 9 V thì kit chỉ còn 3,68 V, nguồn 12 V thì dòng vào 0,989 A, vượt CT-07 (0,95 A). Mô hình không có việc U7 ngắt rồi thử lại. Vẫn phải thử trên board thật.
@@ -210,6 +214,10 @@ Chưa làm được ngày 30/12, chờ có board và kit thật. Mục đích: p
 https://www.vuquangthang.xyz/3d-san-pham/ đã theo mạch P4 từ ngày 30/12/2026, chạy trên Worker Cloudflare `esp32s3-door-3d`. Vỏ hộp trên trang là bản phác. Cách dựng và kiểm ở [thiết kế trang](../specs/2026-12-30-trang-cua-3d-design.md). Sửa mạch hoặc hộp thì phải xuất lại hình rồi dựng lại, trang không tự cập nhật.
 
 ## 11. Nhật ký
+
+### 31/12/2026
+
+- **Đổi:** ưu tiên TDK 4 A cho FB1 (`MACH-1`) vì hao điện ít nhất trong ba phương án mô phỏng. BOM vẫn dùng mã cũ.
 
 ### 30/12/2026
 

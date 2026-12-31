@@ -12,7 +12,7 @@ const LOP = {   // tên, màu như KiCad, độ đục, bật sẵn
 const TREN = ["khung", "BSilk", "BMask", "BCu", "FCu", "FPaste", "FMask", "chan", "via", "lo", "FFab", "FCrtYd", "FSilk", "Edge"];
 const DUOI = ["khung", "FFab", "FCrtYd", "FSilk", "FMask", "FPaste", "FCu", "BCu", "BMask", "chan", "via", "lo", "BSilk", "Edge"];
 const BO = { hai: [["FCu", "BCu", "FSilk", "BSilk", "Edge"], 0], tren: [["FCu", "FSilk", "Edge"], 0], duoi: [["BCu", "BSilk", "Edge"], 1], dong: [["FCu", "BCu", "Edge"], 0] };
-const TA = ["Năm khối của mạch. Bấm vào một khối để mở trang của nó.", "Từ 12 V hạ xuống 5,1 V rồi 3,3 V, có bảo vệ ngược cực và quá dòng", "Hai đầu cáp dẹt sang kit ESP32-P4-NANO, đầu I2C để trống", "Đầu cáp màn 3.5 inch, đèn nền và cảm ứng", "Đường truyền sang hộp trong nhà", "Hai công tắc chống cạy, đọc chung một chân"];
+const TA = ["Năm khối của mạch. Bấm vào một khối để mở trang của nó.", "Từ 12 V hạ xuống 5,1 V rồi 3,3 V, có bảo vệ ngược cực và quá dòng", "Hai đầu cáp dẹt sang kit ESP32-P4-NANO, đầu I2C để trống", "Đầu cáp màn 4.0 inch, đèn nền và cảm ứng", "Đường truyền sang hộp trong nhà", "Hai công tắc chống cạy, đọc chung một chân"];
 const O_KHOI = [[25.4, 38.1, 1], [203.2, 38.1, 2], [25.4, 68.58, 4], [114.3, 68.58, 3], [203.2, 68.58, 5]];   // vị trí năm khối trên trang gốc của KiCad
 const NS = "http://www.w3.org/2000/svg", e = (s) => String(s).replace(/[&<>"]/g, (c) => `&#${c.charCodeAt(0)};`);
 

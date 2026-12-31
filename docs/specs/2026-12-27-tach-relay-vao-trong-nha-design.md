@@ -120,7 +120,7 @@ Bo kit ESP32-P4-NANO gắn trên trụ đỡ trong vỏ hộp, không cắm th�
 | Cảm biến thêm, `J5` | JST PH 4 chân, I²C của kit | Chỉ cắm module 3,3 V |
 | Tamper, `J6` và `J7` | Hai đầu cắm 2 chân | `J6` là công tắc phía tường, `J7` là công tắc trên nắp |
 
-Màn `MSP3526` 3.5 inch nhận hình qua SPI, cảm ứng qua I²C. Màn phải dùng 3,3 V, vì điện trở trên màn kéo I²C lên đúng điện áp nguồn: cấp 5 V thì chân kit chịu khoảng 3,8 V, vượt mức 3,6 V. Trước khi cấp điện, phải đo thông mạch chân 1 và chân 2 giữa `J3` và màn.
+Màn `MSP4031` 4.0 inch nhận hình qua SPI, cảm ứng qua I²C. Màn phải dùng 3,3 V, vì điện trở trên màn kéo I²C lên đúng điện áp nguồn: cấp 5 V thì chân kit chịu khoảng 3,8 V, vượt mức 3,6 V. Trước khi cấp điện, phải đo thông mạch chân 1 và chân 2 giữa `J3` và màn.
 
 ### Chân của kit
 
@@ -648,7 +648,7 @@ Ký hiệu linh kiện theo mạch trong `devkit/`: `U3` là `AMS1117-3.3`, `U5`
 
 | Mã | Hạng mục | Mức phải đạt | Căn cứ |
 |---|---|---|---|
-| CT-01 | Không khí trong hộp | Tối đa 60 °C khi không khí bên ngoài 45 °C | Màn chịu tới 70 °C: [MSP3526](../datasheets/man-hinh/MSP3526_specification.pdf) tr. 6. Chip ESP32-P4 chịu tới 85 °C: [ESP32-P4](../datasheets/esp32/ESP32-P4_datasheet_v0.7.pdf) tr. 89. Chưa có mức của cả bo kit |
+| CT-01 | Không khí trong hộp | Tối đa 60 °C khi không khí bên ngoài 45 °C | Màn **không đạt mức này**: hãng chỉ cho tấm nền chạy tới 50 °C, [MSP4031](../datasheets/man-hinh/MSP4031_specification.pdf) tr. 5. Người dùng vẫn chọn màn này ngày 31/12/2026 (`MUA-9`), nên không lắp nơi nắng chiếu. Chip ESP32-P4 chịu tới 85 °C: [ESP32-P4](../datasheets/esp32/ESP32-P4_datasheet_v0.7.pdf) tr. 89. Chưa có mức của cả bo kit |
 | CT-02 | Lõi `U5` | Tối đa 110 °C | Hãng giới hạn 125 °C: [LMR33630](../datasheets/nguon/U5_LMR33630ADDAR_C841384.pdf) tr. 1. Chừa 15 °C |
 | CT-03 | Lõi `U3` | Tối đa 110 °C | Hãng giới hạn 125 °C: [AMS1117](../datasheets/nguon/U3_AMS1117-3.3_C6186.pdf) tr. 5. Chừa 15 °C |
 | CT-04 | Lưng camera | Phải dưới 60 °C, nên từ 50 °C trở xuống | Giữ mức đặt cho `OV5640`. Chưa có datasheet `OV5647` để đối chiếu |

@@ -5,7 +5,7 @@ text{font:3.5px Arial,sans-serif;fill:#183345}.h{font:bold 5px Arial}.t{font:bol
 </style>
 <rect width="420" height="297" fill="white"/>
 <text x="14" y="15" class="t">Vỏ ngoài ESP32-P4-NANO</text>
-<text x="14" y="23">Bố trí theo mô hình web ngày 30/12/2026   ·   Đơn vị mm   ·   A3 ngang, in 100%   ·   Tỉ lệ 1:1</text>
+<text x="14" y="23">Bố trí theo mô hình web ngày 31/12/2026, màn 4.0 inch MSP4031   ·   Đơn vị mm   ·   A3 ngang, in 100%   ·   Tỉ lệ 1:1</text>
 <text x="310" y="15" class="h warn">SƠ BỘ   /   CHƯA DÙNG ĐỂ IN 3D</text>
 <path d="M14 29H406M14 254H406" class="dim"/>
 <defs>
@@ -18,11 +18,13 @@ text{font:3.5px Arial,sans-serif;fill:#183345}.h{font:bold 5px Arial}.t{font:bol
 <path d="M-2 0H-11M-2 188.2H-11M-8 0V188.2M-9 1l2 -2M-9 189.2l2 -2" class="dim"/>
 <text transform="translate(-10 94) rotate(-90)" text-anchor="middle">188,2</text>
 <circle cx="39.2" cy="30" r="4.6" class="part"/>
-<path d="M39.2 0V188.2M0 30H78.4M0 90.6H78.4" stroke-dasharray="2 1" class="dim"/>
+<path d="M39.2 0V188.2M0 30H78.4M0 78.7H78.4" stroke-dasharray="2 1" class="dim"/>
 <text x="39.2" y="43" text-anchor="middle">Ø9,2 dự kiến</text>
 <text x="39.2" y="50" text-anchor="middle">Tâm (39,2 / 30)</text>
-<rect x="14.4" y="90.6" width="49.6" height="74.1" rx="1" class="part"/>
-<g text-anchor="middle"><text x="39.2" y="124" class="h">Cửa màn hình</text><text x="39.2" y="132">49,6 × 74,1</text><text x="39.2" y="141">Góc (14,4 / 90,6)</text></g>
+<rect x="11.2" y="78.7" width="56" height="83.9" rx="1" class="part"/>
+<path d="M8.76 69.5H69.64V177.5H8.76Z" stroke-dasharray="1 1" class="dim"/>
+<g class="dim"><circle cx="11.76" cy="72.5" r="1.6"/><circle cx="66.64" cy="72.5" r="1.6"/><circle cx="11.76" cy="174.5" r="1.6"/><circle cx="66.64" cy="174.5" r="1.6"/></g>
+<g text-anchor="middle"><text x="39.2" y="112" class="h">Cửa màn hình</text><text x="39.2" y="120">56,0 × 83,9</text><text x="39.2" y="128">Góc (11,2 / 78,7)</text><text x="39.2" y="140">Bo màn 60,88 × 108</text><text x="39.2" y="147">Lỗ vít 54,88 × 102</text></g>
 </g>
 <g transform="translate(117 58)">
 <text class="h" y="-19">02   Mở nắp, nhìn từ trước</text>
@@ -57,7 +59,7 @@ text{font:3.5px Arial,sans-serif;fill:#183345}.h{font:bold 5px Arial}.t{font:bol
 <rect x="-4" y="3" width="4" height="182.2" class="line"/>
 <rect width="44.2" height="188.2" class="line"/>
 <rect x="2.2" width="39.6" y="2.2" height="183.8" fill="white"/>
-<g class="part"><rect x="6.2" y="4.5" width="1.6" height="50"/><rect x="7.8" y="23.9" width="14.45" height="6.5"/><rect x="7.2" y="57.2" width="1.6" height="80"/><rect x="36" y="18" width="1.2" height="24"/><rect x="37.2" y="25.5" width="6" height="9"/><rect x="35.7" y="81" width="1.6" height="98"/><rect x="37.3" y="87.5" width="4.3" height="85"/></g>
+<g class="part"><rect x="6.2" y="4.5" width="1.6" height="50"/><rect x="7.8" y="23.9" width="14.45" height="6.5"/><rect x="7.2" y="57.2" width="1.6" height="80"/><rect x="36" y="18" width="1.2" height="24"/><rect x="37.2" y="25.5" width="6" height="9"/><rect x="35.15" y="69.5" width="1.6" height="108"/><rect x="36.75" y="76.21" width="4.85" height="94.57"/></g>
 <path d="M37 19H50M22 27H50M37 94H50M8 120H50M-2 181H50" class="dim"/>
 <text x="51" y="20">Camera</text><text x="51" y="28">USB-A</text><text x="51" y="95">Màn hình</text><text x="51" y="121">PCB</text><text x="51" y="182">Gá 4</text>
 <text x="51" y="153">Lưng 2,2</text><text x="51" y="160">Lòng 39,6</text><text x="51" y="167">Nắp 2,4</text>

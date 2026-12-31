@@ -99,7 +99,7 @@ Nguồn: sơ đồ kit ESP32-P4-NANO và hình chân của Waveshare (`docs/data
 
 ### 3.3. Màn J3
 
-Nguồn: hướng dẫn MSP3526 tr. 4–5. Chân 15, 16 là tai hàn vỏ.
+Nguồn: [bản vẽ MSP4031](../datasheets/man-hinh/MSP4031_size.pdf), cùng thứ tự chân với MSP3526. Chân 15, 16 là tai hàn vỏ.
 
 | Chân | Net | Chân | Net | Chân | Net | Chân | Net |
 |---|---|---|---|---|---|---|---|

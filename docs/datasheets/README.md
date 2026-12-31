@@ -1,10 +1,14 @@
 # Datasheet linh kiện
 
-Theo BOM của `devkit/`, tải ngày 28/12/2026, bổ sung D3, FB1 và OV5647 ngày 30/12/2026. File PDF không đưa lên git vì repo công khai và tài liệu thuộc bản quyền của hãng; tải lại bằng link ở cột cuối.
+Theo BOM của `devkit/`, tải ngày 28/12/2026, bổ sung D3, FB1 và OV5647 ngày 30/12/2026, màn MSP4031 ngày 31/12/2026. File PDF không đưa lên git vì repo công khai và tài liệu thuộc bản quyền của hãng; tải lại bằng link ở cột cuối.
 
 | Linh kiện | File | Nguồn |
 |---|---|---|
-| Màn `MSP3526` 3.5 inch: thông số | [specification](man-hinh/MSP3526_specification.pdf) | [LCDWiki](https://www.lcdwiki.com/3.5inch_IPS_SPI_Module_ST7796) |
+| Màn `MSP4031` 4.0 inch (đang dùng): thông số | [specification](man-hinh/MSP4031_specification.pdf) | [LCDWiki](https://www.lcdwiki.com/4.0inch_Capacitive_SPI_Module_ST7796) |
+| Màn `MSP4031`: sơ đồ mạch | [schematic](man-hinh/MSP4031_schematic.pdf) | như trên |
+| Màn `MSP4031`: kích thước | [size](man-hinh/MSP4031_size.pdf) | như trên |
+| Màn `MSP4031`: hướng dẫn | [user manual](man-hinh/MSP4031_user-manual.pdf) | như trên |
+| Màn `MSP3526` 3.5 inch (bản trước): thông số | [specification](man-hinh/MSP3526_specification.pdf) | [LCDWiki](https://www.lcdwiki.com/3.5inch_IPS_SPI_Module_ST7796) |
 | Màn `MSP3526`: sơ đồ mạch | [schematic](man-hinh/MSP3526_schematic.pdf) | như trên |
 | Màn `MSP3526`: kích thước | [size](man-hinh/MSP3526_size.pdf) | như trên |
 | Màn `MSP3526`: hướng dẫn | [user manual](man-hinh/MSP3526_user-manual.pdf) | như trên |

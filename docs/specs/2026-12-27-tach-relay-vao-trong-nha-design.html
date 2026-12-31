@@ -289,7 +289,7 @@
 </tr>
 </tbody>
 </table></div></div>
-<p>Màn <code>MSP3526</code> 3.5 inch nhận hình qua SPI, cảm ứng qua I²C. Màn phải dùng 3,3 V, vì điện trở trên màn kéo I²C lên đúng điện áp nguồn: cấp 5 V thì chân kit chịu khoảng 3,8 V, vượt mức 3,6 V. Trước khi cấp điện, phải đo thông mạch chân 1 và chân 2 giữa <code>J3</code> và màn.</p>
+<p>Màn <code>MSP4031</code> 4.0 inch nhận hình qua SPI, cảm ứng qua I²C. Màn phải dùng 3,3 V, vì điện trở trên màn kéo I²C lên đúng điện áp nguồn: cấp 5 V thì chân kit chịu khoảng 3,8 V, vượt mức 3,6 V. Trước khi cấp điện, phải đo thông mạch chân 1 và chân 2 giữa <code>J3</code> và màn.</p>
 <h3>Chân của kit</h3>
 <div class="card"><div class="table-wrap"><table class="stack" role="table">
 <thead role="rowgroup">
@@ -1277,7 +1277,7 @@
 <td role="cell" data-label="Mã" style="white-space: nowrap"><div>CT-01</div></td>
 <td role="cell" data-label="Hạng mục"><div>Không khí trong hộp</div></td>
 <td role="cell" data-label="Mức phải đạt"><div>Tối đa 60 °C khi không khí bên ngoài 45 °C</div></td>
-<td role="cell" data-label="Căn cứ"><div>Màn chịu tới 70 °C: <a href="../datasheets/man-hinh/MSP3526_specification.pdf">MSP3526</a> tr. 6. Chip ESP32-P4 chịu tới 85 °C: <a href="../datasheets/esp32/ESP32-P4_datasheet_v0.7.pdf">ESP32-P4</a> tr. 89. Chưa có mức của cả bo kit</div></td>
+<td role="cell" data-label="Căn cứ"><div>Màn <strong>không đạt mức này</strong>: hãng chỉ cho tấm nền chạy tới 50 °C, <a href="../datasheets/man-hinh/MSP4031_specification.pdf">MSP4031</a> tr. 5. Người dùng vẫn chọn màn này ngày 31/12/2026 (<code>MUA-9</code>), nên không lắp nơi nắng chiếu. Chip ESP32-P4 chịu tới 85 °C: <a href="../datasheets/esp32/ESP32-P4_datasheet_v0.7.pdf">ESP32-P4</a> tr. 89. Chưa có mức của cả bo kit</div></td>
 </tr>
 <tr role="row">
 <td role="cell" data-label="Mã" style="white-space: nowrap"><div>CT-02</div></td>

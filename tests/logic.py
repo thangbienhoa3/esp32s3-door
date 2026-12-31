@@ -7,7 +7,7 @@ from simulate import GOC, NG, resistance, run_spice
 
 NET = {(n.get("ref"), n.get("pin")): "0" if net.get("name") == "GND" else "n_" + re.sub(r"\W", "_", net.get("name")).lower()
        for net in ET.parse(GOC / "fab/devkit/Door_face_terminal.xml").getroot().iter("net") for n in net.iter("node")}
-# Chân kit theo sơ đồ ESP32-P4-NANO; chân màn theo tài liệu MSP3526 (docs/ky-thuat/pinmap.md)
+# Chân kit theo sơ đồ ESP32-P4-NANO; chân màn theo tài liệu MSP4031 (docs/ky-thuat/pinmap.md)
 GPIO = {7: ("J10", "3"), 8: ("J10", "5"), 23: ("J10", "7"), 5: ("J10", "11"), 4: ("J10", "12"), 20: ("J10", "13"), 21: ("J10", "15"), 22: ("J10", "16"),
         26: ("J10", "21"), 27: ("J10", "22"), 32: ("J10", "23"), 33: ("J10", "24"), 3: ("J12", "9"), 2: ("J12", "11"), 53: ("J12", "14")}
 MAN = {32: ("3",), 21: ("4", "11"), 27: ("5",), 33: ("6",), 26: ("7",), 5: ("8",), 23: ("10",), 22: ("12",)}

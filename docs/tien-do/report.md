@@ -1,10 +1,10 @@
 # Báo cáo board Door face terminal
 
-Cập nhật 30/12/2026. Board ngoài của khoá cửa nhận diện khuôn mặt: `devkit/Door_face_terminal`, PCB 2 lớp 60 × 80 mm, nối với kit ESP32-P4-NANO bằng hai cáp dẹt 2×13. Sơ đồ và PCB đã vẽ xong, **chưa đặt hàng**. Trang 3D đã đổi sang mạch P4 và đưa lên mạng. Hộp mới mới có bản phác, firmware P4 chưa viết. Báo cáo của mạch dùng ESP32-S3-CAM còn trong lịch sử git (`e4c4214`).
+Cập nhật 31/12/2026. Board ngoài của khoá cửa nhận diện khuôn mặt: `devkit/Door_face_terminal`, PCB 2 lớp 60 × 80 mm, nối với kit ESP32-P4-NANO bằng hai cáp dẹt 2×13. Sơ đồ và PCB đã vẽ xong, **chưa đặt hàng**. Trang 3D đã đổi sang mạch P4 và đưa lên mạng. Hộp mới đã vẽ chi tiết, chưa in; firmware P4 chưa viết. Báo cáo của mạch dùng ESP32-S3-CAM còn trong lịch sử git (`e4c4214`).
 
 ## Cấu hình
 
-- **Màn:** MSP3526, 3.5 inch, 320 × 480, ST7796U, cảm ứng điện dung FT6336U, cấp 3,3 V.
+- **Màn:** MSP4031, 4.0 inch, 320 × 480, ST7796S, cảm ứng điện dung FT6336U, cấp 3,3 V.
 - **Camera:** OV5647 tiêu cự 3,6 mm, cắm thẳng cổng CSI của kit, không qua PCB.
 - **Nguồn:** 12 V vào J4, qua D4 và U7 (TPS26600, giới hạn khoảng 1 A), xuống 5,1 V (U5, LMR33630), 3,3 V (U3).
 - **Ra bộ trong nhà:** RS-485 (U6) qua cầu chì tự phục hồi F1, F2. Relay khoá nằm ở bộ trong nhà.
@@ -42,7 +42,7 @@ Cuprio ước tính theo giá JLCPCB ngày 30/12/2026, chưa gồm vận chuyể
 
 - Chưa có board, kit, màn hay camera thật để đo.
 - FB1 đã đổi sang TDK `MPZ2012S101AT000`, 4 A, ngày 31/12/2026 (`MACH-1`). Nhiệt của FB1 chưa đo.
-- Hộp mới chỉ có [bản phác](../ky-thuat/phac-vo-p4.pdf), firmware cho P4 chưa viết.
+- Hộp mới đã vẽ chi tiết trong `enclosure/`, chưa in vì chờ đo hàng thật. Firmware cho P4 chưa viết.
 - Các mục còn mở: [kế hoạch chung](ke-hoach.md).
 
 ## Rủi ro

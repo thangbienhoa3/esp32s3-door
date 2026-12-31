@@ -9,7 +9,7 @@ Board khoá cửa nhận diện khuôn mặt, kit ESP32-P4-NANO (đổi từ ESP
 - Không nối tín hiệu vào GPIO39–48 (nguồn `LDO_VO4` do phần mềm chỉnh), GPIO6, GPIO54 (nối ESP32-C6). Strapping của P4 là GPIO34–38, để trống.
 - Thư viện symbol và footprint nằm trong `devkit/` (`cuprio`).
 - Camera OV5647 tiêu cự 3,6 mm, bo 25 × 24 mm, cáp 15 chân cắm cổng CSI của kit, không qua PCB.
-- Màn MSP3526 3.5 inch 320×480, ST7796U (SPI), cảm ứng điện dung FT6336U (I2C 0x38), cáp dẹt 14 chân vào J3. Chỉ cấp 3,3 V. Đèn nền GPIO5, mức cao là sáng.
+- Màn MSP4031 4.0 inch 320×480 (đổi từ MSP3526 3.5 inch ngày 31/12/2026), ST7796S (SPI), cảm ứng điện dung FT6336U (I2C 0x38), cáp dẹt 14 chân vào J3. Chỉ cấp 3,3 V. Đèn nền GPIO5, mức cao là sáng.
 - Board ngoài không có relay: relay và lệnh mở khoá nằm ở bộ trong nhà, nối bằng RS-485. GPIO điều khiển relay ở đó không phải strapping và không lên mức cao lúc boot (khoá không được mở khi khởi động).
 - USB, RESET, BOOT dùng của bo kit. RS-485 ở GPIO2 (TX), GPIO3 (RX), GPIO53 (DE), qua cầu chì F1, F2.
 - U5 là LMR33630ADDAR ra 5,1 V (người dùng chốt 30/12/2026); U7 giới hạn 12 V ở khoảng 1 A nên đường 5 V tối đa khoảng 2,1 A.

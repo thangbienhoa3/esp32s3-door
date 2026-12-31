@@ -23,7 +23,7 @@ const BUOC = [["ngoai.vo"], ["ngoai.mach"], ["ngoai.day"], ["ngoai.tamper"], ["n
     }, { kieu, s, nhin, phan, nap });
     const url = await p.evaluate(() => { X.gl.render(X.canh, X.may); return document.querySelector("#c").toDataURL("image/png"); }); fs.writeFileSync(path.join(O, "png", ten + ".png"), Buffer.from(url.split(",")[1], "base64"));
   };
-  const YC = 1486, lap = async () => { const p = await mo(540, 810), nhin = { goc: [-0.34, 0.12], tam: [20, YC + 20, 96], rong: 92, cao: 138 };
+  const YC = 1486, lap = async () => { const p = await mo(540, 810), nhin = { goc: [-0.34, 0.12], tam: [28, YC + 20, 96], rong: 92, cao: 138 };
     for (let i = 0; i < 8; i++) await chup(p, "l-" + i, { kieu: i < 7 ? "n-mo" : "n-dong", s: { mo: i < 7 ? 1 : 0, tach: 0 }, nhin, phan: BUOC.slice(0, i + 1).flat(), nap: i > 4, man: i < 7 ? "tat" : "cho" }); await p.context().close(); };
   const lon = async () => { const p = await mo(1000, 800);
     await chup(p, "v-hero", { kieu: "n-dong", nhin: { goc: [0.5, 0.12], tam: [0, YC, 80], rong: 60, cao: 104 } });

@@ -51,7 +51,7 @@ AP_YAGEO = {"5": 6.3, "6": 10, "7": 16, "8": 25, "9": 50, "0": 100}
 # Điện áp kẹp theo loại, SMBJ tr. 2 (SX-06)
 KEP = {"SMBJ12CA": 19.9, "SMBJ13CA": 21.5, "SMBJ14CA": 23.2, "SMBJ15CA": 24.4, "SMBJ16CA": 26.0, "SMBJ17CA": 27.6, "SMBJ18CA": 29.2, "SMBJ19CA": 30.8, "SMBJ20CA": 32.4, "SMBJ22CA": 35.5}
 # (mẫu MPN, đầu tên footprint) (SX-07)
-CO = [(r"0603WA", "R0603"), (r"CL10|CC0603", "C0603"), (r"CL21", "C0805"), (r"CL31", "C1206"), (r"GZ2012", "L0805"),
+CO = [(r"0603WA", "R0603"), (r"CL10|CC0603", "C0603"), (r"CL21", "C0805"), (r"CL31", "C1206"), (r"MPZ2012", "L0805"),
       (r"SSL34$", "SMA_"), (r"SMBJ", "SMB_"), (r"SM712$", "SOT-23-3_"), (r"AMS1117-", "SOT-223-3_"),
       (r"LMR33630ADDA", "SOIC-8-1EP_3.9x4.9mm"), (r"SP3485EN-L", "SOIC-8_U"), (r"TPS26600PWP", "HTSSOP-16-1EP_4.4x5mm"), (r"SWPA6045S", "IND-SMD_L6.0-W6.0_SWPA6045S"),
       (r"XF2M-1415-1A", "FPC-SMD_14P-P0.50_XF2M-1415-1A"),
@@ -83,7 +83,7 @@ def source_files(root):
     for d in ("devkit", "fab/devkit"):
         for p in sorted((root / d).rglob("*")):
             r = str(p.relative_to(root))
-            tu_sinh = d == "devkit" and (p.suffix in (".kicad_prl", ".lck") or "-backups/" in r)
+            tu_sinh = d == "devkit" and (p.suffix in (".kicad_prl", ".lck") or "-backups/" in r or "/.history/" in r)
             if p.is_file() and not tu_sinh and p.name != ".DS_Store" and r != f"fab/devkit/{MA}":
                 ra[r] = p
     return ra

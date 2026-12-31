@@ -19602,7 +19602,7 @@
 				)
 			)
 		)
-		(property "Value" "GZ2012D101TF"
+		(property "Value" "MPZ2012S101AT000"
 			(at 0 1.65 180)
 			(layer "F.Fab")
 			(uuid "87b1c3cc-e6ea-4dde-8c4d-f5bf241cccfb")
@@ -19663,7 +19663,7 @@
 				)
 			)
 		)
-		(property "MPN" "GZ2012D101TF"
+		(property "MPN" "MPZ2012S101AT000"
 			(at 0 0 180)
 			(layer "F.Fab")
 			(hide yes)
@@ -19675,7 +19675,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C1015"
+		(property "LCSC" "C15957"
 			(at 0 0 180)
 			(unlocked yes)
 			(layer "F.Fab")

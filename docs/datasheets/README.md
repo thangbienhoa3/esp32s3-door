@@ -26,7 +26,7 @@ Theo BOM của `devkit/`, tải ngày 28/12/2026, bổ sung D3, FB1 và OV5647 n
 | U7 `TPS26600PWPR` | [TPS2660](nguon/TPS2660_eFuse-12V.pdf) | [TI SLVSDG2G](https://www.ti.com/lit/ds/symlink/tps2660.pdf) |
 | U3 `AMS1117-3.3` | [U3](nguon/U3_AMS1117-3.3_C6186.pdf) | [LCSC C6186](https://www.lcsc.com/product-detail/C6186.html) |
 | D3 `SSL34` | [D3](nguon/D3_SSL34_C382787.pdf); bản [SS34](nguon/D2-D3_SS34_C8678.pdf) là loại cũ, đã thay 30/12/2026 | [LCSC C382787](https://www.lcsc.com/product-detail/C382787.html) |
-| FB1 `GZ2012D101TF` | [FB1](nguon/FB1_GZ2012D101TF_C1015.pdf) | [JLCPCB C1015](https://jlcpcb.com/partdetail/C1015) |
+| FB1 `MPZ2012S101AT000` | [FB1](nguon/FB1_MPZ2012S101AT000_C15957.pdf); bản [GZ2012D101TF](nguon/FB1_GZ2012D101TF_C1015.pdf) là loại cũ, đã thay 31/12/2026 | [JLCPCB C15957](https://jlcpcb.com/partdetail/C15957) |
 | D4 `SMBJ15CA` | [D4](nguon/D4_SMBJ15CA_C19077570.pdf) | [LCSC C19077570](https://www.lcsc.com/product-detail/C19077570.html) |
 | Jack nguồn `DC-022B-2.0`, bắt trên vỏ hộp | [jack](nguon/DC-022B-2.0_C319097.pdf) | [LCSC C319097](https://www.lcsc.com/product-detail/C319097.html) |
 | L1 `SWPA6045S4R7MT` | [L1](nguon/L1_SWPA6045S4R7MT_C78804.pdf) | [Sunlord, bản trên diễn đàn TI](https://e2e.ti.com/cfs-file/__key/communityserver-discussions-components-files/196/SWPA6045-Series.pdf) |

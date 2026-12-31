@@ -41,7 +41,7 @@ Cuprio ước tính theo giá JLCPCB ngày 30/12/2026, chưa gồm vận chuyể
 ## Chưa làm, chưa kiểm
 
 - Chưa có board, kit, màn hay camera thật để đo.
-- **FB1 phải đổi trước khi đặt board** (`MACH-1`): chỉ chịu 800 mA, dòng vào có thể tới 0,95 A. BOM trong `fab/devkit/` vẫn là FB1 cũ.
+- FB1 đã đổi sang TDK `MPZ2012S101AT000`, 4 A, ngày 31/12/2026 (`MACH-1`). Nhiệt của FB1 chưa đo.
 - Hộp mới chỉ có [bản phác](../ky-thuat/phac-vo-p4.pdf), firmware cho P4 chưa viết.
 - Các mục còn mở: [kế hoạch chung](ke-hoach.md).
 

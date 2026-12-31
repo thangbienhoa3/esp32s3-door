@@ -404,7 +404,7 @@
   "NG-02": {
     "severity": "Chặn",
     "source": "Dự án, yêu cầu kiểm thử §1",
-    "requirement": "Mã SHA-256 của các file thiết kế trong `devkit/` (trừ `.kicad_prl`, khoá `.lck` và thư mục `-backups` do KiCad tự sinh khi mở) khớp danh sách ghi lúc xuất. File nào đổi thì báo tên",
+    "requirement": "Mã SHA-256 của các file thiết kế trong `devkit/` (trừ `.kicad_prl`, khoá `.lck`, thư mục `-backups` và `.history` do KiCad tự sinh khi mở) khớp danh sách ghi lúc xuất. File nào đổi thì báo tên",
     "verification": {
       "static": "tests/check_devkit.py"
     }

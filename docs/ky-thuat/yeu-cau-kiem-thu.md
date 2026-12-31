@@ -42,7 +42,7 @@ Ví dụ với **IO-02**, dự án cần giữ bộ phát tắt khi khởi độ
 | Mã | Yêu cầu | Mức |
 |---|---|---|
 | NG-01 | Có đủ và đọc được: netlist sơ đồ (KiCad XML), IPC-2581 của PCB, BOM, file vị trí, báo cáo ERC, báo cáo DRC | Chặn |
-| NG-02 | Mã SHA-256 của các file thiết kế trong `devkit/` (trừ `.kicad_prl`, khoá `.lck` và thư mục `-backups` do KiCad tự sinh khi mở) khớp danh sách ghi lúc xuất. File nào đổi thì báo tên | Chặn |
+| NG-02 | Mã SHA-256 của các file thiết kế trong `devkit/` (trừ `.kicad_prl`, khoá `.lck`, thư mục `-backups` và `.history` do KiCad tự sinh khi mở) khớp danh sách ghi lúc xuất. File nào đổi thì báo tên | Chặn |
 | NG-03 | Mã SHA-256 của từng file xuất khớp danh sách ghi lúc xuất, không thừa và không thiếu file. Gerber nằm trong `fab/devkit/gerber/` | Chặn |
 
 Giới hạn: danh sách mã chỉ đúng nếu được ghi ngay sau khi xuất. Ghi lại mã mà không xuất lại thì script không phát hiện được.
@@ -139,7 +139,7 @@ Nguồn: hướng dẫn MSP3526 tr. 4–5. Chân 15, 16 là tai hàn vỏ.
 | C26 | CL10A105KB8NNNC | 1 µF | 12V_IN | GND | Tụ sát chân IN của U7, thiết kế |
 | R24 | 0603WAF1202T5E | 12 kΩ | EF_ILIM | EF_RTN | Giới hạn dòng 0,95–1,05 A: TPS26600 tr. 7 |
 | D3 | SSL34 | Schottky | KIT_5V | +5V | Chặn 5 V từ USB kit, thiết kế |
-| FB1 | GZ2012D101TF | Hạt ferrite | 12V_P | VIN | Lọc nhiễu, thiết kế |
+| FB1 | MPZ2012S101AT000 | Hạt ferrite | 12V_P | VIN | Lọc nhiễu, thiết kế |
 | C1 | CL10B224KB8NNNC | 220 nF | VIN | GND | Lọc cao tần sát chân VIN: LMR33630 tr. 23, bắt buộc 220 nF 50 V X7R |
 | C2 | CL31A106KBHNNNE | 10 µF | VIN | GND | LMR33630 tr. 20: CIN 10 µF |
 | C3 | CL31A106KBHNNNE | 10 µF | 12V_P | GND | Đầu vào nguồn, thiết kế |
@@ -302,6 +302,12 @@ Net khác: tối thiểu 0,2 mm, không cho thắt.
 - `python3 tests/test_checkers.py -k test_p4` kiểm danh mục, chân trống, chân thuộc nhiều net, linh kiện và ngưỡng ADC. Lệnh này chỉ chạy các ca nhanh.
 - `python3 tests/test_checkers.py` chạy toàn bộ, kể cả cấy lỗi trên bản sao và đối chiếu tập mã báo lỗi. Chạy lại sau khi sửa quy tắc.
 - `python3 tests/simulate.py` và `python3 tests/logic.py` dùng chung các ngưỡng tamper với bộ kiểm tĩnh. Các ca biên độc lập trong `test_checkers.py` dùng trực tiếp số liệu ở mục 6 để phát hiện sai ngưỡng.
+
+### Chạy tất cả bằng một lệnh
+
+`python3 ci/run.py --profile pr` chạy mọi script song song và ghi `build/pr/report.html`. `quick` chỉ kiểm file xuất, vài giây. `release` chặn cả mục chưa xác minh, dùng trước khi đặt board. Mã thoát 0 là đạt, 1 là thiết kế chưa đạt, 2 là công cụ lỗi.
+
+Ở `quick` và `pr`, lỗi đã có việc trong kế hoạch vẫn hiện là không đạt nhưng không chặn. Danh sách nằm ở `known` trong [định mức](dinh-muc.json) và tự hết hiệu lực khi đổi linh kiện liên quan. Mã `KN`, `DM`, `MP` là phép kiểm quan sát, chưa duyệt thành yêu cầu.
 
 ### Agent kiểm thử độc lập
 

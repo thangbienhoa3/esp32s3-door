@@ -1,8 +1,8 @@
 """Thử logic cả mạch devkit/: dựng mạch ngspice từ netlist, đóng vai kit, màn và bộ trong nhà rồi so kết quả. Chạy: python3 tests/logic.py
 IC là mô hình bảng chân lý theo datasheet, không phải mô hình của hãng. Không thử firmware, thời gian hay cáp dẹt."""
-import re, sys
+import os, re, sys
 import xml.etree.ElementTree as ET
-from concurrent.futures import ThreadPoolExecutor
+from concurrent.futures import ProcessPoolExecutor, ThreadPoolExecutor
 from simulate import GOC, NG, resistance, run_spice
 
 NET = {(n.get("ref"), n.get("pin")): "0" if net.get("name") == "GND" else "n_" + re.sub(r"\W", "_", net.get("name")).lower()
@@ -32,11 +32,12 @@ def circuit(net, nguon=12, gpio={}, cong_tac=(1, 1), trong_nha=None, kit_a=1.5, 
     p = lambda ref, *c: " ".join(net.get((ref, x), f"ho_{ref}_{x}".lower()) for x in c)
     m = [".options method=gear"]
     m += [f"{r} {p(r, '1', '2')} {resistance(r)}" for r in ("R3", "R10", "R11", "R12", "R13", "R14", "R15", "R19", "R20", "R21", "R23", "R24", "R25", "R26")]
-    m += [f"R{r} {p(r, '1', '2')} {v}" for r, v in (("FB1", 0.1), ("FB2", 0.05), ("F1", 2), ("F2", 2), ("L1", 0.034))]
+    m += [f"R{r} {p(r, '1', '2')} {v}" for r, v in (("FB1", 0.02), ("FB2", 0.05), ("F1", 2), ("F2", 2), ("L1", 0.034))]
     a, k = p("D3", "2"), p("D3", "1")
     m += [f"Bd3 {a} {k} I=max(0,V({a})-V({k})-0.3)/0.05 - max(0,V({k})-V({a}))*1m"]  # SSL34: 0,45 V ở 3 A; rò 1 mA mỗi vôn, bằng 5 mA ở 5 V
     vi, vo, vin, sw, fb = p("U7", "1"), p("U7", "15"), p("U5", "2"), p("U5", "8"), p("U5", "5")
     en, u5g, v5, v33 = p("U5", "3"), p("U5", "1"), p("U3", "3"), p("U3", "2")
+    # shortcut: U7 thật để hở MODE nên ngắt sau 4 ms chứ không ghì dòng; xem power_scenarios.py khi xét quá tải
     # U7: 150 mohm, giới hạn 12/R24 A (TPS2660 tr. 7, 19), chặn ngược. U5: hạ áp có hồi tiếp thật qua R25, R26; U3: sụt 1,1 V
     m += [f"Bu7 {vi} {vo} I=max(0,min({12e3 / resistance('R24')},(V({vi})-V({vo}))/0.15))",
           f"Bg5 0 e5 I=(V({en})>1.3 && V({vin})>3.8) ? 1m*max(-1,min(1,1-V({fb}))) : -1m*V(e5)", "Ce5 e5 0 100n", "Re5 e5 0 100meg",
@@ -126,9 +127,15 @@ LOI = {"đảo A/B ở U6": swapped(("U6", "6"), ("U6", "7")), "đảo TX/RX": s
        "D3 ngược": swapped(("D3", "1"), ("D3", "2")), "đảo J6/J7": swapped(("J6", "2"), ("J7", "2")), "đảo DC/CS của màn": swapped(("J3", "3"), ("J3", "5")), "đảo SDA/SCL cảm ứng": swapped(("J3", "10"), ("J3", "12")),
        "đảo R25/R26": {**NET, ("R25", "1"): NET[("R26", "1")], ("R25", "2"): NET[("R26", "2")], ("R26", "1"): NET[("R25", "1")], ("R26", "2"): NET[("R25", "2")]}}
 
+def is_caught(ten):
+    return any(ok is False for _, ok, _ in scenarios(LOI[ten]))
+
+
 if __name__ == "__main__":
-    kq = scenarios(NET, overload=True)
-    sot = [t for t, n in LOI.items() if not any(ok is False for _, ok, _ in scenarios(n))]
+    with ProcessPoolExecutor(max(1, (os.cpu_count() or 2) // 3)) as ex:
+        bat = ex.map(is_caught, LOI)
+        kq = scenarios(NET, overload=True)
+        sot = [t for t, b in zip(LOI, bat) if not b]
     for ten, ok, so in kq:
         print("ĐẠT " if ok else "LỖI ", ten, "|", so)
     print(f"{sum(bool(k[1]) for k in kq)}/{len(kq)} tình huống đạt; bắt được {len(LOI) - len(sot)}/{len(LOI)} lỗi cấy" + (f", SÓT: {sot}" if sot else ""))

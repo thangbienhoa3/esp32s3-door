@@ -837,7 +837,10 @@ class CheckerTests(unittest.TestCase):
         b = self.make_copy()
         goc = (b.d / "fab/devkit" / c.MA).read_bytes()
         (b.d / "fab/devkit" / c.MA).unlink()
-        subprocess.run([sys.executable, c.__file__, "--ghi-ma", "--root", b.d], capture_output=True)
+        for f in c.XUAT_KICAD:  # git clone không giữ giờ sửa file
+            (b.d / "fab/devkit" / f).touch()
+        r = subprocess.run([sys.executable, c.__file__, "--ghi-ma", "--root", b.d], capture_output=True, text=True)
+        self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
         self.assertEqual((b.d / "fab/devkit" / c.MA).read_bytes(), goc)
 
     def test_unchecked_code_is_error(self):

@@ -22,7 +22,7 @@ Cập nhật 31/12/2026. Tổng hợp gần nhất: 31/12/2026. **Đây là file
 |---|---|---|---|
 | 1 | Mua kit, màn, hai cáp dẹt kèm một rào nối cao 2×13 (`MUA-1`, `MUA-3`, `MUA-4`) | Người dùng | Không |
 | 2 | Firmware phần thử được trên máy tính (`FW-1` đến `FW-3`, `FW-7`) | Claude | Không |
-| 3 | Commit phần hộp và trang 3D, đẩy nhánh `p4-nano` lên GitHub để chạy CI lần đầu (`KIEM-7`) | Claude | Người dùng đồng ý |
+| 3 | Xem và gộp [PR #3](https://github.com/thangbienhoa3/esp32s3-door/pull/3) vào `main` | Người dùng | Không |
 | 4 | Đo camera, đầu cáp, màn thật rồi in thử `thu-camera.stl` (`MUA-6`, `VO-7`) | Người dùng | Hàng về |
 | 5 | Đo dòng và điện áp của kit khi tải nặng (`MUA-8`, `MACH-3`, `MACH-4`, `MACH-6`) | Người dùng | Kit |
 | 6 | Đặt board | Người dùng | Việc 5, chốt cách nạp USB (`MACH-2`), xưởng xác nhận thông số (`MACH-12`) |
@@ -75,7 +75,6 @@ Cập nhật 31/12/2026. Tổng hợp gần nhất: 31/12/2026. **Đây là file
 - [ ] **KIEM-4. Phần Cuprio không mô phỏng được.** *Chờ có board.* Cuprio vẽ được lúc bật nguồn (`scope: startup`) nhưng không có phần U7 giới hạn dòng, và không giả lập firmware bản này; điện áp các đường nguồn tính như không tải, trừ khi đặt `load: full`. Khai `loads` và `watts` thì phần nhiệt, sụt áp dây và tải tăng đột ngột tính được. Vẫn phải đo trên board thật.
 - [ ] **KIEM-5. Hai chỗ script chưa kiểm được.** *Cần bạn mua hoặc chốt.* Chập hai net chỉ dựa vào DRC; hình trong Gerber và file khoan chưa được `check_devkit.py` so với PCB. Chờ người dùng duyệt thành yêu cầu, xem "Đề xuất thêm" trong `yeu-cau-kiem-thu.md`. Đã so tay ngày 30/12/2026 (PCB lúc đó có SHA-256 `f933d056…`): 8 lớp Gerber khớp, 297/297 lỗ khớp vị trí và đường kính ([bước 5.4](../kiem-thu/2026-12-30-mach-p4-nano.html#gate56)). Sau đó đổi FB1 làm mã SHA-256 của PCB khác đi. So lần xuất 31/12/2026 với lần ngay trước đó thì Gerber và file khoan chỉ khác ngày giờ. Sửa mạch thì phải so lại. Từ 31/12/2026 `tests/electrical.py` tự tìm hai net chạm nhau trên cùng lớp: 72 net, không có cặp nào. Phần so hình Gerber vẫn chưa làm.
 - [ ] **KIEM-6. Soát cuối.** *Chờ việc trước xong.* Ghi kết quả, kích thước hộp mới và phần chưa thử vào `report.md` và đặc tả; soát toàn bộ thay đổi; hỏi người dùng trước khi commit.
-- [ ] **KIEM-7. Đưa Hardware CI lên GitHub.** *Cần bạn mua hoặc chốt.* `python3 ci/run.py` chạy mọi phép kiểm, báo cáo ở `build/pr/report.html`. Workflow `.github/workflows/hardware-ci.yml` đã commit (`caffde0`) nhưng chưa chạy trên GitHub, vì nhánh `p4-nano` còn 3 commit chưa đẩy lên. Chạy trên máy ngày 31/12/2026 với `--profile pr`: 47 mục đạt, 0 công cụ lỗi, 2 không đạt (`MACH-3`, `MACH-4`), 6 chưa xác minh vì thiếu số đo. PR #2 đã gộp, nên cần mở PR mới. GitHub chỉ kiểm bản xuất đã commit trong `fab/`, không xuất lại từ KiCad.
 
 ### Đã xong nhưng còn phải nhớ
 
@@ -212,6 +211,7 @@ Chưa làm được ngày 30/12, chờ có board và kit thật. Mục đích: p
 - [x] **VO-10. Dựng lại file in và xem ảnh.** `enclosure/`: `base.stl`, `lid.stl`, `plate.stl`, `thu-camera.stl`, 8 ảnh và `product.glb`. **Chưa in**: chờ đo hàng thật (`VO-7`, `MUA-3`, `MUA-5`).
 - [x] **VO-11. Đưa hộp chi tiết lên trang 3D.** Vỏ, vị trí vít và đường cáp trên trang lấy thẳng từ `enclosure/enclosure.py` qua `web/3d-san-pham/nguon/vo.py`; sửa hộp thì chạy lại `dung.sh`. Đã chụp lại ảnh, bấm thử ở 375, 1024 và 1440 px. Bản phác PDF giữ nguyên làm lịch sử. Đã đưa lên trang công khai ngày 31/12/2026 (phiên bản 13).
 - [x] **Lỗi đã đóng (mã cũ, không có mã mới):** vành đồng U7.17, A1, A5, A6, A8, A12, B3, C1, C6, D1, D2, E6. Mục chỉ thuộc kit S3 đã bỏ: E1, E2, E3, E8, E11, E12, C7b.
+- [x] **KIEM-7. Đưa Hardware CI lên GitHub.** Xong 31/12/2026: lần chạy đầu đạt ở [PR #3](https://github.com/thangbienhoa3/esp32s3-door/pull/3), hết 5 phút 53 giây, kết quả giống trên máy: 47 mục đạt, 0 công cụ lỗi, 2 không đạt (`MACH-3`, `MACH-4`), 6 chưa xác minh vì thiếu số đo. Hai mục không đạt là lỗi đã biết nên không làm CI báo đỏ. Chạy trên máy bằng `python3 ci/run.py`, báo cáo ở `build/pr/report.html`. GitHub chỉ kiểm bản xuất đã commit trong `fab/`, không xuất lại từ KiCad.
 
 ### Trang 3D
 
@@ -224,9 +224,10 @@ https://www.vuquangthang.xyz/3d-san-pham/ đã theo mạch P4 từ ngày 30/12/2
 - **Đổi:** màn sang 4.0 inch MSP4031 (`MUA-4`), người dùng chốt và chấp nhận mức 50 °C (`MUA-9`). Kích thước hộp và mạch không đổi.
 - **Xong:** hộp chi tiết cho P4 (`VO-1` đến `VO-5`, `VO-8` đến `VO-10`) và đưa lên trang 3D công khai, phiên bản 13 (`VO-11`). Còn `VO-6`, `VO-7` chờ đo hàng thật.
 - **Xong:** đổi FB1 sang TDK 4 A (`MACH-1`), vì hao điện ít nhất trong ba phương án mô phỏng; khai loại chân U3, U6 (`KIEM-1`). Đã xuất lại `fab/devkit/`.
-- **Thêm:** `ci/run.py`, kiểm định mức, dò chập net và mô phỏng nguồn theo tình huống (Phase 0–3 của kế hoạch Hardware CI). Phần chưa xong: `KIEM-2`, `KIEM-7`.
+- **Thêm:** `ci/run.py`, kiểm định mức, dò chập net và mô phỏng nguồn theo tình huống (Phase 0–3 của kế hoạch Hardware CI). Phần chưa xong: `KIEM-2`.
 - **Đổi:** cách U7 bảo vệ quá dòng trong `MACH-4`: ngắt rồi thử lại, không ghì dòng ở 1 A.
 - **Thêm:** cách đo dòng kit bằng đồng hồ vạn năng và mốc tạm (`MUA-8`), vì không có máy hiện sóng.
+- **Xong:** CI chạy lần đầu trên GitHub, đạt (`KIEM-7`).
 - **Đổi:** tổng hợp ngày: đưa firmware lên việc thứ 2 vì không phải chờ hàng, chuyển việc xong sang mục 10, sửa các chỗ đã cũ ở `MACH-4`, `MACH-10`, `KIEM-5`, `KIEM-7`.
 
 ### 30/12/2026

@@ -233,7 +233,7 @@ https://www.vuquangthang.xyz/3d-san-pham/ đã theo mạch P4 từ ngày 30/12/2
 
 ### 01/01/2027
 
-- **Xong:** trang 3D có thêm mục và tình huống "Nối dây xuyên tường" (7 bước), "Xuyên tường" chuyển sang mặt cắt tường. Dựng lại theo mạch U8, chụp lại ảnh. Kiểm thử tab đạt ở 375, 1024, 1440 px. Chưa đưa lên web.
+- **Xong:** trang 3D có thêm mục và tình huống "Nối dây xuyên tường" (7 bước), "Xuyên tường" chuyển sang mặt cắt tường. Dựng lại theo mạch U8, chụp lại ảnh. Kiểm thử tab đạt ở 375, 1024, 1440 px. Đã đưa lên web, phiên bản 14.
 - **Đổi:** mã nguồn trang 3D đổi tên sang tiếng Anh theo yêu cầu người dùng: `web/3d-san-pham/nguon/` thành `web/product-3d/src/`. Địa chỉ web giữ nguyên.
 - **Xong:** đưa U8 thay D3 vào KiCad và xuất lại `fab/devkit/` (`MACH-13`), người dùng yêu cầu. Kiểm lại luật JLCPCB: 10 mã đạt, 1 cảnh báo chữ in như cũ. `MP-TAI-NHAY` từ không đạt thành đạt (`MACH-3`), `MP-CAU-DAO` vẫn không đạt (`MACH-4`). Bảng yêu cầu, script và mã nguồn trang 3D đổi theo.
 - **Đổi:** hai hộp lắp qua một bức tường nên dùng cáp bốn lõi 1 m có phích sẵn, nguồn 22 AWG và đôi RS-485 120 Ω. Giữ R24 12 kΩ (`MACH-4`, `MACH-5`). CI kiểm `MP-J4-1M`. [Báo cáo](report.md#mach-4) có 80 ca ngspice, bốn mức tải và nhiệt Cuprio bản 29 (`MACH-3`, `MACH-6`). Bản 30 chỉ thêm ghi chú. CI release còn hai mục không đạt.

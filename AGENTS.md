@@ -5,7 +5,7 @@
 Open `devkit/Door_face_terminal.kicad_pro` in KiCad 10. The `.kicad_sch` and `.kicad_pcb` files in `devkit/` contain the schematic and board layout of the outdoor unit, which connects to an ESP32-P4-NANO kit through two 2×13 ribbon cables (J10, J12). Its library tables point to symbols in `devkit/cuprio.kicad_sym` and footprints in `devkit/cuprio.pretty/`.
 
 - Check `docs/ky-thuat/pinmap.md` before changing connections. Update it alongside the schematic and the expected pin assignments in `docs/ky-thuat/yeu-cau-kiem-thu.md`.
-- Edit enclosure dimensions in `enclosure/enclosure.py`. It still models the old ESP32-S3-CAM box; the redesign for the P4 kit is tasks `VO-1` to `VO-10` in `docs/tien-do/ke-hoach.md`. Recheck connector cutouts and mounting holes whenever you move those features on the PCB.
+- Edit enclosure dimensions in `enclosure/enclosure.py`. It models the box for the ESP32-P4-NANO kit and the MSP4031 screen; open enclosure tasks are `VO-*` in `docs/tien-do/ke-hoach.md`. Recheck connector cutouts and mounting holes whenever you move those features on the PCB.
 - Keep manufacturing exports in `fab/`.
 - Technical references live in `docs/ky-thuat/`, status notes in `docs/tien-do/`.
 - `docs/tien-do/ke-hoach.md` is the only plan: tasks, open defects, decisions and a dated log. Never create another plan, to-do or defect file. Follow the update rules at its top, then run `docs/tien-do/ke-hoach.py` to rebuild the HTML.

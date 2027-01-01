@@ -8,10 +8,6 @@ Theo BOM của `devkit/`, tải ngày 28/12/2026, bổ sung D3, FB1 và OV5647 n
 | Màn `MSP4031`: sơ đồ mạch | [schematic](man-hinh/MSP4031_schematic.pdf) | như trên |
 | Màn `MSP4031`: kích thước | [size](man-hinh/MSP4031_size.pdf) | như trên |
 | Màn `MSP4031`: hướng dẫn | [user manual](man-hinh/MSP4031_user-manual.pdf) | như trên |
-| Màn `MSP3526` 3.5 inch (bản trước): thông số | [specification](man-hinh/MSP3526_specification.pdf) | [LCDWiki](https://www.lcdwiki.com/3.5inch_IPS_SPI_Module_ST7796) |
-| Màn `MSP3526`: sơ đồ mạch | [schematic](man-hinh/MSP3526_schematic.pdf) | như trên |
-| Màn `MSP3526`: kích thước | [size](man-hinh/MSP3526_size.pdf) | như trên |
-| Màn `MSP3526`: hướng dẫn | [user manual](man-hinh/MSP3526_user-manual.pdf) | như trên |
 | Chip điều khiển màn `ST7796S` | [driver](man-hinh/ST7796S_driver.pdf) | như trên |
 | Chip cảm ứng `FT6336U` | [touch](man-hinh/FT6336U_touch.pdf) | như trên |
 | Cáp dẹt màn `JS05A-14P-080-4-8` | [cáp](man-hinh/JS05A-14P-080-4-8_cap-det_C5371209.pdf) | [LCSC C5371209](https://www.lcsc.com/product-detail/C5371209.html) |
@@ -29,8 +25,8 @@ Theo BOM của `devkit/`, tải ngày 28/12/2026, bổ sung D3, FB1 và OV5647 n
 | U5 `LMR33630ADDAR` | [U5](nguon/U5_LMR33630ADDAR_C841384.pdf) | [TI SNVSAN3F](https://www.ti.com/lit/ds/symlink/lmr33630.pdf) |
 | U7 `TPS26600PWPR` | [TPS2660](nguon/TPS2660_eFuse-12V.pdf) | [TI SLVSDG2G](https://www.ti.com/lit/ds/symlink/tps2660.pdf) |
 | U3 `AMS1117-3.3` | [U3](nguon/U3_AMS1117-3.3_C6186.pdf) | [LCSC C6186](https://www.lcsc.com/product-detail/C6186.html) |
-| D3 `SSL34` | [D3](nguon/D3_SSL34_C382787.pdf); bản [SS34](nguon/D2-D3_SS34_C8678.pdf) là loại cũ, đã thay 30/12/2026 | [LCSC C382787](https://www.lcsc.com/product-detail/C382787.html) |
-| FB1 `MPZ2012S101AT000` | [FB1](nguon/FB1_MPZ2012S101AT000_C15957.pdf); bản [GZ2012D101TF](nguon/FB1_GZ2012D101TF_C1015.pdf) là loại cũ, đã thay 31/12/2026 | [JLCPCB C15957](https://jlcpcb.com/partdetail/C15957) |
+| U8 `LM66200DRLR`, thay D3 từ 01/01/2027 | [U8](nguon/U8_LM66200DRLR_C3235556.pdf) | [TI](https://www.ti.com/lit/ds/symlink/lm66200.pdf) |
+| FB1 `MPZ2012S101AT000` | [FB1](nguon/FB1_MPZ2012S101AT000_C15957.pdf) | [JLCPCB C15957](https://jlcpcb.com/partdetail/C15957) |
 | D4 `SMBJ15CA` | [D4](nguon/D4_SMBJ15CA_C19077570.pdf) | [LCSC C19077570](https://www.lcsc.com/product-detail/C19077570.html) |
 | Jack nguồn `DC-022B-2.0`, bắt trên vỏ hộp | [jack](nguon/DC-022B-2.0_C319097.pdf) | [LCSC C319097](https://www.lcsc.com/product-detail/C319097.html) |
 | L1 `SWPA6045S4R7MT` | [L1](nguon/L1_SWPA6045S4R7MT_C78804.pdf) | [Sunlord, bản trên diễn đàn TI](https://e2e.ti.com/cfs-file/__key/communityserver-discussions-components-files/196/SWPA6045-Series.pdf) |
@@ -44,4 +40,4 @@ Theo BOM của `devkit/`, tải ngày 28/12/2026, bổ sung D3, FB1 và OV5647 n
 | Tụ 100 nF `CC0603KRX7R9BB104` | [Yageo](thu-dong/C100nF_CC0603KRX7R9BB104_C14663.pdf) | [LCSC C14663](https://www.lcsc.com/product-detail/C14663.html) |
 | Điện trở 0603 UNI-ROYAL, FB2 (0 Ω) | [0603WAF](thu-dong/dien-tro_UNI-ROYAL-0603WAF.pdf) | [LCSC C25804](https://www.lcsc.com/product-detail/C25804.html) |
 
-Chưa có: bản vẽ bo camera 25 × 24 mm, xin của shop bán camera. Tài liệu của OV5640, ME6211, AP63205 và màn MSP4031 đã bỏ ngày 30/12/2026 vì mạch không còn dùng.
+Chưa có: bản vẽ bo camera 25 × 24 mm, xin của shop bán camera. Tài liệu của linh kiện không còn dùng đã bỏ: OV5640, ME6211, AP63205 ngày 30/12/2026; màn MSP3526, SS34, SSL34, GZ2012D101TF ngày 01/01/2027.

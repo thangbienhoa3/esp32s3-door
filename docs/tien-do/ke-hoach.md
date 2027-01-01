@@ -2,30 +2,241 @@
 
 Cập nhật 01/01/2027. Tổng hợp gần nhất: 31/12/2026. **Đây là file kế hoạch duy nhất của dự án.** Việc còn lại, lỗi cần sửa, quyết định và nhật ký đều nằm ở đây. Kết quả kiểm tra board ở [báo cáo](report.md), thiết kế ở [đặc tả](../specs/2026-12-27-tach-relay-vao-trong-nha-design.md), chân ở [bảng chân](../ky-thuat/pinmap.md).
 
-**Tình hình:** Chưa đặt board được. Giữ R24 12 kΩ và dùng cáp bốn lõi 1 m qua tường. U8 đã thay D3 trong `devkit/` và `fab/devkit/` ngày 01/01/2027, đạt luật JLCPCB. Còn phải đo tải và nhiệt của kit trước khi đặt. Trong lúc chờ hàng, làm firmware phần thử được trên máy tính.
+**Tình hình:** Phần cứng và phần mềm chạy song song, xong trước 15/05/2027. Có bảy chặng và bảy mốc ghép hai phần lại. Gấp nhất là đặt mua kit, màn và cáp trước 05/01. Mạch ngoài đã vẽ xong, chờ đo dòng của kit thật rồi mới đặt.
 
 **Cách cập nhật**
 
-1. Có thay đổi thì sửa ngay mục liên quan, rồi thêm một dòng vào [nhật ký](#11-nhật-ký) dưới ngày hôm đó: `Thêm`, `Đổi`, `Bỏ` hoặc `Xong`, kèm mã việc và lý do.
-2. Cuối mỗi ngày tổng hợp một lần, chưa kịp thì làm ngay đầu phiên kế tiếp: soát mục 1 đến 10 cho khớp nhật ký, bỏ ý trùng, chuyển việc xong sang mục 10, chọn lại việc tiếp theo, rút nhật ký của ngày còn vài dòng, ghi lại ngày "Tổng hợp gần nhất".
+1. Có thay đổi thì sửa ngay mục liên quan, rồi thêm một dòng vào [nhật ký](#12-nhật-ký) dưới ngày hôm đó: `Thêm`, `Đổi`, `Bỏ` hoặc `Xong`, kèm mã việc và lý do.
+2. Cuối mỗi ngày tổng hợp một lần, chưa kịp thì làm ngay đầu phiên kế tiếp: soát mục 1 đến 11 cho khớp nhật ký, bỏ ý trùng, chuyển việc xong sang mục 11, soát hạn trong lịch ở mục 1, rút nhật ký của ngày còn vài dòng, ghi lại ngày "Tổng hợp gần nhất".
 3. Không tạo file kế hoạch, danh sách việc hay danh sách lỗi khác. Bản cũ xem trong lịch sử git.
 4. Sửa xong chạy `docs/tien-do/ke-hoach.py` để dựng lại `ke-hoach.html`. Không sửa tay file HTML.
-5. Mã việc gồm tên phần và số nguyên: `MUA` mua và đo, `MACH` mạch, `KIEM` cách kiểm tra, `VO` vỏ hộp, `FW` firmware, `NHA` board trong nhà, `DIEN` cấp điện và thử. Việc mới lấy số kế tiếp trong phần đó. Không đánh số lại, không dùng lại mã đã bỏ. Số không phải thứ tự làm.
+5. Mã việc gồm tên phần và số nguyên: `MUA` mua và đo, `MACH` mạch, `KIEM` cách kiểm tra, `VO` vỏ hộp, `FW` firmware, `NHA` board trong nhà, `DIEN` cấp điện và thử, `BC` báo cáo. Việc mới lấy số kế tiếp trong phần đó. Không đánh số lại, không dùng lại mã đã bỏ. Số không phải thứ tự làm.
 6. Nhắc tới một việc thì viết tên kèm mã, ví dụ "Đổi FB1 (`MACH-1`)". Mã cũ như A13, 7.1 tra ở [bảng đổi mã](#mã-cũ-sang-mã-mới).
 7. Chỉ đánh dấu `[x]` khi có bằng chứng.
 8. Sau tên việc ghi việc đó đang chờ gì, in nghiêng: *Cần bạn mua hoặc chốt.*, *Chờ hàng về để đo.*, *Chờ việc trước xong.* hoặc *Chờ có board.* Không ghi gì là làm được ngay.
-9. Dòng "Tình hình" ở đầu file là tiêu đề của trang HTML: câu đầu là kết luận, sửa mỗi lần tổng hợp. Bản đồ tuyến nằm trong `ke-hoach.mau.html`, chỉ sửa khi thêm hoặc bỏ một chặng lớn.
+9. Dòng "Tình hình" ở đầu file là tiêu đề của trang HTML: câu đầu là kết luận, sửa mỗi lần tổng hợp. Đồ thị tiến độ tự dựng từ các bảng ở mục 1, không vẽ tay.
+10. Hạn của việc chỉ ghi ở bảng chặng trong mục 1, mỗi việc còn mở có đúng một dòng và thuộc đúng một khối trong bảng "Khối việc trên đồ thị". Việc con nằm ngay dưới việc, dạng `- [ ] 20/01. Tên`, hạn không muộn hơn việc mẹ. Dời hạn thì sửa bảng và ghi nhật ký kèm lý do. `ke-hoach.py` báo lỗi khi thiếu hạn hoặc hạn lệch.
 
-## 1. Việc tiếp theo
+## 1. Lịch theo chặng
 
-| Thứ tự | Việc | Ai làm | Chờ gì |
+Phần cứng và phần mềm chạy song song, gặp nhau ở bảy mốc ghép. Phần mềm viết trên máy tính và hai kit, nên board về muộn cũng không phải dừng. Hạn cuối là 15/05/2027, ngày 14 và 15/05 để dự phòng.
+
+**Giả định, chưa có nguồn xác nhận:** hàng trong nước về trước 20/01; board đặt ngày 20/02 về trước 10/03; trường không có mốc nộp sớm hơn. Sai cái nào thì dời hạn cái đó.
+
+### Bảy mốc ghép
+
+| Ngày | Mốc | Phần cứng giao | Phần mềm giao | Đạt khi |
+|---|---|---|---|---|
+| 20/01 | Kit về | Kit, màn, camera | Phần lõi đã test | Nạp được firmware, màn hiện hình |
+| 02/02 | Biết dòng của kit | Cách đo, đồng hồ | Firmware chạy đủ tải | Có số đo để chốt nguồn |
+| 27/02 | Hai kit nối nhau | Phần trong nhà trên bàn | Giao thức mã hoá | Đúng mặt và PIN thì relay đóng |
+| 13/03 | Board thật | Board đã qua kiểm cấp điện | Firmware từ chặng 2 | Kit chạy trên board, 5 V từ 4,5 V |
+| 28/03 | Đóng hộp | Hộp đã in, khoá, pin | Firmware đủ tính năng | Mở được khoá thật khi đóng nắp |
+| 25/04 | Thử xong | Cả bộ đã lắp | Bản firmware cuối | Chạy đủ bài thử trong đặc tả |
+| 15/05 | Demo | Cả bộ và nguồn | Bản đã đóng băng | Demo trọn ba lần liền |
+
+**Không được trễ:** đặt mua kit, màn, cáp ngày 05/01; đặt board ngày 20/02; nếu phải sửa mạch thì đặt lại trước 26/03 để hàng về trước 12/04.
+
+**Nếu trễ quá một tuần, đề xuất cắt theo thứ tự:** chống ảnh giả lớp 2 (`FW-8`), rồi trang giám sát qua mạng (phần W5500 trong `NHA-4`, nhật ký vẫn xem qua USB). Không cắt thử relay lúc khởi động, mã hoá, đo nguồn và báo cáo. Bạn quyết định trước khi cắt.
+
+### Chặng 1, 01/01 đến 17/01: mua hàng và viết phần lõi
+
+| Bên | Sản phẩm | Thành công khi |
+|---|---|---|
+| Phần cứng | Đơn hàng kit, màn, cáp, module trong nhà | Đã đặt đủ, có ngày giao ghi trong từng việc. |
+| Phần cứng | Bản mạch ngoài đã soát: tên tamper, câu trả lời của xưởng, script so Gerber | ERC 0 vi phạm, DRC 0 lỗi, CI không có lỗi mới. Xưởng trả lời đủ câu hỏi. |
+| Phần mềm | Dự án `firmware/` cho `esp32p4` | `idf.py build` không lỗi; số chân trong `board.h` trùng `pinmap.md`. |
+| Phần mềm | Ba phần lõi: tamper, nhập PIN, quay đầu ngẫu nhiên | Test trên máy tính đạt hết, có ca sai hướng, quá hạn, mất mặt, đổi người. |
+| Chung | Báo cáo chặng 1 | Bạn duyệt; có mẫu báo cáo và lịch nộp của trường. |
+
+**Không đạt thì:** Hàng giao muộn thì phần mềm làm tiếp giao thức `NHA-2` trên máy tính, không ngồi chờ.
+
+| Hạn | Việc | Bên | Ai làm |
 |---|---|---|---|
-| 1 | Mua kit, màn, hai cáp dẹt kèm một rào nối cao 2×13 (`MUA-1`, `MUA-3`, `MUA-4`) | Người dùng | Không |
-| 2 | Firmware phần thử được trên máy tính (`FW-1` đến `FW-3`, `FW-7`) | Claude | Không |
-| 3 | Đo camera, đầu cáp, màn thật rồi in thử `thu-camera.stl` (`MUA-6`, `VO-7`) | Người dùng | Hàng về |
-| 4 | Đo dòng và điện áp của kit khi tải nặng (`MUA-8`, `MACH-3`, `MACH-4`, `MACH-6`) | Người dùng | Kit |
-| 5 | Đặt board | Người dùng | Việc 4, chốt cách nạp USB (`MACH-2`), xưởng xác nhận thông số (`MACH-12`) |
-| 6 | Mua module cho phần trong nhà rồi lắp thử trên bàn (`MUA-10`, `NHA-1`) | Người dùng lắp, Claude viết firmware | Không |
+| 05/01 | Mua kit ESP32-P4-NANO (`MUA-1`) | Phần cứng | Bạn |
+| 05/01 | Mua hai cáp dẹt và rào nối cao (`MUA-3`) | Phần cứng | Bạn |
+| 05/01 | Mua màn MSP4031 (`MUA-4`) | Phần cứng | Bạn |
+| 10/01 | Mua bo relay và đồ đấu dây trong nhà (`MUA-10`) | Phần cứng | Bạn |
+| 10/01 | Chốt cách nạp USB (`MACH-2`) | Phần cứng | Bạn |
+| 12/01 | Ghi tên hai công tắc tamper lên mạch (`MACH-10`) | Phần cứng | Claude |
+| 13/01 | Soát lại phạm vi dùng Cuprio (`KIEM-3`) | Phần cứng | Claude |
+| 14/01 | Xét các phép DRC đang tắt (`KIEM-2`) | Phần cứng | Cả hai |
+| 14/01 | So Gerber và file khoan bằng script (`KIEM-5`) | Phần cứng | Cả hai |
+| 15/01 | Xác nhận thông số với xưởng (`MACH-12`) | Phần cứng | Bạn |
+| 06/01 | Đổi target sang `esp32p4` (`FW-1`) | Phần mềm | Claude |
+| 08/01 | Khai chân trong `board.h` (`FW-2`) | Phần mềm | Claude |
+| 12/01 | Phần lõi: tamper và nhập PIN (`FW-3`) | Phần mềm | Claude |
+| 15/01 | Chống ảnh giả lớp 1 (`FW-7`) | Phần mềm | Claude |
+| 17/01 | Báo cáo chặng 1 (`BC-1`) | Chung | Cả hai |
+
+### Chặng 2, 18/01 đến 03/02: đo hàng thật và chạy trên kit
+
+| Bên | Sản phẩm | Thành công khi |
+|---|---|---|
+| Phần cứng | Bảng số đo kit, camera, đầu cáp, phích | Mọi kích thước đang giả định trong `enclosure.py` có số đo thật. |
+| Phần cứng | Khung chống cắm ngược và miếng thử camera đã in | Cắm đúng thì vào, xoay 180° không vào; camera lắp vừa, ảnh rõ ở 50–70 cm. |
+| Phần cứng | Số đo dòng 5 V của kit | Có dòng khi màn, camera, nhận diện cùng chạy, để quyết định nguồn. |
+| Phần mềm | Firmware chạy trên kit: màn, cảm ứng, camera, nhận diện | Phím dưới 100 ms, camera từ 10 hình/giây, nhận người trong 2 giây. |
+| Phần mềm | Test giao thức trên máy tính | Phát lại, sửa 1 bit, sai khoá, trễ quá 100 ms, trùng mã: không ca nào mở khoá. |
+| Chung | Báo cáo chặng 2 | Bạn duyệt; số đo có ảnh chụp kèm theo. |
+
+**Không đạt thì:** Dòng trung bình trên 0,8 A thì xem lại nguồn trước khi đặt board. Nhận diện quá 2 giây thì giảm cỡ ảnh, đo lại.
+
+| Hạn | Việc | Bên | Ai làm |
+|---|---|---|---|
+| 21/01 | Đo phích và công tắc (`MUA-5`) | Phần cứng | Bạn |
+| 22/01 | Đo kit, camera và cáp thật (`MUA-6`) | Phần cứng | Bạn |
+| 26/01 | In thử chỗ gắn camera (`VO-7`) | Phần cứng | Cả hai |
+| 29/01 | Khung chống cắm ngược (`VO-6`) | Phần cứng | Cả hai |
+| 02/02 | Đo dòng khi màn, camera, nhận diện cùng chạy (`MUA-8`) | Phần cứng | Bạn |
+| 25/01 | Trình điều khiển màn, cảm ứng, tamper, RS-485 (`FW-4`) | Phần mềm | Claude |
+| 27/01 | Chạy camera (`FW-5`) | Phần mềm | Claude |
+| 31/01 | Phát hiện và nhận diện mặt (`FW-6`) | Phần mềm | Claude |
+| 03/02 | Báo cáo chặng 2 (`BC-2`) | Chung | Cả hai |
+
+### Nghỉ Tết, 04/02 đến 14/02
+
+Không xếp việc. Chặng 1 hoặc 2 trễ thì dùng những ngày này để bù.
+
+### Chặng 3, 15/02 đến 28/02: đặt board, hai kit nói chuyện được
+
+| Bên | Sản phẩm | Thành công khi |
+|---|---|---|
+| Phần cứng | Đơn đặt board ngoài và board đấu dây, kèm file xưởng | CI đạt trừ lỗi đã biết và có lý do; đã xem DFM và góc xoay U8. |
+| Phần cứng | Phần trong nhà chạy trên bàn bằng module | Bật nguồn, RESET, nạp firmware, mỗi việc 10 lần: relay không đóng lần nào. |
+| Phần cứng | Đơn mua khoá, bộ lưu điện, module đợt hai | Bộ lưu điện chọn theo dòng đã đo. |
+| Phần mềm | Giao thức mã hoá chạy giữa hai kit | Đúng mặt và PIN thì relay trong nhà đóng; PIN sai 5 lần thì khoá 5 phút, rút điện vẫn khoá. |
+| Phần mềm | Giao diện trên màn | Bạn duyệt bản mẫu; bấm đúng 4 góc và giữa, nhìn nghiêng vẫn đọc được. |
+| Chung | Báo cáo chặng 3 | Bạn duyệt. |
+
+**Không đạt thì:** Chưa đủ số đo để chốt nguồn thì lùi đặt board tối đa một tuần. Phần mềm vẫn chạy tiếp trên hai kit.
+
+| Hạn | Việc | Bên | Ai làm |
+|---|---|---|---|
+| 20/02 | Đặt board (`MACH-14`) | Phần cứng | Cả hai |
+| 20/02 | Mua khoá, bộ lưu điện, module đợt hai (`MUA-11`) | Phần cứng | Bạn |
+| 24/02 | Lắp phần trong nhà bằng bo Relay-6CH (`NHA-1`) | Phần cứng | Cả hai |
+| 25/02 | Kiểm mức RS-485 trong nhà (`NHA-3`) | Phần cứng | Bạn |
+| 25/02 | Giao diện trên màn hình (`FW-9`) | Phần mềm | Claude |
+| 27/02 | Giao thức mã hoá (`NHA-2`) | Phần mềm | Claude |
+| 28/02 | Báo cáo chặng 3 (`BC-3`) | Chung | Cả hai |
+
+### Chặng 4, 01/03 đến 21/03: board thật lên điện, phần mềm đủ tính năng
+
+| Bên | Sản phẩm | Thành công khi |
+|---|---|---|
+| Phần cứng | Board ngoài chạy với kit thật | 5 V tại kit từ 4,5 V, +5V từ 4,70 V, +3V3 trong 3,135–3,465 V, dòng 12 V dưới 0,95 A. |
+| Phần cứng | Bảng đo nhiệt và nguồn, so với mô phỏng | Lõi U3, U5 tối đa 110 °C; bật nguồn 20 lần với tải lớn nhất, U7 không ngắt lặp lại. |
+| Phần cứng | Board đấu dây, khoá và bộ lưu điện | Mở bằng chìa và cần gạt khi mất điện, 20 lần mỗi kiểu đều được; rút điện 20 lần không board nào khởi động lại. |
+| Phần mềm | Đăng ký người dùng từ laptop | Các ca lỗi không lưu mẫu, PIN hay quyền; không nhấn nút xác nhận thì không đăng ký được; laptop không giữ ảnh và PIN. |
+| Phần mềm | Nhật ký và trang giám sát | Ngắt nguồn khi đang ghi chỉ mất bản ghi đang ghi; trang không có lệnh mở cửa, sai mật khẩu 5 lần thì khoá. |
+| Chung | Báo cáo chặng 4 | Bạn duyệt và chốt có đặt lại board không. |
+
+**Không đạt thì:** Nguồn không đạt thì sửa mạch và đặt lại trước 26/03. Phần mềm vẫn chạy tiếp trên hai kit.
+
+| Hạn | Việc | Bên | Ai làm |
+|---|---|---|---|
+| 11/03 | Cấp 12 V khi chưa nối kit (`DIEN-1`) | Phần cứng | Bạn |
+| 11/03 | Đo thông mạch hai cáp (`DIEN-2`) | Phần cứng | Bạn |
+| 12/03 | Đo điện ở đầu cáp phía kit (`DIEN-3`) | Phần cứng | Bạn |
+| 13/03 | Nối kit, nâng dần dòng (`DIEN-4`) | Phần cứng | Bạn |
+| 13/03 | Kiểm phích J4 (`DIEN-5`) | Phần cứng | Bạn |
+| 16/03 | Thử công tắc tamper thật (`DIEN-8`) | Phần cứng | Bạn |
+| 16/03 | Khoá và bộ lưu điện (`NHA-5`) | Phần cứng | Bạn |
+| 16/03 | PCB chuyển đổi trong nhà (`NHA-8`) | Phần cứng | Cả hai |
+| 17/03 | Đo `RS485_TX` với cáp thật (`DIEN-6`) | Phần cứng | Bạn |
+| 17/03 | Xem sóng SPI của màn (`DIEN-7`) | Phần cứng | Bạn |
+| 18/03 | 5 V tại kit (`MACH-3`) | Phần cứng | Cả hai |
+| 18/03 | U7 ngắt khi tải nặng (`MACH-4`) | Phần cứng | Cả hai |
+| 18/03 | Nguồn yếu và tải nặng (`MACH-5`) | Phần cứng | Cả hai |
+| 19/03 | Nhiệt nguồn (`MACH-6`) | Phần cứng | Cả hai |
+| 19/03 | Tụ X5R ở vùng nóng (`MACH-7`) | Phần cứng | Bạn |
+| 19/03 | Dao động 12V_IN gần U7 (`MACH-8`) | Phần cứng | Bạn |
+| 19/03 | Tụ đầu ra U3 (`MACH-9`) | Phần cứng | Bạn |
+| 20/03 | Đo phần Cuprio không mô phỏng được (`KIEM-4`) | Phần cứng | Cả hai |
+| 14/03 | Đăng ký người dùng từ laptop (`NHA-6`) | Phần mềm | Claude |
+| 21/03 | Nhật ký và trang giám sát (`NHA-4`) | Phần mềm | Claude |
+| 21/03 | Báo cáo chặng 4 (`BC-4`) | Chung | Cả hai |
+
+### Chặng 5, 22/03 đến 11/04: đóng hộp và ghép thành một bộ
+
+| Bên | Sản phẩm | Thành công khi |
+|---|---|---|
+| Phần cứng | Hộp ngoài đã in và lắp đủ | Mở đóng nắp 20 lần, hình và cảm ứng không mất; dây 12 V cách tamper ít nhất 3 mm. |
+| Phần cứng | Số đo khi đóng hộp và khi chuyển sang pin | 5 V tại kit từ 4,5 V; lưng camera dưới 60 °C; không khởi động lại khi chuyển nguồn. |
+| Phần mềm | Bản firmware ứng viên | Build sạch, test đạt hết, chạy trên board thật trong hộp. |
+| Phần mềm | Bảng thử giả mạo | Đủ bốn loại, mỗi loại 20 lần, ghi tỉ lệ lọt và từ chối nhầm. Chưa có ngưỡng đạt, bạn chốt trước 08/04. |
+| Chung | Một bộ hoàn chỉnh và báo cáo chặng 5 | Mở được khoá thật bằng khuôn mặt và PIN, 10 lần liền. |
+
+**Không đạt thì:** Hộp kẹt hoặc nóng thì in lại phần lỗi, phần mềm thử tiếp với board để ngoài. Mô hình AI không đạt thì tắt, giữ quay đầu và PIN.
+
+| Hạn | Việc | Bên | Ai làm |
+|---|---|---|---|
+| 28/03 | In và lắp hộp (`VO-12`) | Phần cứng | Cả hai |
+| 01/04 | Đo lúc bộ lưu điện chuyển nguồn (`DIEN-9`) | Phần cứng | Bạn |
+| 05/04 | Nhiệt và sụt áp khi đóng hộp (`DIEN-10`) | Phần cứng | Bạn |
+| 05/04 | Ghi rõ giới hạn chống nước (`DIEN-11`) | Phần cứng | Cả hai |
+| 08/04 | Chống ảnh giả lớp 2, thử nghiệm (`FW-8`) | Phần mềm | Cả hai |
+| 10/04 | Build sạch, thử giả mạo (`FW-10`) | Phần mềm | Cả hai |
+| 11/04 | Báo cáo chặng 5 (`BC-5`) | Chung | Cả hai |
+
+### Chặng 6, 12/04 đến 29/04: thử cả hệ thống
+
+| Bên | Sản phẩm | Thành công khi |
+|---|---|---|
+| Chung | Bảng kết quả mọi bài thử của bản đồ án | Chạy đủ bài, có số đo; bài không đạt ghi rõ lý do và cách xử lý. |
+| Chung | Kết quả relay và tamper | Relay không đóng qua 50 lần bật nguồn và 50 lần reset; cạy hộp báo động trong 500 ms. |
+| Chung | Kết quả nhận diện | 5 người đã đăng ký, mỗi người đúng ít nhất 19/20 lần; không người lạ nào được nhận. |
+| Chung | Kết quả chạy lâu | 24 giờ với cáp 1 m không báo động giả; chạy pin từ 2 giờ. |
+| Chung | Báo cáo chặng 6 | Bạn duyệt; số liệu khớp `report.md` và đặc tả. |
+
+**Không đạt thì:** Lỗi an toàn (relay tự đóng, người lạ mở được) phải sửa xong mới demo. Lỗi khác ghi thành giới hạn.
+
+| Hạn | Việc | Bên | Ai làm |
+|---|---|---|---|
+| 25/04 | Thử cả hệ thống (`DIEN-12`) | Chung | Cả hai |
+| 28/04 | Soát cuối (`KIEM-6`) | Chung | Claude |
+| 29/04 | Báo cáo chặng 6 (`BC-6`) | Chung | Cả hai |
+
+### Chặng 7, 30/04 đến 15/05: báo cáo tổng và demo
+
+| Bên | Sản phẩm | Thành công khi |
+|---|---|---|
+| Chung | Quyển báo cáo tổng | Đúng mẫu của trường, giảng viên đã góp ý, bản nộp chốt ngày 09/05. |
+| Chung | Slide, kịch bản và video dự phòng | Demo trọn ba lần liền không lỗi. |
+
+**Không đạt thì:** Demo trực tiếp hỏng thì chiếu video dự phòng.
+
+| Hạn | Việc | Bên | Ai làm |
+|---|---|---|---|
+| 09/05 | Báo cáo tổng (`BC-7`) | Chung | Cả hai |
+| 13/05 | Slide và tập demo (`BC-8`) | Chung | Cả hai |
+
+### Khối việc trên đồ thị
+
+Đồ thị ở đầu trang HTML dựng từ bảng này. Ngày kết thúc lấy theo hạn muộn nhất của các việc trong khối.
+
+| Bên | Khối việc | Bắt đầu | Gồm |
+|---|---|---|---|
+| Phần cứng | Mua hàng | 02/01 | `MUA-1`, `MUA-3`, `MUA-4`, `MUA-10` |
+| Phần cứng | Soát mạch, hỏi xưởng | 05/01 | `MACH-2`, `MACH-10`, `MACH-12`, `KIEM-2`, `KIEM-3`, `KIEM-5` |
+| Phần cứng | Đo hàng, in thử | 20/01 | `MUA-5`, `MUA-6`, `MUA-8`, `VO-6`, `VO-7` |
+| Phần cứng | Đặt board | 15/02 | `MACH-14` |
+| Phần cứng | Lắp phần trong nhà | 15/02 | `MUA-11`, `NHA-1`, `NHA-3` |
+| Phần cứng | PCB chuyển đổi trong nhà | 17/02 | `NHA-8` |
+| Phần cứng | Khoá, pin | 01/03 | `NHA-5` |
+| Phần cứng | Cấp điện, đo board | 10/03 | `DIEN-1`, `DIEN-2`, `DIEN-3`, `DIEN-4`, `DIEN-5`, `DIEN-6`, `DIEN-7`, `DIEN-8`, `MACH-3`, `MACH-4`, `MACH-5`, `MACH-6`, `MACH-7`, `MACH-8`, `MACH-9`, `KIEM-4` |
+| Phần cứng | In, lắp và đo hộp | 22/03 | `VO-12`, `DIEN-9`, `DIEN-10`, `DIEN-11` |
+| Phần mềm | Lõi trên máy tính | 02/01 | `FW-1`, `FW-2`, `FW-3`, `FW-7` |
+| Phần mềm | Giao thức mã hoá | 18/01 | `NHA-2` |
+| Phần mềm | Firmware trên kit | 20/01 | `FW-4`, `FW-5`, `FW-6` |
+| Phần mềm | Giao diện màn hình | 15/02 | `FW-9` |
+| Phần mềm | Đăng ký từ laptop | 24/02 | `NHA-6` |
+| Phần mềm | Nhật ký, trang giám sát | 01/03 | `NHA-4` |
+| Phần mềm | Chống ảnh giả, bản cuối | 22/03 | `FW-8`, `FW-10` |
+| Chung | Thử cả hệ thống | 12/04 | `DIEN-12`, `KIEM-6` |
+| Chung | Báo cáo tổng, slide | 30/04 | `BC-7`, `BC-8` |
+| Chung | Báo cáo từng chặng | theo hạn | `BC-1`, `BC-2`, `BC-3`, `BC-4`, `BC-5`, `BC-6` |
 
 ## 2. Quyết định đã chốt
 
@@ -40,29 +251,103 @@ Cập nhật 01/01/2027. Tổng hợp gần nhất: 31/12/2026. **Đây là file
 | 31/12/2026 | Màn đổi sang 4.0 inch MSP4031, thay MSP3526 3.5 inch. Chấp nhận mức 50 °C, không lắp nơi nắng (`MUA-9`) |
 | 01/01/2027 | Thử U8 [LM66200DRLR](https://www.ti.com/lit/ds/symlink/lm66200.pdf) thay D3 trên [board Cuprio hiện có](https://cuprio.dev/app/connect/ffdca114-6f15-44bf-8ae6-3356dfc95e7b) để giảm sụt áp. Giữ U5 ở 5,1 V. Cùng ngày đã đưa vào KiCad (`MACH-13`). |
 | 01/01/2027 | [Cáp J4 xuyên tường](../ky-thuat/pinmap.md#j4-cáp-ra-bộ-trong-nhà) dài khoảng 1 m, hai đầu lắp phích, không đổi chân PCB. |
-| 01/01/2027 | Phần trong nhà của bản đồ án lắp bằng kit ESP32-S3 và module có sẵn, không vẽ PCB (`NHA-1`). PCB riêng để dành cho bản lắp thật |
+| 01/01/2027 | Phần trong nhà của bản đồ án dùng bo làm sẵn Waveshare ESP32-S3-Relay-6CH, thêm module W5500 và DS3231. Không vẽ PCB nào cho phần này (`NHA-1`, `MUA-10`). PCB riêng để dành cho bản lắp thật |
+| 01/01/2027 | Trong hộp trong nhà không dùng dây dupont rời. Phương án chính, tạm chốt: một PCB chuyển đổi nhỏ có đầu JST XH, cắm lên bo Relay-6CH, W5500 và DS3231 cắm thẳng lên đó (`NHA-8`). Dự phòng nếu không kịp: cáp bấm sẵn và bo Pico-RTC-DS3231. Quyết định ngày 20/02. Thay phần "không vẽ PCB nào" ở dòng trên |
+| 01/01/2027 | Máng đi dây trong hộp trong nhà là máng răng lược mua rời, lắp vào hộp, không in liền với vỏ (`MUA-10`) |
 
 ## 3. Mua và đo
 
+### Danh sách mua kèm hình
+
+Chia ba đợt theo hạn đặt. Ảnh kit, bo relay của Waveshare, ảnh màn của LCDWiki; hình còn lại chụp từ mô hình 3D của dự án hoặc vẽ minh hoạ, hàng thật có thể khác dáng. Giá USD là giá trên trang hãng ngày 01/01/2027, chưa gồm phí gửi và thuế. Ô ghi "hỏi shop" là chưa có giá.
+
+**Đợt 1, đặt trước 05/01: hộp ngoài.** Cần sớm nhất, vì phải đo dòng của kit rồi mới đặt được mạch in.
+
+| Món | Hình | Phải đúng | Số lượng | Giá và nơi mua |
+|---|---|---|---|---|
+| Kit ESP32-P4-NANO (`MUA-1`) | ![Kit ESP32-P4-NANO](hinh/kit.webp) | Bản mua rời, không mua bộ KIT-A | 1 | Từ 19,99 USD, [Waveshare](https://www.waveshare.com/esp32-p4-nano.htm) |
+| Màn MSP4031 4.0 inch (`MUA-4`) | ![Màn MSP4031 mặt trước](hinh/man.webp) | Cảm ứng điện dung, 320 × 480, ST7796S. Không lấy MSP4030, MSP4021 | 1 | Hỏi shop, [Shopee](https://shopee.vn/product/972724310/27616112294) |
+| Cổng cáp của màn (`MUA-4`) | ![Mặt sau màn MSP4031 có cổng cáp dẹt](hinh/man-sau.webp) | Dùng ảnh này để hỏi shop: mặt sau phải có cổng cáp dẹt 14 chân | đi kèm màn | |
+| Cáp dẹt của màn (`MUA-4`) | ![Cáp dẹt 14 sợi dài 80 mm](hinh/ffc.svg) | 14 sợi, bước 0,5 mm, dài 80 mm, tiếp điểm cùng mặt. Cáp 100 mm cũng xếp vừa | 2, một để dự phòng | Hỏi shop |
+| Cáp dẹt 2×13 (`MUA-3`) | ![Cáp dẹt hai đầu IDC 2×13](hinh/idc.webp) | 26 sợi, bước 2,54 mm. Khoảng cách giữa hai đầu: một sợi 30 mm, một sợi 85 mm. Đầu dài không quá 38 mm | 2, kèm 1 rào nối cao 2×13 (8,5 mm) | Hỏi shop, có thể phải đặt bấm |
+| Camera OV5647 (`MUA-2`) | ![Camera OV5647 và cáp](hinh/camera.webp) | **Đã mua 30/12/2026** | 1 | |
+
+**Đợt 2, đặt trước 10/01: bộ trong nhà và đồ đấu dây.**
+
+| Món | Hình | Phải đúng | Số lượng | Giá và nơi mua |
+|---|---|---|---|---|
+| Bo ESP32-S3-Relay-6CH (`MUA-10`) | ![Bo Waveshare ESP32-S3-Relay-6CH](hinh/relay.webp) | SKU 26756. Không lấy bản 8DI-8DO hoặc 8DI-8RO | 1 | 28,99 USD, [Waveshare](https://www.waveshare.com/esp32-s3-relay-6ch.htm) |
+| Nguồn 12 V (`MUA-10`) | ![Adapter 12 V](hinh/adapter.webp) | 12 V một chiều, 3 A, dương ở giữa. Không lấy loại AC | 1 | Hỏi shop |
+| Cút nối và cầu chì (`MUA-10`) | ![Cút nối năm lỗ và cầu chì](hinh/cut.webp) | Cút cần gạt năm lỗ. Cầu chì ống 3 A và 1 A, kèm vỏ có dây; mua dư vài ống 1 A | 2 cút, 2 vỏ | Hỏi shop |
+| Máng răng lược có nắp (`MUA-10`) | ![Máng răng lược, trái: đậy nắp, phải: mở nắp](hinh/mang.webp) | Rộng 15 mm, cao tối đa 30 mm tính cả nắp, cắt 96 mm | 1 đoạn | Hỏi shop |
+| Cáp bốn lõi (`MUA-10`) | ![Cáp bốn lõi xuyên tường](hinh/cap4.webp) | Hai lõi nguồn 22 AWG và một đôi xoắn 120 Ω | khoảng 1 m, mua 2 m | Hỏi shop |
+| Phích J4 cho hộp ngoài (`MUA-10`) | ![Phích vít bốn cực cắm vào J4](hinh/phich.webp) | Phích cái bắt vít 4 cực, bước 3,81 mm, hợp đế [WJ15EDGRC-3.81-4P](https://www.lcsc.com/product-detail/C7245.html) | 2, một để dự phòng | Hỏi shop |
+| Công tắc chống cạy (`MUA-10`) | ![Hai công tắc tamper có dây](hinh/tamper.webp) | Omron D2F-01L, có cần gạt. Kèm phích JST PH 2 chân, bước 2,0 mm, bấm sẵn dây | 2 công tắc, 2 phích | Hỏi shop |
+| Linh kiện nhỏ (`MUA-10`) | ![Diode, trở và ống co nhiệt](hinh/do-nho.svg) | Diode 1N4007 gắn tại khoá; trở 33 kΩ và 10 kΩ chia áp báo mất điện | 1 diode, mỗi loại 1 trở, nên mua dư | Hỏi shop |
+
+Mua thêm, không cần hình: dây cắm đực cái (chỉ để thử trên bàn), đầu cos pin rỗng, dây rút, băng dính hai mặt, vít M2, M2.5, M3, M4. Nếu demo riêng hộp ngoài thì thêm jack DC, một cầu chì 1 A và một cút nối hai dây.
+
+**Chỉ mua khi ngày 20/02 phải chuyển sang dự phòng:**
+
+| Món | Hình | Phải đúng | Số lượng | Giá và nơi mua |
+|---|---|---|---|---|
+| Bo Pico-RTC-DS3231 (`NHA-8`) | ![Bo Waveshare Pico-RTC-DS3231](hinh/pico-rtc-ds3231.webp) | Bo Waveshare 52 × 21 mm, dùng GPIO4, 5 | 1, kèm pin CR1220 | 8,99 USD, [Waveshare](https://www.waveshare.com/pico-rtc-ds3231.htm) |
+| Cáp bấm sẵn (`NHA-8`) | ![Cáp bấm sẵn cho W5500 và cảm biến cửa](hinh/cap-bam-san.svg) | Nhiều dây chung một vỏ, bước 2,54 mm. Cáp W5500 dài tối đa 10 cm. Kèm ống lưới và kẹp giữ dây | 1 bộ | Hỏi shop |
+
+**Đợt 3, đặt trước 20/02: khoá, pin và module.** W5500 và DS3231 cần đặt trước 25/01 để có hàng mà đo. Chọn bộ lưu điện sau khi đo dòng ở `MUA-8`, nên đừng mua sớm.
+
+| Món | Hình | Phải đúng | Số lượng | Giá và nơi mua |
+|---|---|---|---|---|
+| Chốt điện 12 V (`MUA-11`) | ![Chốt điện có cần gạt](hinh/khoa.webp) | Thường khoá: mất điện vẫn khoá. Tối đa 1 A, có ổ chìa ngoài và cần gạt trong | 1 | Hỏi shop |
+| Bộ lưu điện 12 V (`MUA-11`) | ![Bộ lưu điện 12 V](hinh/ups.webp) | Ngõ ra ổn định 12 V. Đặc tả ghi ít nhất 2 A; nên chọn 3 A vì tổng có thể tới 2,2 A. Pin từ 27 Wh, có mạch bảo vệ | 1 | Hỏi shop |
+| Module mạng W5500 (`MUA-11`) | ![Module W5500](hinh/w5500.webp) | Chạy 3,3 V, có cổng RJ45, giao tiếp SPI | 1 | Hỏi shop |
+| Đồng hồ DS3231 (`MUA-11`) | ![Module DS3231](hinh/ds3231.webp) | Module rời chạy 3,3 V, có chỗ lắp pin cúc áo. Nếu có mạch sạc pin thì phải ngắt khi dùng CR2032 | 1, kèm pin | Hỏi shop |
+| Đầu JST XH (`NHA-8`) | | 2 chân, bước 2,5 mm: đế hàn lên PCB và phích bấm sẵn dây. Cho cảm biến cửa, nút, LED, báo mất điện | 4 cặp, mua dư 2 | Hỏi shop |
+| Nút và đèn (`MUA-11`) | ![Nút nhấn và đèn LED](hinh/nut.webp) | Nút nhấn nhả, LED xanh 3 mm kèm trở hạn dòng, một miếng bo đục lỗ | 1 bộ | Hỏi shop |
+| Cảm biến cửa (`MUA-11`) | ![Công tắc từ gắn cửa](hinh/cambien.webp) | Công tắc từ hai dây, đóng mạch khi cửa đóng | 1 cặp | Hỏi shop |
+
+Mạch in đặt riêng ở `MACH-14`, không nằm trong ba đợt này.
+
+### Việc mua và đo
+
 - [ ] **MUA-1. Mua kit ESP32-P4-NANO.** *Cần bạn mua hoặc chốt.* Mua rời, không mua bộ KIT-A vì camera của bộ đó quá hẹp (ống kính 6 mm, phải đứng cách khoảng 0,9 m).
+  - [ ] 03/01. Hỏi shop: đúng bản mua rời, còn hàng, ngày giao.
+  - [ ] 05/01. Đặt mua, ghi ngày giao dự kiến vào đây.
 - [ ] **MUA-3. Mua hai cáp dẹt 2×13.** *Cần bạn mua hoặc chốt.* Theo mô hình hộp, đo giữa hai đầu cáp: P1 khoảng 30 mm, P2 khoảng 85 mm. Đầu P1 cần thêm một rào nối cao 2×13 (8,5 mm) để vượt giắc loa. Đo đầu IDC: mô hình lấy 38 × 6,1 × 8,7 mm; nếu dài hơn 38 mm thì đầu P2 đè lên nút RESET.
+  - [ ] 05/01. Đặt hai cáp và rào nối cao 2×13.
+  - [ ] 05/01. Hỏi chiều dài đầu IDC, không quá 38 mm.
 - [ ] **MUA-4. Mua màn MSP4031.** *Cần bạn mua hoặc chốt.* Đổi từ MSP3526 3.5 inch ngày 31/12/2026. Chọn đúng 4.0 inch, cảm ứng điện dung, có cổng cáp dẹt 14 chân; MSP4030 là bản không cảm ứng, MSP4021 là cảm ứng điện trở, đều không dùng. [Shopee](https://shopee.vn/product/972724310/27616112294) ghi chung 2.8/3.2/3.5 và "Mps4031" nên phải hỏi có đúng bản 4.0 inch không. Đo màn thật: bo 60,88 × 108 mm, lỗ 54,88 × 102 mm, thứ tự 14 chân so với J3.
+  - [ ] 03/01. Hỏi shop đúng bản 4.0 inch, cảm ứng điện dung.
+  - [ ] 05/01. Đặt mua màn, kèm cáp dẹt 14 sợi 80 mm.
 - [ ] **MUA-5. Đo phích và công tắc.** *Chờ hàng về để đo.* Lỗ cáp ở lưng hộp ngoài là 9,5 mm (`CABLE_HOLE`), phích bốn cực bước 3,81 mm rộng khoảng 15 mm, nên phích lắp sẵn không chui qua được. Phải để trần đầu phía ngoài, luồn xong mới siết phích, hoặc khoét lỗ rộng hơn. Cần chốt thêm chỗ để phần dây thừa của cáp 1 m. Đo phích J4, công tắc tamper, đường kính dây, jack và vỏ cầu chì.
+  - [ ] 21/01. Đo phích J4, công tắc tamper, dây, jack, vỏ cầu chì.
+  - [ ] 21/01. Chốt cách luồn phích qua lỗ 9,5 mm và chỗ để dây thừa.
 - [ ] **MUA-6. Đo kit và cáp thật.** *Chờ hàng về để đo.* Thứ tự chân và chiều rãnh của hai cáp dẹt, đầu IDC có vướng giắc loa ở P1 không, dòng tiêu thụ của kit, độ nét camera ở 50–70 cm. Với camera, xem thêm: tiêu cự khoảng 3,6 mm, có kính lọc hồng ngoại, bo khoảng 25 × 24 mm, cáp 15 chân, ảnh lúc thiếu sáng (thiếu thì thêm đèn trắng).
+  - [ ] 20/01. Đo đầu IDC, thứ tự chân, chiều rãnh.
+  - [ ] 21/01. Đo bo camera và tiêu cự.
+  - [ ] 22/01. Chụp thử ở 50–70 cm, ban ngày và thiếu sáng.
 - [ ] **MUA-8. Chạy thử màn, camera và nhận diện cùng lúc trên kit.** *Chờ hàng về để đo.* Phím dưới 100 ms, camera từ 10 hình/giây, nhận người trong 2 giây. Đo dòng 5 V của kit lúc đó.
+  - [ ] 01/02. Đo tốc độ phím, camera, nhận diện.
+  - [ ] 02/02. Đo dòng 5 V trung bình khi tất cả cùng chạy.
+  - [ ] 02/02. Chọn bước tiếp theo theo mốc 0,5 A và 0,8 A bên dưới.
   - Chỉ có đồng hồ vạn năng: đo ở lỗ 10 A, mắc nối tiếp dây 5 V, giữ Wi-Fi tắt. Đồng hồ chỉ cho dòng trung bình, không thấy đỉnh ngắn.
   - Mốc tạm, tự đặt để chừa chỗ cho đỉnh: trung bình dưới 0,5 A thì rủi ro thấp; 0,5–0,8 A thì mượn máy hiện sóng đo đỉnh; trên 0,8 A thì xem lại nguồn (`MACH-3`, `MACH-4`).
   - Ước lượng 31/12/2026: khoảng 0,66 A ở 4,5 V khi tắt Wi-Fi. Camera 250 mA và hiệu suất 85% là giả định, chưa có số đo công bố của kit.
-- [ ] **MUA-10. Mua kit và module cho phần trong nhà.** *Cần bạn mua hoặc chốt.* Dùng cho `NHA-1`. Chưa chọn mã hàng, chưa hỏi giá.
-  - **Kit ESP32-S3** có sẵn chân cắm, đủ các GPIO trong [bảng gán chân board trong](../specs/2026-12-27-tach-relay-vao-trong-nha-design.md#gán-chân-board-trong). Kit S3 cũ còn thì xem lại có dùng được không.
-  - **Đế mở rộng có vít** đúng số chân và bề rộng của kit, để bắt dây khỏi hàn.
-  - **Module relay 1 kênh:** cuộn 5 V, kích mức cao, nhận tín hiệu 3,3 V. Không mua loại kích mức thấp: cửa có thể tự mở lúc khởi động.
-  - **Module RS-485** chạy 3,3 V (MAX3485 hoặc SP3485), có chân DE/RE. Không mua MAX485 loại 5 V: có thể làm hỏng chân ESP32-S3.
-  - **Module hạ áp 12 V xuống 5 V:** ra 5 V cố định, từ 2 A.
+- [ ] **MUA-10. Mua bo relay và đồ đấu dây cho phần trong nhà.** *Cần bạn mua hoặc chốt.* Dùng cho `NHA-1`. Xem [hình 3D hộp trong nhà](https://www.vuquangthang.xyz/3d-san-pham/#mo-hinh), bấm "Mặt sau", "Mở nắp".
+  - [ ] 06/01. Bạn hỏi shop giá, phí gửi, thuế và ngày giao của bo relay.
+  - [ ] 10/01. Đặt bo relay, nguồn, cút nối, cầu chì, diode, máng.
+  - [ ] 10/01. Đặt cáp bốn lõi, phích J4, hai công tắc tamper và phích JST PH.
+  - **Bo [Waveshare ESP32-S3-Relay-6CH](https://www.waveshare.com/esp32-s3-relay-6ch.htm)** (SKU 26756): giá của hãng 28,99 USD, chưa gồm phí gửi và thuế. Không mua bản `8DI-8DO`: ngõ ra chỉ chịu 500 mA, không đóng được khoá 1 A. Không mua bản `8DI-8RO`: relay đi qua chip mở rộng, ESP32 treo thì relay có thể giữ nguyên.
+  - **Nguồn** 12 V một chiều 3 A.
+  - **Đấu dây:** hai cút nối năm lỗ, cầu chì 3 A và 1 A kèm vỏ có dây, một diode 1N4007 gắn tại khoá, trở 33 kΩ và 10 kΩ, dây cắm đầu đực cái để thử trên bàn, đầu cos pin rỗng.
+  - **Máng răng lược có nắp:** rộng 15 mm, cao tối đa 30 mm tính cả nắp, cắt một đoạn 96 mm. Bắt vào đáy hộp bằng hai vít M3 đầu chìm, kèm băng dính hai mặt. Đo máng thật rồi mới chốt vỏ hộp.
+  - **Bo không về kịp 17/02** thì quay lại bộ module rời: kit ESP32-S3, relay, RS-485, hạ áp, khoảng 350 nghìn đồng mua trong nước.
+- [ ] **MUA-11. Mua khoá, bộ lưu điện và module đợt hai.** *Cần bạn mua hoặc chốt.* Tách từ `MUA-10`. Dùng cho `NHA-4`, `NHA-5`.
+  - [ ] 25/01. Đặt W5500, DS3231 và đầu JST XH trước Tết, để có hàng thật mà đo khi vẽ `NHA-8`.
+  - [ ] 18/02. Chọn bộ lưu điện 12 V theo dòng đo được ở `MUA-8`.
+  - [ ] 20/02. Đặt mua tất cả.
   - **Chốt điện 12 V** thường khoá, tối đa 1 A, có ổ chìa ngoài và cần gạt trong.
-  - **Bảo vệ:** cầu chì tổng 3 A, cầu chì 1 A cho dây 12 V ra hộp ngoài, diode 1N4007 gắn ngay tại khoá, hai trở 10 kΩ kéo GPIO21 và GPIO6 xuống GND.
-  - **Nguồn** 12 V một chiều 3 A, cút nối dây.
-  - **Mua thêm sau:** W5500, DS3231, còi 5 V, LED, nút nhấn, công tắc từ, bộ lưu điện 12 V.
+  - **Module:** W5500, DS3231, LED, nút nhấn, công tắc từ. Còi đã có trên bo relay.
 
 ## 4. Trước khi đặt board
 
@@ -71,29 +356,54 @@ Cập nhật 01/01/2027. Tổng hợp gần nhất: 31/12/2026. **Đây là file
 ### Mạch
 
 - [ ] **MACH-2. Cắm USB vào kit khi chưa có 12 V.** *Cần bạn mua hoặc chốt.* Kit có điện, còn U6 và màn thì không, dòng có thể chạy ngược qua chân tín hiệu. Suy luận từ netlist, chưa đo. `logic.py` mô phỏng riêng ca chỉ cắm USB: dòng ngược về +5V 2,9 mA, +5V nổi 2,10 V. Tạm thời cấp 12 V trước, hoặc rút hai cáp dẹt ở phía PCB rồi mới nạp. **Thêm 01/01/2027:** thử riêng kit bằng USB, không nối cáp dẹt, thì không phải sửa mạch. Kit có Q2 và U13 chặn dòng từ 5 V về cổng USB (sơ đồ kit, khối POWER), nên cắm USB khi đã có 12 V không đẩy điện về máy tính. Ca nối cáp mà chỉ có USB vẫn chưa kết luận được: mô phỏng không có diode bảo vệ chân của U6 và màn.
+  - [ ] 08/01. Claude viết cách nạp an toàn, một trang.
+  - [ ] 10/01. Bạn chốt: rút cáp dẹt khi nạp hay sửa mạch.
   - **Cuprio, bản xuất 25.** Khi ngắt 12 V và giữ `KIT_5V` ở 5 V, Cuprio tính dòng ngược qua U8 khoảng 1 µA. Kết quả này chỉ xét đường nguồn, chưa loại trừ dòng qua GPIO.
 - [ ] **MACH-3. 5 V tại kit có thể thấp.** *Chờ hàng về để đo.* U5 ra 5,1 V, D3 (SSL34) sụt tối đa 0,45 V ở 3 A nên kit nhận khoảng 4,65 V, thấp hơn nữa khi tải nhảy. IC nguồn trên kit cần ít nhất 4,5 V (MP1658 tr. 3). Mô phỏng Cuprio 30/12/2026 (ép điện áp ở `KIT_5V`): 4,71 V khi kit lấy 1,06 A, 4,67 V khi lấy 2,0 A, chưa tính cáp dẹt và lúc tải nhảy. Đo tại chân 5 V của kit khi tải nặng (CT-12 trong đặc tả). Tải nhảy từ 0,50 lên 1,80 A: `simulate.py` cho 4,784 V trước D3, trừ sụt áp D3 thì đầu cáp chỉ còn khoảng 4,41 V, **dưới mức 4,5 V**. Số này ghép hai mô hình, chưa tính cáp và tụ trên kit. **Mô phỏng 31/12/2026** (`tests/power_scenarios.py`, cáp 0,04 Ω giả định): kit còn từ 4,5 V khi tải nhảy từ 0,3 A lên tối đa 0,92 A với linh kiện xấu nhất, 1,78 A với linh kiện điển hình. Trần thiết kế là 1,7 A. Ca xấu nhất cộng dồn mọi dung sai và coi tải nhảy trong 2 µs, nên là cận dưới.
+  - [ ] 18/02. Chạy lại mô phỏng bằng dòng đo được ở `MUA-8`, kết luận có đổi linh kiện không.
+  - [ ] 18/03. Đo 5 V tại chân kit trên board thật, theo CT-12.
   - **KiCad dùng U8, 01/01/2027.** `MP-TAI-NHAY` đạt: kit lấy tới 2,04 A vẫn còn từ 4,5 V. Cũng mô hình đó, tải nhảy 0,3 lên 1,7 A, nếu U8 nóng lên 107 mΩ thì kit còn 4,50 V, thêm tụ chỉ còn 40% thì 4,43 V. Datasheet chỉ cho điện trở tới 105 °C, nên vẫn phải đo.
   - **Cuprio, bản xuất 25.** Ở nguồn 12 V, tải tăng từ 0,3 lên 1,7 A trong 2 µs, cáp 40 mΩ và U5 ở cận thấp, ngspice cho 4,35 V với D3 và 4,65 V với U8 giả định 60 mΩ. Tính thêm điện trở đường đồng và hai tụ mới, điện áp còn 4,59 V. Khi giả định U8 có điện trở 107 mΩ và tụ còn 40% điện dung danh định, điện áp xuống 4,44 V, dưới mức yêu cầu 4,5 V.
 - [ ] **MACH-4. U7 có thể ngắt khi kit tải nặng.** *Chờ hàng về để đo.* [Kết quả 01/01](report.md#mach-4). Giữ R24 12 kΩ. Với nguồn 12 V, cáp 1 m, kit 1,7 A và U3 0,3 A, ngspice cho 0,994 A ở KiCad D3 và 0,952 A ở bản U8. Cuprio cho 0,937 A ở U8. Chưa kết luận đạt CT-07. Ngưỡng thấp 0,87 A với 12 kΩ là nội suy. Cuprio không xác minh được ngắt sau 4 ms và tự thử lại sau 540 ms. Bắt đầu đo với kit 0,8 A quy đổi, kiểm tra J4, 5 V ngay tại kit và dòng qua U7 khi bật nguồn, đóng khoá và tăng tải.
+  - [ ] 18/02. Kết luận giữ hay đổi R24 theo dòng đo được.
+  - [ ] 18/03. Bật nguồn 20 lần với tải lớn nhất, U7 không ngắt lặp lại.
 - [ ] **MACH-5. Nguồn yếu và tải nặng.** *Chờ hàng về để đo.* Đã thêm [bảng tải thử theo điện áp J4](../specs/2026-12-27-tach-relay-vao-trong-nha-design.md#tải-thử-trước-khi-có-số-đo-phần-cứng) và ca quá tải 9 V, 12 V. Giữ R24 ở 12 kΩ. Mức thử liên tục tối đa cho +5V: 1,30 A ở 9 đến dưới 12 V, 1,80 A ở 12 đến dưới 13 V, 2,00 A ở 13 đến 15 V. Chưa xác định tải thực của kit, cần đo đồng thời CT-07 và CT-12.
+  - [ ] 18/02. So dòng đo được với bảng tải thử.
+  - [ ] 18/03. Đo ở 9, 12 và 15 V.
 - [ ] **MACH-6. Nhiệt nguồn.** *Chờ hàng về để đo.* Mô phỏng Cuprio 30/12/2026 trên board có đủ PCB, không khí 60 °C, +5V 2 A (gồm +3V3 0,3 A, kit 1,7 A qua D3): D3 124 °C; U5 109 °C (111 °C trên board nhập từ KiCad) và U3 104 °C, mức đặt ra 110 °C. **Đã đổi D3 từ SS34 (125 °C) sang SSL34 (150 °C)**, cùng vỏ, dư khoảng 26 °C ([datasheet](../datasheets/nguon/D3_SSL34_C382787.pdf) tr. 1). Datasheet tr. 2 còn giảm dòng cho phép khi vỏ trên 100 °C: ở 125 °C chỉ còn 1,5 A, nên phải đo nhiệt vỏ D3. Đã thử thêm đồng quanh D3: vẫn 107 °C ở mặt board, nên không thêm. Kit lấy 1,06 A thì D3 100 °C, U3 98 °C, U5 91 °C. +3V3 lên 0,5 A thì U3 121 °C. Số cũ tính từ sơ đồ (U3 111 và 144 °C, U5 84 °C, chưa có D3) bỏ. Nhiệt D3 khai tay 0,75 W (1,7 A × 0,44 V) vì Cuprio không tự tính dòng qua D3. CT-06 đã hạ từ 0,5 xuống 0,37 A; ở mức này U3 khoảng 111 °C, quá mức đặt ra 1 °C. U5 không còn dư ở 2 A. Ở mức thử 1,80 A với nguồn 12 V: D3 khoảng 117 °C, U3 và U5 khoảng 102 °C. Dòng tải vẫn là giả định: đo dòng thật của kit, màn, camera rồi so với CT-05 và CT-06 trong [đặc tả](../specs/2026-12-27-tach-relay-vao-trong-nha-design.md). **Thêm 31/12/2026:** kit 1,3 A (tổng +5V 1,6 A), không khí 60 °C: D3 104 °C, U3 100 °C, U5 96 °C, đều dưới 110 °C.
+  - [ ] 18/02. Tính lại nhiệt bằng dòng đo được.
+  - [ ] 19/03. Đo nhiệt U3, U5, U8, FB1 trên board thật.
   - **Cuprio bản 29, cáp 1 m.** Không khí 60 °C, U5 giả định hiệu suất 90%, kit 0,8 / 1,0 / 1,3 / 1,7 A và U3 0,3 A. Lõi U5 ước tính 98 / 104 / 114 / 127 °C. Hai mức cao vượt CT-02. Mặt board tại U8 đạt 79 / 82 / 89 / 98 °C. Chưa biết nhiệt độ lõi U8. Xem [báo cáo](report.md#mach-4).
 - [ ] **MACH-7. Tụ X5R ở vùng nóng.** *Chờ có board.* Các tụ Samsung mã `CL..A` là X5R, chỉ bảo đảm tới 85 °C. Ở ca nặng nhất (hộp 60 °C, +5V 2 A), mặt board quanh U5, L1 mô phỏng khoảng 99 đến 103 °C, nên C2, C4, C5, C27, C28, C29 có thể quá mức này. Có từ trước, không do đổi trở 30/12/2026. Đo nhiệt khi có board; nếu quá thì đổi sang X7R hoặc giảm tải.
 - [ ] **MACH-8. 12V_IN gần U7 (mức thấp).** *Chờ có board.* Mô phỏng 30/12/2026 trên board có đủ PCB: ở 12 V, 0,93 A, Cuprio báo 12V_IN dao động gấp 1,2 lần mức 5% ở khoảng 140 kHz, vì trước U7 chỉ có C26 1 µF. Cuprio coi U7 là tải, còn thật ra U7 chỉ cho dòng đi qua và C3 10 µF nằm ngay sau nó, nên có thể báo quá. Chưa sửa mạch; đo khi có board, hoặc thêm tụ 10 µF 50 V nếu còn sửa PCB. Lần chạy chỉ có sơ đồ không báo lỗi này vì chưa có dây đồng. Nhiễu dội về nguồn 12 V của U5 ở 2 A nằm đúng mức giới hạn (0 dB dư); Cuprio khuyên thêm 10 µF ở `VIN`.
 - [ ] **MACH-9. Tụ đầu ra U3.** *Chờ có board.* C25 ở đầu ra U3 là tụ gốm 22 µF, datasheet AMS1117 tr. 4 ghi tụ tantalum. Đo xem U3 có dao động không.
 - [ ] **MACH-10. Ghi tên hai công tắc tamper lên sơ đồ và PCB.** J6 là tamper sau (tường), J7 là tamper trước (nắp): đã ghi vào `pinmap.md`, chưa ghi lên sơ đồ và mặt in PCB. Tấm gá và chỗ gắn hai công tắc đã có trong hộp P4 (`VO-10`), chưa in thử.
+  - [ ] 10/01. Thêm chữ bằng công cụ MCP.
+  - [ ] 12/01. Kiểm ERC, DRC và xuất lại `fab/devkit/`.
 - [ ] **MACH-12. Xác nhận thông số với xưởng.** *Cần bạn mua hoặc chốt.* Via 0,6/0,3, lỗ tản nhiệt 0,2 mm dưới U7, dây và khe 0,2, dày 1,6 mm, đồng 1 oz (35 µm).
+  - [ ] 12/01. Gửi xưởng câu hỏi về via, lỗ tản nhiệt, độ dày, đồng.
+  - [ ] 15/01. Ghi câu trả lời vào đây.
   - **KiCad 01/01/2027:** vành đồng 12 lỗ này là 0,20 mm, đạt mức 0,18 mm (`KIEM-9`). Dòng dưới chỉ đúng cho bản Cuprio.
   - **Cuprio, bản xuất 25.** Cuprio báo 12 lỗ tản nhiệt U7 có vành đồng 0,15 mm. Nếu xưởng xếp chúng vào nhóm lỗ xuyên mạ trên board hai lớp, đồng 1 oz, mức tối thiểu của [JLCPCB](https://jlcpcb.com/capabilities/Capab) là 0,18 mm. Hỏi xưởng áp dụng quy định nào cho các lỗ này.
+
+- [ ] **MACH-14. Đặt board.** *Chờ việc trước xong.* Cần kết luận từ số đo kit (`MACH-3`, `MACH-4`, `MACH-5`, `MACH-6`), cách nạp USB (`MACH-2`) và câu trả lời của xưởng (`MACH-12`).
+  - [ ] 18/02. Chốt linh kiện theo số đo, sửa KiCad nếu cần.
+  - [ ] 19/02. Xuất lại `fab/devkit/`, chạy CI, so Gerber và file khoan.
+  - [ ] 20/02. Xem DFM và góc xoay U8 trên trang JLCPCB, bạn đặt hàng.
 
 ### Cách kiểm tra
 
 - [ ] **KIEM-2. Phép kiểm DRC đang tắt.** Bề rộng dây theo từng net nay do `tests/check_devkit.py` kiểm (DR-06), và DR-04 chặn việc tắt thêm phép kiểm DRC. Còn 9 phép DRC đang tắt, chưa xét từng phép có nên bật lại không, trước hết là luật courtyard. **Thử 31/12/2026** trên bản sao với mức luật mặc định của KiCad: bật lại luật courtyard sẽ báo 2 lỗi, U7 sát FB1 và J3 sát J4. Phải dời linh kiện hoặc chấp nhận có lý do; chưa sửa. MCP không có lệnh bật luật, phải bật trong Board Setup.
+  - [ ] 12/01. Claude lập danh sách 9 phép, đề xuất bật hay giữ tắt.
+  - [ ] 14/01. Bạn bật trong Board Setup, Claude sửa lỗi lộ ra.
 - [ ] **KIEM-3. Phạm vi dùng Cuprio.** Board này nay ở bản 30, mạch giống bản 25 (có U8). Ghi chú dưới viết cho bản 8, chưa soát lại cho bản 25. [Cuprio bản 8](https://cuprio.dev/app/connect/ffdca114-6f15-44bf-8ae6-3356dfc95e7b) dùng để mô phỏng điện. Bản này còn FB1 cũ, pad nhiệt U7 cũ và chữ in trước khi sửa. Dùng file KiCad và Gerber trong `fab/devkit/` để kiểm gia công. Không dùng gói sản xuất của Cuprio bản 8.
 - [ ] **KIEM-4. Phần Cuprio không mô phỏng được.** *Chờ có board.* Cuprio vẽ được lúc bật nguồn (`scope: startup`) nhưng không có phần U7 giới hạn dòng, và không giả lập firmware bản này; điện áp các đường nguồn tính như không tải, trừ khi đặt `load: full`. Khai `loads` và `watts` thì phần nhiệt, sụt áp dây và tải tăng đột ngột tính được. Vẫn phải đo trên board thật.
 - [ ] **KIEM-5. Hai chỗ script chưa kiểm được.** *Cần bạn mua hoặc chốt.* Chập hai net chỉ dựa vào DRC; hình trong Gerber và file khoan chưa được `check_devkit.py` so với PCB. Chờ người dùng duyệt thành yêu cầu, xem "Đề xuất thêm" trong `yeu-cau-kiem-thu.md`. Đã so tay ngày 30/12/2026 (PCB lúc đó có SHA-256 `f933d056…`): 8 lớp Gerber khớp, 297/297 lỗ khớp vị trí và đường kính ([bước 5.4](../kiem-thu/2026-12-30-mach-p4-nano.html#gate56)). Sau đó đổi FB1 làm mã SHA-256 của PCB khác đi. So lần xuất 31/12/2026 với lần ngay trước đó thì Gerber và file khoan chỉ khác ngày giờ. Sửa mạch thì phải so lại. Từ 31/12/2026 `tests/electrical.py` tự tìm hai net chạm nhau trên cùng lớp: 72 net, không có cặp nào. Phần so hình Gerber vẫn chưa làm.
+  - [ ] 10/01. Bạn duyệt yêu cầu.
+  - [ ] 14/01. Viết script so Gerber, file khoan với PCB, đưa vào `ci/run.py`.
 - [ ] **KIEM-6. Soát cuối.** *Chờ việc trước xong.* Ghi kết quả, kích thước hộp mới và phần chưa thử vào `report.md` và đặc tả; soát toàn bộ thay đổi; hỏi người dùng trước khi commit.
+  - [ ] 26/04. Cập nhật `report.md` và đặc tả theo số đo.
+  - [ ] 28/04. Chạy toàn bộ CI, soát thay đổi, hỏi bạn trước khi commit.
 
 ### Đã xong nhưng còn phải nhớ
 
@@ -116,7 +426,16 @@ Cập nhật 01/01/2027. Tổng hợp gần nhất: 31/12/2026. **Đây là file
 Hộp mới dài và mỏng (người dùng chốt 29/12): kit nằm trên, PCB nằm dưới, cùng tựa vào lưng hộp. Kích thước **78,4 × 188,2 × 48,2 mm** kể cả tấm gá (hộp cũ 78,4 × 140,2 × 49). Nếu xếp kit chồng lên PCB thì hộp khoảng 78 × 140 × 65 mm và kit nằm ngay trên mạch nguồn nóng.
 
 - [ ] **VO-6. Khung chống cắm ngược phía kit.** *Chờ hàng về để đo.* Người dùng chốt 29/12. Khung in rời, bắt chung 4 vít của kit, ôm hàng chân P1 và P2, có rãnh nhận gờ của đầu cáp IDC nên xoay 180° không vào được. In nổi `P1`, `P2` và dấu chân 1. Tính cả rào nối cao ở P1 và giắc loa sát bên. Cáp P1 ngắn hơn cáp P2, không với tới P2. Chỉ chốt kích thước sau khi đo đầu cáp và kit thật. **Đạt khi:** mô hình đầu cáp xoay 180° va vào khung, cắm đúng thì không.
+  - [ ] 27/01. Vẽ khung theo số đo `MUA-6`.
+  - [ ] 29/01. In thử, cắm xuôi và ngược.
 - [ ] **VO-7. Chỗ gắn camera.** *Chờ hàng về để đo.* Đã vẽ: bo xoay 90° cho ảnh dọc, cổng cáp quay sang trái, 4 trụ vít M2, lỗ ống kính 9,2 mm. Vị trí lỗ vít (12,5 × 21 mm), tâm ống kính (cách mép cổng cáp 14,5 mm) và chiều cao ống kính (5,9 mm) là số giả định của bo OV5647 thông dụng. In `thu-camera.stl` (36 × 36 mm) thử với camera thật trước khi in nắp; sai thì sửa nhóm hằng số `CAM_`.
+  - [ ] 23/01. Sửa nhóm hằng số `CAM_` theo số đo.
+  - [ ] 26/01. In `thu-camera.stl`, lắp camera thật.
+
+- [ ] **VO-12. In và lắp hộp.** *Chờ việc trước xong.* Chỉ in sau khi có số đo `MUA-5`, `MUA-6` và khung `VO-6`, chỗ camera `VO-7` đã thử vừa.
+  - [ ] 22/03. Sửa kích thước theo board và hàng thật, chạy lại kiểm va chạm.
+  - [ ] 25/03. In đế, nắp, tấm gá.
+  - [ ] 28/03. Lắp đủ, mở đóng nắp 20 lần, xem hình và cảm ứng.
 
 **Đạt khi:** không va chạm giữa mọi khối, treo hộp và mở nắp không kẹt, dây 12 V cách công tắc tamper ít nhất 3 mm, cả hai cáp dẹt có đường đi thật trong mô hình.
 
@@ -146,30 +465,85 @@ Viết mới. Mã xem trước camera cho ESP32-S3 đã xoá ngày 30/12/2026, c
 Máy đã có ESP-IDF 5.4.3, bộ biên dịch RISC-V và model nhận diện bản P4 trong `~/IoT/.local/face-smoke-session/`.
 
 - [ ] **FW-1. Đổi target sang `esp32p4`.** Flash 16 MB, bật PSRAM, console UART0. Bản chip v3.x cần ESP-IDF mới hơn (Waveshare khuyên 5.5.4); chưa biết kit thuộc bản nào, nên build bằng 5.4.3 trước và ghi rõ.
+  - [ ] 05/01. Dựng dự án, build rỗng cho `esp32p4`.
+  - [ ] 06/01. Ghi bản ESP-IDF và cấu hình flash, PSRAM.
 - [ ] **FW-2. Khai chân trong `main/board.h`.** Mọi GPIO theo bảng chân. Thêm phép kiểm vào `tests/test_checkers.py`: số trong `board.h` phải trùng `pinmap.md`. Lúc khởi động: GPIO54 thấp để tắt Wi-Fi, `RS485_DE` (GPIO53) thấp để không phát lên cáp.
+  - [ ] 07/01. Viết phép so `board.h` với `pinmap.md`, thấy báo lỗi trước.
+  - [ ] 08/01. Viết `board.h` và mức chân lúc khởi động.
 - [ ] **FW-3. Phần lõi thử được trên máy tính.** Viết test trước:
+  - [ ] 09/01. Test rồi viết `tamper_classify`.
+  - [ ] 12/01. Test rồi viết `pin_entry`.
   - `tamper_classify(int mv)`: ngưỡng 720, 1000, 1400 mV, cần 3 lần đọc giống nhau để chống dội tiếp điểm. Đọc GPIO20 bằng ATTEN2.
   - `pin_entry`: 6 chữ số, xoá được, tự xoá khi hết giờ. Hộp ngoài không tự xét PIN đúng hay sai; board trong nhà giữ quyền đó.
 - [ ] **FW-4. Trình điều khiển màn, cảm ứng, tamper, RS-485.** *Chờ việc trước xong.* Màn ST7796S (MSP4031, tấm nền TN nên dùng chuỗi khởi tạo của hãng) qua SPI bắt đầu 20 MHz (`esp_lcd_st7796`), cảm ứng FT6336U ở địa chỉ 0x38, đèn nền GPIO5 mức cao là sáng, tamper qua ADC ATTEN2, RS-485 bán song công với DE tự động.
+  - [ ] 21/01. Màn hiện hình ở 20 MHz.
+  - [ ] 22/01. Cảm ứng đúng toạ độ.
+  - [ ] 23/01. Tamper qua ADC.
+  - [ ] 25/01. RS-485 gửi nhận với module.
 - [ ] **FW-5. Chạy camera OV5647.** *Chờ việc trước xong.* Dùng `esp_video` 2.6 và `esp_cam_sensor` 2.7, chế độ 800 × 640, RAW8, 50 hình/giây. Xoay ảnh theo chiều gắn trong hộp.
+  - [ ] 26/01. Ra hình 800 × 640.
+  - [ ] 27/01. Xoay ảnh, đo số hình mỗi giây.
 - [ ] **FW-6. Phát hiện và nhận diện mặt.** *Chờ việc trước xong.* Dùng model P4, nối với lõi của `kit-console`. Trỏ đường dẫn tới `~/IoT`, **không chép mã sang repo này vì repo công khai**.
+  - [ ] 29/01. Chạy phát hiện mặt trên kit.
+  - [ ] 31/01. Nhận diện, đo thời gian và ngưỡng.
 - [ ] **FW-7. Chống ảnh giả, lớp 1: quay đầu ngẫu nhiên.** Viết test trước, phần chọn yêu cầu và xét kết quả phải chạy được trên máy tính. Dùng `face_pose` của `kit-console`.
+  - [ ] 13/01. Test chuỗi yêu cầu: sai hướng, quá hạn, mất mặt, đổi người.
+  - [ ] 15/01. Viết phần chọn yêu cầu và xét kết quả.
   - Màn hình đưa ra chuỗi yêu cầu ngẫu nhiên (trái, phải, nhìn thẳng), mỗi yêu cầu có hạn vài giây. Sai hướng, quá hạn hoặc mất mặt thì làm lại từ đầu với chuỗi mới.
   - Kiểm vẫn là cùng một người suốt chuỗi, để không đổi ảnh giữa chừng được. Đạt lớp 1 vẫn phải nhập PIN.
 - [ ] **FW-8. Chống ảnh giả, lớp 2: mô hình AI.** *Cần bạn mua hoặc chốt.* **Thử nghiệm, không chặn các bước sau.** Mô hình [Silent-Face-Anti-Spoofing](https://github.com/minivision-ai/Silent-Face-Anti-Spoofing) (Apache 2.0, ảnh vào 80 × 80, khoảng 0,43 triệu tham số). Chuyển sang ONNX rồi ESP-DL bằng `esp-ppq`. Chưa ai thử trên P4 trong dự án này.
+  - [ ] 28/03. Chuyển mô hình sang ESP-DL.
+  - [ ] 04/04. Đo thời gian và độ chính xác trên kit.
+  - [ ] 08/04. Bạn chốt bật hay tắt.
   - Đo thời gian chạy và độ chính xác trước và sau khi lượng tử hoá. Tác giả ghi kết quả đổi theo camera và ánh sáng, nên có thể phải huấn luyện thêm bằng ảnh từ OV5647.
   - Không kịp hoặc không đạt thì tắt lớp này, giữ lớp 1 và PIN.
 - [ ] **FW-9. Giao diện trên màn hình.** *Chờ việc trước xong.* Xem trước camera, trạng thái khuôn mặt, bàn phím PIN, cảnh báo tamper.
+  - [ ] 18/02. Bản mẫu các màn hình, bạn duyệt.
+  - [ ] 23/02. Viết trên kit.
+  - [ ] 25/02. Thử bấm 4 góc và giữa, nhìn nghiêng.
 - [ ] **FW-10. Build sạch, chạy hết test trên máy.** *Chờ việc trước xong.* Viết danh sách thử khi có kit: từng chân, màn, cảm ứng, camera, tốc độ nhận diện, dòng điện. Khi có kit, thử giả mạo: ảnh in, ảnh trên điện thoại, video trên điện thoại, người thật, mỗi loại 20 lần. Ghi tỉ lệ lọt và tỉ lệ từ chối nhầm.
+  - [ ] 06/04. Build sạch, chạy hết test.
+  - [ ] 08/04. Danh sách thử trên kit.
+  - [ ] 10/04. Thử giả mạo bốn loại, mỗi loại 20 lần.
 
-**Đạt khi:** `idf.py build` thành công cho `esp32p4`, test trên máy đạt hết. Để đợt sau: giao thức mã hoá với board trong nhà, đăng ký người dùng từ laptop. Không dùng ToF hay module nhận diện rời (người dùng chốt 30/12/2026).
+**Đạt khi:** `idf.py build` thành công cho `esp32p4`, test trên máy đạt hết. Giao thức mã hoá và đăng ký từ laptop nằm ở `NHA-2`, `NHA-6`. Không dùng ToF hay module nhận diện rời (người dùng chốt 30/12/2026).
 
 ## 7. Board trong nhà
 
-- [ ] **NHA-1. Lắp phần trong nhà bằng module.** *Chờ hàng về để đo.* Không vẽ PCB cho bản đồ án. Mua theo `MUA-10`, đấu theo [đặc tả](../specs/2026-12-27-tach-relay-vao-trong-nha-design.md#board-trong). Firmware gồm relay khoá, xét PIN và khoá sau 5 lần sai, nhận lệnh qua RS-485. Trở cuối RS-485 làm theo `NHA-3`.
+- [ ] **NHA-1. Lắp phần trong nhà bằng bo Relay-6CH.** *Chờ hàng về để đo.* Mua theo `MUA-10`, chân theo [đặc tả](../specs/2026-12-27-tach-relay-vao-trong-nha-design.md#chân-trên-bo-relay-6ch). Khoá dùng relay CH1 (GPIO1). Firmware gồm relay khoá, xét PIN và khoá sau 5 lần sai, nhận lệnh qua RS-485.
+  - [ ] 19/02. Đấu bo trên bàn, chưa nối khoá.
+  - [ ] 22/02. Firmware relay, tự ngắt sau 5 giây, watchdog.
+  - [ ] 24/02. Bật nguồn, RESET, nạp, mỗi việc 10 lần.
+  - [ ] 24/02. Sửa lại hình 3D theo số đo thật và phương án chốt ở `NHA-8`. Hình hiện là bản phác PCB chuyển đổi.
   - **Đạt khi:** bật nguồn, nhấn RESET và nạp firmware, mỗi việc 10 lần, relay không đóng lần nào. Thử khi chưa nối khoá.
-- [ ] **NHA-2. Giao thức mã hoá với hộp ngoài.** *Chờ việc trước xong.* Kèm đăng ký người dùng từ laptop.
-- [ ] **NHA-3. Trở phân cực RS-485 ở phần trong nhà.** *Chờ việc trước xong.* Mức thấp. Board ngoài đã có C24 nối tiếp R11, nên với 390 Ω lúc rảnh còn ít nhất 0,417 V so với ngưỡng 0,200 V. Board trong phải làm giống vậy: trở cuối 120 Ω nối tiếp tụ 1 nF. Nếu không có tụ thì chỉ còn 0,222 V. Module RS-485 mua sẵn thường có trở 120 Ω mắc thẳng giữa A và B: kiểm tra trên hàng thật, có thì tháo ra hoặc mắc nối tiếp tụ.
+- [ ] **NHA-2. Giao thức mã hoá với hộp ngoài.** Theo mục [Giao thức](../specs/2026-12-27-tach-relay-vao-trong-nha-design.md#giao-thức) của đặc tả. Đăng ký từ laptop tách sang `NHA-6`.
+  - [ ] 28/01. Test trên máy tính: phát lại, sửa 1 bit, sai khoá, trễ quá 100 ms, trùng mã.
+  - [ ] 20/02. Viết khung, mã hoá và ghép cặp.
+  - [ ] 27/02. Chạy giữa hai kit, xét PIN ở phía trong.
+- [ ] **NHA-3. Kiểm mức RS-485 lúc rảnh ở bo trong nhà.** *Chờ việc trước xong.* Mức thấp. Bo Relay-6CH có sẵn trở phân cực 4,7 kΩ. Để hở cầu nối 120 Ω thì lúc rảnh còn khoảng 1,9 V (tính theo sơ đồ, chưa đo), ngưỡng là 0,200 V. Cắm cầu nối đó vào thì chỉ còn khoảng 0,06 V, không đủ. Đo trên hàng thật. Bo tự chuyển chiều phát, nên hộp ngoài phải đợi ít nhất 200 µs rồi mới trả lời.
+
+- [ ] **NHA-4. Nhật ký và trang giám sát.** Theo mục [Giám sát và nhật ký](../specs/2026-12-27-tach-relay-vao-trong-nha-design.md#giám-sát-và-nhật-ký).
+  - [ ] 06/03. Test trên máy tính: ghi, đầy bộ nhớ, mất điện giữa chừng.
+  - [ ] 14/03. Ghi nhật ký trên kit, giờ từ DS3231, cảm biến cửa.
+  - [ ] 21/03. Trang giám sát qua W5500, có đăng nhập, không có lệnh mở cửa.
+  - **Dây SPI dài quá mức.** Đặc tả cho tối đa 10 cm. Theo hình 3D, dây dài khoảng 12–15 cm (trước khi có máng là 11–14 cm). PCB chuyển đổi bỏ hẳn dây này (`NHA-8`). Nếu dùng dự phòng thì phải dời W5500 lại gần bo relay cho vừa cáp 10 cm; không dời được thì chạy SPI chậm rồi thử trên hàng thật.
+- [ ] **NHA-5. Khoá và bộ lưu điện.** *Chờ việc trước xong.* Chỉ nối khoá sau khi `NHA-1` đạt. Chọn bộ lưu điện theo dòng đo được.
+  - [ ] 13/03. Nối khoá với diode và cầu chì, mở 20 lần, đo nhiệt cuộn dây.
+  - [ ] 14/03. Rút hết nguồn, mở bằng chìa và cần gạt, 20 lần mỗi kiểu.
+  - [ ] 16/03. Nối bộ lưu điện, rút điện 20 lần.
+- [ ] **NHA-6. Đăng ký người dùng từ laptop.** Tách từ `NHA-2` ngày 01/01/2027. Theo mục [Đăng ký người dùng](../specs/2026-12-27-tach-relay-vao-trong-nha-design.md#đăng-ký-người-dùng), mã ở `web/console/`.
+  - [ ] 28/02. Test phiên đăng ký: thiếu góc, hai mặt, trùng người, hết giờ, mất mảnh.
+  - [ ] 09/03. Trang đăng ký bằng webcam, gửi ảnh qua RS-485.
+  - [ ] 14/03. Nút xác nhận, xoá người, kiểm laptop không giữ ảnh và PIN.
+- [ ] **NHA-8. PCB chuyển đổi có đầu JST cho bo Relay-6CH.** *Chờ hàng về để đo.* Claude vẽ bằng KiCad, bạn duyệt và đặt. Bo 2 lớp: hàng chân cắm lên bo relay, đế cho W5500 và DS3231, bốn đầu JST XH 2 chân cho cảm biến cửa, nút, LED, báo mất điện. Chân giữ theo [đặc tả](../specs/2026-12-27-tach-relay-vao-trong-nha-design.md#chân-trên-bo-relay-6ch).
+  - [ ] 17/02. Đo bo relay, W5500, DS3231 thật: hàng chân đực hay cái, lỗ ốc, chiều cao trong hộp sâu 38 mm, hướng cổng RJ45.
+  - [ ] 19/02. Vẽ xong, ERC và DRC 0 lỗi, so netlist với bảng chân.
+  - [ ] 20/02. Quyết định: đạt thì đặt cùng board ngoài, chưa đạt thì mua đồ dự phòng ở mục 3.
+  - [ ] 16/03. Hàn đầu cắm, đo thông mạch, lắp thay dây thử.
+  - **Bản phác trên hình 3D:** hai module bắt vít vào đáy hộp, PCB nằm trên và cắm xuống cả bo relay lẫn hai module, nên không phải tăng chiều sâu hộp. Cỡ khoảng 133 × 44 mm, dài hơn 100 mm nên hỏi lại giá xưởng. Mặt dưới PCB cách linh kiện cao nhất của bo relay khoảng 1 mm theo ảnh của hãng, phải đo thật. Cần hàng chân dài để cắm xuống bo.
+  - **Trong lúc chờ:** thử trên bàn bằng dây dupont, `NHA-1` không phải đợi PCB này.
+  - **Dây 12 V, khoá và RS-485** vẫn vào cọc vít của bo relay, không qua PCB này.
+  - **Nếu dùng dự phòng:** chân W5500 nằm rải ở hai hàng, nên phải đổi GPIO cho liền nhau trước khi đặt cáp. Chân đồng hồ không đổi, hai phương án đều dùng GPIO4, 5.
 
 ## 8. Khi có board
 
@@ -181,6 +555,8 @@ Chưa làm được ngày 30/12, chờ có board và kit thật. Mục đích: p
 - [ ] **DIEN-2. Đo thông mạch hai sợi cáp.** *Chờ có board.* Tắt nguồn trước. Cần đúng: chân 1 với 1, 26 với 26; 5 V không thông với GND.
 - [ ] **DIEN-3. Đo điện ở đầu cáp phía kit.** *Chờ có board.* Cắm cáp vào PCB, **chưa cắm vào kit**. Bật nguồn, đo ở đầu cáp phía kit: 5 V chỉ có ở lỗ 2, 4 của cáp P1 và lỗ 1 của cáp P2.
 - [ ] **DIEN-4. Nối kit, nâng dần giới hạn dòng.** *Chờ có board.* Tắt nguồn, cắm vào kit qua khung chống ngược. Bật lại, nâng dần giới hạn dòng, theo dõi dòng và nhiệt. Đo 5 V ở chân kit khi tải nặng.
+  - [ ] 13/03. Nâng dần giới hạn dòng, ghi dòng và nhiệt.
+  - [ ] 13/03. Đo 5 V tại chân kit khi tải nặng.
 - [ ] **DIEN-5. Kiểm phích J4.** *Chờ có board.* Đo dây ở phích J4 đúng thứ tự 12V, GND, A, B; thử phích có xoay ngược được không. Về sau chỉ rút cắm cả phích, và chỉ tháo cáp dẹt ở phía PCB.
 
 ### Sau khi lên điện
@@ -192,6 +568,16 @@ Chưa làm được ngày 30/12, chờ có board và kit thật. Mục đích: p
 - [ ] **DIEN-10. Đo nhiệt và sụt áp khi đóng hộp.** *Chờ có board.* Nhiệt U3, U5, sụt áp, và 5 V tại chân kit.
 - [ ] **DIEN-11. Hộp chưa thử chống nước.** *Chờ có board.* Hộp có khe gió.
 
+### Thử cả hệ thống
+
+- [ ] **DIEN-12. Thử cả hệ thống.** *Chờ việc trước xong.* Chạy bảng [Kiểm thử](../specs/2026-12-27-tach-relay-vao-trong-nha-design.md#kiểm-thử) của đặc tả, trừ các dòng ghi "bản lắp thật". Ghi số đo từng bài, kể cả bài không đạt.
+  - [ ] 14/04. Relay không đóng qua 50 lần bật nguồn và 50 lần reset.
+  - [ ] 16/04. Tamper, khoá PIN, mất điện, chìa và cần gạt.
+  - [ ] 18/04. Chạy 24 giờ với cáp 1 m.
+  - [ ] 20/04. Nhiệt: đóng nắp 8 giờ. Màn chỉ chịu 50 °C (`MUA-9`), chốt nhiệt độ thử trước khi chạy.
+  - [ ] 23/04. Nhận diện: 5 người đã đăng ký và 5 người lạ, mỗi người 20 lần.
+  - [ ] 25/04. Sửa lỗi và thử lại bài không đạt.
+
 ### Cắm điện cho demo
 
 - Chỉ demo hộp ngoài: adapter 12 V một chiều, 2 A, dương ở giữa, cầu chì 1 A trên dây dương, vào J4 chân 1 (+) và 2 (−). Demo cả bộ trong nhà và khoá: 12 V 3 A, cắm vào bộ trong nhà.
@@ -199,17 +585,51 @@ Chưa làm được ngày 30/12, chờ có board và kit thật. Mục đích: p
 - Cấp 12 V trước, cắm USB sau; cất thì rút USB trước (`MACH-2`).
 - Lần đầu cấp điện: làm đủ `DIEN-1` đến `DIEN-5` trong [mục 8](#lần-cấp-điện-đầu-tiên).
 
-## 9. Rủi ro khác
+## 9. Báo cáo
+
+Mỗi chặng một báo cáo ở `docs/bao-cao/chang-<số>.html`. Claude soạn nháp từ số đo, log và nhật ký; bạn bổ sung ảnh, sửa và duyệt. Báo cáo chỉ ghi kết quả có bằng chứng, việc chưa xong ghi là chưa xong. Các báo cáo này ghép lại thành báo cáo tổng, nên không phải viết từ đầu vào tháng 5.
+
+Mỗi báo cáo gồm: mục tiêu chặng, việc đã làm, kết quả và số đo, lỗi gặp và cách xử lý, phần chưa xong, việc chặng sau.
+
+- [ ] **BC-1. Báo cáo chặng 1.** *Chờ việc trước xong.* Đề tài, yêu cầu, kiến trúc hai hộp, mạch ngoài, phần lõi firmware.
+  - [ ] 10/01. Bạn lấy mẫu báo cáo và lịch nộp của trường.
+  - [ ] 16/01. Claude soạn nháp.
+  - [ ] 17/01. Bạn duyệt.
+- [ ] **BC-2. Báo cáo chặng 2.** *Chờ việc trước xong.* Số đo hàng thật, dòng của kit, tốc độ camera và nhận diện.
+  - [ ] 02/02. Gom ảnh và số đo, soạn nháp.
+  - [ ] 03/02. Bạn duyệt.
+- [ ] **BC-3. Báo cáo chặng 3.** *Chờ việc trước xong.* Lý do chốt nguồn, hồ sơ đặt board, phần trong nhà, giao thức mã hoá, giao diện.
+  - [ ] 27/02. Soạn nháp.
+  - [ ] 28/02. Bạn duyệt.
+- [ ] **BC-4. Báo cáo chặng 4.** *Chờ việc trước xong.* So số đo trên board với mô phỏng, khoá và bộ lưu điện, đăng ký, nhật ký, quyết định có đặt lại board không.
+  - [ ] 20/03. Soạn nháp, đề xuất có sửa mạch và đặt lại board không.
+  - [ ] 21/03. Bạn duyệt và chốt việc đặt lại.
+- [ ] **BC-5. Báo cáo chặng 5.** *Chờ việc trước xong.* Vỏ hộp, ghép hệ thống, số đo khi đóng hộp, kết quả chống ảnh giả.
+  - [ ] 10/04. Soạn nháp.
+  - [ ] 11/04. Bạn duyệt.
+- [ ] **BC-6. Báo cáo chặng 6.** *Chờ việc trước xong.* Bảng kết quả từng bài thử, tỉ lệ nhận đúng và nhận nhầm, giới hạn còn lại.
+  - [ ] 27/04. Soạn nháp.
+  - [ ] 29/04. Bạn duyệt.
+- [ ] **BC-7. Báo cáo tổng.** *Chờ việc trước xong.* Ghép sáu báo cáo chặng theo mẫu của trường. Chưa có mẫu, xem `BC-1`.
+  - [ ] 03/05. Ghép nháp đầy đủ, thống nhất số liệu và hình.
+  - [ ] 06/05. Bạn đọc, gửi giảng viên hướng dẫn góp ý.
+  - [ ] 09/05. Sửa theo góp ý, chốt bản nộp.
+- [ ] **BC-8. Slide và tập demo.** *Chờ việc trước xong.*
+  - [ ] 10/05. Slide và kịch bản demo.
+  - [ ] 12/05. Quay video dự phòng khi demo trực tiếp hỏng.
+  - [ ] 13/05. Demo trọn ba lần liền, đúng mục "Cắm điện cho demo".
+
+## 10. Rủi ro khác
 
 - **Cáp dẹt cắm ngược hoặc đổi P1 với P2:** 5 V chạm GND, `LDO_VO4` hoặc vào thẳng GPIO32, có thể hỏng chip. Đầu trên PCB có rãnh chống ngược, đầu trên kit thì không. F1, F2 không bảo vệ chỗ này. Đo thông mạch trước khi cấp điện.
-- **5 V tại kit sát ngưỡng.** Ở bản KiCad dùng D3, U5 thấp nhất 4,94 V, trừ D3 (SSL34) tối đa 0,45 V ở 3 A còn 4,49 V, chưa trừ cáp. IC nguồn 3,3 V của kit cần ít nhất 4,5 V (MP1658 tr. 3), ngưỡng bật tối đa 4,35 V (tr. 4). Dòng thật nhỏ hơn 3 A nên sụt ít hơn. Bản Cuprio dùng U8 vẫn có thể xuống dưới 4,5 V (`MACH-3`). Đo ngay tại chân 5 V của kit khi tải tăng.
+- **5 V tại kit sát ngưỡng.** IC nguồn 3,3 V của kit cần ít nhất 4,5 V (MP1658 tr. 3), ngưỡng bật tối đa 4,35 V (tr. 4). U8 đã giảm sụt áp, nhưng ca xấu nhất mô phỏng vẫn còn 4,43 V (`MACH-3`). Đo ngay tại chân 5 V của kit khi tải tăng.
 - **Dòng của kit chưa biết.** Espressif yêu cầu nguồn 3,3 V ít nhất 380 mA cho riêng chip và bộ nhớ, chưa gồm ESP32-C6, mạng dây và camera.
 - **Đầu cáp IDC sẽ vướng giắc loa ở P1.** Theo file STEP, giắc loa chỉ cách hàng chân 0,7 mm và cao 4,7 mm, trong khi đầu IDC dài hơn hàng chân khoảng 2,3 mm mỗi bên (ước tính). Cách xử lý: cắm thêm rào nối cao 2×13 để nâng đầu cáp, hoặc dùng đầu DuPont 2×13. Hộp đã chừa thêm chiều sâu cho cách đầu. PCB không phải sửa.
 - **SPI của màn đi qua cáp dẹt.** Bắt đầu 20 MHz, cáp ngắn, rồi tăng dần.
 - **Hộp mới chỉ kiểm trên máy tính.** Đầu cáp IDC, bo camera, phích J4, vỏ cầu chì và đế âm chưa đo trên hàng thật (`VO-7`, `MUA-3`, `MUA-5`).
 - **Firmware chưa chạy trên kit.** Build được không chứng minh màn, camera hay nhận diện chạy đúng. Chưa biết bản chip trên kit.
 
-## 10. Đã xong
+## 11. Đã xong
 
 - [x] **Vẽ mạch P4** (30/12/2026): 52 linh kiện, 201 chân. ERC 0, DRC 0 lỗi và 0 dây hở, kiểm tự động 52/52. Xem [báo cáo](report.md) và [kiểm mạch 30/12](../kiem-thu/2026-12-30-mach-p4-nano.html).
 - [x] **Trang 3D** (30/12/2026).
@@ -242,10 +662,27 @@ Chưa làm được ngày 30/12, chờ có board và kit thật. Mục đích: p
 
 https://www.vuquangthang.xyz/3d-san-pham/ đã theo mạch P4 từ ngày 30/12/2026, chạy trên Worker Cloudflare `esp32s3-door-3d`. Vỏ hộp ngoài lấy từ bản vẽ in 3D (từ 31/12/2026); hộp trong nhà còn là bản phác. Cách dựng và kiểm ở [thiết kế trang](../specs/2026-12-30-trang-cua-3d-design.md). Sửa mạch hoặc hộp thì phải xuất lại hình rồi dựng lại, trang không tự cập nhật.
 
-## 11. Nhật ký
+## 12. Nhật ký
 
 ### 01/01/2027
 
+- **Bỏ:** dọn phần đã cũ, người dùng yêu cầu: trang mười món `web/indoor-kit/`, 17 ảnh web không dùng, datasheet của MSP3526, SS34, SSL34, GZ2012D101TF, bản mẫu giao diện kế hoạch và file tạm của công cụ. Chuyển vào Thùng rác, thư mục `esp32s3-door-cu-20270101`. Sửa `AGENTS.md`, mục datasheet và báo cáo cho khớp mạch hiện tại. Bỏ thêm ba trang 3D ghép nối ngày 30/12 trong `docs/specs/` và file tính nháp nguồn trong `build/`; giữ lại [so sánh phương án nguồn](../kiem-thu/2027-01-01-so-sanh-nguon-d3-u8.md).
+- **Đổi:** chú thích trang 3D ghi rõ món có sẵn trên bo Waveshare (sáu relay, cọc vít, RS-485, còi) và món làm thêm (PCB chuyển đổi, W5500, DS3231, nút và đèn), người dùng yêu cầu. Sửa "nút mở cửa" thành "nút xác nhận" cho khớp đặc tả: nút này không mở cửa. Đã đăng lên web, phiên bản 22, gồm cả hình PCB chuyển đổi và đầu JST.
+- **Đổi:** hộp trong nhà bỏ dây dupont rời, người dùng yêu cầu. Lúc đầu chọn cáp bấm sẵn, sau đó người dùng tạm chốt PCB chuyển đổi có đầu JST (`NHA-8`), cáp bấm sẵn thành dự phòng. Lý do: đầu cắm có khoá, bỏ được dây SPI dài tới W5500. Chưa tìm thấy bo làm sẵn nào lắp được. Đồng hồ dùng GPIO4, 5, cảm biến cửa sang GPIO8, báo mất điện sang GPIO9; đã sửa đặc tả.
+- **Đổi:** hình 3D hộp trong nhà vẽ PCB chuyển đổi, bốn đầu JST và cáp bọc lưới có kẹp, thay cáp dẹt và máng răng lược giữa bo và hai module, người dùng yêu cầu. Hai module dời 16 mm về phía bo relay. Đã đăng lên web ở phiên bản 22. Máng răng lược trong `MUA-10` có thể không cần nữa, chờ người dùng quyết.
+- **Đổi:** phần trong nhà dùng bo làm sẵn Waveshare ESP32-S3-Relay-6CH thay kit, relay, hạ áp và RS-485 rời, người dùng chốt. Đã đối chiếu sơ đồ mạch của hãng, chưa thử bo thật. Đổi theo: `MUA-10`, `NHA-1`, `NHA-3`, bảng chân trong đặc tả.
+- **Bỏ:** board đấu dây trong nhà (việc thứ bảy của phần `NHA`, không dùng lại số này), vì bo relay đã có cọc vít, chống ngược cực và trở phân cực. Cầu chì và cút nối đi rời.
+- **Đổi:** trang 3D vẽ lại hộp trong nhà theo bo mới, cỡ 190 × 164 × 38 mm. Đã đăng lên web, phiên bản 15. Sau đó đi lại dây mặt sau trên hình 3D (phiên bản 16): dây trên tường nằm trong nẹp trắng, dây cảm biến cửa ra cạnh trên hộp, trong hộp dùng cáp dẹt và máng có nắp. Phiên bản 17: dây tín hiệu trong hộp tô màu theo nhóm, 3,3 V màu hồng để không nhầm với 12 V màu đỏ. Phiên bản 18: thêm nắp che mỏng cho bo Relay-6CH và nút bỏ nắp bo; nắp này là bản phác, chưa có chỗ gài. Phiên bản 19: nắp vẽ lại theo vỏ đen của Waveshare, bắt vào bốn lỗ ốc của bo, thấp hơn vỏ thật cho vừa hộp. Phiên bản 20: sửa phía cắm dây của bo theo ảnh hãng, tách các bó dây, bấm vào một bó thì các dây khác mờ đi. Trang mười món ở `web/indoor-kit/` thành bản cũ.
+- **Đổi:** hình 3D hộp trong nhà thêm máng răng lược có nắp, rộng 15 mm, giữa bo relay và hai module; dây tín hiệu gom thành cáp dẹt, người dùng yêu cầu vẽ thử. Hộp rộng từ 190 lên 200 mm. Đã đăng lên web, phiên bản 21. Lộ ra dây SPI tới W5500 dài quá mức 10 cm (`NHA-4`).
+- **Thêm:** chốt dùng máng mua rời lắp vào hộp, không in liền vỏ, người dùng chọn. Thêm máng vào `MUA-10`.
+- **Thêm:** danh sách mua kèm hình ở mục 3, chia ba đợt, người dùng yêu cầu. Bổ sung món chưa có trong việc nào: cáp dẹt của màn (`MUA-4`), cáp bốn lõi, phích J4, công tắc tamper (`MUA-10`).
+- **Đổi:** phần cứng và phần mềm làm song song, người dùng yêu cầu. Giao thức, giao diện, đăng ký và nhật ký làm sớm hơn trên hai kit, không chờ board (`NHA-2`, `FW-9`, `NHA-6`, `NHA-4`). Mua đợt hai và nối khoá cũng sớm hơn (`MUA-11`, `NHA-5`).
+- **Thêm:** sản phẩm, tiêu chí thành công và cách xử lý khi không đạt cho từng chặng; bảy mốc ghép.
+- **Đổi:** trang HTML thay bản đồ tuyến bằng đồ thị theo thời gian, vì bản đồ không cho thấy hai phần chạy cùng lúc.
+- **Thêm:** trang 3D xoay được cho mười món của `MUA-10`, ở `web/indoor-kit/`, người dùng yêu cầu. Xếp trong hộp 156 × 164 × 38 mm, dây 12 V đi trong máng răng lược, theo yêu cầu cho gọn, dễ bảo trì. Chưa đưa lên web. Đã bỏ cùng ngày, xem dòng dọn dẹp.
+- **Đổi:** chia kế hoạch thành bảy chặng có hạn, xong trước 15/05/2027, người dùng yêu cầu. Mục 1 thành lịch theo chặng, việc lớn có việc con kèm ngày.
+- **Thêm:** báo cáo từng chặng và báo cáo tổng (`BC-1` đến `BC-8`), người dùng yêu cầu. Các mục sau đánh số lùi một.
+- **Thêm:** việc còn thiếu để đủ bản đồ án: đặt board (`MACH-14`), in hộp (`VO-12`), nhật ký và trang giám sát (`NHA-4`), khoá và bộ lưu điện (`NHA-5`), thử cả hệ thống (`DIEN-12`). Tách khoá, bộ lưu điện và module đợt hai khỏi `MUA-10` thành `MUA-11`. Tách đăng ký từ laptop khỏi `NHA-2` thành `NHA-6`.
 - **Đổi:** `NHA-1` từ vẽ board thành lắp bằng module, người dùng chốt. Đặc tả vốn đã ghi bản đồ án dùng kit và module.
 - **Thêm:** danh sách mua cho phần trong nhà (`MUA-10`), người dùng yêu cầu.
 - **Xong:** trang 3D có thêm mục và tình huống "Nối dây xuyên tường" (7 bước), "Xuyên tường" chuyển sang mặt cắt tường. Dựng lại theo mạch U8, chụp lại ảnh. Kiểm thử tab đạt ở 375, 1024, 1440 px. Đã đưa lên web, phiên bản 14.

@@ -1,16 +1,17 @@
-"""Chạy toàn bộ phép kiểm và gộp kết quả. Chạy: python3 ci/run.py [--profile quick|pr|release]
+"""Chạy toàn bộ phép kiểm và gộp kết quả. Chạy: python3 ci/run.py [--profile quick|board|pr|release]
 
-quick: kiểm file xuất. pr: thêm test cấy lỗi và mọi mô phỏng. release: như pr, nhưng mục chưa xác minh cũng chặn.
+quick: kiểm file xuất. board: thêm mọi mô phỏng, hook tự chạy khi mạch đổi. pr: thêm test cấy lỗi. release: như pr, nhưng mục chưa xác minh cũng chặn.
 Kết quả ở build/<profile>/summary.json, report.html và logs/. Mã thoát: 0 đạt, 1 thiết kế chưa đạt, 2 công cụ lỗi."""
 import argparse, datetime, html, json, os, pathlib, re, subprocess, sys, time
 from concurrent.futures import ThreadPoolExecutor
 
 GOC = pathlib.Path(__file__).resolve().parent.parent
 PY = sys.executable
-NHANH = {"devkit": ["tests/check_devkit.py"], "electrical": ["tests/electrical.py", "--json"], "test_ci": ["tests/test_ci.py"]}
+NHANH = {"devkit": ["tests/check_devkit.py"], "electrical": ["tests/electrical.py", "--json"], "jlcpcb": ["tests/jlcpcb.py", "--json"], "test_ci": ["tests/test_ci.py"]}
 DAY_DU = {"logic": ["tests/logic.py"], "power": ["tests/power_scenarios.py", "--json"], "simulate": ["tests/simulate.py"]}
-CO_JSON = {"electrical": {"KN-CHAN-PHAT", "KN-CHAN-NGUON", "KN-CHAP-DONG", "KN-DAY-MANH"},
-           "power": {"MP-CHAY", "MP-BAT-CAP-XAU", "MP-CAU-DAO", "MP-TAI-NHAY", "MP-MOT-LUOT-9V", "MP-MOT-LUOT-12V", "MP-MOT-LUOT-15V", "MP-TUT-NGUON"}}
+CO_JSON = {"jlcpcb": {"JLC-DAY", "JLC-KHE", "JLC-LO", "JLC-VANH", "JLC-LO-LO", "JLC-LO-DONG", "JLC-MEP", "JLC-BO", "JLC-GIA", "JLC-MASK", "JLC-IN"},
+           "electrical": {"KN-CHAN-PHAT", "KN-CHAN-NGUON", "KN-CHAP-DONG", "KN-DAY-MANH", "KN-DAY-NHIET"},
+           "power": {"MP-CHAY", "MP-J4-1M", "MP-BAT-CAP-XAU", "MP-CAU-DAO", "MP-TAI-NHAY", "MP-MOT-LUOT-9V", "MP-MOT-LUOT-12V", "MP-MOT-LUOT-15V", "MP-TUT-NGUON"}}
 TRANG_THAI = ("ERROR", "FAIL", "NOT_VERIFIED", "WARN", "PASS")
 NHAN = {"ERROR": "Công cụ lỗi", "FAIL": "Không đạt", "NOT_VERIFIED": "Chưa xác minh", "WARN": "Cảnh báo", "PASS": "Đạt"}
 
@@ -18,6 +19,8 @@ NHAN = {"ERROR": "Công cụ lỗi", "FAIL": "Không đạt", "NOT_VERIFIED": "C
 def jobs(profile):
     if profile == "quick":
         return NHANH
+    if profile == "board":
+        return {**DAY_DU, **NHANH}
     ten = re.findall(r"^    def (test_\w+)", (GOC / "tests/test_checkers.py").read_text(encoding="utf-8"), re.M)
     # Ca nặng nhất tự chia tiến trình nên cho chạy trước
     ten.sort(key=lambda t: "injected_faults" not in t)
@@ -42,6 +45,8 @@ def collect(kq, dinh_muc):
         if j["job"] not in CO_JSON:
             dong = [l for l in (j["out"] + "\n" + j["err"]).splitlines() if l.strip()]
             tom = next((l for l in reversed(dong) if re.search(r"đạt|ĐẠT|Ran \d+|Error", l)), dong[-1] if dong else "không in gì")
+            if j["rc"] > 0:  # nêu lỗi thật thay cho dòng tổng kết
+                tom = "; ".join(l[4:].strip() for l in dong if l.startswith("LỖI ")) or tom
             ra.append({"id": j["job"], "status": "PASS" if j["rc"] == 0 else "ERROR" if j["rc"] < 0 else "FAIL", "reason": tom[:300], "lenh": j["lenh"]})
             continue
         try:
@@ -97,7 +102,7 @@ td:first-child{{white-space:nowrap;font-weight:600}}code{{font-size:.86em}}span{
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--profile", choices=("quick", "pr", "release"), default="pr")
+    ap.add_argument("--profile", choices=("quick", "board", "pr", "release"), default="pr")
     profile = ap.parse_args().profile
     out = GOC / "build" / profile
     (out / "logs").mkdir(parents=True, exist_ok=True)

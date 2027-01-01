@@ -1,20 +1,22 @@
-"""Mô phỏng đường nguồn J4 → U7 → FB1 → U5 → D3 → cáp → kit theo tình huống dùng. Chạy: python3 tests/power_scenarios.py [--json]
+"""Mô phỏng đường nguồn J4 → U7 → FB1 → U5 → U8 → cáp → kit theo tình huống dùng. Chạy: python3 tests/power_scenarios.py [--json]
 
 U7 để hở MODE nên là cầu dao: dòng quá I(CB) trong 4 ms thì ngắt, 540 ms sau thử lại (TPS2660 tr. 9, 22-23). Không ghì dòng ở 1 A.
 Các số ghi GIẢ ĐỊNH chưa đo. Dòng của kit là giả định, nên kết quả chính là mức dòng lớn nhất mạch còn chịu được."""
 import json, sys
 from concurrent.futures import ThreadPoolExecutor
 
-from simulate import C_5V, V5_MIN, VO, capacitance, resistance, run_spice
+from simulate import C_5V, SOURCE_OHM, V5_MIN, VO, capacitance, resistance, run_spice
 
 ILIM = 12e3 / resistance("R24")
-CB_TYP = ILIM - 0.03                          # tr. 23 công thức 4
+CB_TYP = ILIM - 0.03                          # GIẢ ĐỊNH theo hai điểm điển hình tr. 7, xem MACH-4
 CB_MIN = 0.045 + (ILIM - 0.1) * (2 - 0.045) / (12 / 5.36 - 0.1)  # GIẢ ĐỊNH: nội suy mức thấp nhất giữa 120 kΩ và 5,36 kΩ, tr. 7
 FASTRIP = 1.87 * ILIM + 0.015                 # tr. 8
 T_CB = 4e-3
 KIT_MIN, V5_CT09 = 4.5, 4.70                  # CT-12, CT-09
 U3_A = 0.30                                   # GIẢ ĐỊNH: màn, U6 và cảm biến trên +3V3
 CAP_OHM = 0.04                                # GIẢ ĐỊNH: 15 cm cáp 28 AWG, 3 dây 5 V, 11 dây GND, tiếp điểm 30 mohm
+U8_OHM = 0.06                                 # LM66200 tr. 5, lớn nhất ở 5 V, tới 105 °C
+DONG_OHM = 0.034                              # GIẢ ĐỊNH: đường đồng hai phía U8, Cuprio bản 29 (report.md, MACH-4)
 FB1_OHM = 0.02                                # MPZ2012S101AT000 tr. 1, lớn nhất
 # GIẢ ĐỊNH: ampe ở 5 V của kit trong từng giai đoạn, 8 ms mỗi giai đoạn
 GIAI_DOAN = (("chờ", 0.30), ("bật màn", 0.40), ("bật camera", 0.70), ("nhận diện", 1.10), ("tất cả + RS-485", 1.30), ("về chờ", 0.30))
@@ -30,10 +32,10 @@ def simulate_power(nguon, tai, dai, vo=VO, cap=CAP_OHM, bat_nguon=False):
     # Bật nguồn: U7 lên 23,9 V mỗi 1,6 ms (tr. 21), U5 khởi động mềm khoảng 5 ms (GIẢ ĐỊNH)
     doc = pwl([(0, 0), (1e-4, 0), (3.3e-3, 47.8)]) if bat_nguon else "100"
     ref = pwl([(0, 0), (1.7e-3, 0), (6.7e-3, vo)]) if bat_nguon else f"{vo}"
-    dau = (0, 0, 0, 0) if bat_nguon else (v0, v0, vo, vo - 0.33)
+    dau = (0, 0, 0, 0) if bat_nguon else (v0, v0, vo, vo - 0.03)
     r = run_spice(f""".options method=gear
 Vs s 0 {pwl(nguon)}
-Rs s in 0.1
+Rs s in {SOURCE_OHM}
 C26 in 0 {capacitance('C26') * 0.6}
 Vd d 0 {doc}
 Vm in m 0
@@ -50,7 +52,8 @@ Bo 0 o I=V(x)
 Bin vin 0 I=V(x)*max(0,V(o))/(0.9*max(3.8,V(vin)))
 C5 o 0 {c5}
 Bu3 o 0 I={U3_A}*max(0,min(1,V(o)-3))
-Bd3 o k I=max(0,V(o)-V(k)-0.3)/0.05
+Bu8 o k I=max(0,V(o)-V(k))/{U8_OHM + DONG_OHM}
+C31 k 0 {capacitance('C31') * 0.6}
 Rc k kit {cap}
 Ck kit 0 10u
 Vt t 0 {pwl(tai)}
@@ -102,7 +105,7 @@ def highest_load(dat, lo=0.3, hi=2.4, vong=6):
 
 
 def limits(u, ngat="ngat_min", vo=V5_MIN):
-    """Dòng kit lớn nhất ở nguồn u: (cầu dao U7 không ngắt, áp tại kit và +5V còn đủ khi tải nhảy từ 0,3 A). Mặc định lấy linh kiện xấu nhất."""
+    """Dòng kit lớn nhất ở nguồn u: (cầu dao U7 không ngắt, áp tại kit và +5V còn đủ khi tải nhảy từ 0,3 A). Mặc định lấy giả định bất lợi."""
     def giu(a):
         s = summarize(simulate_power([(0, u)], [(0, a)], 9e-3))
         return not s[ngat]
@@ -123,7 +126,13 @@ def brownout(a, day_v=6.0, dai=10e-3):
 def losses(a, u3=U3_A):
     """Công suất toả (W) để đưa sang mô phỏng nhiệt."""
     p_ra = VO * (a + u3)
-    return {"D3": a * (0.3 + 0.05 * a), "U3": (VO - 3.3) * u3, "U5": p_ra * (1 / 0.9 - 1)}
+    return {"U8": a * a * U8_OHM, "U3": (VO - 3.3) * u3, "U5": p_ra * (1 / 0.9 - 1)}
+
+
+def cable_ok(r):
+    return (min(r["nguon"]) >= 9 and max(r["nguon"]) <= 15
+            and 0 < max(r["vao"]) < 0.95 and min(r["kit"]) >= KIT_MIN
+            and min(r["v5"]) >= V5_CT09 and not summarize(r)["ngat_min"])
 
 
 def run():
@@ -133,6 +142,8 @@ def run():
     viec["dien_hinh"] = lambda: limits(12, "ngat_typ", VO)
     viec["tut"] = lambda: brownout(1.3)
     viec["cap"] = lambda: summarize(simulate_power([(0, 12)], step(0.3, 1.3), 8e-3, vo=V5_MIN, cap=0.4))
+    # Dòng và áp ổn định tại J4, trước khi xét U7 ngắt.
+    viec["day"] = lambda: simulate_power([(0, 12)], [(0, 1.0)], 12e-3)
     with ThreadPoolExecutor(6) as ex:
         f = {k: ex.submit(h) for k, h in viec.items()}
         k = {}
@@ -145,6 +156,11 @@ def run():
     if loi:
         return [result("MP-CHAY", "ERROR", "; ".join(f"{a}: {b}" for a, b in loi.items()))], k
     ra = [result("MP-CHAY", "PASS", f"{len(viec)} ca chạy hết")]
+    r = k["day"]
+    c = k["day"] = {**summarize(r), "j4": min(r["nguon"])}
+    ra.append(result("MP-J4-1M", "PASS" if cable_ok(r) else "FAIL",
+                     f"Tải đều 12 V, 1 m, kit 1 A, U3 0,30 A. J4 {c['j4']:.3f} V, "
+                     f"{c['vao_max']:.3f} A. Kit {c['kit_min']:.2f} V, +5V {c['v5_min']:.2f} V. U7 {'có thể ngắt' if c['ngat_min'] else 'chưa tới ngưỡng ngắt'}"))
     # Dụng cụ thử: cáp xấu phải làm hỏng áp tại kit trong khi +5V vẫn đạt
     c = k["cap"]
     ok = c["kit_min"] < KIT_MIN and c["v5_min"] >= V5_CT09
@@ -153,7 +169,7 @@ def run():
     giu, ap = {u: k[f"tran{u}"][0] for u in (9, 12, 15)}, {u: k[f"tran{u}"][1] for u in (9, 12, 15)}
     for id, d, ly, th in (("MP-CAU-DAO", giu, "U7 không ngắt", k["dien_hinh"][0]), ("MP-TAI-NHAY", ap, "kit còn từ 4,5 V khi tải nhảy", k["dien_hinh"][1])):
         ra.append(result(id, "PASS" if min(d.values()) >= can else "FAIL",
-                         f"Dòng kit lớn nhất để {ly}: " + ", ".join(f"nguồn {u} V {a:.2f} A" for u, a in d.items()) + f" (linh kiện xấu nhất); nguồn 12 V, linh kiện điển hình {th:.2f} A; trần thiết kế {can} A",
+                         f"Dòng kit lớn nhất để {ly}: " + ", ".join(f"nguồn {u} V {a:.2f} A" for u, a in d.items()) + f" (giả định bất lợi); nguồn 12 V, linh kiện điển hình {th:.2f} A; trần thiết kế {can} A",
                          metric="Dòng kit lớn nhất", unit="A", observed=round(min(d.values()), 2), limit=can, source="TPS2660 tr. 7-9, 22-23; MP1658 tr. 3"))
     for u in (9, 12, 15):
         s = k[f"ngay{u}"]

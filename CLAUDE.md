@@ -30,6 +30,7 @@ Board khoá cửa nhận diện khuôn mặt, kit ESP32-P4-NANO (đổi từ ESP
 - Đầu phiên đọc file này. Nếu "Tổng hợp gần nhất" cũ hơn ngày mới nhất trong nhật ký và ngày đó đã qua, tổng hợp lại theo quy tắc ở đầu file trước khi làm việc khác. Người dùng nói "tổng kết ngày" thì tổng hợp ngay.
 
 ## Kiểm tra
+- Một lệnh cho mọi phép kiểm: `python3 ci/run.py --profile board` (khoảng 10 giây). Hook Stop `.claude/hooks/check_board.py` tự chạy lệnh này cuối lượt khi `devkit/`, `fab/devkit/`, yêu cầu hoặc script kiểm đổi; không đạt thì làm theo hướng dẫn nó in ra. Thêm yêu cầu mới thì thêm vào `docs/ky-thuat/` và script trong `tests/`, không tạo công cụ riêng.
 - docs/ky-thuat/pinmap.md phải có trước khi vẽ sơ đồ. (Quy tắc chung ở ../CLAUDE.md ghi docs/pinmap.md; dự án này để ở docs/ky-thuat/.)
 - Xuất `fab/devkit/` rồi chạy `python3 tests/check_devkit.py`; phải kiểm chân kit ↔ net cho toàn bộ màn, cảm ứng, I2C, RS-485, tamper và các chân phải để trống.
 - Báo cáo nêu rủi ro: an toàn relay/điện áp khoá cửa, trở kháng USB, thông số xưởng cần người dùng xác nhận.

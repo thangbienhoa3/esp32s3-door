@@ -74,7 +74,7 @@ export function taoNha({ HN, HT }) {
   const gKhoa = g("day.khoa"), mKhoa = chat(0x8c2620, 0.6), CT = [[xk, yb, -66], [xk, yb - 70, -63], [xk, KY + 60, -62], [62, KY + 8, -62], [CX0 - 115, KY, -62], [CX0 - 92, KY, -73], [CX0 - 30, KY, -74]], CC = [[24, KY - 6, -30], [50, KY, -8], [120, KY, -5], [600, KY, -5], [718, KY, -10]]; let oKhoa;
   for (const x of [120, 330, 560]) bo(canh, x - 4, KY - 7, -13, x + 4, KY + 7, 0, 1.5, TRANG);
   function veKhoa() { const q = CC.map((p) => P(...p).applyAxisAngle(P(0, 1, 0), canh.rotation.y).add(canh.position)); CONG.khoa = dai([...CT.map((p) => P(...p)), ...q]); oKhoa?.geometry.dispose(); oKhoa?.removeFromParent(); oKhoa = luoi(gKhoa, new THREE.TubeGeometry(CONG.khoa, 260, 2.7, 10), mKhoa); }
-  // Cáp mạng xuyên tường, từ phích lưng hộp ngoài tới lỗ lưng hộp trong
+  // Cáp bốn lõi xuyên tường, từ phích lưng hộp ngoài tới lỗ lưng hộp trong
   const capT = g("day.tuong"); CONG.tuong = dai([P(14.3, YC - 62, 28), P(14.3, YC - 62.4, 10), P(14.3, YC - 62.4, -30), P(14.3, YC - 62, -T)]); luoi(capT, new THREE.TubeGeometry(CONG.tuong, 40, 2.8, 12), chat(0x5d7f9c, 0.6));
 
   HN.goc.userData.giu = HT.goc.userData.giu = gKhoa.userData.giu = true; gop(goc);

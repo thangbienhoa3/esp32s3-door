@@ -3,7 +3,7 @@ IC là mô hình bảng chân lý theo datasheet, không phải mô hình của 
 import os, re, sys
 import xml.etree.ElementTree as ET
 from concurrent.futures import ProcessPoolExecutor, ThreadPoolExecutor
-from simulate import GOC, NG, resistance, run_spice
+from simulate import GOC, NG, SOURCE_OHM, resistance, run_spice
 
 NET = {(n.get("ref"), n.get("pin")): "0" if net.get("name") == "GND" else "n_" + re.sub(r"\W", "_", net.get("name")).lower()
        for net in ET.parse(GOC / "fab/devkit/Door_face_terminal.xml").getroot().iter("net") for n in net.iter("node")}
@@ -12,7 +12,7 @@ GPIO = {7: ("J10", "3"), 8: ("J10", "5"), 23: ("J10", "7"), 5: ("J10", "11"), 4:
         26: ("J10", "21"), 27: ("J10", "22"), 32: ("J10", "23"), 33: ("J10", "24"), 3: ("J12", "9"), 2: ("J12", "11"), 53: ("J12", "14")}
 MAN = {32: ("3",), 21: ("4", "11"), 27: ("5",), 33: ("6",), 26: ("7",), 5: ("8",), 23: ("10",), 22: ("12",)}
 TX, RX, DE, TAMPER = 2, 3, 53, 20
-# CT-05: tải kit sau D3, ngoài 0,30 A cấp U3.
+# CT-05: tải kit sau U8, ngoài 0,30 A cấp U3.
 KIT_LOADS = ((9, 1.0), (12, 1.5), (13, 1.7), (15, 1.7))
 INPUT_LIMIT = 0.95  # CT-07, TPS26600 với R24 = 12 kΩ
 
@@ -33,8 +33,8 @@ def circuit(net, nguon=12, gpio={}, cong_tac=(1, 1), trong_nha=None, kit_a=1.5, 
     m = [".options method=gear"]
     m += [f"{r} {p(r, '1', '2')} {resistance(r)}" for r in ("R3", "R10", "R11", "R12", "R13", "R14", "R15", "R19", "R20", "R21", "R23", "R24", "R25", "R26")]
     m += [f"R{r} {p(r, '1', '2')} {v}" for r, v in (("FB1", 0.02), ("FB2", 0.05), ("F1", 2), ("F2", 2), ("L1", 0.034))]
-    a, k = p("D3", "2"), p("D3", "1")
-    m += [f"Bd3 {a} {k} I=max(0,V({a})-V({k})-0.3)/0.05 - max(0,V({k})-V({a}))*1m"]  # SSL34: 0,45 V ở 3 A; rò 1 mA mỗi vôn, bằng 5 mA ở 5 V
+    a, k = p("U8", "3"), p("U8", "2")
+    m += [f"Bu8 {a} {k} I=max(0,V({a})-V({k}))/0.06 - max(0,V({k})-V({a}))*50n"]  # LM66200: tối đa 60 mohm (tr. 5), rò ngược dưới 0,25 µA (tr. 8)
     vi, vo, vin, sw, fb = p("U7", "1"), p("U7", "15"), p("U5", "2"), p("U5", "8"), p("U5", "5")
     en, u5g, v5, v33 = p("U5", "3"), p("U5", "1"), p("U3", "3"), p("U3", "2")
     # shortcut: U7 thật để hở MODE nên ngắt sau 4 ms chứ không ghì dòng; xem power_scenarios.py khi xét quá tải
@@ -52,7 +52,7 @@ def circuit(net, nguon=12, gpio={}, cong_tac=(1, 1), trong_nha=None, kit_a=1.5, 
     m += [f"Vusb usb 0 5\nRusb usb {k5} 0.05"] if usb else []
     m += [f"Rj{j} {p(j, '1', '2')} 0.5" for j, s in zip(("J6", "J7"), cong_tac) if s]
     # Bộ trong nhà: nguồn, hai trở phân cực 390, trở cuối 120, bộ thu phát cùng loại
-    m += [f"Vj s 0 PWL(0 0 100u {nguon})\nRs s {p('J4', '1')} 0.1\nRgj {p('J4', '2')} 0 0.001", "Vtn vtn 0 3.3", f"Rb1 vtn {p('J4', '3')} 390\nRb2 {p('J4', '4')} 0 390\nRb3 {p('J4', '3')} {p('J4', '4')} 120",
+    m += [f"Vj s 0 PWL(0 0 100u {nguon})\nRs s {p('J4', '1')} {SOURCE_OHM}\nRgj {p('J4', '2')} 0 0.001", "Vtn vtn 0 3.3", f"Rb1 vtn {p('J4', '3')} 390\nRb2 {p('J4', '4')} 0 390\nRb3 {p('J4', '3')} {p('J4', '4')} 120",
           f"Vtd tnde 0 {0 if trong_nha is None else 3.3}\nVti tndi 0 {3.3 * (trong_nha or 0)}", transceiver("n", "tnro", "tnde", "tnde", "tndi", *p("J4", "3", "4").split(), "vtn")]
     r = run_spice("\n".join(m), "tran 20u 12m uic")
     return lambda ref, pin: r[f"v({p(ref, pin)})"][-1] if p(ref, pin) != "0" else 0.0, lambda n: r[f"v({n})"][-1]
@@ -74,7 +74,7 @@ def scenarios(net, *, overload=False):
     them = lambda ten, dat, **a: viec.append((ten, dat, a))
 
     def input_amps(v, n):
-        return (n("s") - v("J4", "1")) / 0.1  # Rs
+        return (n("s") - v("J4", "1")) / SOURCE_OHM  # Rs
 
     def power_ok(v, n):
         amps = input_amps(v, n)
@@ -86,15 +86,15 @@ def scenarios(net, *, overload=False):
     for u, load in KIT_LOADS:
         them(f"Nguồn {u} V, kit {load} A: CT-07 và áp tại đầu cáp", power_ok, nguon=u, kit_a=load)
     if overload:
-        them("Quá tải 9 V, yêu cầu 2 A: phát hiện sụt áp sau D3",
+        them("Quá tải 9 V, yêu cầu 2 A: phát hiện sụt áp tại kit",
              lambda v, n: (v("J12", "1") < 4.5, f(kit=v("J12", "1"))), nguon=9, kit_a=1.7)
         them("Quá tải 12 V, yêu cầu 2 A: phát hiện vượt CT-07 trong mô hình hiệu suất 90%",
              lambda v, n: (input_amps(v, n) >= INPUT_LIMIT, f"{input_amps(v, n):.3f} A"), nguon=12, kit_a=1.7)
     them("Đấu ngược 12 V: không ra áp âm, không ra 5 V", lambda v, n: (abs(v("U7", "15")) < 0.3 and abs(v("U3", "3")) < 0.3, f(sau_U7=v("U7", "15"), v5=v("U3", "3"))), nguon=-12)
     def usb(v, n):
-        nguoc = (n("usb") - v("J12", "1")) / 0.05 - 0.5  # dòng USB trừ phần kit dùng; D3 rò tối đa 5 mA ở 100 °C (SSL34 tr. 1)
+        nguoc = (n("usb") - v("J12", "1")) / 0.05 - 0.5  # dòng USB trừ phần kit dùng; U8 rò dưới 0,25 µA (LM66200 tr. 8), phần còn lại đi qua trở kéo và chân tín hiệu
         return v("J12", "1") > 4.8 and nguoc < 0.006, f"đẩy ngược {nguoc * 1e3:.1f} mA; +5V nổi {v('U3', '3'):.2f} V"
-    them("Chỉ cắm USB vào kit: dòng đẩy ngược không quá mức rò của D3", usb, nguon=0, usb=True, kit_a=0.5)
+    them("Chỉ cắm USB vào kit: dòng đẩy ngược dưới 6 mA", usb, nguon=0, usb=True, kit_a=0.5)
     them("Lúc khởi động, mọi GPIO thả nổi: không phát RS-485, RX nghỉ", lambda v, n: (thap(kit(v, DE)) and cao(kit(v, RX)) and cao(n("tnro")), f(DE=kit(v, DE), RX=kit(v, RX), trong_nha=n("tnro"))))
     for b in (0, 1):
         them(f"Kit phát {b}: bộ trong nhà nhận {b}, RX của kit vẫn nghỉ", lambda v, n, b=b: ((cao if b else thap)(n("tnro")) and cao(kit(v, RX)), f(trong_nha=n("tnro"), RX=kit(v, RX), AB=v("U6", "6") - v("U6", "7"))), gpio={DE: 1, TX: b})
@@ -124,7 +124,7 @@ def swapped(a, b):
 
 # Lỗi cấy vào netlist: bộ thử phải bắt được hết
 LOI = {"đảo A/B ở U6": swapped(("U6", "6"), ("U6", "7")), "đảo TX/RX": swapped(("J12", "9"), ("J12", "11")), "DE nối +3V3": {**NET, ("U6", "3"): NET[("U3", "2")], ("U6", "2"): NET[("U3", "2")]},
-       "D3 ngược": swapped(("D3", "1"), ("D3", "2")), "đảo J6/J7": swapped(("J6", "2"), ("J7", "2")), "đảo DC/CS của màn": swapped(("J3", "3"), ("J3", "5")), "đảo SDA/SCL cảm ứng": swapped(("J3", "10"), ("J3", "12")),
+       "U8 ngược": swapped(("U8", "3"), ("U8", "2")), "đảo J6/J7": swapped(("J6", "2"), ("J7", "2")), "đảo DC/CS của màn": swapped(("J3", "3"), ("J3", "5")), "đảo SDA/SCL cảm ứng": swapped(("J3", "10"), ("J3", "12")),
        "đảo R25/R26": {**NET, ("R25", "1"): NET[("R26", "1")], ("R25", "2"): NET[("R26", "2")], ("R26", "1"): NET[("R25", "1")], ("R26", "2"): NET[("R25", "2")]}}
 
 def is_caught(ten):

@@ -35,7 +35,7 @@ Khoá cửa chuyển sang hai board nối nhau bằng cáp 4 sợi. **Board ngo�
 |---|---|---|
 | Board ngoài | PCB tự thiết kế, 2 lớp, theo đủ đặc tả này | Như bản đồ án |
 | Phần trong nhà | Kit ESP32-S3, module relay, RS-485, `W5500`, `DS3231`, hạ áp 12 V xuống 5 V, và cảm biến từ gắn cửa | PCB riêng theo mục Board trong |
-| Cáp nối | 2 m | Tối đa 20 m |
+| Cáp nối | 1 m, bốn lõi | 1 m qua tường |
 | EMI | Theo quy tắc layout, không thuê phòng thử | Đo ở phòng thử |
 | Secure Boot, Flash Encryption | Không bật | Bật |
 
@@ -98,7 +98,9 @@ Board ngoài chỉ gửi yêu cầu. Board trong kiểm tra rồi mới đóng r
 | 3 | RS-485 A | Cặp xoắn với B |
 | 4 | RS-485 B | Cặp xoắn với A |
 
-Dùng cáp mạng CAT5e lõi đồng 24 AWG, dài tối đa 20 m. Board ngoài dự tính lấy khoảng 0,5 A ở 12 V. Với điện trở 0,084 Ω/m, sụt áp là 0,84 V ở 10 m và 1,7 V ở 20 m. Nguồn 12 V phải chịu ít nhất 3 A, gồm tổng hai board khoảng 0,7 A (board ngoài 0,5 A, board trong 0,2 A), khoá tối đa 1 A và phần sạc của bộ lưu điện. Các số này tính với kit cũ. Kit ESP32-P4-NANO chưa đo dòng; nếu board ngoài lấy tới mức 0,95 A mà `U7` cho phép thì 20 m cáp sụt 3,2 V, đầu vào còn khoảng 8,8 V, không đạt CT-08. Vì vậy phải đo dòng thật trước khi dùng cáp dài hơn khoảng 15 m.
+Hai hộp lắp hai phía tường, nối bằng cáp bốn lõi dài khoảng 1 m tính cả phần dây chừa để thao tác. Lắp sẵn hai phích bốn cực tương thích, nối thẳng 1–1, 2–2, 3–3, 4–4. Hai lõi nguồn đồng 22 AWG đi vào chân 1 (+12 V, cam) và 2 (GND, trắng cam). Đôi xoắn RS-485 120 Ω dùng chân 3 (A, xanh dương) và 4 (B, trắng xanh dương). Màu dây chỉ để minh hoạ. Ngắt điện, kiểm thông mạch theo số chân và kiểm tra cực tính trước khi cắm vào hộp.
+
+Giả định mỗi lõi nguồn 0,053 Ω/m. Cả vòng là 0,106 Ω, sụt 53 mV ở 0,5 A. Mô hình còn tính 0,1 Ω của nguồn, chưa tính PTC và tiếp điểm. Kiểm tra điện áp tại J4 khi khoá đóng và khi kit khởi động. Nguồn 12 V dự kiến ít nhất 3 A cho cả hai board, khoá tối đa 1 A và bộ sạc. Phải kiểm tra lại dự toán của kit cũ, cả PTC 1,1 A và bộ lưu điện.
 
 ## Board ngoài
 
@@ -111,10 +113,10 @@ Bo kit ESP32-P4-NANO gắn trên trụ đỡ trong vỏ hộp, không cắm th�
 | Khối | Linh kiện | Yêu cầu |
 |---|---|---|
 | Đầu nối cáp ra trong nhà, `J4` | Cầu đấu rút 4 chân, bước 3,81 mm | Thứ tự 12 V, GND, RS-485 A, RS-485 B |
-| Bảo vệ 12 V | TVS `SMBJ15CA` (`D4`), IC `TPS26600` (`U7`) | Đấu ngược cực không làm hỏng board. Dòng vào bị giới hạn ở khoảng 1 A |
+| Bảo vệ 12 V | TVS `SMBJ15CA` (`D4`), IC `TPS26600` (`U7`) | Đấu ngược cực không làm hỏng board. MODE để hở, U7 ngắt khi quá tải kéo dài rồi tự thử lại |
 | Hạ áp 12 V xuống 5,1 V | `LMR33630ADDAR` (`U5`) | Giới hạn tải theo điện áp thực tại J4 và dòng qua U7, xem CT-05 và CT-07 |
 | Nguồn 3,3 V | `AMS1117-3.3` (`U3`) | Nuôi màn, RS-485, tamper và đầu cắm `J5`. Kit tự tạo 3,3 V riêng |
-| Cấp nguồn cho kit | Schottky `SSL34` (`D3`) từ `+5V` sang `KIT_5V` | Cắm USB vào kit không đẩy dòng ngược về `+5V` |
+| Cấp nguồn cho kit | Diode lý tưởng `LM66200DRLR` (`U8`) từ `+5V` sang `KIT_5V` | Cắm USB vào kit không đẩy dòng ngược về `+5V` |
 | RS-485 | `SP3485` (`U6`), TVS `SM712`, trở cuối 120 Ω nối tiếp tụ 1 nF, cầu chì tự phục hồi `F1`, `F2` | `DE` và `/RE` nối chung, kéo xuống 10k để không phát lúc khởi động |
 | Màn hình, `J3` | Đầu cáp dẹt 14 chân 0,5 mm `XF2M-1415-1A` | Chỉ cấp 3,3 V |
 | Cảm biến thêm, `J5` | JST PH 4 chân, I²C của kit | Chỉ cắm module 3,3 V |
@@ -644,7 +646,7 @@ Các mức dưới đây áp dụng cho board ngoài, đo khi đã đóng nắp 
 
 Nhiệt độ lõi là nhiệt độ bên trong chip, cao hơn vỏ chip và cao hơn không khí quanh nó. Một linh kiện quá nhiệt khi vượt mức ở bảng này, kể cả khi chưa tự ngắt.
 
-Ký hiệu linh kiện theo mạch trong `devkit/`: `U3` là `AMS1117-3.3`, `U5` là `LMR33630`, `U6` là `SP3485`, `U7` là `TPS26600`, `D3` là `SSL34`, `D4` là `SMBJ15CA`. Mã CT-11 (nguồn 2,8 V của camera) đã bỏ ngày 30/12/2026, vì camera lấy nguồn từ kit.
+Ký hiệu linh kiện theo mạch trong `devkit/`: `U3` là `AMS1117-3.3`, `U5` là `LMR33630`, `U6` là `SP3485`, `U7` là `TPS26600`, `U8` là `LM66200DRLR`, `D4` là `SMBJ15CA`. Mã CT-11 (nguồn 2,8 V của camera) đã bỏ ngày 30/12/2026, vì camera lấy nguồn từ kit.
 
 | Mã | Hạng mục | Mức phải đạt | Căn cứ |
 |---|---|---|---|
@@ -654,11 +656,13 @@ Ký hiệu linh kiện theo mạch trong `devkit/`: `U3` là `AMS1117-3.3`, `U5`
 | CT-04 | Lưng camera | Phải dưới 60 °C, nên từ 50 °C trở xuống | Giữ mức đặt cho `OV5640`. Chưa có datasheet `OV5647` để đối chiếu |
 | CT-05 | Dòng `+5V` liên tục, gồm cả phần cấp cho U3 | Trần 2,0 A, đồng thời phải đạt CT-02, CT-03 và CT-07 | Dùng bảng tải thử bên dưới. Không mặc định cấp được 2 A trong toàn dải CT-08 |
 | CT-06 | Dòng `+3V3` chạy liên tục | Tối đa 0,37 A | Trong hộp 60 °C, mức này đưa lõi `U3` lên khoảng 110 °C (CT-03). `U3` tỏa (5,1 − 3,3) × 0,37 = 0,67 W. Hãng chỉ bảo đảm tới 1,2 W: [AMS1117](../datasheets/nguon/U3_AMS1117-3.3_C6186.pdf) tr. 3, chú thích 2 |
-| CT-07 | Dòng 12 V vào board | Dưới 0,95 A | `U7` với `R24` 12 kΩ bắt đầu giới hạn trong khoảng 0,95–1,05 A: [TPS2660](../datasheets/nguon/TPS2660_eFuse-12V.pdf) tr. 7. `FB1` chịu 4 A ([datasheet](../datasheets/nguon/FB1_MPZ2012S101AT000_C15957.pdf) tr. 1) |
+| CT-07 | Dòng 12 V vào board | Dưới 0,95 A | `U7` với `R24` 12 kΩ, MODE hở. CT-07 là giới hạn thiết kế. Khoảng 0,95–1,05 A là thông số giới hạn dòng chủ động, không phải ngưỡng ngắt bảo đảm: [TPS2660](../datasheets/nguon/TPS2660_eFuse-12V.pdf) tr. 7. `FB1` chịu 4 A ([datasheet](../datasheets/nguon/FB1_MPZ2012S101AT000_C15957.pdf) tr. 1) |
 | CT-08 | Điện áp tại J4 khi có tải | 9–15 V | D4 chịu liên tục 15 V. Khi sụt áp trên cáp, lấy mức thấp nhất đo được tại J4 để chọn tải thử |
 | CT-09 | `+5V`, kể cả lúc tải tăng đột ngột | Từ 4,70 V trở lên | `U3` ra cao nhất 3,399 V, cộng sụt áp tối đa 1,3 V: [AMS1117](../datasheets/nguon/U3_AMS1117-3.3_C6186.pdf) tr. 2–3 |
 | CT-10 | `+3V3` | Từ 3,135 V đến 3,465 V | `U6` cần 3,3 V ±5%: [SP3485](../datasheets/rs485/U6_SP3485EN_C8963.pdf) tr. 2 |
 | CT-12 | `KIT_5V` đo tại chân 5 V của kit khi tải nặng | Từ 4,5 V trở lên | IC nguồn 3,3 V trên kit cần ít nhất 4,5 V: [MP1658](../datasheets/esp32/ESP32-P4-NANO_U3_MP1658.pdf) tr. 3 |
+
+Từ 01/01/2027 `D3` đã thay bằng `U8` ([LM66200](../datasheets/nguon/U8_LM66200DRLR_C3235556.pdf), tối đa 60 mΩ tới 105 °C, tr. 5) để giảm sụt áp. Hai đoạn dưới là số của bản dùng `D3`; số của `U8` ở [báo cáo](../tien-do/report.md#mach-4).
 
 [Mô phỏng ngày 30/12/2026](../kiem-thu/2026-12-30-mach-p4-nano.html) có tính lớp đồng của PCB, nhưng dòng tải và nhiệt của `D3` là giả định. Ca nặng nhất là hộp 60 °C, `+5V` tải 2 A, gồm `+3V3` 0,3 A và kit 1,7 A qua `D3`. Khi đó `U5` từ 109 đến 111 °C tùy lần dựng board mô phỏng, ngang mức CT-02, còn `U3` khoảng 105 °C, đạt CT-03. `D3` khoảng 124 °C. Loại `SS34` cũ chỉ chịu 125 °C, nên ngày 30/12/2026 đổi sang `SSL34` cùng vỏ, chịu 150 °C ([SSL34](../datasheets/nguon/D3_SSL34_C382787.pdf) tr. 1). Khi kit chỉ lấy 1,06 A thì `D3` khoảng 100 °C. Khi `+3V3` lấy 0,37 A, đúng mức CT-06, `U3` khoảng 111 °C, ngang mức CT-03. Lấy 0,5 A thì `U3` khoảng 121 °C. Phải đo dòng kit, dòng `+3V3` và nhiệt `D3`, `U3`, `U5` trong hộp.
 
@@ -666,15 +670,15 @@ Khi tải `+5V` nhảy từ 0,5 lên 2,1 A, ca xấu nhất còn 4,75 V, đạt 
 
 ### Tải thử trước khi có số đo phần cứng
 
-Giữ R24 ở 12 kΩ. [TI quy định ngưỡng giới hạn 0,95–1,05 A](https://www.ti.com/lit/ds/symlink/tps2660.pdf#page=7). Ở 9 V, ngân sách theo CT-07 chỉ có 8,55 W ngay cả khi bỏ qua tổn hao. Tải 5,1 V × 2 A cần 10,2 W.
+Giữ R24 ở 12 kΩ. Với nguồn 12 V và cáp 1 m, bắt đầu ở tổng tải 1,10 A (kit 0,80 A và U3 0,30 A). Mức 1,30 A trong bảng chỉ thử tải đều vì chưa đo được điện áp tại kit khi tải tăng. Ở tải kit 1,70 A, cả hai mô hình ngspice đều vượt CT-07. [TI phân biệt giới hạn dòng và ngưỡng ngắt](https://www.ti.com/lit/ds/symlink/tps2660.pdf#page=7). Ở 9 V, ngân sách theo CT-07 chỉ có 8,55 W ngay cả khi bỏ qua tổn hao. Tải 5,1 V × 2 A cần 10,2 W.
 
-| Điện áp thấp nhất tại J4 | Tải thử tổng +5V | Phần của kit nếu U3 lấy 0,30 A | Dòng vào Cuprio | Dòng vào ngspice |
+| Điện áp thấp nhất tại J4 | Tải thử tổng +5V | Phần của kit nếu U3 lấy 0,30 A | Cuprio D3 (cũ) | ngspice D3 (1 m) |
 |---|---:|---:|---:|---:|
-| 9 đến dưới 12 V | 1,30 A | 1,00 A | 0,793 A | 0,859 A |
-| 12 đến dưới 13 V | 1,80 A | 1,50 A | 0,828 A | 0,887 A |
-| 13 đến 15 V | 2,00 A | 1,70 A | 0,852 A | 0,909 A |
+| 9 đến dưới 12 V | 1,30 A | 1,00 A | 0,793 A | 0,861 A |
+| 12 đến dưới 13 V | 1,80 A | 1,50 A | 0,828 A | 0,889 A |
+| 13 đến 15 V | 2,00 A | 1,70 A | 0,852 A | 0,911 A |
 
-Các số trên là kết quả ở đầu dưới mỗi khoảng điện áp nguồn mô phỏng. Cả hai mô hình có sụt áp trước J4. Ở 15 V và 2 A, dòng vào lần lượt là 0,738 và 0,783 A. Cuprio dùng PCB bản 8 ở 60 °C và công suất D3 ước tính bằng 0,44 V nhân dòng kit. ngspice dùng hiệu suất U5 giả định 90%. Ở 12 V và 2 A, Cuprio cho 0,924 A còn ngspice cho 0,989 A, vượt CT-07. Vì vậy chỉ thử 1,80 A liên tục ở 12 V trước khi có số đo.
+Chọn tải theo điện áp đo tại J4. Các cột dòng chỉ để tham khảo. Cột Cuprio là bản 8 trước khi đổi cáp. Cột ngspice dùng logic.py, nguồn đặt trước dây ở 9, 12 và 13 V, hiệu suất U5 giả định 90%. Ví dụ, 9 V ở đầu nguồn sẽ cho dưới 9 V tại J4 khi có tải, trượt CT-08. Ở nguồn 12 V và tải tổng 2 A, mô hình này cho 0,992 A, vượt CT-07. Chưa xác nhận tải liên tục trong hộp.
 
 Đây là các điểm thử đề xuất. Mạch chưa có cơ chế tự giảm tải theo bảng. Nếu nguồn có thể tụt tới 9 V, kiểm với mức 1,30 A cho cả chu kỳ. Đo đồng thời dòng J4, nhiệt U3/U5 và điện áp sau cáp khi bật camera, màn hình và nhận diện. Nếu không đạt CT-02, CT-03, CT-05 đến CT-10 hoặc CT-12 thì giảm tải hoặc sửa nguồn rồi đo lại.
 
@@ -689,7 +693,7 @@ Lõi chip không đo trực tiếp được nên bài thử đo vỏ. Lõi `U5` 
 | Relay lúc khởi động | Đo chân điều khiển relay bằng máy hiện sóng, 50 lần bật nguồn và 50 lần reset | Relay không đóng lần nào |
 | Giao thức | Test chạy trên máy tính: phát lại, sửa 1 bit, sai khoá, trễ quá 100 ms, trùng mã sự kiện | Không trường hợp nào làm relay đóng |
 | Tamper | Nhả công tắc, rút đầu cắm, 20 lần mỗi kiểu | Báo động trong 500 ms |
-| Cáp | Chạy 24 giờ với cáp sẽ dùng (đồ án là 2 m), màn hình sáng tối đa | Không lần nào vào `ALARM`, điện áp vào board ngoài từ 9 V trở lên |
+| Cáp | Chạy 24 giờ với cáp bốn lõi 1 m, màn hình sáng tối đa | Không lần nào vào `ALARM`, điện áp vào board ngoài từ 9 V trở lên |
 | Chìa và cần gạt | Rút hết nguồn, mở bằng chìa từ ngoài và cần gạt từ trong, 20 lần mỗi kiểu | Lần nào cũng mở được, thả ra thì chốt khoá lại |
 | Mất điện | Rút nguồn 12 V 20 lần, trong đó 5 lần đúng lúc đang mở khoá | Không board nào khởi động lại, không báo động giả, LED báo chạy pin |
 | Thời gian chạy pin | Sạc đầy, rút điện, để màn hình luôn bật | Từ 2 giờ trở lên. Khi hết pin, cửa vẫn khoá |
@@ -711,7 +715,7 @@ Lõi chip không đo trực tiếp được nên bài thử đo vỏ. Lõi `U5` 
 | Màn cảm ứng | Bấm 4 góc và giữa màn, nhìn nghiêng từ bốn phía | Bấm đúng chỗ, chữ vẫn đọc được |
 | Nhiệt độ khoá | Mở 5 giây, nghỉ 10 giây, lặp lại 20 lần | Vỏ cuộn dây dưới 60 °C |
 | Layout EMI | Kiểm trên board: chiều dài và via của xung nhịp, khoảng cách via GND, khe hở mặt GND | Đúng mọi quy tắc ở mục Layout chống nhiễu |
-| Phát xạ sơ bộ (bản lắp thật) | Đầu dò trường gần và máy phân tích phổ, cáp 20 m, camera và màn hình chạy hết mức | Tìm ra và ghi lại các đỉnh nhiễu trước khi gửi mẫu |
+| Phát xạ sơ bộ (bản lắp thật) | Đầu dò trường gần và máy phân tích phổ, cáp 1 m, camera và màn hình chạy hết mức | Tìm ra và ghi lại các đỉnh nhiễu trước khi gửi mẫu |
 | Phát xạ chính thức (bản lắp thật) | Phòng thử, theo CISPR 32 Class B | Thấp hơn giới hạn ít nhất 6 dB |
 | Miễn nhiễm (bản lắp thật) | Phòng thử, theo EN 50130-4, gồm tĩnh điện, xung nhanh, xung sét và sóng vô tuyến | Relay không tự đóng, liên lạc tự phục hồi |
 | Khoá PIN | Nhập sai 5 lần, rút điện, cắm lại | Vẫn bị khoá 5 phút |

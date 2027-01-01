@@ -100,7 +100,7 @@ export function taoCua({ D, GLB, KIT, matF, matB, $, im, chonNut, sangMach }) {
   const NHAN = {
     truoc: () => [["Hộp ngoài cửa", "ngoai", hn("may", 78, 90, 40)], ["Ổ chìa", "chia", tai(N.chia, 800, 1060, 60)]],
     sau: () => [["Hộp trong nhà", "trong", ht(156, 60, 40)], ["Khoá điện", "khoa", tai(N.khoa, 716, 1120, -36)], ["Bộ lưu điện", "ups", tai(N.goc, -45, 690, -99)], ["Adapter", "adapter", tai(N.goc, 14, 420, -100)], ["Máy tính", "laptop", tai(N.goc, -560, 900, -110)], ["Cảm biến cửa", "cambien", tai(N.goc, 1100, 2075, -72)]],
-    xuyen: () => [["Hộp ngoài cửa", "ngoai", hn("may", 70, 34, 44)], ["Hộp trong nhà", "trong", ht(150, 20, 38)], ["Cáp bốn lõi", "day.tuong", tai(N.goc, 14, YC - 62, 0)]],
+    xuyen: () => [["Hộp ngoài cửa", "ngoai", hn("may", 70, 34, 44)], ["Hộp trong nhà", "trong", ht(150, 20, 38)], ["Cáp 4 lõi · 1 m", "day.tuong", tai(N.goc, 14, YC - 62, 0)]],
     "n-dong": () => [["Camera", "ngoai.cam", hn("may", 48, 30, 44)], ["Màn hình", "ngoai.man", hn("may", 64, 128, 44)]],
     "n-mo": () => [["Kit ESP32-P4", "ngoai.kit", hn("kit", 70, 16, 12)], ["Hai cáp dẹt", "ngoai.cap", hn("kit", 54, 46, 26)], ["Mạch in", "ngoai.mach", hn("pcb", 12, 110, 9)], ["Chống cạy", "ngoai.tamper", hn("de", 34, 176, 18)], ["J4, vào nhà", "ngoai.day", hn("pcb", 62, 146, 16)]],
     "n-tach": () => [["Tấm gá, đế", "ngoai.vo", hn("de", 4, 20, 42)], ["Kit ESP32-P4", "ngoai.kit", hn("kit", 20, 4, 12)], ["Mạch in", "ngoai.mach", hn("pcb", 12, 136, 9)], ["Màn hình", "ngoai.man", hn("man", 14, 176, 40)], ["Camera", "ngoai.cam", hn("cam", 28, 20, 40)], ["Nắp", "ngoai.vo", hn("nap", 6, 10, 43)]],

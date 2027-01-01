@@ -11,7 +11,7 @@ muc({ day: "nham" }, "canh"); muc({ day: "nham", v: 15 }, "hong", ["D5"]); muc({
 muc({ chap: "truoc" }, "canh"); muc({ chap: "truoc", cauChi: false }, "hong", ["J4"]); muc({ chap: "sau", cauChi: false }, "canh");
 muc({ tai: "nang" }, "canh"); assert(t({ tai: "nang" }).chay); assert.equal(t({ tai: "nang", v: 9 }).chay, false);   // 9 V tải nặng vượt mức U7
 const I = dongChang("duTinh", 12); assert(Math.abs(I.v5 - 1.1) < 1e-9 && Math.abs(I.v33 - 0.3) < 1e-9 && Math.abs(I.vao - 0.519) < 0.001); assert(Math.abs(dongChang("nang", 12).vao - 0.944) < 0.001);
-assert.equal(t({ day: "nguoc" }).ap.J4, -12); assert.equal(t({ day: "nguoc" }).ap.V5, 0); assert.equal(t().ap.V5, 5.1); assert(Math.abs(t().ap.KIT - 4.7) < 1e-9);
+assert.equal(t({ day: "nguoc" }).ap.J4, -12); assert.equal(t({ day: "nguoc" }).ap.V5, 0); assert.equal(t().ap.V5, 5.1); assert(Math.abs(t().ap.KIT - 5) < 1e-9);
 muc({ cam: false }, "tat"); muc({ cam: false, usb: true }, "canh");
 for (const v of [5, 9, 12, 15, 19, 24]) for (const ac of [false, true]) for (const a of [0.5, 1, 2, 3]) for (const day of ["dung", "nguoc", "nham"]) for (const cauChi of [true, false]) for (const usb of [true, false]) for (const chap of ["", "truoc", "sau"]) for (const tai of ["duTinh", "nang"]) {
   const r = t({ v, ac, a, day, cauChi, usb, chap, tai });

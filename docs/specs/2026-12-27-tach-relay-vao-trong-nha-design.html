@@ -169,8 +169,8 @@
 </tr>
 <tr role="row">
 <td role="cell" data-label="Phần"><div>Cáp nối</div></td>
-<td role="cell" data-label="Bản đồ án"><div>2 m</div></td>
-<td role="cell" data-label="Bản lắp thật sau này"><div>Tối đa 20 m</div></td>
+<td role="cell" data-label="Bản đồ án"><div>1 m, bốn lõi</div></td>
+<td role="cell" data-label="Bản lắp thật sau này"><div>1 m qua tường</div></td>
 </tr>
 <tr role="row">
 <td role="cell" data-label="Phần"><div>EMI</div></td>
@@ -228,7 +228,7 @@
 </tr>
 </tbody>
 </table></div></div>
-<div class="card"><h3>Sụt áp trên cáp ở 0,5 A (tính toán, chưa đo)</h3><div class="chart small volt" id="c-volt"></div></div><p>Dùng cáp mạng CAT5e lõi đồng 24 AWG, dài tối đa 20 m. Board ngoài dự tính lấy khoảng 0,5 A ở 12 V. Với điện trở 0,084 Ω/m, sụt áp là 0,84 V ở 10 m và 1,7 V ở 20 m. Nguồn 12 V phải chịu ít nhất 3 A, gồm tổng hai board khoảng 0,7 A (board ngoài 0,5 A, board trong 0,2 A), khoá tối đa 1 A và phần sạc của bộ lưu điện. Các số này tính với kit cũ. Kit ESP32-P4-NANO chưa đo dòng; nếu board ngoài lấy tới mức 0,95 A mà <code>U7</code> cho phép thì 20 m cáp sụt 3,2 V, đầu vào còn khoảng 8,8 V, không đạt CT-08. Vì vậy phải đo dòng thật trước khi dùng cáp dài hơn khoảng 15 m.</p>
+<div class="card"><h3>Sụt áp riêng trên cáp 1 m (tính toán, chưa đo)</h3><div class="chart small volt" id="c-volt"></div></div><p>Hai hộp lắp hai phía tường, nối bằng cáp bốn lõi dài khoảng 1 m tính cả phần dây chừa để thao tác. Lắp sẵn hai phích bốn cực tương thích, nối thẳng 1–1, 2–2, 3–3, 4–4. Hai lõi nguồn đồng 22 AWG đi vào chân 1 (+12 V, cam) và 2 (GND, trắng cam). Đôi xoắn RS-485 120 Ω dùng chân 3 (A, xanh dương) và 4 (B, trắng xanh dương). Màu dây chỉ để minh hoạ. Ngắt điện, kiểm thông mạch theo số chân và kiểm tra cực tính trước khi cắm vào hộp.</p><p>Giả định mỗi lõi nguồn 0,053 Ω/m. Cả vòng là 0,106 Ω, sụt 53 mV ở 0,5 A. Mô hình còn tính 0,1 Ω của nguồn, chưa tính PTC và tiếp điểm. Kiểm tra điện áp tại J4 khi khoá đóng và khi kit khởi động. Nguồn 12 V dự kiến ít nhất 3 A cho cả hai board, khoá tối đa 1 A và bộ sạc. Phải kiểm tra lại dự toán của kit cũ, cả PTC 1,1 A và bộ lưu điện.</p>
 <h2 id="muc-5">Board ngoài</h2>
 <p>Mạch nằm trong <code>devkit/Door_face_terminal</code>, vẽ xong ngày 30/12/2026, chưa đặt hàng. Số chân từng net ở <a href="../ky-thuat/pinmap.md">bảng chân</a>, trị số từng linh kiện ở <a href="../ky-thuat/yeu-cau-kiem-thu.md">yêu cầu kiểm thử</a>. Khi hai bên khác nhau thì theo hai tài liệu đó.</p>
 <p>Bo kit ESP32-P4-NANO gắn trên trụ đỡ trong vỏ hộp, không cắm thẳng lên PCB. Hai cáp dẹt 2×13 nối thẳng chân 1–26: <code>J10</code> sang <code>P1</code>, <code>J12</code> sang <code>P2</code>. PCB này không có relay, không có net nào nối tới khoá và không có đường camera.</p>
@@ -250,7 +250,7 @@
 <tr role="row">
 <td role="cell" data-label="Khối"><div>Bảo vệ 12 V</div></td>
 <td role="cell" data-label="Linh kiện"><div>TVS <code>SMBJ15CA</code> (<code>D4</code>), IC <code>TPS26600</code> (<code>U7</code>)</div></td>
-<td role="cell" data-label="Yêu cầu"><div>Đấu ngược cực không làm hỏng board. Dòng vào bị giới hạn ở khoảng 1 A</div></td>
+<td role="cell" data-label="Yêu cầu"><div>Đấu ngược cực không làm hỏng board. MODE để hở, U7 ngắt khi quá tải kéo dài rồi tự thử lại</div></td>
 </tr>
 <tr role="row">
 <td role="cell" data-label="Khối"><div>Hạ áp 12 V xuống 5,1 V</div></td>
@@ -264,7 +264,7 @@
 </tr>
 <tr role="row">
 <td role="cell" data-label="Khối"><div>Cấp nguồn cho kit</div></td>
-<td role="cell" data-label="Linh kiện"><div>Schottky <code>SSL34</code> (<code>D3</code>) từ <code>+5V</code> sang <code>KIT_5V</code></div></td>
+<td role="cell" data-label="Linh kiện"><div>Diode lý tưởng <code>LM66200DRLR</code> (<code>U8</code>) từ <code>+5V</code> sang <code>KIT_5V</code></div></td>
 <td role="cell" data-label="Yêu cầu"><div>Cắm USB vào kit không đẩy dòng ngược về <code>+5V</code></div></td>
 </tr>
 <tr role="row">
@@ -1262,7 +1262,7 @@
 <h2 id="chi-tieu">Chỉ tiêu kỹ thuật</h2>
 <p>Các mức dưới đây áp dụng cho board ngoài, đo khi đã đóng nắp hộp. Mỗi mức lấy giới hạn trong datasheet rồi trừ phần dư, hoặc suy từ phép tính ghi ở cột Căn cứ. Đây là mức của dự án, không trích từ tiêu chuẩn nào. Số trang là trang của file PDF.</p>
 <p>Nhiệt độ lõi là nhiệt độ bên trong chip, cao hơn vỏ chip và cao hơn không khí quanh nó. Một linh kiện quá nhiệt khi vượt mức ở bảng này, kể cả khi chưa tự ngắt.</p>
-<p>Ký hiệu linh kiện theo mạch trong <code>devkit/</code>: <code>U3</code> là <code>AMS1117-3.3</code>, <code>U5</code> là <code>LMR33630</code>, <code>U6</code> là <code>SP3485</code>, <code>U7</code> là <code>TPS26600</code>, <code>D3</code> là <code>SSL34</code>, <code>D4</code> là <code>SMBJ15CA</code>. Mã CT-11 (nguồn 2,8 V của camera) đã bỏ ngày 30/12/2026, vì camera lấy nguồn từ kit.</p>
+<p>Ký hiệu linh kiện theo mạch trong <code>devkit/</code>: <code>U3</code> là <code>AMS1117-3.3</code>, <code>U5</code> là <code>LMR33630</code>, <code>U6</code> là <code>SP3485</code>, <code>U7</code> là <code>TPS26600</code>, <code>U8</code> là <code>LM66200DRLR</code>, <code>D4</code> là <code>SMBJ15CA</code>. Mã CT-11 (nguồn 2,8 V của camera) đã bỏ ngày 30/12/2026, vì camera lấy nguồn từ kit.</p>
 <div class="card"><div class="table-wrap"><table class="stack" role="table">
 <thead role="rowgroup">
 <tr role="row">
@@ -1313,7 +1313,7 @@
 <td role="cell" data-label="Mã" style="white-space: nowrap"><div>CT-07</div></td>
 <td role="cell" data-label="Hạng mục"><div>Dòng 12 V vào board</div></td>
 <td role="cell" data-label="Mức phải đạt"><div>Dưới 0,95 A</div></td>
-<td role="cell" data-label="Căn cứ"><div><code>U7</code> với <code>R24</code> 12 kΩ bắt đầu giới hạn trong khoảng 0,95–1,05 A: <a href="../datasheets/nguon/TPS2660_eFuse-12V.pdf">TPS2660</a> tr. 7. <code>FB1</code> chịu 4 A (<a href="../datasheets/nguon/FB1_MPZ2012S101AT000_C15957.pdf">datasheet</a> tr. 1)</div></td>
+<td role="cell" data-label="Căn cứ"><div><code>U7</code> với <code>R24</code> 12 kΩ, MODE hở. CT-07 là giới hạn thiết kế. Khoảng 0,95–1,05 A là thông số giới hạn dòng chủ động, không phải ngưỡng ngắt bảo đảm: <a href="../datasheets/nguon/TPS2660_eFuse-12V.pdf">TPS2660</a> tr. 7. <code>FB1</code> chịu 4 A (<a href="../datasheets/nguon/FB1_MPZ2012S101AT000_C15957.pdf">datasheet</a> tr. 1)</div></td>
 </tr>
 <tr role="row">
 <td role="cell" data-label="Mã" style="white-space: nowrap"><div>CT-08</div></td>
@@ -1341,19 +1341,20 @@
 </tr>
 </tbody>
 </table></div></div>
+<p>Từ 01/01/2027 <code>D3</code> đã thay bằng <code>U8</code> (<a href="../datasheets/nguon/U8_LM66200DRLR_C3235556.pdf">LM66200</a>, tối đa 60 mΩ tới 105 °C, tr. 5) để giảm sụt áp. Hai đoạn dưới là số của bản dùng <code>D3</code>; số của <code>U8</code> ở <a href="../tien-do/report.md#mach-4">báo cáo</a>.</p>
 <p><a href="../kiem-thu/2026-12-30-mach-p4-nano.html">Mô phỏng ngày 30/12/2026</a> có tính lớp đồng của PCB, nhưng dòng tải và nhiệt của <code>D3</code> là giả định. Ca nặng nhất là hộp 60 °C, <code>+5V</code> tải 2 A, gồm <code>+3V3</code> 0,3 A và kit 1,7 A qua <code>D3</code>. Khi đó <code>U5</code> từ 109 đến 111 °C tùy lần dựng board mô phỏng, ngang mức CT-02, còn <code>U3</code> khoảng 105 °C, đạt CT-03. <code>D3</code> khoảng 124 °C. Loại <code>SS34</code> cũ chỉ chịu 125 °C, nên ngày 30/12/2026 đổi sang <code>SSL34</code> cùng vỏ, chịu 150 °C (<a href="../datasheets/nguon/D3_SSL34_C382787.pdf">SSL34</a> tr. 1). Khi kit chỉ lấy 1,06 A thì <code>D3</code> khoảng 100 °C. Khi <code>+3V3</code> lấy 0,37 A, đúng mức CT-06, <code>U3</code> khoảng 111 °C, ngang mức CT-03. Lấy 0,5 A thì <code>U3</code> khoảng 121 °C. Phải đo dòng kit, dòng <code>+3V3</code> và nhiệt <code>D3</code>, <code>U3</code>, <code>U5</code> trong hộp.</p>
 <p>Khi tải <code>+5V</code> nhảy từ 0,5 lên 2,1 A, ca xấu nhất còn 4,75 V, đạt CT-09. CT-12 chưa chắc đạt: <code>D3</code> sụt tối đa 0,45 V ở 3 A nên kit nhận khoảng 4,65 V khi <code>+5V</code> là 5,1 V, và ca xấu nhất có thể dưới 4,5 V.</p>
 <h3 id="tai-thu">Tải thử trước khi có số đo phần cứng</h3>
-<p>Giữ R24 ở 12 kΩ. <a href="https://www.ti.com/lit/ds/symlink/tps2660.pdf#page=7">TI quy định ngưỡng giới hạn 0,95–1,05 A</a>. Ở 9 V, ngân sách theo CT-07 chỉ có 8,55 W ngay cả khi bỏ qua tổn hao. Tải 5,1 V × 2 A cần 10,2 W.</p>
+<p>Giữ R24 ở 12 kΩ. Với nguồn 12 V và cáp 1 m, bắt đầu ở tổng tải 1,10 A (kit 0,80 A và U3 0,30 A). Mức 1,30 A trong bảng chỉ thử tải đều vì chưa đo được điện áp tại kit khi tải tăng. Ở tải kit 1,70 A, cả hai mô hình ngspice đều vượt CT-07. <a href="https://www.ti.com/lit/ds/symlink/tps2660.pdf#page=7">TI phân biệt giới hạn dòng và ngưỡng ngắt</a>. Ở 9 V, ngân sách theo CT-07 chỉ có 8,55 W ngay cả khi bỏ qua tổn hao. Tải 5,1 V × 2 A cần 10,2 W.</p>
 <div class="card"><div class="table-wrap"><table class="stack" role="table">
-<thead role="rowgroup"><tr role="row"><th role="columnheader">Điện áp thấp nhất tại J4</th><th role="columnheader">Tải thử tổng +5V</th><th role="columnheader">Phần của kit nếu U3 lấy 0,30 A</th><th role="columnheader">Dòng vào Cuprio</th><th role="columnheader">Dòng vào ngspice</th></tr></thead>
+<thead role="rowgroup"><tr role="row"><th role="columnheader">Điện áp thấp nhất tại J4</th><th role="columnheader">Tải thử tổng +5V</th><th role="columnheader">Phần của kit nếu U3 lấy 0,30 A</th><th role="columnheader">Cuprio D3 (cũ)</th><th role="columnheader">ngspice D3 (1 m)</th></tr></thead>
 <tbody role="rowgroup">
-<tr role="row"><td role="cell" data-label="Điện áp thấp nhất tại J4"><div>9 đến dưới 12 V</div></td><td role="cell" data-label="Tải thử tổng +5V"><div>1,30 A</div></td><td role="cell" data-label="Phần của kit nếu U3 lấy 0,30 A"><div>1,00 A</div></td><td role="cell" data-label="Dòng vào Cuprio"><div>0,793 A</div></td><td role="cell" data-label="Dòng vào ngspice"><div>0,859 A</div></td></tr>
-<tr role="row"><td role="cell" data-label="Điện áp thấp nhất tại J4"><div>12 đến dưới 13 V</div></td><td role="cell" data-label="Tải thử tổng +5V"><div>1,80 A</div></td><td role="cell" data-label="Phần của kit nếu U3 lấy 0,30 A"><div>1,50 A</div></td><td role="cell" data-label="Dòng vào Cuprio"><div>0,828 A</div></td><td role="cell" data-label="Dòng vào ngspice"><div>0,887 A</div></td></tr>
-<tr role="row"><td role="cell" data-label="Điện áp thấp nhất tại J4"><div>13 đến 15 V</div></td><td role="cell" data-label="Tải thử tổng +5V"><div>2,00 A</div></td><td role="cell" data-label="Phần của kit nếu U3 lấy 0,30 A"><div>1,70 A</div></td><td role="cell" data-label="Dòng vào Cuprio"><div>0,852 A</div></td><td role="cell" data-label="Dòng vào ngspice"><div>0,909 A</div></td></tr>
+<tr role="row"><td role="cell" data-label="Điện áp thấp nhất tại J4"><div>9 đến dưới 12 V</div></td><td role="cell" data-label="Tải thử tổng +5V"><div>1,30 A</div></td><td role="cell" data-label="Phần của kit nếu U3 lấy 0,30 A"><div>1,00 A</div></td><td role="cell" data-label="Cuprio D3 (cũ)"><div>0,793 A</div></td><td role="cell" data-label="ngspice D3 (1 m)"><div>0,861 A</div></td></tr>
+<tr role="row"><td role="cell" data-label="Điện áp thấp nhất tại J4"><div>12 đến dưới 13 V</div></td><td role="cell" data-label="Tải thử tổng +5V"><div>1,80 A</div></td><td role="cell" data-label="Phần của kit nếu U3 lấy 0,30 A"><div>1,50 A</div></td><td role="cell" data-label="Cuprio D3 (cũ)"><div>0,828 A</div></td><td role="cell" data-label="ngspice D3 (1 m)"><div>0,889 A</div></td></tr>
+<tr role="row"><td role="cell" data-label="Điện áp thấp nhất tại J4"><div>13 đến 15 V</div></td><td role="cell" data-label="Tải thử tổng +5V"><div>2,00 A</div></td><td role="cell" data-label="Phần của kit nếu U3 lấy 0,30 A"><div>1,70 A</div></td><td role="cell" data-label="Cuprio D3 (cũ)"><div>0,852 A</div></td><td role="cell" data-label="ngspice D3 (1 m)"><div>0,911 A</div></td></tr>
 </tbody>
 </table></div></div>
-<p>Các số trên là kết quả ở đầu dưới mỗi khoảng điện áp nguồn mô phỏng. Cả hai mô hình có sụt áp trước J4. Ở 15 V và 2 A, dòng vào lần lượt là 0,738 và 0,783 A. Cuprio dùng PCB bản 8 ở 60 °C và công suất D3 ước tính bằng 0,44 V nhân dòng kit. ngspice dùng hiệu suất U5 giả định 90%. Ở 12 V và 2 A, Cuprio cho 0,924 A còn ngspice cho 0,989 A, vượt CT-07. Vì vậy chỉ thử 1,80 A liên tục ở 12 V trước khi có số đo.</p>
+<p>Chọn tải theo điện áp đo tại J4. Các cột dòng chỉ để tham khảo. Cột Cuprio là bản 8 trước khi đổi cáp. Cột ngspice dùng logic.py, nguồn đặt trước dây ở 9, 12 và 13 V, hiệu suất U5 giả định 90%. Ví dụ, 9 V ở đầu nguồn sẽ cho dưới 9 V tại J4 khi có tải, trượt CT-08. Ở nguồn 12 V và tải tổng 2 A, mô hình này cho 0,992 A, vượt CT-07. Chưa xác nhận tải liên tục trong hộp.</p>
 <p>Đây là các điểm thử đề xuất. Mạch chưa có cơ chế tự giảm tải theo bảng. Nếu nguồn có thể tụt tới 9 V, kiểm với mức 1,30 A cho cả chu kỳ. Đo đồng thời dòng J4, nhiệt U3/U5 và điện áp sau cáp khi bật camera, màn hình và nhận diện. Nếu không đạt CT-02, CT-03, CT-05 đến CT-10 hoặc CT-12 thì giảm tải hoặc sửa nguồn rồi đo lại.</p>
 <p>Lõi chip không đo trực tiếp được nên bài thử đo vỏ. Lõi <code>U5</code> chỉ nóng hơn mặt trên của vỏ khoảng 4,3 °C cho mỗi watt chip tỏa ra (LMR33630 tr. 7). Lõi <code>U3</code> nóng hơn vỏ khoảng 15 °C/W × 0,67 W = 10 °C (AMS1117 tr. 3).</p>
 <h2 id="muc-17">Kiểm thử</h2>
@@ -1393,7 +1394,7 @@
 </tr>
 <tr role="row">
 <td role="cell" data-label="Phần"><div>Cáp</div></td>
-<td role="cell" data-label="Cách kiểm"><div>Chạy 24 giờ với cáp sẽ dùng (đồ án là 2 m), màn hình sáng tối đa</div></td>
+<td role="cell" data-label="Cách kiểm"><div>Chạy 24 giờ với cáp bốn lõi 1 m, màn hình sáng tối đa</div></td>
 <td role="cell" data-label="Đạt khi"><div>Không lần nào vào <code>ALARM</code>, điện áp vào board ngoài từ 9 V trở lên</div></td>
 </tr>
 <tr role="row">
@@ -1503,7 +1504,7 @@
 </tr>
 <tr role="row">
 <td role="cell" data-label="Phần"><div>Phát xạ sơ bộ (bản lắp thật)</div></td>
-<td role="cell" data-label="Cách kiểm"><div>Đầu dò trường gần và máy phân tích phổ, cáp 20 m, camera và màn hình chạy hết mức</div></td>
+<td role="cell" data-label="Cách kiểm"><div>Đầu dò trường gần và máy phân tích phổ, cáp 1 m, camera và màn hình chạy hết mức</div></td>
 <td role="cell" data-label="Đạt khi"><div>Tìm ra và ghi lại các đỉnh nhiễu trước khi gửi mẫu</div></td>
 </tr>
 <tr role="row">
@@ -1862,7 +1863,7 @@ flow("c-flow", [
   const ask = () => { if (!queued) { queued = true; requestAnimationFrame(mark); } };
   addEventListener("scroll", ask, { passive: true }); addEventListener("resize", ask); mark();
 }
-hbars("c-volt", [["Cáp 5 m", 0.42], ["Cáp 10 m", 0.84], ["Cáp 20 m", 1.68, C.warn]], { unit: " V" });
+hbars("c-volt", [["0,5 A", 53], ["0,8 A", 84.8], ["1 A", 106]], { unit: " mV" });
 </script>
 </body>
 </html>

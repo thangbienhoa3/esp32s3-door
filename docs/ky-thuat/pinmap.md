@@ -78,6 +78,8 @@ OV5647 tiêu cự 3,6 mm, bo 25 × 24 mm, cáp 15 chân cắm thẳng cổng CSI
 
 ## J4: cáp ra bộ trong nhà
 
+Hai hộp lắp hai phía tường, nối bằng cáp bốn lõi dài khoảng 1 m tính cả phần dây chừa để thao tác. Lắp sẵn hai phích bốn cực tương thích, nối thẳng 1–1, 2–2, 3–3, 4–4. Hai lõi nguồn đồng 22 AWG đi vào chân 1 (+12 V, cam) và 2 (GND, trắng cam). Đôi xoắn RS-485 120 Ω dùng chân 3 (A, xanh dương) và 4 (B, trắng xanh dương). Màu dây chỉ để minh hoạ. Ngắt điện, kiểm thông mạch theo số chân và kiểm tra cực tính trước khi cắm vào hộp.
+
 1 = 12V_IN, 2 = GND, 3 = RS485_A_IN, 4 = RS485_B_IN. Hai dây RS-485 qua cầu chì tự phục hồi F1, F2 rồi mới tới D5 và U6 (net `RS485_A`, `RS485_B`). Trở cuối R11 nối tiếp C24 1 nF để không nóng khi đấu nhầm 12 V.
 
 ## J5: cảm biến I2C

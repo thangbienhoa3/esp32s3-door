@@ -25,6 +25,7 @@ Cập nhật 01/01/2027. Tổng hợp gần nhất: 31/12/2026. **Đây là file
 | 3 | Đo camera, đầu cáp, màn thật rồi in thử `thu-camera.stl` (`MUA-6`, `VO-7`) | Người dùng | Hàng về |
 | 4 | Đo dòng và điện áp của kit khi tải nặng (`MUA-8`, `MACH-3`, `MACH-4`, `MACH-6`) | Người dùng | Kit |
 | 5 | Đặt board | Người dùng | Việc 4, chốt cách nạp USB (`MACH-2`), xưởng xác nhận thông số (`MACH-12`) |
+| 6 | Mua module cho phần trong nhà rồi lắp thử trên bàn (`MUA-10`, `NHA-1`) | Người dùng lắp, Claude viết firmware | Không |
 
 ## 2. Quyết định đã chốt
 
@@ -39,6 +40,7 @@ Cập nhật 01/01/2027. Tổng hợp gần nhất: 31/12/2026. **Đây là file
 | 31/12/2026 | Màn đổi sang 4.0 inch MSP4031, thay MSP3526 3.5 inch. Chấp nhận mức 50 °C, không lắp nơi nắng (`MUA-9`) |
 | 01/01/2027 | Thử U8 [LM66200DRLR](https://www.ti.com/lit/ds/symlink/lm66200.pdf) thay D3 trên [board Cuprio hiện có](https://cuprio.dev/app/connect/ffdca114-6f15-44bf-8ae6-3356dfc95e7b) để giảm sụt áp. Giữ U5 ở 5,1 V. Cùng ngày đã đưa vào KiCad (`MACH-13`). |
 | 01/01/2027 | [Cáp J4 xuyên tường](../ky-thuat/pinmap.md#j4-cáp-ra-bộ-trong-nhà) dài khoảng 1 m, hai đầu lắp phích, không đổi chân PCB. |
+| 01/01/2027 | Phần trong nhà của bản đồ án lắp bằng kit ESP32-S3 và module có sẵn, không vẽ PCB (`NHA-1`). PCB riêng để dành cho bản lắp thật |
 
 ## 3. Mua và đo
 
@@ -51,6 +53,16 @@ Cập nhật 01/01/2027. Tổng hợp gần nhất: 31/12/2026. **Đây là file
   - Chỉ có đồng hồ vạn năng: đo ở lỗ 10 A, mắc nối tiếp dây 5 V, giữ Wi-Fi tắt. Đồng hồ chỉ cho dòng trung bình, không thấy đỉnh ngắn.
   - Mốc tạm, tự đặt để chừa chỗ cho đỉnh: trung bình dưới 0,5 A thì rủi ro thấp; 0,5–0,8 A thì mượn máy hiện sóng đo đỉnh; trên 0,8 A thì xem lại nguồn (`MACH-3`, `MACH-4`).
   - Ước lượng 31/12/2026: khoảng 0,66 A ở 4,5 V khi tắt Wi-Fi. Camera 250 mA và hiệu suất 85% là giả định, chưa có số đo công bố của kit.
+- [ ] **MUA-10. Mua kit và module cho phần trong nhà.** *Cần bạn mua hoặc chốt.* Dùng cho `NHA-1`. Chưa chọn mã hàng, chưa hỏi giá.
+  - **Kit ESP32-S3** có sẵn chân cắm, đủ các GPIO trong [bảng gán chân board trong](../specs/2026-12-27-tach-relay-vao-trong-nha-design.md#gán-chân-board-trong). Kit S3 cũ còn thì xem lại có dùng được không.
+  - **Đế mở rộng có vít** đúng số chân và bề rộng của kit, để bắt dây khỏi hàn.
+  - **Module relay 1 kênh:** cuộn 5 V, kích mức cao, nhận tín hiệu 3,3 V. Không mua loại kích mức thấp: cửa có thể tự mở lúc khởi động.
+  - **Module RS-485** chạy 3,3 V (MAX3485 hoặc SP3485), có chân DE/RE. Không mua MAX485 loại 5 V: có thể làm hỏng chân ESP32-S3.
+  - **Module hạ áp 12 V xuống 5 V:** ra 5 V cố định, từ 2 A.
+  - **Chốt điện 12 V** thường khoá, tối đa 1 A, có ổ chìa ngoài và cần gạt trong.
+  - **Bảo vệ:** cầu chì tổng 3 A, cầu chì 1 A cho dây 12 V ra hộp ngoài, diode 1N4007 gắn ngay tại khoá, hai trở 10 kΩ kéo GPIO21 và GPIO6 xuống GND.
+  - **Nguồn** 12 V một chiều 3 A, cút nối dây.
+  - **Mua thêm sau:** W5500, DS3231, còi 5 V, LED, nút nhấn, công tắc từ, bộ lưu điện 12 V.
 
 ## 4. Trước khi đặt board
 
@@ -154,9 +166,10 @@ Máy đã có ESP-IDF 5.4.3, bộ biên dịch RISC-V và model nhận diện b�
 
 ## 7. Board trong nhà
 
-- [ ] **NHA-1. Vẽ board trong nhà.** Chưa vẽ. Gồm relay khoá, xét PIN và khoá sau 5 lần sai, nhận lệnh qua RS-485. Thiết kế ở [đặc tả](../specs/2026-12-27-tach-relay-vao-trong-nha-design.md). Trở cuối RS-485 làm theo `NHA-3`.
+- [ ] **NHA-1. Lắp phần trong nhà bằng module.** *Chờ hàng về để đo.* Không vẽ PCB cho bản đồ án. Mua theo `MUA-10`, đấu theo [đặc tả](../specs/2026-12-27-tach-relay-vao-trong-nha-design.md#board-trong). Firmware gồm relay khoá, xét PIN và khoá sau 5 lần sai, nhận lệnh qua RS-485. Trở cuối RS-485 làm theo `NHA-3`.
+  - **Đạt khi:** bật nguồn, nhấn RESET và nạp firmware, mỗi việc 10 lần, relay không đóng lần nào. Thử khi chưa nối khoá.
 - [ ] **NHA-2. Giao thức mã hoá với hộp ngoài.** *Chờ việc trước xong.* Kèm đăng ký người dùng từ laptop.
-- [ ] **NHA-3. Trở phân cực RS-485 ở board trong (chưa vẽ).** *Chờ việc trước xong.* Mức thấp. Board ngoài đã có C24 nối tiếp R11, nên với 390 Ω lúc rảnh còn ít nhất 0,417 V so với ngưỡng 0,200 V. Board trong phải làm giống vậy: trở cuối 120 Ω nối tiếp tụ 1 nF. Nếu không có tụ thì chỉ còn 0,222 V.
+- [ ] **NHA-3. Trở phân cực RS-485 ở phần trong nhà.** *Chờ việc trước xong.* Mức thấp. Board ngoài đã có C24 nối tiếp R11, nên với 390 Ω lúc rảnh còn ít nhất 0,417 V so với ngưỡng 0,200 V. Board trong phải làm giống vậy: trở cuối 120 Ω nối tiếp tụ 1 nF. Nếu không có tụ thì chỉ còn 0,222 V. Module RS-485 mua sẵn thường có trở 120 Ω mắc thẳng giữa A và B: kiểm tra trên hàng thật, có thì tháo ra hoặc mắc nối tiếp tụ.
 
 ## 8. Khi có board
 
@@ -233,6 +246,8 @@ https://www.vuquangthang.xyz/3d-san-pham/ đã theo mạch P4 từ ngày 30/12/2
 
 ### 01/01/2027
 
+- **Đổi:** `NHA-1` từ vẽ board thành lắp bằng module, người dùng chốt. Đặc tả vốn đã ghi bản đồ án dùng kit và module.
+- **Thêm:** danh sách mua cho phần trong nhà (`MUA-10`), người dùng yêu cầu.
 - **Xong:** trang 3D có thêm mục và tình huống "Nối dây xuyên tường" (7 bước), "Xuyên tường" chuyển sang mặt cắt tường. Dựng lại theo mạch U8, chụp lại ảnh. Kiểm thử tab đạt ở 375, 1024, 1440 px. Đã đưa lên web, phiên bản 14.
 - **Đổi:** mã nguồn trang 3D đổi tên sang tiếng Anh theo yêu cầu người dùng: `web/3d-san-pham/nguon/` thành `web/product-3d/src/`. Địa chỉ web giữ nguyên.
 - **Xong:** đưa U8 thay D3 vào KiCad và xuất lại `fab/devkit/` (`MACH-13`), người dùng yêu cầu. Kiểm lại luật JLCPCB: 10 mã đạt, 1 cảnh báo chữ in như cũ. `MP-TAI-NHAY` từ không đạt thành đạt (`MACH-3`), `MP-CAU-DAO` vẫn không đạt (`MACH-4`). Bảng yêu cầu, script và mã nguồn trang 3D đổi theo.

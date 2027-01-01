@@ -57,7 +57,7 @@ const L=[
 ["Mua và đo","amber",[[90,170,"Mua kit, camera, màn","MUA-1 đến 4","v-mua-1",["MUA-1","MUA-2","MUA-3","MUA-4"]],[330,170,"Đo kit khi tải nặng","MACH-3, 4, 6","v-mach-3",["MACH-3","MACH-4","MACH-6"]]]],
 ["Firmware","red",[[90,270,"Phần chạy trên máy tính","FW-1 đến 3","v-fw-1",["FW-1","FW-2","FW-3"]],[330,270,"Chống ảnh giả","FW-7, FW-8","v-fw-7",["FW-7","FW-8"]],[560,270,"Màn hình, build sạch","FW-9, FW-10","v-fw-9",["FW-9","FW-10"]]]],
 ["Vỏ hộp","green",[[90,370,"Khối thô, bạn duyệt","VO-1","v-vo-1",["VO-1"]],[330,370,"Vẽ chi tiết, kiểm va chạm","VO-2 đến 10","v-vo-2",["VO-2","VO-3","VO-4","VO-5","VO-6","VO-7","VO-8","VO-9","VO-10"]]]],
-["Board trong nhà","black",[[90,470,"Vẽ board relay","NHA-1","v-nha-1",["NHA-1"]]]]];
+["Board trong nhà","black",[[90,470,"Lắp module relay","NHA-1","v-nha-1",["NHA-1"]]]]];
 const XONG={{DONE}};for(const[,,st]of L)for(const x of st)x[5]=x[5].every(c=>XONG.includes(c));   // trạm đặc khi mọi việc của nó đã xong
 const P={blue:"M90 70H510L560 120H1040",amber:"M90 170H510L560 120",red:"M90 270H1040",green:"M90 370H1040",black:"M90 470H1040"};
 let s="";for(const[n,c]of L)s+=`<path d="${P[c]}" fill="none" stroke="var(--${c})" stroke-width="11" stroke-linejoin="round" stroke-linecap="round"/>`;

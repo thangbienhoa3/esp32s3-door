@@ -58,6 +58,7 @@ export function createDoorScene({ D, GLB, KIT, matF, matB, $, im, chonNut, sangM
     HN.st.mo = xem === "n-tamper" ? TM.tt.goc * PI / 180 : s.mo * GOC * PI / 180; HN.st.tach = s.tach; if (xem !== "n-tamper") HN.st.ho = s.ho; HN.dat();
     HT.st.mo = s.moT; HT.st.bo = s.moB; HT.st.relay = s.relay; HT.dat(); N.st.cua = s.cua; N.st.chot = Math.max(s.chot, s.gat); N.dat(); hienThi(); N.xuyen(s.xuyen); N.luon(s.luon); veLai();
   }
+  let tenDay = false;   // nút "Tên dây": nhãn dây thay nhãn linh kiện
   let dangLap = "";   // đang lắp dây: "hop" là chưa treo hộp nào, "nap" là hộp ngoài chưa có kit và nắp
   let cheKit = null;   // nắp và các sợi cáp nằm trước mặt kit, ẩn đi khi chọn kit
   function hienThi() {
@@ -66,7 +67,7 @@ export function createDoorScene({ D, GLB, KIT, matF, matB, $, im, chonNut, sangM
     if (!cheKit) { cheKit = [HN.nap]; HN.may.traverse((o) => ["ngoai.cap", "ngoai.man", "ngoai.cam"].includes(o.userData.phan) && cheKit.push(o)); }
     for (const o of cheKit) o.visible = !m && !dangLap && chon !== "ngoai.kit";
     for (const c of HN.pcb.children) if (!cheKit.includes(c)) c.visible = !m || c === board.g || xem === "n-dien" && !muon && c.userData.phan === "ngoai.day";
-    HT.mang.visible = !dangChay.length && !chon?.startsWith("trong.day."); if (dangChay.length) N.nep.visible = false;   // mở nẹp để thấy điện chạy trong dây
+    HT.mang.visible = !tenDay && !dangChay.length && !chon?.startsWith("trong.day."); if (dangChay.length || tenDay && xem === "sau") N.nep.visible = false;   // mở nẹp để thấy điện chạy trong dây
   }
   // Vỏ mờ đi để thấy công tắc ở chế độ chống cạy
   let mo2 = []; function lamMo(bat) { mo2.forEach(([o, m]) => (o.material = m)); mo2 = []; if (bat) for (const [g, a] of [[HN.de, 0.22], [HN.nap, 0.24], [HN.man, 0.2], [HN.ga, 0.55]]) g.traverse((o) => { if (o.isMesh) { mo2.push([o, o.material]); o.material = Object.assign(o.material.clone(), { transparent: true, opacity: a, depthWrite: false }); } }); }
@@ -113,10 +114,32 @@ export function createDoorScene({ D, GLB, KIT, matF, matB, $, im, chonNut, sangM
     "t-dong": () => [["Nút xác nhận có đèn báo", "trong.nut", ht(185, 50, 41)]],
     "t-mo": () => [["Bo ESP32-S3", "trong.kit", ht(12, 12, 32)], ...NHAN_T()], "t-bo": () => [["Relay khoá", "trong.relay", ht(30, 31, 23)], ["Bo ESP32-S3", "trong.kit", ht(100, 30, 23)], ...NHAN_T()],
   };
+  // Nhãn dây: [chữ, phần, chỗ trên dây, màu dây]. Chỗ lấy từ chính đường cong của dây nên sửa dây thì nhãn đi theo
+  const tren = (g, c, t) => () => g().localToWorld(c().getPoint(t)), dt = (id, t) => tren(() => HT.goc, () => HT.CONG[id], t), dn = (id, t) => tren(() => N.goc, () => N.CONG[id], t), dh = (o, t) => tren(() => HN.may, () => o().cong, t);
+  const DAY_T = () => [["Cảm biến cửa", "trong.day.cua", ht(150, 5.3, 5), "#f4f3ee"], ["Đèn nút", "trong.day.den", ht(171, 54.8, 22), "#93d998"], ["Nút", "trong.day.nut", ht(171, 62.6, 22), "#2b9a44"], ["Qua relay", "trong.day.relay-tai", ht(14, 4.4, 6), "#8f1d1d"],
+    ["12 V vào bo", "trong.day.12v", dt("12v", 0.5), "#c6281e"], ["RS-485 A, B", "trong.day.rs485", dt("rs485", 0.3), "#1f5fc4"], ["Báo mất điện", "trong.day.bao", ht(172.4, 100, 5), "#e0c020"],
+    ["Nguồn 12 V vào", "trong.day.nguon", dt("nguon", 0.6), "#2a2c30"], ["Ra khoá", "trong.day.khoa", dt("khoa", 0.6), "#5b3a22"], ["Ra hộp ngoài", "trong.day.ngoai", dt("ngoai", 0.1), "#5d7f9c"], ["Ra mạng", "trong.day.lan", dt("lan", 0.8), "#6b7078"]];
+  const DAY = {
+    sau: () => [["Cảm biến cửa", "day.cambien", dn("cambien", 0.6), "#e5e4de"], ["12 V ra khoá", "day.khoa", dn("khoa", 0.35), "#5b3a22"], ["Dây mạng", "day.lan", dn("lan", 0.45), "#6b7078"], ["12 V vào hộp", "day.nguon", dn("nguon", 0.45), "#2a2c30"], ["12 V từ adapter", "day.adapter", dn("adapter", 0.5), "#17181a"]],
+    "n-mo": () => [["Cáp camera", "ngoai.cam", () => HN.CAP.cam(0.15), "#e9ebe6"], ["Cáp dẹt J10, J12", "ngoai.cap", () => HN.CAP.kit(0.5), "#9da1a6"], ["Cáp màn, J3", "ngoai.man", () => HN.CAP.man(0.3), "#eef0ec"], ["Dây J7, nắp", "ngoai.tamper", dh(() => HN.DAYTM.J7[1], 0.4), "#e8e4d8"], ["Dây J6, lưng hộp", "ngoai.tamper", dh(() => HN.DAYTM.J6[1], 0.4), "#e0b83a"], ["12 V và RS-485, J4", "ngoai.day", dh(() => HN.LOI[1], 0.2), "#e8760c"]],
+    "t-mo": DAY_T, "t-bo": DAY_T,
+  };
   let dienI = null;
-  function ghiNhan(ds) { tangChu.textContent = ""; nhan = ds.map(([t, k, p]) => { const o = document.createElement(k ? "button" : "span"); o.textContent = t; o.tabIndex = -1; if (k) o.dataset.k = k; tangChu.append(o); return { o, p }; }); canVe = true; }
-  function nhanThuong() { if (muon) return; if (chon || lk || th) ghiNhan([]); else ghiNhan(NHAN[xem]?.() ?? []); }
+  function ghiNhan(ds) { tangChu.textContent = ""; nhan = ds.map(([t, k, p, mau]) => { const o = document.createElement(k ? "button" : "span"); o.textContent = t; o.tabIndex = -1; if (k) o.dataset.k = k; if (mau) { o.style.setProperty("--day", mau); o.className = "day"; o.append(document.createElement("i")); } tangChu.append(o); return { o, p, vach: o.querySelector("i") }; }); canVe = true; }
+  function nhanThuong() { if (muon) return; if (chon || lk || th) ghiNhan([]); else ghiNhan((tenDay && DAY[xem] || NHAN[xem])?.() ?? []); }
+  /** Nhãn dây xếp hai cột hai bên hình, vạch nối vào đúng chỗ trên dây. */
+  function datNhanDay() {
+    const w = rong(), h = cao(), bay = gsap.isTweening(cam), ds = [];
+    for (const { o: el, p, vach } of nhan) { const q = p().project(may), x = (q.x + 1) / 2 * w, y = (1 - q.y) / 2 * h, on = !bay && q.z < 1 && x > 0 && x < w && y > che() - 10 && y < h; el.style.visibility = on ? "" : "hidden"; if (on) ds.push({ el, vach, x, y, ew: el.offsetWidth }); }
+    const xs = ds.map((d) => d.x), x0 = Math.min(...xs), x1 = Math.max(...xs), ho = Math.min(100, w * 0.1), buoc = 31, day = h - 90;
+    for (const trai of [true, false]) {
+      const cot = ds.filter((d) => d.x < (x0 + x1) / 2 === trai).sort((a, b) => a.y - b.y); let y = che() - 10;
+      for (const d of cot) { d.ny = Math.max(y, d.y - 14); y = d.ny + buoc; } y = day; for (const d of cot.toReversed()) { d.ny = Math.min(d.ny, y); y = d.ny - buoc; }
+      for (const d of cot) { const nx = Math.max(4, Math.min(w - d.ew - 4, trai ? x0 - ho - d.ew : x1 + ho)), bx = trai ? d.ew : 0, dx = d.x - nx - bx, dy = d.y - d.ny - 14; d.el.style.transform = `translate(${Math.round(nx)}px,${Math.round(d.ny)}px)`; d.vach.style.width = `${Math.hypot(dx, dy)}px`; d.vach.style.transform = `translate(${bx}px,14px) rotate(${Math.atan2(dy, dx)}rad)`; }
+    }
+  }
   function datNhan() {
+    if (nhan[0]?.vach) return datNhanDay();
     const w = rong(), h = cao(), o = [];
     for (const { o: el, p } of nhan) {
       const q = p().project(may), ew = el.offsetWidth; let x = (q.x + 1) / 2 * w + 10, y = (1 - q.y) / 2 * h - 14; if (x + ew > w - 6) x -= ew + 20; x = Math.max(4, Math.min(w - ew - 4, x));
@@ -162,7 +185,8 @@ export function createDoorScene({ D, GLB, KIT, matF, matB, $, im, chonNut, sangM
     const cu = xem; xem = k; if (!giu) { boChon(); if (th) ketThuc(); } if (cu === "n-tamper" && k !== cu) { TM.tat(); lamMo(false); khung.classList.remove("bao"); } if (cu === "n-dien" && k !== cu) { board.dong({}); dienI = null; khung.classList.remove("bao"); }
     if (k === "n-tamper" && cu !== k) lamMo(true); document.body.classList.toggle("tm", k === "n-tamper");
     const o = O(k); $("#nut-n").hidden = o !== "ngoai"; $("#nut-t").hidden = o !== "trong"; chonNut("#nut-c button", "t", o === "ngoai" ? "truoc" : o === "trong" ? "sau" : k); if (o === "ngoai") chonNut("#nut-n button", "t", k); if (o === "trong") chonNut("#nut-t button", "t", k);
-    chuyenS(XEM[k].s); bay(nhin ?? XEM[k], giay); if (!th) chay(k === "xuyen" ? ["ra12", "gui"] : []); doi = true;
+    $("#ten-day").hidden = !!th || !DAY[k]; chuyenS(XEM[k].s); bay(nhin ?? (tenDay && DAY[k] && rong() < 600 ? { ...XEM[k], rong: XEM[k].rong * (O(k) === "trong" ? 1.75 : 1.35) } : XEM[k]), giay);   // màn hẹp: lùi ra, chừa chỗ cho hai cột nhãn
+    if (!th) chay(k === "xuyen" ? ["ra12", "gui"] : []); doi = true;
     if (!giu) { MAN("cho"); hien(); nhanThuong(); }
     $("#goi").textContent = th ? "" : { truoc: "Bấm vào hộp để tới gần. Kéo để xoay.", sau: "Bấm vào một món để xem. Kéo để xoay.", "n-dong": "Bấm màn hình để nhập PIN, bấm vỏ hộp để mở nắp.", "n-tamper": "Bấm nắp để mở, bấm chỗ khác để gỡ hộp khỏi tường.", "t-dong": "Bấm vào hộp để mở nắp.", "t-mo": "Bấm vào bo để bỏ nắp che.", "n-dien": "Kéo để xoay mạch." }[k] ?? "Bấm vào một phần để xem chú thích.";
   }
@@ -244,6 +268,7 @@ export function createDoorScene({ D, GLB, KIT, matF, matB, $, im, chonNut, sangM
     else if (t.id === "th-dung") { th.dung = !th.dung; ghiDung(); if (th.dung) { cho.forEach((c) => c.kill()); cho = []; } else vaoBuoc(th.i + 1); } else if (t.id === "th-lai") batDau(th.k);
     else if ((k = d("b"))) { th.dung = true; vaoBuoc(+k); ghiDung(); } else if ((k = d("th"))) batDau(k); else if ((k = d("p"))) chonPhan(k); else if ((k = d("lk2d"))) sangMach(k); else if ((k = d("lk"))) chonLk(k); else if ((k = d("kit"))) chonKit(+k); else if ((k = d("i"))) chonDong(+k); else if (t.dataset.t) di(t.dataset.t);
   });
+  $("#ten-day").addEventListener("click", ({ currentTarget: t }) => { t.setAttribute("aria-pressed", tenDay = !tenDay); doi = true; if (chon || lk || rong() < 600) di(xem); else nhanThuong(); });
   $("#nut").addEventListener("click", ({ target: t }) => t.dataset.t && di(t.dataset.t)); tangChu.addEventListener("click", ({ target: t }) => t.dataset.k && chonPhan(t.dataset.k));
   const tia = new THREE.Raycaster(); let an = null; cv.addEventListener("pointerdown", (v) => (an = [v.clientX, v.clientY]));
   function trung(v) { const r = cv.getBoundingClientRect(); tia.setFromCamera(new THREE.Vector2((v.clientX - r.left) / r.width * 2 - 1, 1 - (v.clientY - r.top) / r.height * 2), may); return tia.intersectObject(N.goc, true).filter(({ object: o }) => { for (; o; o = o.parent) if (!o.visible) return false; return true; }).filter((t) => !t.object.material.clippingPlanes || N.dao.distanceToPoint(t.point) > 0); }

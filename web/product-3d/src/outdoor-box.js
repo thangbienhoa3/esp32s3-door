@@ -83,6 +83,7 @@ export function createOutdoorBox({ board, kitGlb }) {
       const pos = g.attributes.position, quay = b === "cam" || b === "man" ? st.mo : 0;
       diem.forEach(([p, k], i) => { const q = noi(a, p).lerp(noi(b, p), k), u = u0.clone().applyAxisAngle(X1, -quay * k).multiplyScalar(rong / 2); pos.setXYZ(2 * i, q.x - u.x, q.y - u.y, q.z - u.z); pos.setXYZ(2 * i + 1, q.x + u.x, q.y + u.y, q.z + u.z); }); pos.needsUpdate = true; g.computeVertexNormals(); g.computeBoundingSphere();
     });
+    return (t) => { const i = 2 * Math.round(t * (N - 1)), p = g.attributes.position, q = new THREE.Vector3().fromBufferAttribute(p, i); return h.localToWorld(q.lerp(new THREE.Vector3().fromBufferAttribute(p, i + 1), 0.5)); };   // chỗ giữa dải cáp, t từ 0 đến 1
   }
   function day(phan, a, b, ps, w, r, mau, an = () => false) {
     const g = nhom(phan); g.userData.giu = true; let h; const o = {};
@@ -93,13 +94,13 @@ export function createOutdoorBox({ board, kitGlb }) {
   const B26 = vaiCap(26, "#9da1a6", true), P1 = nhom("ngoai.cap", kit), P1b = nhom("ngoai.cap", pcb);
   for (const [id, x, y, z, than] of VO.dau) idc(than === "kit" ? P1 : P1b, x, y, z, z + 8.7, id);
   { const [x, y, z0, z1] = VO.rao; khoi(P1, x - 16.4, y - 2.55, z0, x + 16.4, y + 2.55, z1, DEN); }   // rào nối cao ở P1
-  capDet("ngoai.cap", "kit", "mach", VO.cap.p1, 33, B26); capDet("ngoai.cap", "kit", "mach", VO.cap.p2, 33, B26);
-  capDet("ngoai.man", "mach", "man", VO.cap.man, 7.5, vaiCap(14, "#eef0ec"));
+  capDet("ngoai.cap", "kit", "mach", VO.cap.p1, 33, B26); const CAP = { kit: capDet("ngoai.cap", "kit", "mach", VO.cap.p2, 33, B26) };
+  CAP.man = capDet("ngoai.man", "mach", "man", VO.cap.man, 7.5, vaiCap(14, "#eef0ec"));
   const FFC = vaiCap(15, "#e9ebe6"), g15 = nhom("ngoai.cam", kit);
   { const [x, y, z] = VO.cap.camA.at(-1), ps = VO.cap.camA, n = ps.length, g = new THREE.BufferGeometry(), t = new THREE.BufferGeometry(), yg = VO.camera.tam[1] - 8, idx = [];   // đoạn đứng khỏi cổng CAM và nếp gấp 45 độ
     g.setAttribute("position", new THREE.Float32BufferAttribute(ps.flatMap((p) => [V(p[0] - 8, p[1], p[2]), V(p[0] + 8, p[1], p[2])].flatMap((q) => q.toArray())), 3)); g.setAttribute("uv", new THREE.Float32BufferAttribute(ps.flatMap((_, i) => [0, i / n, 1, i / n]), 2)); for (let i = 0; i < n - 1; i++) idx.push(2 * i, 2 * i + 1, 2 * i + 2, 2 * i + 1, 2 * i + 3, 2 * i + 2); g.setIndex(idx); g.computeVertexNormals();
     t.setFromPoints([V(x - 8, y, z), V(x - 8 + y - yg, y, z), V(x - 8, yg, z)]); t.computeVertexNormals(); for (const [k, m] of [[g, FFC], [t, chat(0xe9ebe6, 0.6, 0, { side: 2 })]]) { const h = v.them(g15, k, m); h.castShadow = false; h.userData.giu = true; } }
-  capDet("ngoai.cam", "kit", "cam", VO.cap.camB, 16, FFC, [0, 1, 0], 0.1, 0.75);
+  CAP.cam = capDet("ngoai.cam", "kit", "cam", VO.cap.camB, 16, FFC, [0, 1, 0], 0.1, 0.75);
   // J6, J7: hai sợi mềm về hai công tắc
   const DAYTM = {}; for (const [id, mau, ch] of [["J7", 0xe8e4d8, (s) => [X7, Y7 + (s < 0 ? -5.1 : 0), Z7 - NHAN - 5]], ["J6", 0xe0b83a, (s) => [X6 + (s < 0 ? 5.1 : 0), Y6, Z6 + NHAN + 5]]]) {
     const ps = VO.day[id], y = ps[0][1]; DAYTM[id] = [-1, 1].map((s) => day("ngoai.tamper", "mach", "de", [[59.2, y + s, 16], ...ps.map((p) => [p[0] - s * 0.5, p[1] + s * 0.6, p[2]]), ch(s)], [0, 0, 0.15, 0.6, ...ps.slice(3).map(() => 1), 1], 0.55, chat(s < 0 ? 0x24272b : mau, 0.6), () => st[id === "J6" ? "cat6" : "cat7"]));
@@ -119,5 +120,5 @@ export function createOutdoorBox({ board, kitGlb }) {
     st.k6 = h6 < (st.k6 ? OP + MD : OP); st.k7 = h7 < (st.k7 ? OP + MD : OP); c6(h6, st.k6); c7(h7, st.k7);
   }
   gop(may);
-  return { goc, may, st, dat, MH, V, ga, de, pcb, kit, nap, man, cam, ct, khop, DAYTM, LOI, TACH };
+  return { goc, may, st, dat, MH, V, ga, de, pcb, kit, nap, man, cam, ct, khop, DAYTM, LOI, CAP, TACH };
 }

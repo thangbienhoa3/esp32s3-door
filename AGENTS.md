@@ -9,7 +9,7 @@ Open `devkit/Door_face_terminal.kicad_pro` in KiCad 10. The `.kicad_sch` and `.k
 - Keep manufacturing exports in `fab/`.
 - Technical references live in `docs/ky-thuat/`, status notes in `docs/tien-do/`.
 - `docs/tien-do/ke-hoach.md` is the only plan: tasks, open defects, decisions and a dated log. Never create another plan, to-do or defect file. Follow the update rules at its top, then run `docs/tien-do/ke-hoach.py` to rebuild the HTML.
-- The 3D web page source is in `web/3d-san-pham/nguon/`. `index.html` is build output from `dung.sh` and is not committed.
+- The 3D web page source is in `web/product-3d/src/`. `index.html` is build output from `build.sh` and is not committed.
 
 ## Build and Test
 

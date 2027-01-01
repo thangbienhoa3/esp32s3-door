@@ -11,7 +11,7 @@ PYTHONDONTWRITEBYTECODE=1 uv run --no-project --with numpy python "$N/build_data
 uv run --no-project --with manifold3d --with numpy python -B "$N/build_enclosure.py" "$T/enclosure.json"
 cp "$1" "$T/board.glb"; cp "$3" "$T/kit.glb"; cp "$N"/*.js "$T/"
 uv run --no-project --with numpy python -B "$N/build_drawings.py" "$T/schematic" "$T/layers" "$T/drawings.json"
-node "$N/test_power.mjs"; node "$N/test_tamper.mjs"
+node "$N/test_power.mjs"; node "$N/test_tamper.mjs"; node "$N/test_wires.mjs" "$T/board-data.json"
 node "$N/render_board.cjs" "$T/layers" "$N/../../../fab/devkit/gerber/Door_face_terminal.drl" "$T"
 cd "$T" && npx esbuild main.js --bundle --minify --format=iife --charset=utf8 --loader:.glb=binary --loader:.webp=dataurl --alias:board-data=./board-data.json --alias:drawings=./drawings.json --alias:board=./board.glb --alias:kit=./kit.glb --alias:enclosure=./enclosure.json --outfile=ma.js --log-level=warning
 uv run --no-project --with pillow python - "$N/page.html" ma.js "$N/../index.html" "${4:-$N/images}" <<'P'

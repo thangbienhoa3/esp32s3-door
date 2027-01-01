@@ -75,18 +75,18 @@ export function createOutdoorBox({ board, kitGlb }) {
   const caps = [];
   function vaiCap(soi, nen, soc) { const t = vaiAnh(64, 1, (c) => { c.fillStyle = nen; c.fillRect(0, 0, 64, 1); for (let i = 0; i < soi; i++) { c.fillStyle = i === 0 && soc ? "#c0261c" : "#00000038"; c.fillRect(i * 64 / soi + (soc ? 0 : 0.7), 0, soc ? (i ? 0.45 : 64 / soi) : 64 / soi * 0.45, 1); } }, 8); return new THREE.MeshStandardMaterial({ map: t, roughness: 0.6, side: THREE.DoubleSide }); }
   /** Dải cáp dẹt đi đúng đường của enclosure.py. ps: các điểm cách đều; đoạn đầu bám thân a, từ phần tu tới den chuyển dần sang bám thân b. */
-  function capDet(phan, a, b, ps, rong, mat, ngang = [1, 0, 0], tu = 0.15, den = 0.85) {
+  function capDet(phan, khoa, a, b, ps, rong, mat, ngang = [1, 0, 0], tu = 0.15, den = 0.85) {
     const N = ps.length, g = new THREE.BufferGeometry(), idx = [], uv = []; for (let i = 0; i < N; i++) { uv.push(0, i / N, 1, i / N); if (i < N - 1) idx.push(2 * i, 2 * i + 1, 2 * i + 2, 2 * i + 1, 2 * i + 3, 2 * i + 2); }
     g.setAttribute("position", new THREE.BufferAttribute(new Float32Array(N * 6), 3)); g.setAttribute("uv", new THREE.Float32BufferAttribute(uv, 2)); g.setIndex(idx);
-    const h = v.them(nhom(phan), g, mat), u0 = new THREE.Vector3(...ngang), diem = ps.map((p, i) => [V(...p), THREE.MathUtils.smoothstep(i / (N - 1), tu, den)]); h.userData.giu = true; h.frustumCulled = false;
+    const h = v.them(nhom(phan), g, mat), u0 = new THREE.Vector3(...ngang), diem = ps.map((p, i) => [V(...p), THREE.MathUtils.smoothstep(i / (N - 1), tu, den)]); h.userData.giu = true; h.userData.day = khoa; h.frustumCulled = false;
     caps.push(() => {
       const pos = g.attributes.position, quay = b === "cam" || b === "man" ? st.mo : 0;
       diem.forEach(([p, k], i) => { const q = noi(a, p).lerp(noi(b, p), k), u = u0.clone().applyAxisAngle(X1, -quay * k).multiplyScalar(rong / 2); pos.setXYZ(2 * i, q.x - u.x, q.y - u.y, q.z - u.z); pos.setXYZ(2 * i + 1, q.x + u.x, q.y + u.y, q.z + u.z); }); pos.needsUpdate = true; g.computeVertexNormals(); g.computeBoundingSphere();
     });
     return (t) => { const i = 2 * Math.round(t * (N - 1)), p = g.attributes.position, q = new THREE.Vector3().fromBufferAttribute(p, i); return h.localToWorld(q.lerp(new THREE.Vector3().fromBufferAttribute(p, i + 1), 0.5)); };   // chỗ giữa dải cáp, t từ 0 đến 1
   }
-  function day(phan, a, b, ps, w, r, mau, an = () => false) {
-    const g = nhom(phan); g.userData.giu = true; let h; const o = {};
+  function day(khoa, a, b, ps, w, r, mau, an = () => false) {   // khoa: "phần/sợi", chú thích ở wires.js
+    const g = nhom(khoa.split("/")[0]); g.userData.giu = true; g.userData.day = khoa; let h; const o = {};
     caps.push(() => { h?.geometry.dispose(); h?.removeFromParent(); o.cong = dai(ps.map((p, i) => noi(a, V(...p)).lerp(noi(b, V(...p)), w[i]))); const c = an() ? Object.assign(new THREE.Curve(), { getPoint: (t) => o.cong.getPoint(t * 0.5) }) : o.cong; h = v.them(g, new THREE.TubeGeometry(c, 70, r, 9), mau); });
     return o;
   }
@@ -94,21 +94,21 @@ export function createOutdoorBox({ board, kitGlb }) {
   const B26 = vaiCap(26, "#9da1a6", true), P1 = nhom("ngoai.cap", kit), P1b = nhom("ngoai.cap", pcb);
   for (const [id, x, y, z, than] of VO.dau) idc(than === "kit" ? P1 : P1b, x, y, z, z + 8.7, id);
   { const [x, y, z0, z1] = VO.rao; khoi(P1, x - 16.4, y - 2.55, z0, x + 16.4, y + 2.55, z1, DEN); }   // rào nối cao ở P1
-  capDet("ngoai.cap", "kit", "mach", VO.cap.p1, 33, B26); const CAP = { kit: capDet("ngoai.cap", "kit", "mach", VO.cap.p2, 33, B26) };
-  CAP.man = capDet("ngoai.man", "mach", "man", VO.cap.man, 7.5, vaiCap(14, "#eef0ec"));
+  capDet("ngoai.cap", "ngoai.cap/J10", "kit", "mach", VO.cap.p1, 33, B26); const CAP = { kit: capDet("ngoai.cap", "ngoai.cap/J12", "kit", "mach", VO.cap.p2, 33, B26) };
+  CAP.man = capDet("ngoai.man", "ngoai.cap/J3", "mach", "man", VO.cap.man, 7.5, vaiCap(14, "#eef0ec"));
   const FFC = vaiCap(15, "#e9ebe6"), g15 = nhom("ngoai.cam", kit);
   { const [x, y, z] = VO.cap.camA.at(-1), ps = VO.cap.camA, n = ps.length, g = new THREE.BufferGeometry(), t = new THREE.BufferGeometry(), yg = VO.camera.tam[1] - 8, idx = [];   // đoạn đứng khỏi cổng CAM và nếp gấp 45 độ
     g.setAttribute("position", new THREE.Float32BufferAttribute(ps.flatMap((p) => [V(p[0] - 8, p[1], p[2]), V(p[0] + 8, p[1], p[2])].flatMap((q) => q.toArray())), 3)); g.setAttribute("uv", new THREE.Float32BufferAttribute(ps.flatMap((_, i) => [0, i / n, 1, i / n]), 2)); for (let i = 0; i < n - 1; i++) idx.push(2 * i, 2 * i + 1, 2 * i + 2, 2 * i + 1, 2 * i + 3, 2 * i + 2); g.setIndex(idx); g.computeVertexNormals();
-    t.setFromPoints([V(x - 8, y, z), V(x - 8 + y - yg, y, z), V(x - 8, yg, z)]); t.computeVertexNormals(); for (const [k, m] of [[g, FFC], [t, chat(0xe9ebe6, 0.6, 0, { side: 2 })]]) { const h = v.them(g15, k, m); h.castShadow = false; h.userData.giu = true; } }
-  CAP.cam = capDet("ngoai.cam", "kit", "cam", VO.cap.camB, 16, FFC, [0, 1, 0], 0.1, 0.75);
+    t.setFromPoints([V(x - 8, y, z), V(x - 8 + y - yg, y, z), V(x - 8, yg, z)]); t.computeVertexNormals(); for (const [k, m] of [[g, FFC], [t, chat(0xe9ebe6, 0.6, 0, { side: 2 })]]) { const h = v.them(g15, k, m); h.castShadow = false; h.userData.giu = true; h.userData.day = "ngoai.cam/cap"; } }
+  CAP.cam = capDet("ngoai.cam", "ngoai.cam/cap", "kit", "cam", VO.cap.camB, 16, FFC, [0, 1, 0], 0.1, 0.75);
   // J6, J7: hai sợi mềm về hai công tắc
   const DAYTM = {}; for (const [id, mau, ch] of [["J7", 0xe8e4d8, (s) => [X7, Y7 + (s < 0 ? -5.1 : 0), Z7 - NHAN - 5]], ["J6", 0xe0b83a, (s) => [X6 + (s < 0 ? 5.1 : 0), Y6, Z6 + NHAN + 5]]]) {
-    const ps = VO.day[id], y = ps[0][1]; DAYTM[id] = [-1, 1].map((s) => day("ngoai.tamper", "mach", "de", [[59.2, y + s, 16], ...ps.map((p) => [p[0] - s * 0.5, p[1] + s * 0.6, p[2]]), ch(s)], [0, 0, 0.15, 0.6, ...ps.slice(3).map(() => 1), 1], 0.55, chat(s < 0 ? 0x24272b : mau, 0.6), () => st[id === "J6" ? "cat6" : "cat7"]));
+    const ps = VO.day[id], y = ps[0][1]; DAYTM[id] = [-1, 1].map((s) => day(`ngoai.tamper/${id}-${s < 0 ? 1 : 2}`, "mach", "de", [[59.2, y + s, 16], ...ps.map((p) => [p[0] - s * 0.5, p[1] + s * 0.6, p[2]]), ch(s)], [0, 0, 0.15, 0.6, ...ps.slice(3).map(() => 1), 1], 0.55, chat(s < 0 ? 0x24272b : mau, 0.6), () => st[id === "J6" ? "cat6" : "cat7"]));
     const p = nhom("ngoai.tamper", pcb); bo(p, 57, y - 2.8, 12, 61.4, y + 2.8, 16.8, 0.3, TRANG); nhan(p, id, 49.5, y, 9.2, 5, 3.4, "#f2c230"); }
   // J4: phích, bốn lõi, siết vào cột, ra lưng hộp
   const M4 = [0xe8760c, 0xf3d3b4, 0x1f5fc4, 0xb9cdec].map((c) => chat(c, 0.55)), pX = (i) => 53.5 + (i - 1.5) * 3.81, p4 = nhom("ngoai.day", pcb); coc(p4, 45.6, 137.8, 61.4, 148.2, 9.6, 8.6, 4);
-  const [CTX, CTY] = VO.capTuong, LOI = M4.map((m, i) => day("ngoai.day", "mach", "tuong", [[pX(i), 148.2, 13], [CTX + (i - 1.5) * 2.6, 150.8, 17.5], [CTX + (i - 1.5) * 1.6, 154, 21.6], [CTX + (i - 1.5) * 1.2, CTY, 19], [CTX + (i - 1.5) * 1.2, CTY, 0], [CTX + (i - 1.5) * 1.2, CTY, -12], [CTX + (i - 1.5) * 1.2, CTY, -20]], [0, 0, 0.3, 0.6, 0.9, 1, 1], 0.8, m));
-  const giu = nhom("ngoai.day", de); tru(giu, CTX, CTY, -4, 18.6, 5.5, chat(0x5d7f9c, 0.6)); v.them(giu, new THREE.TorusGeometry(3.9, 1.3, 10, 28), DEN, V(CTX, CTY, 1)); khoi(giu, CTX - 4.6, CTY - 3.4, 13.7, CTX + 4.6, CTY - 2.7, 16.3, TRANG);   // vỏ cáp siết vào cột bằng dây rút
+  const [CTX, CTY] = VO.capTuong, LOI = M4.map((m, i) => day(`ngoai.day/${i + 1}`, "mach", "tuong", [[pX(i), 148.2, 13], [CTX + (i - 1.5) * 2.6, 150.8, 17.5], [CTX + (i - 1.5) * 1.6, 154, 21.6], [CTX + (i - 1.5) * 1.2, CTY, 19], [CTX + (i - 1.5) * 1.2, CTY, 0], [CTX + (i - 1.5) * 1.2, CTY, -12], [CTX + (i - 1.5) * 1.2, CTY, -20]], [0, 0, 0.3, 0.6, 0.9, 1, 1], 0.8, m));
+  const giu = nhom("ngoai.day", de); tru(giu, CTX, CTY, -4, 18.6, 5.5, chat(0x5d7f9c, 0.6)).userData.day = "ngoai.day/vo"; v.them(giu, new THREE.TorusGeometry(3.9, 1.3, 10, 28), DEN, V(CTX, CTY, 1)); khoi(giu, CTX - 4.6, CTY - 3.4, 13.7, CTX + 4.6, CTY - 2.7, 16.3, TRANG);   // vỏ cáp siết vào cột bằng dây rút
   // Đường tín hiệu, dòng điện bên trong hộp, để cho hạt chạy
   function dat() {
     may.position.z = st.ho; for (const [g, k] of [[ga, "ga"], [de, "de"], [ct, "de"], [pcb, "mach"], [kit, "kit"], [nap, "nap"], [man, "man"], [cam, "cam"]]) g.position.z = TACH[k] * st.tach;

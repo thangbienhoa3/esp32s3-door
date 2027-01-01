@@ -11,9 +11,11 @@ import { createHouse, YC } from "./house.js";
 import { createTamperPanel, KET } from "./tamper.js";
 import { createPowerPanel } from "./power-panel.js";
 import { NET_MEANINGS, PART_NOTES, PART_TYPES, SECTIONS, KIT_SPOTS } from "./labels.js";
+import { wireNote } from "./wires.js";
 
 const GOC = 100, V3 = (a) => new THREE.Vector3(...a), e = (s) => String(s).replace(/[&<>"]/g, (c) => `&#${c.charCodeAt(0)};`);
 export const partName = (r) => PART_NOTES[r] ?? PART_TYPES[r.match(/^[A-Z]+/)[0]] ?? "Linh kiện";
+const RE = matchMedia("(hover:hover)").matches;   // máy có chuột
 const PI = Math.PI, DIEN12 = 0xd62f1f, TINH = 0x1c6dd0;
 // goc: [góc ngang, góc cao]; tam: điểm nhìn; rong, cao: nửa khung cần thấy, mm; s: trạng thái cảnh
 const KIN = { mo: 0, tach: 0, ho: 0, moT: 0, moB: 0, xuyen: 1, luon: 1 };   // xuyen: 1 tường nguyên, 0 cắt dọc tường
@@ -188,7 +190,7 @@ export function createDoorScene({ D, GLB, KIT, matF, matB, $, im, chonNut, sangM
     $("#ten-day").hidden = !!th || !DAY[k]; chuyenS(XEM[k].s); bay(nhin ?? (tenDay && DAY[k] && rong() < 600 ? { ...XEM[k], rong: XEM[k].rong * (O(k) === "trong" ? 1.75 : 1.35) } : XEM[k]), giay);   // màn hẹp: lùi ra, chừa chỗ cho hai cột nhãn
     if (!th) chay(k === "xuyen" ? ["ra12", "gui"] : []); doi = true;
     if (!giu) { MAN("cho"); hien(); nhanThuong(); }
-    $("#goi").textContent = th ? "" : { truoc: "Bấm vào hộp để tới gần. Kéo để xoay.", sau: "Bấm vào một món để xem. Kéo để xoay.", "n-dong": "Bấm màn hình để nhập PIN, bấm vỏ hộp để mở nắp.", "n-tamper": "Bấm nắp để mở, bấm chỗ khác để gỡ hộp khỏi tường.", "t-dong": "Bấm vào hộp để mở nắp.", "t-mo": "Bấm vào bo để bỏ nắp che.", "n-dien": "Kéo để xoay mạch." }[k] ?? "Bấm vào một phần để xem chú thích.";
+    $("#goi").textContent = th ? "" : { truoc: "Bấm vào hộp để tới gần. Kéo để xoay.", sau: RE ? "Rê chuột lên dây để xem nó nối từ đâu tới đâu." : "Bấm vào một món để xem. Kéo để xoay.", "n-dong": "Bấm màn hình để nhập PIN, bấm vỏ hộp để mở nắp.", "n-tamper": "Bấm nắp để mở, bấm chỗ khác để gỡ hộp khỏi tường.", "t-dong": "Bấm vào hộp để mở nắp.", "t-mo": RE ? "Bấm bo để bỏ nắp che, rê chuột lên dây để đọc." : "Bấm vào bo để bỏ nắp che.", ...(RE && { "t-bo": "Rê chuột lên dây để xem nó nối từ đâu tới đâu.", "n-mo": "Rê chuột lên dây để xem nó nối từ đâu tới đâu." }), "n-dien": "Kéo để xoay mạch." }[k] ?? "Bấm vào một phần để xem chú thích.";
   }
   const MAN = (t, tu) => { HN.MH.dat(t, tu); canVe = true; };
   function nhinHop(h, goc, le = 1.5) { const c = h.getCenter(new THREE.Vector3()), r = h.getSize(new THREE.Vector3()).length() / 2 * le; return { goc, tam: c.toArray(), rong: Math.max(26, r), cao: Math.max(26, r) }; }
@@ -271,7 +273,7 @@ export function createDoorScene({ D, GLB, KIT, matF, matB, $, im, chonNut, sangM
   $("#ten-day").addEventListener("click", ({ currentTarget: t }) => { t.setAttribute("aria-pressed", tenDay = !tenDay); doi = true; if (chon || lk || rong() < 600) di(xem); else nhanThuong(); });
   $("#nut").addEventListener("click", ({ target: t }) => t.dataset.t && di(t.dataset.t)); tangChu.addEventListener("click", ({ target: t }) => t.dataset.k && chonPhan(t.dataset.k));
   const tia = new THREE.Raycaster(); let an = null; cv.addEventListener("pointerdown", (v) => (an = [v.clientX, v.clientY]));
-  function trung(v) { const r = cv.getBoundingClientRect(); tia.setFromCamera(new THREE.Vector2((v.clientX - r.left) / r.width * 2 - 1, 1 - (v.clientY - r.top) / r.height * 2), may); return tia.intersectObject(N.goc, true).filter(({ object: o }) => { for (; o; o = o.parent) if (!o.visible) return false; return true; }).filter((t) => !t.object.material.clippingPlanes || N.dao.distanceToPoint(t.point) > 0); }
+  function trung(v, ds = [N.goc]) { const r = cv.getBoundingClientRect(); tia.setFromCamera(new THREE.Vector2((v.clientX - r.left) / r.width * 2 - 1, 1 - (v.clientY - r.top) / r.height * 2), may); return tia.intersectObjects(ds, true).filter(({ object: o }) => { for (; o; o = o.parent) if (!o.visible) return false; return true; }).filter((t) => !t.object.material.clippingPlanes || N.dao.distanceToPoint(t.point) > 0); }
   cv.addEventListener("pointerup", (v) => {
     if (!an || Math.hypot(v.clientX - an[0], v.clientY - an[1]) > 6) return; const cac = trung(v);
     if (muon) { const r = cac.map((t) => board.ten(t.object)).find(Boolean) ?? null; return muon.bam(r); }
@@ -284,6 +286,24 @@ export function createDoorScene({ D, GLB, KIT, matF, matB, $, im, chonNut, sangM
     if (p === "ngoai.kit" && chon === p) { const q = HN.kit.worldToLocal(t.point.clone()), x = q.x + 39.2, y = 94.1 - q.y, i = KIT_SPOTS.map(([, a, b, r], i) => [Math.hypot(a - x, b - y) / r, i]).sort((a, b) => a[0] - b[0])[0]; if (i[0] < 1.6) return void chonKit(i[1]); }
     if (SECTIONS[p]) chonPhan(p);
   });
+  // ---- Rê chuột lên dây: dây gì, nối từ đâu tới đâu ----
+  const theDay = $("#the-day"), anThe = () => (theDay.hidden = true); let reToi = null;
+  const ghiCua = (t) => { for (let o = t.object; o; o = o.parent) { const g = wireNote(D, o.userData.day, t.uv?.x) ?? (o.userData.day ? null : wireNote(D, o.userData.phan)); if (g) return g; if (o.userData.phan) return null; } return null; };
+  const thayDuoc = ({ object: o }) => { if ((o.material.opacity ?? 1) <= 0.3) return false; for (; o; o = o.parent) if (o === N.nep) return false; return true; };   // nhìn xuyên nẹp và nắp máng
+  function dayDuoi(v) {
+    const t = trung(v).find(thayDuoc), g = t && ghiCua(t); if (g) return [g, t];
+    const ds = []; N.goc.traverseVisible((o) => o.isMesh && !o.isInstancedMesh && ghiCua({ object: o }) && ds.push(o));   // dây mảnh: dò thêm quanh con trỏ 5 px, bỏ dây bị vật khác che
+    for (let i = 0; i < 8; i++) { const a = i * PI / 4, q = trung({ clientX: v.clientX + 5 * Math.cos(a), clientY: v.clientY + 5 * Math.sin(a) }, ds).find(thayDuoc); if (q && q.distance < (t?.distance ?? Infinity) + 1) return [ghiCua(q), q]; }
+    return null;
+  }
+  function reDay(v) {
+    const c = !muon && !v.buttons && !gsap.isTweening(cam) && dayDuoi(v); if (!c) return anThe();
+    const [[ten, tu, den, chu], { object: o }] = c, r = khung.getBoundingClientRect(), x = v.clientX - r.left, y = v.clientY - r.top;
+    theDay.innerHTML = `<b>${o.material.map ? "" : `<span class="mau" style="background:#${o.material.color.getHexString()}"></span>`}${e(ten)}</b><dl><dt>Từ</dt><dd>${e(tu)}</dd><dt>Đến</dt><dd>${e(den)}</dd></dl><p>${e(chu)}</p>`; theDay.hidden = false;
+    const w = theDay.offsetWidth, h = theDay.offsetHeight; theDay.style.transform = `translate(${Math.round(x + 18 + w > r.width - 8 ? Math.max(8, x - w - 18) : x + 18)}px,${Math.round(Math.max(8, Math.min(r.height - h - 8, y + 14)))}px)`;
+  }
+  cv.addEventListener("pointermove", (v) => { if (v.pointerType === "touch" || !N) return; if (!reToi) requestAnimationFrame(() => { const t = reToi; reToi = null; if (t) reDay(t); }); reToi = v; });
+  for (const k of ["pointerleave", "pointerdown"]) cv.addEventListener(k, () => { reToi = null; anThe(); }); xoay.addEventListener("change", anThe);
   cv.addEventListener("keydown", (v) => { const k = { ArrowLeft: [-0.12, 0], ArrowRight: [0.12, 0], ArrowUp: [0, -0.1], ArrowDown: [0, 0.1] }[v.key]; if (!k) return; v.preventDefault(); gsap.killTweensOf(cam); const q = new THREE.Spherical().setFromVector3(may.position.clone().sub(xoay.target)); q.theta += k[0]; q.phi = Math.max(0.1, Math.min(3, q.phi + k[1])); may.position.setFromSpherical(q).add(xoay.target); canVe = true; });
   xoay.addEventListener("start", () => { gsap.killTweensOf(cam); daKeo = true; }); xoay.addEventListener("change", () => (canVe = true));
 

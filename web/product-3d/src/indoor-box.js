@@ -72,18 +72,18 @@ export function createIndoorBox() {
   // ---- Dây trong hộp: đi vuông góc như dây thật được nắn ----
   function vuong(ps, r = 4) { const c = new THREE.CurvePath(), q = ps.map((p) => V(...p)); let a = q[0]; for (let i = 1; i < q.length; i++) { if (i === q.length - 1) { c.add(new THREE.LineCurve3(a, q[i])); break; } const t = q[i].clone().sub(a).normalize(), n = q[i + 1].clone().sub(q[i]), k = Math.min(r, q[i].distanceTo(a) * 0.49, n.length() * 0.49); n.normalize(); const x = q[i].clone().addScaledVector(t, -k), y = q[i].clone().addScaledVector(n, k); c.add(new THREE.LineCurve3(a, x)); c.add(new THREE.QuadraticBezierCurve3(x, q[i].clone(), y)); a = y; } return c; }
   const DO12 = 0xc6281e, DEND = 0x1b1c1f, M4 = [0xe8760c, 0xf3d3b4, 0x1f5fc4, 0xb9cdec], AM = 0x50555c;   // AM: dây GND tín hiệu, xám đậm để còn thấy trên bo đen
-  const day = {}, bo_ = (id) => (day[id] ??= nhom("trong.day." + id));
-  /** Một sợi dây. chinh: đường này cũng là đường cho hạt điện chạy. */
-  function soi(id, mau, r, ps, chinh = false) { const c = vuong(ps, 2.2); if (chinh) CONG[id] = c; v.them(bo_(id), new THREE.TubeGeometry(c, Math.ceil(c.getLength() / 0.9), r, 8), chat(mau, 0.55)); }
+  const day = {}, bo_ = (id) => (day[id] ??= nhom("trong.day." + id)), ghi = (id, luoi) => { luoi.userData.day = "trong.day." + id; return luoi; };
+  /** Một sợi dây. id: "bó/sợi", chú thích ở wires.js. chinh: đường này cũng là đường cho hạt điện chạy. */
+  function soi(id, mau, r, ps, chinh = false) { const c = vuong(ps, 2.2), b = id.split("/")[0]; if (chinh) CONG[b] = c; ghi(id, v.them(bo_(b), new THREE.TubeGeometry(c, Math.ceil(c.getLength() / 0.9), r, 8), chat(mau, 0.55))); }
   // Đường đồng trên PCB: đoạn ngang ở mặt trên, đoạn dọc ở mặt dưới nên chỉ thấy lỗ via. Nguồn 3,3 V và GND đi bằng mảng đồng
   const DONG = chat(0x6fc795, 0.45, 0.2);
-  [["mang", 0, 19, CHAN.mang.SCK[0]], ["mang", 0, 18, CHAN.mang.MOSI[0]], ["mang", 0, 5, CHAN.mang.RST[0]], ["mang", 0, 4, CHAN.mang.INT[0]], ["mang", 0, 3, CHAN.mang.MISO[0]], ["mang", 1, 5, CHAN.mang.CS[0]], ["gio", 1, 13, 136.2], ["gio", 1, 14, 137.4], ...JST.map(([id, , , h, i]) => [id, h, i, 154])].forEach(([id, , i, x], k) => {
-    const g = bo_(id), y = 71.4 + k * 0.62, x0 = xh(i); khoi(g, x0, y - 0.15, ZT, x, y + 0.15, ZT + 0.05, DONG); for (const a of [x0, x]) tru(g, a, y, ZT, ZT + 0.08, 0.62, VANG, 10); });
+  [["mang", 0, 19, CHAN.mang.SCK[0]], ["mang", 0, 18, CHAN.mang.MOSI[0]], ["mang", 0, 5, CHAN.mang.RST[0]], ["mang", 0, 4, CHAN.mang.INT[0]], ["mang", 0, 3, CHAN.mang.MISO[0]], ["mang", 1, 5, CHAN.mang.CS[0]], ["gio", 1, 13, 136.2], ["gio", 1, 14, 137.4], ...JST.map(([id, , , h, i]) => [id, h, i, 154])].forEach(([id, hang, i, x], k) => {
+    const g = bo_(id), y = 71.4 + k * 0.62, x0 = xh(i); ghi(`${id}/dong-${HANG[hang][i]}`, khoi(g, x0, y - 0.15, ZT, x, y + 0.15, ZT + 0.05, DONG)); for (const a of [x0, x]) tru(g, a, y, ZT, ZT + 0.08, 0.62, VANG, 10); });
   // Cáp bấm sẵn: phích JST, hai sợi, rồi ống lưới. Sợi tín hiệu theo màu nhóm, GND xám đậm
   const LUOI = vaiAnh(4, 4, (c) => { c.fillStyle = "#26282b"; c.fillRect(0, 0, 4, 4); c.strokeStyle = "#62676d"; c.lineWidth = 0.45; for (const d of [-4, 0, 4]) { c.beginPath(); c.moveTo(d, 0); c.lineTo(d + 4, 4); c.moveTo(d + 4, 0); c.lineTo(d, 4); c.stroke(); } }, 16);
   const ZJ = ZT + 3, XB = 170.4;
   function cap(id, mau, ps, dau2) { const g = bo_(id), y = JST.find((j) => j[0] === id)[2]; bo(g, 162, y - 2.8, ZT + 0.9, 168.6, y + 2.8, ZT + 5.2, 0.4, TRANG);
-    for (const k of [0, 1]) { soi(id, k ? AM : mau, 0.5, [[168.4, y + (k ? 1.25 : -1.25), ZJ], [XB - 0.6, y + (k ? 0.55 : -0.55), ZJ], [XB + 0.6, y + (k ? 0.5 : -0.5), ZJ]]); soi(id, k ? AM : mau, 0.5, dau2(k)); }
+    for (const k of [0, 1]) { const ten = id + (k ? "/gnd" : "/tin"); soi(ten, k ? AM : mau, 0.5, [[168.4, y + (k ? 1.25 : -1.25), ZJ], [XB - 0.6, y + (k ? 0.55 : -0.55), ZJ], [XB + 0.6, y + (k ? 0.5 : -0.5), ZJ]]); soi(ten, k ? AM : mau, 0.5, dau2(k)); }
     const c = vuong([[XB, y, ZJ], ...ps], 3), t = LUOI.clone(), d = c.getLength(); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(d / 2.4, 3); t.needsUpdate = true;
     v.them(g, new THREE.TubeGeometry(c, Math.ceil(d / 0.9), 1.2, 12), new THREE.MeshStandardMaterial({ map: t, roughness: 0.75 })); for (const [a, b] of [[0, 2.4 / d], [1 - 2.4 / d, 1]]) v.them(g, new THREE.TubeGeometry(new THREE.LineCurve3(c.getPointAt(a), c.getPointAt(b)), 1, 1.4, 12), DEN); }
   /** Kẹp giữ dây bắt vào đáy hộp. ngang: dây chạy theo x. */
@@ -92,33 +92,33 @@ export function createIndoorBox() {
   cap("cua", 0xf4f3ee, [[XD, 47, ZJ], [XD, 47, ZD], [XD, 5.3, ZD], [140.5, 5.3, ZD], [140.5, 5.3, 11], [140.5, 3, 11]], (k) => [[140 + k, 3.4, 11], [140 + k, 1, 11]]); kep("cua", XD, 34); kep("cua", XD, 15);
   for (const [id, mau, y] of [["den", 0x93d998, 54.8], ["nut", 0x2b9a44, 62.6]]) { const [a, b] = CHAN_NUT[id], x = (a + b) / 2;
     cap(id, mau, [[x, y, ZJ], [x, 50, ZJ]], (k) => { const c = k ? b : a; return [[c, 50.6, ZJ], [c, 46, ZJ], [c, 46, 8], [c, YCHAN, 8], [c, YCHAN, 12.4]]; }); }
-  v.them(bo_("den"), new THREE.TubeGeometry(new THREE.LineCurve3(V(CHAN_NUT.den[0], 43.6, 8), V(CHAN_NUT.den[0], 37.4, 8)), 1, 1.1, 12), DEN);   // trở 220 Ω của đèn trong ống co nhiệt
+  ghi("den/tro", v.them(bo_("den"), new THREE.TubeGeometry(new THREE.LineCurve3(V(CHAN_NUT.den[0], 43.6, 8), V(CHAN_NUT.den[0], 37.4, 8)), 1, 1.1, 12), DEN));   // trở 220 Ω của đèn trong ống co nhiệt
   cap("bao", 0xe0c020, [[XD, 70.4, ZJ], [XD, 70.4, ZD], [XD, 125, ZD], [112, 125, ZD], [112, 108, ZD], [105, 108, ZD], [103, 108, 5], [68, 108, 5]], (k) => [[68.6, 107.5 + k, 5], [64, 107.5 + k, 5]]); kep("bao", XD, 84); kep("bao", XD, 112); kep("bao", 126, 125, true);
   // 12 V: nguồn, cầu chì 3 A, cút +12 V; từ cút ra bo, relay và cầu chì 1 A
   // Trong máng: dây vào ra qua khe ở xk(i), z từ 5 trở lên
   const YG = YC5 + 17.5, xk = (i) => xcut(C12, 0) + i * 5.8, hc = (i, y) => [[xcut(C12, i), YC5 + 1, 14], [xcut(C12, i), y, 14]], DUOI = BY + 89.6, xP = BX + 80.95, xN = BX + 86.05;
-  soi("nguon", DO12, 0.8, [[46.2, 151 + D, 8], [46.2, 145 + D, 7], [46.2, 145 + D, 4], [XCHI3, 145 + D, 4], [XCHI3, 142.5 + D, 6.6], [XCHI3, 140.5 + D, 6.6]]);
+  soi("nguon/12v", DO12, 0.8, [[46.2, 151 + D, 8], [46.2, 145 + D, 7], [46.2, 145 + D, 4], [XCHI3, 145 + D, 4], [XCHI3, 142.5 + D, 6.6], [XCHI3, 140.5 + D, 6.6]]);
   // Cút +12 V, từ trái: cầu chì 3 A, relay, bo, cầu chì 1 A. Mỗi dây một làn trong máng nên lồng nhau, không cắt nhau
-  soi("12v", DO12, 0.8, [[XCHI3, 117.5 + D, 6.6], [XCHI3, 121, 6.6], [XCHI3, 121, 14], [xk(0), 121, 14], [xk(0), YC5 + 1, 14]]);
-  soi("12v", DO12, 0.8, [...hc(2, 105.6), [xk(12), 105.6, 14], [xk(12), 101.4, 12], [xP, 100.2, 10.2], [xP, DUOI - 0.5, 10.2]], true);
+  soi("12v/chi", DO12, 0.8, [[XCHI3, 117.5 + D, 6.6], [XCHI3, 121, 6.6], [XCHI3, 121, 14], [xk(0), 121, 14], [xk(0), YC5 + 1, 14]]);
+  soi("12v/bo", DO12, 0.8, [...hc(2, 105.6), [xk(12), 105.6, 14], [xk(12), 101.4, 12], [xP, 100.2, 10.2], [xP, DUOI - 0.5, 10.2]], true);
   // GND của bo: làn riêng trong máng, xuống qua khe giữa hai cút rồi vòng vào lỗ đầu của cút GND
-  soi("12v", DEND, 0.8, [[xcut(CGND, 0), YG, 14], [xcut(CGND, 0), 155.5, 14], [xcut(CGND, 0), 155.5, 6], [49.7, 155.5, 6], [49.7, 110.9, 6], [49.7, 110.9, 14], [xk(13), 110.9, 14], [xk(13), 101.4, 12], [xN, 100.2, 10.2], [xN, DUOI - 0.5, 10.2]]);
-  soi("nguon", DEND, 0.8, [[50.5, 151 + D, 8], [50.5, 159.5, 8], [xcut(CGND, 1), 159.5, 8], [xcut(CGND, 1), 156, 14], [xcut(CGND, 1), YG, 14]]);
+  soi("12v/gnd", DEND, 0.8, [[xcut(CGND, 0), YG, 14], [xcut(CGND, 0), 155.5, 14], [xcut(CGND, 0), 155.5, 6], [49.7, 155.5, 6], [49.7, 110.9, 6], [49.7, 110.9, 14], [xk(13), 110.9, 14], [xk(13), 101.4, 12], [xN, 100.2, 10.2], [xN, DUOI - 0.5, 10.2]]);
+  soi("nguon/gnd", DEND, 0.8, [[50.5, 151 + D, 8], [50.5, 159.5, 8], [xcut(CGND, 1), 159.5, 8], [xcut(CGND, 1), 156, 14], [xcut(CGND, 1), YG, 14]]);
   // Relay CH1: cực giữa là COM, cực trái là NO. Hai dây chồng nhau dọc mép trái, ôm sát đáy hộp; dây NO đi thẳng xuống cáp KHOÁ, không qua máng
-  soi("relay-tai", DO12, 0.7, [...hc(1, 114), [3.7, 114, 14], [3.7, 114, 5.8], [3.7, 4.4, 5.8], [xcoc(0, 1), 4.4, 5.8], [xcoc(0, 1), 4.4, 10.2], [xcoc(0, 1), BY + 0.5, 10.2]]);
-  soi("relay-tai", 0x8f1d1d, 0.7, [[xcoc(0, 0), BY + 0.5, 10.2], [xcoc(0, 0), 6, 10.2], [xcoc(0, 0), 6, 4.2], [3.7, 6, 4.2], [3.7, 148 + D, 4.2], [29.5, 148 + D, 4.2], [29.5, 151 + D, 8]], true);
+  soi("relay-tai/com", DO12, 0.7, [...hc(1, 114), [3.7, 114, 14], [3.7, 114, 5.8], [3.7, 4.4, 5.8], [xcoc(0, 1), 4.4, 5.8], [xcoc(0, 1), 4.4, 10.2], [xcoc(0, 1), BY + 0.5, 10.2]]);
+  soi("relay-tai/no", 0x8f1d1d, 0.7, [[xcoc(0, 0), BY + 0.5, 10.2], [xcoc(0, 0), 6, 10.2], [xcoc(0, 0), 6, 4.2], [3.7, 6, 4.2], [3.7, 148 + D, 4.2], [29.5, 148 + D, 4.2], [29.5, 151 + D, 8]], true);
   for (const y of [25, 58, 92]) { bo(bo_("relay-tai"), 2.3, y - 2, 2.2, 8, y + 2, 3.2, 0.3, NHUADEN); bo(bo_("relay-tai"), 2.3, y - 2, 2.2, 5.1, y + 2, 7.4, 0.4, NHUADEN); tru(bo_("relay-tai"), 6.6, y, 3.2, 3.7, 1.9, KIM, 14); } bo(bo_("relay-tai"), 13, 3, 2.2, 17, 7.2, 7.4, 0.4, NHUADEN);
   // GND của khoá luồn sát đáy, dưới ba lõi của cáp NGUỒN: chỗ duy nhất hai cáp phải cắt nhau
-  soi("khoa", DEND, 0.7, [[33.5, 151 + D, 8], [33.5, 147.5 + D, 3.6], [xcut(CGND, 2), 147.5 + D, 3.6], [xcut(CGND, 2), 157, 3.6], [xcut(CGND, 2), 157, 14], [xcut(CGND, 2), YG, 14]]);
+  soi("khoa/gnd", DEND, 0.7, [[33.5, 151 + D, 8], [33.5, 147.5 + D, 3.6], [xcut(CGND, 2), 147.5 + D, 3.6], [xcut(CGND, 2), 157, 3.6], [xcut(CGND, 2), 157, 14], [xcut(CGND, 2), YG, 14]]);
   // Bốn lõi ra hộp ngoài: 12 V qua cầu chì 1 A, GND, rồi A và B vào cọc RS-485 của bo
-  soi("ngoai", DO12, 0.7, [...hc(3, 113.4), [XCHI, 113.4, 14], [XCHI, 113.4, 6.6], [XCHI, 117.5 + D, 6.6]]);
-  soi("ngoai", M4[0], 0.7, [[XCHI, 140.5 + D, 6.6], [XCHI, 142.8 + D, 6.6], [78.7, 142.8 + D, 6.6], [78.7, 148 + D, 6.6]]);
-  soi("ngoai", M4[1], 0.7, [[77.1, 148 + D, 6.6], [77.1, 159, 6.6], [xcut(CGND, 4), 156, 14], [xcut(CGND, 4), YG, 14]]);
-  for (const [i, x, y] of [[0, 80.2, 145 + D], [1, 81.8, 146.8 + D]]) { const xa = BX + 93.85 + i * 5.1; soi("rs485", M4[2 + i], 0.65, [[xa, DUOI - 0.5, 10.2], [xa, 102, 10.2], [xa, 105, 7], [xa, 114, 7], [xa, 118, 4], [xa, y, 4], [x, y, 4], [x, 148.4 + D, 6.6]], !i); }
+  soi("ngoai/chi", DO12, 0.7, [...hc(3, 113.4), [XCHI, 113.4, 14], [XCHI, 113.4, 6.6], [XCHI, 117.5 + D, 6.6]]);
+  soi("ngoai/12v", M4[0], 0.7, [[XCHI, 140.5 + D, 6.6], [XCHI, 142.8 + D, 6.6], [78.7, 142.8 + D, 6.6], [78.7, 148 + D, 6.6]]);
+  soi("ngoai/gnd", M4[1], 0.7, [[77.1, 148 + D, 6.6], [77.1, 159, 6.6], [xcut(CGND, 4), 156, 14], [xcut(CGND, 4), YG, 14]]);
+  for (const [i, x, y] of [[0, 80.2, 145 + D], [1, 81.8, 146.8 + D]]) { const xa = BX + 93.85 + i * 5.1; soi("rs485/" + "ab"[i], M4[2 + i], 0.65, [[xa, DUOI - 0.5, 10.2], [xa, 102, 10.2], [xa, 105, 7], [xa, 114, 7], [xa, 118, 4], [xa, y, 4], [x, y, 4], [x, 148.4 + D, 6.6]], !i); }
   kep("nguon", 20, 146.5 + D, true); kep("rs485", 94, 145.9 + D, true);
   // Báo mất điện (GPIO9): hai trở chia áp nằm trong ống co nhiệt, trước cáp bấm sẵn
-  soi("bao", 0xe0c020, 0.5, [[47.9, 151 + D, 7], [47.9, 148 + D, 6], [47.9, 108, 6], [52, 108, 5]], true);
-  { const o = tru(bo_("bao"), 0, 0, 0, 14, 3, DEN, 16); o.rotation.set(0, 0, Math.PI / 2); o.position.copy(V(58, 108, 5)); }
+  soi("bao/12v", 0xe0c020, 0.5, [[47.9, 151 + D, 7], [47.9, 148 + D, 6], [47.9, 108, 6], [52, 108, 5]], true);
+  { const o = ghi("bao/tro", tru(bo_("bao"), 0, 0, 0, 14, 3, DEN, 16)); o.rotation.set(0, 0, Math.PI / 2); o.position.copy(V(58, 108, 5)); }
   // Cáp ra ngoài: vỏ cáp qua thanh lược, nhãn kẹp trên cáp; "HỘP NGOÀI" chui qua lỗ lưng
   function ra(id, ten, x, vo) { const g = bo_(id), ngoai = id === "ngoai"; CONG[id] = vuong(ngoai ? [[x, 145 + D, 7], [x, 147 + D, 6], [x, 147 + D, -20]] : [[x, 149 + D, 9], [x, 171 + D, 11]]); v.them(g, new THREE.TubeGeometry(vuong(ngoai ? [[x, 147 + D, 7.5], [x, 147 + D, -20]] : [[x, 150 + D, 9], [x, 156 + D, 11], [x, 171 + D, 11]]), 60, 2.9, 12), chat(vo, 0.6)); nhan(g, ten, x, (ngoai ? 154 : 158.4) + D, 14.4, ngoai ? 17 : 13, 3.6, "#f2c230"); }
   ra("khoa", "KHOÁ", 31.5, 0x5b3a22); ra("nguon", "NGUỒN", 48.5, 0x2a2c30); ra("ngoai", "HỘP NGOÀI", 79, 0x5d7f9c);

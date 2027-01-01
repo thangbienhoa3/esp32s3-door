@@ -173,6 +173,7 @@ Không xếp việc. Chặng 1 hoặc 2 trễ thì dùng những ngày này đ�
 | Hạn | Việc | Bên | Ai làm |
 |---|---|---|---|
 | 28/03 | In và lắp hộp (`VO-12`) | Phần cứng | Cả hai |
+| 28/03 | Vẽ và in hộp trong nhà (`VO-13`) | Phần cứng | Cả hai |
 | 01/04 | Đo lúc bộ lưu điện chuyển nguồn (`DIEN-9`) | Phần cứng | Bạn |
 | 05/04 | Nhiệt và sụt áp khi đóng hộp (`DIEN-10`) | Phần cứng | Bạn |
 | 05/04 | Ghi rõ giới hạn chống nước (`DIEN-11`) | Phần cứng | Cả hai |
@@ -226,7 +227,7 @@ Không xếp việc. Chặng 1 hoặc 2 trễ thì dùng những ngày này đ�
 | Phần cứng | PCB chuyển đổi trong nhà | 17/02 | `NHA-8` |
 | Phần cứng | Khoá, pin | 01/03 | `NHA-5` |
 | Phần cứng | Cấp điện, đo board | 10/03 | `DIEN-1`, `DIEN-2`, `DIEN-3`, `DIEN-4`, `DIEN-5`, `DIEN-6`, `DIEN-7`, `DIEN-8`, `MACH-3`, `MACH-4`, `MACH-5`, `MACH-6`, `MACH-7`, `MACH-8`, `MACH-9`, `KIEM-4` |
-| Phần cứng | In, lắp và đo hộp | 22/03 | `VO-12`, `DIEN-9`, `DIEN-10`, `DIEN-11` |
+| Phần cứng | In, lắp và đo hộp | 22/03 | `VO-12`, `VO-13`, `DIEN-9`, `DIEN-10`, `DIEN-11` |
 | Phần mềm | Lõi trên máy tính | 02/01 | `FW-1`, `FW-2`, `FW-3`, `FW-7` |
 | Phần mềm | Giao thức mã hoá | 18/01 | `NHA-2` |
 | Phần mềm | Firmware trên kit | 20/01 | `FW-4`, `FW-5`, `FW-6` |
@@ -453,6 +454,10 @@ Hộp mới dài và mỏng (người dùng chốt 29/12): kit nằm trên, PCB 
   - [ ] 22/03. Sửa kích thước theo board và hàng thật, chạy lại kiểm va chạm.
   - [ ] 25/03. In đế, nắp, tấm gá.
   - [ ] 28/03. Lắp đủ, mở đóng nắp 20 lần, xem hình và cảm ứng.
+- [ ] **VO-13. Vẽ và in hộp trong nhà.** *Chờ hàng về để đo.* Hiện chỉ có bản phác 200 × 182 × 38 mm trên trang 3D (`web/product-3d/src/indoor-box.js`), chưa có file STL và chưa kiểm va chạm. Chỉ vẽ sau khi đo bo relay và hai module (`NHA-8`), nút, máng, cút nối, vỏ cầu chì (`MUA-10`, `MUA-11`).
+  - [ ] 22/03. Vẽ đế và hai nắp theo số đo, kiểm va chạm, xuất STL. Chốt chiều sâu: PCB chuyển đổi chỉ cách linh kiện cao nhất của bo relay khoảng 1 mm.
+  - [ ] 25/03. In đế và hai nắp.
+  - [ ] 28/03. Lắp đủ đồ, đóng mở nắp, cắm rút các cáp. **Đạt khi:** không vật nào chạm nhau, nắp đóng không đè dây, nút nhấn nhả không kẹt.
 
 **Đạt khi:** không va chạm giữa mọi khối, treo hộp và mở nắp không kẹt, dây 12 V cách công tắc tamper ít nhất 3 mm, cả hai cáp dẹt có đường đi thật trong mô hình.
 
@@ -683,6 +688,7 @@ https://www.vuquangthang.xyz/3d-san-pham/ đã theo mạch P4 từ ngày 30/12/2
 
 ### 01/01/2027
 
+- **Thêm:** việc vẽ và in hộp trong nhà (`VO-13`), người dùng duyệt. Trước đó kế hoạch chỉ có việc in hộp ngoài. Hạn 28/03, cùng đợt in với `VO-12`.
 - **Thêm:** rê chuột lên một dây ở trang 3D thì hiện dây gì, nối từ đâu tới đâu, để làm gì, người dùng yêu cầu. Chú thích tới từng sợi, kể cả từng sợi của cáp dẹt J10, J12, J3 (tra từ netlist KiCad). Lời ghi ở `web/product-3d/src/wires.js`. Đã đăng lên web ở phiên bản 25.
 - **Đổi:** đi lại dây 12 V trong hộp trong nhà cho gọn, người dùng duyệt (`NHA-1`). Cút GND quay miệng xuống phía cáp; cút +12 V xếp lỗ theo thứ tự cầu chì 3 A, relay, bo, cầu chì 1 A. Dây từ relay ra khoá đi dọc mép trái, không qua máng. Máng còn 6 sợi thay vì 10. Cáp KHOÁ và NGUỒN đổi chỗ cho nhau, cả trên tường. Còn một chỗ cắt nhau: dây GND của khoá luồn sát đáy, dưới cáp NGUỒN. Cụm cút và cầu chì dịch phải 4 mm; phải đo cút và vỏ cầu chì thật rồi mới chốt vỏ hộp. Cỡ hộp và mạch điện không đổi. Đã đăng lên web ở phiên bản 24.
 - **Thêm:** nút "Tên dây" ở trang 3D, người dùng yêu cầu chú thích các dây. Bật lên thì nhãn linh kiện đổi thành nhãn dây có chấm màu và vạch nối vào đúng sợi, ở ba chỗ: mặt sau cửa (5 dây), hộp ngoài mở nắp (6), hộp trong nhà (11). Đã đăng lên web ở phiên bản 24.

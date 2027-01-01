@@ -253,7 +253,7 @@ Không xếp việc. Chặng 1 hoặc 2 trễ thì dùng những ngày này đ�
 | 01/01/2027 | [Cáp J4 xuyên tường](../ky-thuat/pinmap.md#j4-cáp-ra-bộ-trong-nhà) dài khoảng 1 m, hai đầu lắp phích, không đổi chân PCB. |
 | 01/01/2027 | Phần trong nhà của bản đồ án dùng bo làm sẵn Waveshare ESP32-S3-Relay-6CH, thêm module W5500 và DS3231. Không vẽ PCB nào cho phần này (`NHA-1`, `MUA-10`). PCB riêng để dành cho bản lắp thật |
 | 01/01/2027 | Trong hộp trong nhà không dùng dây dupont rời. Phương án chính, tạm chốt: một PCB chuyển đổi nhỏ có đầu JST XH, cắm lên bo Relay-6CH, W5500 và DS3231 cắm thẳng lên đó (`NHA-8`). Dự phòng nếu không kịp: cáp bấm sẵn và bo Pico-RTC-DS3231. Quyết định ngày 20/02. Thay phần "không vẽ PCB nào" ở dòng trên |
-| 01/01/2027 | Máng đi dây trong hộp trong nhà là máng răng lược mua rời, lắp vào hộp, không in liền với vỏ (`MUA-10`) |
+| 01/01/2027 | Máng đi dây trong hộp trong nhà là máng răng lược mua rời, lắp vào hộp, không in liền với vỏ (`MUA-10`). Chốt loại 25 × 25 mm, đặt nằm ngang dưới bo relay cho dây 12 V; dây ngoài máng giữ bằng kẹp |
 
 ## 3. Mua và đo
 
@@ -279,13 +279,29 @@ Chia ba đợt theo hạn đặt. Ảnh kit, bo relay của Waveshare, ảnh mà
 | Bo ESP32-S3-Relay-6CH (`MUA-10`) | ![Bo Waveshare ESP32-S3-Relay-6CH](hinh/relay.webp) | SKU 26756. Không lấy bản 8DI-8DO hoặc 8DI-8RO | 1 | 28,99 USD, [Waveshare](https://www.waveshare.com/esp32-s3-relay-6ch.htm) |
 | Nguồn 12 V (`MUA-10`) | ![Adapter 12 V](hinh/adapter.webp) | 12 V một chiều, 3 A, dương ở giữa. Không lấy loại AC | 1 | Hỏi shop |
 | Cút nối và cầu chì (`MUA-10`) | ![Cút nối năm lỗ và cầu chì](hinh/cut.webp) | Cút cần gạt năm lỗ. Cầu chì ống 3 A và 1 A, kèm vỏ có dây; mua dư vài ống 1 A | 2 cút, 2 vỏ | Hỏi shop |
-| Máng răng lược có nắp (`MUA-10`) | ![Máng răng lược, trái: đậy nắp, phải: mở nắp](hinh/mang.webp) | Rộng 15 mm, cao tối đa 30 mm tính cả nắp, cắt 96 mm | 1 đoạn | Hỏi shop |
-| Cáp bốn lõi (`MUA-10`) | ![Cáp bốn lõi xuyên tường](hinh/cap4.webp) | Hai lõi nguồn 22 AWG và một đôi xoắn 120 Ω | khoảng 1 m, mua 2 m | Hỏi shop |
+| Máng răng lược có nắp (`MUA-10`) | ![Máng răng lược nằm ngang giữa bo relay và hai cút nối](hinh/mang.webp) | 25 × 25 mm, có nắp, nhựa PVC. Bán cây 1,7 m, cắt lấy một đoạn 88 mm; hỏi shop cắt giúp | 1 cây | 42.500 đồng, [Bảo An](https://baoanjsc.com.vn/products/wiring-ducts-taiphaco-TPGR-25x25x1700_545215_en.aspx) |
+| Kẹp dây dán hoặc bắt vít (`MUA-10`) | | Giữ bó dây dưới 5 mm, chân rộng dưới 7 mm cho mép trái hộp | 10 cái | Hỏi shop |
+| Cáp bốn lõi (`MUA-10`) | ![Cáp bốn lõi xuyên tường](hinh/cap4.webp) | Hai lõi nguồn 22 AWG và một đôi xoắn 120 Ω. Chọn cáp DeviceNet loại mảnh, xem bảng dây bên dưới | khoảng 1 m, mua 2 m | Hỏi shop |
 | Phích J4 cho hộp ngoài (`MUA-10`) | ![Phích vít bốn cực cắm vào J4](hinh/phich.webp) | Phích cái bắt vít 4 cực, bước 3,81 mm, hợp đế [WJ15EDGRC-3.81-4P](https://www.lcsc.com/product-detail/C7245.html) | 2, một để dự phòng | Hỏi shop |
 | Công tắc chống cạy (`MUA-10`) | ![Hai công tắc tamper có dây](hinh/tamper.webp) | Omron D2F-01L, có cần gạt. Kèm phích JST PH 2 chân, bước 2,0 mm, bấm sẵn dây | 2 công tắc, 2 phích | Hỏi shop |
 | Linh kiện nhỏ (`MUA-10`) | ![Diode, trở và ống co nhiệt](hinh/do-nho.svg) | Diode 1N4007 gắn tại khoá; trở 33 kΩ và 10 kΩ chia áp báo mất điện | 1 diode, mỗi loại 1 trở, nên mua dư | Hỏi shop |
 
-Mua thêm, không cần hình: dây cắm đực cái (chỉ để thử trên bàn), đầu cos pin rỗng, dây rút, băng dính hai mặt, vít M2, M2.5, M3, M4. Nếu demo riêng hộp ngoài thì thêm jack DC, một cầu chì 1 A và một cút nối hai dây.
+Mua thêm, không cần hình: dây cắm đực cái (chỉ để thử trên bàn), dây rút, băng dính hai mặt, vít M2, M2.5, M3, M4. Nếu demo riêng hộp ngoài thì thêm jack DC, một cầu chì 1 A và một cút nối hai dây.
+
+**Dây và đầu cos, loại công nghiệp.** Dây tín hiệu và đầu JST đặt trước 25/01 cùng đợt 3, còn lại đặt trước 10/01. Chiều dài là tạm tính, đo đường đi thật rồi mới cắt. Giá đều phải hỏi shop.
+
+| Dùng cho | Mua loại | Số lượng | Lưu ý |
+|---|---|---|---|
+| Cáp qua tường, J4 tới hộp trong nhà (`MUA-10`) | Cáp DeviceNet loại mảnh (thin): một đôi nguồn 22 AWG, một đôi tín hiệu 24 AWG, có lưới chống nhiễu. Mẫu: [LAPP 2170341](https://products.lappgroup.com/artno=2170341) hoặc 2170343, đường kính 6,9 mm; Belden 3084A | 2 m | Hỏi shop đôi tín hiệu có đúng 120 Ω không. Nối theo số chân J4, không theo màu. Lưới chỉ nối GND ở hộp trong nhà, đầu kia cắt và bọc kín. Cáp cứng, LAPP ghi bán kính uốn khoảng 10 cm: tuốt vỏ ngay sau lỗ vào hộp |
+| Dây 12 V trong hộp trong nhà và từ bộ lưu điện (`MUA-10`) | Dây đơn lõi đồng mềm nhiều sợi 0,75 mm² hoặc 18 AWG, chuẩn H05V-K hoặc UL1007. Đoạn ngoài hộp dùng cáp 2 × 0,75 mm² có vỏ | Đỏ 3 m, đen 3 m, cáp có vỏ 2 m | Cỡ này chọn theo cầu chì tổng 3 A; đặt cầu chì gần bộ lưu điện nhất có thể. Không lấy dây nhôm mạ đồng (CCA) |
+| Cáp khoá, qua bản lề (`MUA-10`) | Cáp mềm 2 × 0,75 mm², lõi cấp 5. Mẫu: [LAPP ÖLFLEX CLASSIC 110, 1119809](https://products.lappgroup.com/artno=1119809), 5,4 mm | 5 m | Loại này chỉ chịu uốn không thường xuyên, bán kính từ 54 mm, nên phải để vòng chùng ở bản lề. Cửa đóng mở nhiều thì hỏi loại uốn liên tục như igus chainflex CF880.07.02, chưa đọc được trang hãng |
+| Cáp cảm biến cửa (`MUA-11`) | Cáp tín hiệu 2 × 0,25 mm² có lưới, kiểu LiYCY | 3 m | Lưới nối GND ở hộp trong nhà. Đầu vào hộp bấm JST XH |
+| Dây cho nút, đèn, báo mất điện, tamper (`MUA-10`, `MUA-11`) | Dây UL1007 24 AWG, lõi đồng mạ thiếc nhiều sợi | 4 màu, mỗi màu 2 m | Chọn 24 AWG vì vừa cả đầu JST XH và PH. Đầu PH không nhận dây to hơn 24 AWG |
+| Dây mạng (`MUA-11`) | Dây nhảy Cat5e hoặc Cat6, lõi đồng nguyên chất, đúc sẵn hai đầu RJ45 | 1 sợi, dài theo chỗ đặt máy tính | Không lấy loại CCA |
+| Đầu cos pin rỗng (`MUA-10`) | Có vỏ nhựa, DIN 46228-4: 0,25, 0,34 và 0,75 mm² | Mỗi cỡ 20 cái | Cho J4 và cọc vít của bo relay. Cần kìm bấm cos pin rỗng. Cút cần gạt không cần cos |
+| Đầu bấm JST (`MUA-10`, `MUA-11`) | Mua dây đã bấm sẵn. Tự bấm thì dùng SXH-001T-P0.6 cho XH, SPH-002T-P0.5S cho PH | Theo số phích | Hàng nhái XH, PH dễ lỏng: kéo thử từng sợi trước khi lắp |
+
+Thông số của Belden, igus, đầu JST và đường kính UL1007 mới lấy từ trang bán hàng, chưa đối chiếu datasheet. Hai mã LAPP có liên kết đã đọc trên trang hãng. Chưa đo cọc vít của bo relay nên phải thử cos 0,75 mm² khi hàng về.
 
 **Chỉ mua khi ngày 20/02 phải chuyển sang dự phòng:**
 
@@ -303,7 +319,7 @@ Mua thêm, không cần hình: dây cắm đực cái (chỉ để thử trên b
 | Module mạng W5500 (`MUA-11`) | ![Module W5500](hinh/w5500.webp) | Chạy 3,3 V, có cổng RJ45, giao tiếp SPI | 1 | Hỏi shop |
 | Đồng hồ DS3231 (`MUA-11`) | ![Module DS3231](hinh/ds3231.webp) | Module rời chạy 3,3 V, có chỗ lắp pin cúc áo. Nếu có mạch sạc pin thì phải ngắt khi dùng CR2032 | 1, kèm pin | Hỏi shop |
 | Đầu JST XH (`NHA-8`) | | 2 chân, bước 2,5 mm: đế hàn lên PCB và phích bấm sẵn dây. Cho cảm biến cửa, nút, LED, báo mất điện | 4 cặp, mua dư 2 | Hỏi shop |
-| Nút và đèn (`MUA-11`) | ![Nút nhấn và đèn LED](hinh/nut.webp) | Nút nhấn nhả, LED xanh 3 mm kèm trở hạn dòng, một miếng bo đục lỗ | 1 bộ | Hỏi shop |
+| Nút có đèn (`MUA-11`) | ![Nút nhấn 16 mm có đèn xanh lá](hinh/nut.webp) | Nút 16 mm nhấn nhả (momentary), không lấy loại nhấn giữ. Đèn xanh lá 3 V hoặc 3–6 V, không lấy loại chỉ có 12 V, 24 V. Bốn chân, chân đèn tách riêng chân nút. Phần sau mặt nút dài tối đa 30 mm. Kèm trở 220 Ω nếu đèn chưa có trở | 1 nút, 1 trở | Mẫu tham khảo [Adafruit 1440](https://www.adafruit.com/products/1440), 1,50 USD chưa gồm phí gửi. Trong nước: hỏi shop |
 | Cảm biến cửa (`MUA-11`) | ![Công tắc từ gắn cửa](hinh/cambien.webp) | Công tắc từ hai dây, đóng mạch khi cửa đóng | 1 cặp | Hỏi shop |
 
 Mạch in đặt riêng ở `MACH-14`, không nằm trong ba đợt này.
@@ -336,18 +352,19 @@ Mạch in đặt riêng ở `MACH-14`, không nằm trong ba đợt này.
 - [ ] **MUA-10. Mua bo relay và đồ đấu dây cho phần trong nhà.** *Cần bạn mua hoặc chốt.* Dùng cho `NHA-1`. Xem [hình 3D hộp trong nhà](https://www.vuquangthang.xyz/3d-san-pham/#mo-hinh), bấm "Mặt sau", "Mở nắp".
   - [ ] 06/01. Bạn hỏi shop giá, phí gửi, thuế và ngày giao của bo relay.
   - [ ] 10/01. Đặt bo relay, nguồn, cút nối, cầu chì, diode, máng.
-  - [ ] 10/01. Đặt cáp bốn lõi, phích J4, hai công tắc tamper và phích JST PH.
+  - [ ] 10/01. Đặt cáp bốn lõi, dây 12 V, cáp khoá, đầu cos, phích J4, hai công tắc tamper và phích JST PH.
   - **Bo [Waveshare ESP32-S3-Relay-6CH](https://www.waveshare.com/esp32-s3-relay-6ch.htm)** (SKU 26756): giá của hãng 28,99 USD, chưa gồm phí gửi và thuế. Không mua bản `8DI-8DO`: ngõ ra chỉ chịu 500 mA, không đóng được khoá 1 A. Không mua bản `8DI-8RO`: relay đi qua chip mở rộng, ESP32 treo thì relay có thể giữ nguyên.
   - **Nguồn** 12 V một chiều 3 A.
   - **Đấu dây:** hai cút nối năm lỗ, cầu chì 3 A và 1 A kèm vỏ có dây, một diode 1N4007 gắn tại khoá, trở 33 kΩ và 10 kΩ, dây cắm đầu đực cái để thử trên bàn, đầu cos pin rỗng.
-  - **Máng răng lược có nắp:** rộng 15 mm, cao tối đa 30 mm tính cả nắp, cắt một đoạn 96 mm. Bắt vào đáy hộp bằng hai vít M3 đầu chìm, kèm băng dính hai mặt. Đo máng thật rồi mới chốt vỏ hộp.
+  - **Máng răng lược có nắp:** loại 25 × 25 mm, người dùng chốt 01/01/2027, cắt một đoạn 88 mm, đặt ngang dưới bo relay. Bắt vào đáy hộp bằng hai vít M3 đầu chìm, kèm băng dính hai mặt. Đo máng thật rồi mới chốt vỏ hộp: lệch thì sửa `RM` (bề rộng) và `ZM` (cao) trong `web/product-3d/src/indoor-box.js`.
   - **Bo không về kịp 17/02** thì quay lại bộ module rời: kit ESP32-S3, relay, RS-485, hạ áp, khoảng 350 nghìn đồng mua trong nước.
 - [ ] **MUA-11. Mua khoá, bộ lưu điện và module đợt hai.** *Cần bạn mua hoặc chốt.* Tách từ `MUA-10`. Dùng cho `NHA-4`, `NHA-5`.
-  - [ ] 25/01. Đặt W5500, DS3231 và đầu JST XH trước Tết, để có hàng thật mà đo khi vẽ `NHA-8`.
+  - [ ] 25/01. Đặt W5500, DS3231, đầu JST XH, dây tín hiệu và cáp cảm biến cửa trước Tết, để có hàng thật mà đo khi vẽ `NHA-8`.
   - [ ] 18/02. Chọn bộ lưu điện 12 V theo dòng đo được ở `MUA-8`.
   - [ ] 20/02. Đặt mua tất cả.
   - **Chốt điện 12 V** thường khoá, tối đa 1 A, có ổ chìa ngoài và cần gạt trong.
-  - **Module:** W5500, DS3231, LED, nút nhấn, công tắc từ. Còi đã có trên bo relay.
+  - **Module:** W5500, DS3231, nút 16 mm có đèn, công tắc từ. Còi đã có trên bo relay.
+  - **Nút có đèn** bắt trên giá in liền đáy hộp, ló qua lỗ nắp khoảng 19 mm. Khi hàng về, đo đường kính ren, mặt nút và chiều dài rồi mới chốt vỏ hộp. Đèn có sẵn trở cho 5 V có thể sáng yếu ở 3,3 V, phải thử bằng GPIO.
 
 ## 4. Trước khi đặt board
 
@@ -666,10 +683,13 @@ https://www.vuquangthang.xyz/3d-san-pham/ đã theo mạch P4 từ ngày 30/12/2
 
 ### 01/01/2027
 
+- **Đổi:** máng răng lược trong hộp trong nhà đặt nằm ngang dưới bo relay cho dây 12 V, người dùng duyệt. Chốt loại 25 × 25 mm vì chưa thấy nơi bán loại rộng 15 mm; cắt 88 mm thay vì 96 mm. Cụm cút và cầu chì lùi xuống 18 mm, hộp cao từ 164 lên 182 mm. Thanh vách dời xuống dưới máng vì chỗ cũ chặn nắp máng. Ba đoạn máng nhỏ đổi thành kẹp dây. Hình 3D vẽ nắp máng trong suốt, có chú thích riêng. Đã đăng lên web, phiên bản 23.
+- **Thêm:** bảng dây và đầu cos loại công nghiệp vào danh sách mua (`MUA-10`, `MUA-11`), người dùng yêu cầu. Cáp qua tường chọn loại DeviceNet mảnh vì có sẵn đôi nguồn 22 AWG và đôi tín hiệu xoắn, khớp bảng chân J4.
+- **Đổi:** nút và đèn ở hộp trong nhà (`MUA-11`) từ miếng bo đục lỗ tự hàn sang một nút 16 mm có đèn bên trong, người dùng chốt. Lý do: mua sẵn được, bỏ được miếng bo; vẫn dùng GPIO16, GPIO7 và hai đầu JST cũ. Đã sửa hình 3D và đặc tả. Cỡ vẽ theo Adafruit 1440, chưa đo hàng thật. Đã đăng lên web ở phiên bản 23.
 - **Bỏ:** dọn phần đã cũ, người dùng yêu cầu: trang mười món `web/indoor-kit/`, 17 ảnh web không dùng, datasheet của MSP3526, SS34, SSL34, GZ2012D101TF, bản mẫu giao diện kế hoạch và file tạm của công cụ. Chuyển vào Thùng rác, thư mục `esp32s3-door-cu-20270101`. Sửa `AGENTS.md`, mục datasheet và báo cáo cho khớp mạch hiện tại. Bỏ thêm ba trang 3D ghép nối ngày 30/12 trong `docs/specs/` và file tính nháp nguồn trong `build/`; giữ lại [so sánh phương án nguồn](../kiem-thu/2027-01-01-so-sanh-nguon-d3-u8.md).
 - **Đổi:** chú thích trang 3D ghi rõ món có sẵn trên bo Waveshare (sáu relay, cọc vít, RS-485, còi) và món làm thêm (PCB chuyển đổi, W5500, DS3231, nút và đèn), người dùng yêu cầu. Sửa "nút mở cửa" thành "nút xác nhận" cho khớp đặc tả: nút này không mở cửa. Đã đăng lên web, phiên bản 22, gồm cả hình PCB chuyển đổi và đầu JST.
 - **Đổi:** hộp trong nhà bỏ dây dupont rời, người dùng yêu cầu. Lúc đầu chọn cáp bấm sẵn, sau đó người dùng tạm chốt PCB chuyển đổi có đầu JST (`NHA-8`), cáp bấm sẵn thành dự phòng. Lý do: đầu cắm có khoá, bỏ được dây SPI dài tới W5500. Chưa tìm thấy bo làm sẵn nào lắp được. Đồng hồ dùng GPIO4, 5, cảm biến cửa sang GPIO8, báo mất điện sang GPIO9; đã sửa đặc tả.
-- **Đổi:** hình 3D hộp trong nhà vẽ PCB chuyển đổi, bốn đầu JST và cáp bọc lưới có kẹp, thay cáp dẹt và máng răng lược giữa bo và hai module, người dùng yêu cầu. Hai module dời 16 mm về phía bo relay. Đã đăng lên web ở phiên bản 22. Máng răng lược trong `MUA-10` có thể không cần nữa, chờ người dùng quyết.
+- **Đổi:** hình 3D hộp trong nhà vẽ PCB chuyển đổi, bốn đầu JST và cáp bọc lưới có kẹp, thay cáp dẹt và máng răng lược giữa bo và hai module, người dùng yêu cầu. Hai module dời 16 mm về phía bo relay. Đã đăng lên web ở phiên bản 22. Máng răng lược giữ lại cho dây 12 V, xem dòng cùng ngày ở trên.
 - **Đổi:** phần trong nhà dùng bo làm sẵn Waveshare ESP32-S3-Relay-6CH thay kit, relay, hạ áp và RS-485 rời, người dùng chốt. Đã đối chiếu sơ đồ mạch của hãng, chưa thử bo thật. Đổi theo: `MUA-10`, `NHA-1`, `NHA-3`, bảng chân trong đặc tả.
 - **Bỏ:** board đấu dây trong nhà (việc thứ bảy của phần `NHA`, không dùng lại số này), vì bo relay đã có cọc vít, chống ngược cực và trở phân cực. Cầu chì và cút nối đi rời.
 - **Đổi:** trang 3D vẽ lại hộp trong nhà theo bo mới, cỡ 190 × 164 × 38 mm. Đã đăng lên web, phiên bản 15. Sau đó đi lại dây mặt sau trên hình 3D (phiên bản 16): dây trên tường nằm trong nẹp trắng, dây cảm biến cửa ra cạnh trên hộp, trong hộp dùng cáp dẹt và máng có nắp. Phiên bản 17: dây tín hiệu trong hộp tô màu theo nhóm, 3,3 V màu hồng để không nhầm với 12 V màu đỏ. Phiên bản 18: thêm nắp che mỏng cho bo Relay-6CH và nút bỏ nắp bo; nắp này là bản phác, chưa có chỗ gài. Phiên bản 19: nắp vẽ lại theo vỏ đen của Waveshare, bắt vào bốn lỗ ốc của bo, thấp hơn vỏ thật cho vừa hộp. Phiên bản 20: sửa phía cắm dây của bo theo ảnh hãng, tách các bó dây, bấm vào một bó thì các dây khác mờ đi. Trang mười món ở `web/indoor-kit/` thành bản cũ.

@@ -23,8 +23,8 @@ const XEM = {
   "n-dong": { goc: [-0.42, 0.12], tam: [0, YC, 80], rong: 62, cao: 112, s: KIN }, "n-mo": { goc: [-0.3, 0.1], tam: [0, YC + 16, 100], rong: 76, cao: 122, s: { ...KIN, mo: 1 } },
   "n-tach": { goc: [-0.8, 0.2], tam: [0, YC, 205], rong: 195, cao: 135, s: { ...KIN, tach: 1 } }, "n-mach": { goc: [-0.2, 0.34], tam: [0, 0, 0], rong: 42, cao: 47, s: KIN, mach: 1 },
   "n-tamper": { goc: [-1.02, 0.02], tam: [0, YC, 85], rong: 95, cao: 112, s: KIN }, "n-dien": { goc: [-0.12, 0.3], tam: [0, 0, 0], rong: 44, cao: 54, s: KIN, mach: 1 },
-  "t-dong": { goc: [PI + 0.36, 0.12], tam: [0, YC, -80], rong: 100, cao: 100, s: KIN }, "t-mo": { goc: [PI + 0.16, 0.12], tam: [0, YC, -76], rong: 92, cao: 98, s: { ...KIN, moT: 1 } },
-  "t-bo": { goc: [PI + 0.16, 0.12], tam: [0, YC, -76], rong: 92, cao: 98, s: { ...KIN, moT: 1, moB: 1 } },   // như t-mo, bỏ thêm nắp che của bo
+  "t-dong": { goc: [PI + 0.36, 0.12], tam: [0, YC + 4, -80], rong: 100, cao: 104, s: KIN }, "t-mo": { goc: [PI + 0.16, 0.12], tam: [0, YC + 4, -76], rong: 92, cao: 102, s: { ...KIN, moT: 1 } },
+  "t-bo": { goc: [PI + 0.16, 0.12], tam: [0, YC + 4, -76], rong: 92, cao: 102, s: { ...KIN, moT: 1, moB: 1 } },   // như t-mo, bỏ thêm nắp che của bo
 };
 const O = (k) => (k.startsWith("n-") ? "ngoai" : k.startsWith("t-") ? "trong" : "cua");
 
@@ -100,7 +100,7 @@ export function createDoorScene({ D, GLB, KIT, matF, matB, $, im, chonNut, sangM
 
   // ---- Nhãn trên hình, bấm được ----
   const tai = (g, ...p) => () => g.localToWorld(V3(p)), hn = (k, x, y, z) => () => HN[k].localToWorld(k === "man" || k === "cam" || k === "nap" ? HN.V(x, y, z).sub(HN.khop.position) : HN.V(x, y, z)), ht = (x, y, z) => () => HT.goc.localToWorld(HT.V(x, y, z));
-  const NHAN_T = () => [["Đồng hồ", "trong.dongho", ht(144, 12, 14)], ["PCB chuyển đổi", "trong.pcb", ht(106, 68, 20)], ["Mạng", "trong.mang", ht(147, 104, 21)], ["Cút nối, cầu chì", "trong.bo", ht(40, 130, 22)]];
+  const NHAN_T = () => [["Đồng hồ", "trong.dongho", ht(144, 12, 14)], ["PCB chuyển đổi", "trong.pcb", ht(106, 68, 20)], ["Mạng", "trong.mang", ht(147, 104, 21)], ["Máng răng lược", "trong.mangday", ht(90, 115, 28)], ["Cút nối, cầu chì", "trong.bo", ht(40, 148, 22)]];
   const NHAN = {
     truoc: () => [["Hộp ngoài cửa", "ngoai", hn("may", 78, 90, 40)], ["Ổ chìa", "chia", tai(N.chia, 800, 1060, 60)]],
     sau: () => [["Hộp trong nhà", "trong", ht(200, 60, 40)], ["Khoá điện", "khoa", tai(N.khoa, 716, 1120, -36)], ["Bộ lưu điện", "ups", tai(N.goc, -45, 690, -99)], ["Adapter", "adapter", tai(N.goc, 14, 420, -100)], ["Máy tính", "laptop", tai(N.goc, -560, 900, -110)], ["Cảm biến cửa", "cambien", tai(N.goc, 1100, 2075, -72)]],
@@ -110,7 +110,7 @@ export function createDoorScene({ D, GLB, KIT, matF, matB, $, im, chonNut, sangM
     "n-tach": () => [["Tấm gá, đế", "ngoai.vo", hn("de", 4, 20, 42)], ["Kit ESP32-P4", "ngoai.kit", hn("kit", 20, 4, 12)], ["Mạch in", "ngoai.mach", hn("pcb", 12, 136, 9)], ["Màn hình", "ngoai.man", hn("man", 14, 176, 40)], ["Camera", "ngoai.cam", hn("cam", 28, 20, 40)], ["Nắp", "ngoai.vo", hn("nap", 6, 10, 43)]],
     "n-mach": () => [], "n-tamper": () => [["J6, công tắc sau", "ngoai.tamper", hn("ct", 46, 174, 4)], ["J7, công tắc trước", "ngoai.tamper", hn("ct", 28, 172, 22)]],
     "n-dien": () => (dienI ? [["Kit", "kit"], ["Màn", "man"], ["RS-485", "rs"]].map(([t, k]) => { const p = D.duong[k].at(-1); return [`${t} ${dienI[k].toFixed(1).replace(".", ",")} A`, null, tai(board.g, p[0], -p[1], 3)]; }).concat([[`J4 ${dienI.vao.toFixed(2).replace(".", ",")} A`, null, tai(board.g, 157, -141, 10)]]) : [["J4", "ngoai.day", tai(board.g, 157, -141, 10)]]),
-    "t-dong": () => [["Nút xác nhận", "trong.nut", ht(185, 34, 40)], ["Đèn báo", "trong.nut", ht(185, 19, 40)]],
+    "t-dong": () => [["Nút xác nhận có đèn báo", "trong.nut", ht(185, 50, 41)]],
     "t-mo": () => [["Bo ESP32-S3", "trong.kit", ht(12, 12, 32)], ...NHAN_T()], "t-bo": () => [["Relay khoá", "trong.relay", ht(30, 31, 23)], ["Bo ESP32-S3", "trong.kit", ht(100, 30, 23)], ...NHAN_T()],
   };
   let dienI = null;
@@ -146,7 +146,7 @@ export function createDoorScene({ D, GLB, KIT, matF, matB, $, im, chonNut, sangM
     else if (lk) h = `${nutVe(noiO())}<h1>${lk}: ${e(partName(lk))}</h1><p>Mã linh kiện <b>${e(D.lk[lk].mpn)}</b>.</p>${bangDay(dongDay())}<p><button class="nutVien" data-lk2d="${lk}">Xem trong bản vẽ mạch in</button></p>`;
     else if (p) h = `${nutVe(noiO())}<h1>${p.ten}</h1><p>${p.chu}</p>${chon.startsWith("trong.day.") ? chonMau() : ""}${p.kit ? `<ul class="ds">${KIT_SPOTS.map(([t, , , , c], i) => `<li><button data-kit="${i}"><b>${t}</b><span>${c}</span></button></li>`).join("")}</ul>` : ""}${chon === "ngoai.tamper" ? '<div class="nutTM"><button data-t="n-tamper">Thử chống cạy</button></div>' : ""}${p.lkDs ? ds([]).replace("</ul>", p.lkDs.map((r) => `<li><button data-lk="${r}"><b>${r}</b><span>${partName(r)}</span></button></li>`).join("") + "</ul>") : ""}${p.bang ? bangChu(p.bang) : ""}${chon === "day.tuong" ? '<div class="nutTM"><button data-th="day">Xem cách nối từng bước</button></div>' : ""}${bangDay(dongDay())}`;
     else if (O(xem) === "ngoai") h = `${nutVe("Cánh cửa")}<h1>Hộp ngoài cửa</h1><p>Nhận mặt, nhận PIN rồi gửi yêu cầu. Hộp này không có relay và không chạm tới dây khoá.</p>${dsPhan("ngoai")}<p class="phu ghi">Kit và mạch in là mô hình thật của hãng và KiCad. Màn, camera, công tắc vẽ theo kích thước của hãng. Vỏ hộp lấy từ bản vẽ để in 3D, chưa in thử. Khi mở nắp hoặc tách lớp, cáp được vẽ dài hơn thật; cáp màn thật dài 80 mm.</p>`;
-    else if (O(xem) === "trong") h = `${nutVe("Cánh cửa")}<h1>Hộp trong nhà</h1><p>Nơi quyết định mở cửa. Dùng một bo làm sẵn có ESP32-S3 và relay, thêm hai module và một PCB chuyển đổi. Dây siết vào cọc vít hoặc cắm đầu JST; chỉ nút, đèn và hai trở chia áp phải hàn.</p>${xem !== "t-dong" ? chonMau() : ""}${dsPhan("trong")}<p class="phu ghi">Bo relay vẽ theo ảnh và kích thước của hãng, hai module theo cỡ thường gặp, PCB chuyển đổi là bản phác. Chưa mua nên chưa đo thật. Vỏ hộp là bản phác 01/01/2027.</p>`;
+    else if (O(xem) === "trong") h = `${nutVe("Cánh cửa")}<h1>Hộp trong nhà</h1><p>Nơi quyết định mở cửa. Dùng một bo làm sẵn có ESP32-S3 và relay, thêm hai module và một PCB chuyển đổi. Dây siết vào cọc vít hoặc cắm đầu JST; chỉ nút, trở của đèn và hai trở chia áp phải hàn.</p>${xem !== "t-dong" ? chonMau() : ""}${dsPhan("trong")}<p class="phu ghi">Bo relay vẽ theo ảnh và kích thước của hãng, hai module theo cỡ thường gặp, PCB chuyển đổi là bản phác. Chưa mua nên chưa đo thật. Vỏ hộp là bản phác 01/01/2027.</p>`;
     else h = `<h1>Cửa hoạt động thế nào</h1><p>Hai hộp nối nhau bằng một sợi cáp xuyên tường. Bấm vào hộp để mở ra xem, hoặc chọn một tình huống.</p>${nutTH()}<h2>Xem gần</h2>${ds([["ngoai", "Hộp ngoài cửa", "Camera, màn hình, kit ESP32-P4 và mạch in"], ["trong", "Hộp trong nhà", "Bo ESP32-S3 có relay, mạng, đồng hồ"], ["khoa", "Khoá điện", "Ba chốt, gạt tay từ bên trong"], ["ups", "Bộ lưu điện", "Nuôi cả hai hộp khi mất điện"], ["day.tuong", "Cáp xuyên tường", "Bốn lõi: 12 V, GND, RS-485"]])}<p class="phu ghi">Tường, cửa và đồ đạc chỉ để minh hoạ. Hai hộp vẽ đúng tỉ lệ; hộp trong nhà còn là bản phác.</p>`;
     bang.innerHTML = h; bang.scrollTop = 0; bang.classList.toggle("co-buoc", !!th);
     if (xem === "n-dien") TD.mo();

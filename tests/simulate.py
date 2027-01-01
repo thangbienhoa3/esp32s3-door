@@ -6,6 +6,12 @@ from concurrent.futures import ThreadPoolExecutor
 from requirements_p4 import read_catalog
 
 GOC = pathlib.Path(__file__).resolve().parent.parent
+# GIẢ ĐỊNH cho cáp J4 xuyên tường, chưa cộng điện trở tiếp điểm và PTC.
+J4_METRES = 1
+J4_LOOP_OHM = 2 * J4_METRES * 0.053  # 22 AWG, cả đi và về
+SOURCE_OHM = 0.1 + J4_LOOP_OHM
+RS485_OHM_PER_M = 0.084  # mỗi lõi tín hiệu 24 AWG
+
 adc_design = read_catalog(GOC)["ADC-03"]["design"]
 NG, ADC = adc_design["thresholds_v"], adc_design["error_v"]
 MPN = {c.get("ref"): c.findtext("value") for c in ET.parse(GOC / "fab/devkit/Door_face_terminal.xml").getroot().iter("comp")}
@@ -78,10 +84,10 @@ def tamper_levels(n=2000, led=""):
 
 
 def hot_plug(a):
-    """Cắm adapter đang có điện. U7 lúc đầu chưa dẫn nên chỉ còn C26 và D4. Dây 1,5 m (GIẢ ĐỊNH 0,5-3 uH), C26 mất điện dung theo áp (GIẢ ĐỊNH 40-100%)."""
+    """Cắm adapter đang có điện. U7 lúc đầu chưa dẫn nên chỉ còn C26 và D4. Dây 1 m (GIẢ ĐỊNH 0,5-3 uH), C26 mất điện dung theo áp (GIẢ ĐỊNH 40-100%)."""
     v, l, k, co = a
     d4 = "D4 0 x TVS\n.model TVS D(BV=16.7 IBV=1m RS=0.24 IS=1e-14)\n" if co else ""     # RS từ (24,4-18,5)/24,6, SMBJ15CA tr. 2
-    r = run_spice(f"V1 s 0 PWL(0 0 100n {v})\nR1 s q 0.1\nL1 q x {l}\nC26 x c {capacitance('C26') * k}\nRe c 0 5m\n{d4}Rz x 0 100k", "tran 5n 60u 0 5n")
+    r = run_spice(f"V1 s 0 PWL(0 0 100n {v})\nR1 s q {SOURCE_OHM}\nL1 q x {l}\nC26 x c {capacitance('C26') * k}\nRe c 0 5m\n{d4}Rz x 0 100k", "tran 5n 60u 0 5n")
     return {"v": v, "l": l, "k": k, "d4": co, "dinh": max(r["v(x)"]), "i": max(r["i(l1)"])}
 
 
@@ -149,7 +155,7 @@ def rs485_idle(n=2000):
         m = []
         for i in range(n):
             s = lambda x: x * U(0.99, 1.01)
-            d = 0.084 * 20 * U(0, 1)
+            d = RS485_OHM_PER_M * J4_METRES
             m += [f"V{i} p{i} 0 {3.3 * U(0.97, 1.03)}", f"R1{i} p{i} x{i} {s(rb)}", f"R2{i} y{i} 0 {s(rb)}", f"R3{i} x{i} y{i} {s(120)}", f"R4{i} x{i} a{i} {d}", f"R5{i} y{i} b{i} {d}",
                   f"R6{i} a{i} z{i} {s(resistance('R11'))}", f"C6{i} z{i} b{i} {capacitance('C24')}", f"R7{i} a{i} 0 12k", f"R8{i} b{i} 0 12k", f"R9{i} x{i} 0 12k", f"R0{i} y{i} 0 12k"]
         r = run_spice("\n".join(m))
@@ -159,7 +165,7 @@ def rs485_idle(n=2000):
 
 
 def rs485_transmit(m):
-    """115200 baud, bộ phát yếu nhất (1,5 V trên 54 ohm, nguồn 3,135 V, SP3485 tr. 2), sườn 5 ns, cáp 100 ohm 5 ns/m, D5 75 pF mỗi chân ở hai đầu."""
+    """115200 baud, bộ phát yếu nhất (1,5 V trên 54 ohm, nguồn 3,135 V, SP3485 tr. 2), sườn 5 ns, cáp 120 ohm 5 ns/m, D5 75 pF mỗi chân ở hai đầu."""
     bit, b = 8.68e-6, "0110100111"
     ro, e = 54 * (3.135 / 1.5 - 1), 3.135
     w = [(0, -e)] + [q for i, (x, y) in enumerate(zip(b, b[1:]), 1) if x != y for q in ((i * bit, e if x == "1" else -e), (i * bit + 5e-9, e if y == "1" else -e))]
@@ -168,12 +174,13 @@ Ro s a {ro}
 R1 a z {resistance('R11')}
 C24 z 0 {capacitance('C24')}
 C1 a 0 37.5p
-T1 a 0 k 0 Z0=100 TD={5e-9 * m}
-Rc k f {2 * 0.084 * m}
+T1 a 0 k 0 Z0=120 TD={5e-9 * m}
+Rc k f {2 * RS485_OHM_PER_M * m}
 R2 f 0 120
 C2 f 0 37.5p
-R3 f 0 24k""", f"tran 5n {bit * len(b)} 0 5n")
-    giua = [abs(v) for t, v in zip(r["time"], r["v(f)"]) if 0.25 < (t / bit) % 1 < 0.75]
+R3 f 0 24k""", f"tran 1n {bit * len(b)} 0 1n")
+    giua = [v if b[int(t / bit)] == "1" else -v for t, v in zip(r["time"], r["v(f)"]) if 0.25 < (t / bit) % 1 < 0.75]
+    assert min(giua) >= 0.2, "RS-485 sai cực tính hoặc thiếu biên độ giữa bit"
     # thời gian từ lúc bộ phát đổi mức tới lúc bộ thu qua hẳn ±0,2 V
     tre = 0
     for i, (x, y) in enumerate(zip(b, b[1:]), 1):
@@ -213,7 +220,7 @@ def main():
         "load_step_5v": (load_step_5v, [(fc, C_5V * k, 0.5, i1) for fc in (25e3, FC_U5) for k in (0.4, 0.6, 0.9) for i1 in (1.1, 1.3, 1.8, 2.0, 2.1)]),
         "switch_node": (switch_node, [(t, c, v) for v in (12, 12.6) for t, c in (("Không lắp", 0), ("1 nF", capacitance("C23")), ("470 pF", 470e-12), ("330 pF", 330e-12))]),
         "rs485_idle": (rs485_idle, [{}]),
-        "rs485_transmit": (rs485_transmit, [2, 20]),
+        "rs485_transmit": (rs485_transmit, [J4_METRES]),
         "resistor_power": (resistor_power, [{}]),
     }
     with ThreadPoolExecutor(6) as p:

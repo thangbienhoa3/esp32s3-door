@@ -1,8 +1,8 @@
 # Kế hoạch chung: khoá cửa nhận diện khuôn mặt
 
-Cập nhật 31/12/2026. Tổng hợp gần nhất: 31/12/2026. **Đây là file kế hoạch duy nhất của dự án.** Việc còn lại, lỗi cần sửa, quyết định và nhật ký đều nằm ở đây. Kết quả kiểm tra board ở [báo cáo](report.md), thiết kế ở [đặc tả](../specs/2026-12-27-tach-relay-vao-trong-nha-design.md), chân ở [bảng chân](../ky-thuat/pinmap.md).
+Cập nhật 01/01/2027. Tổng hợp gần nhất: 31/12/2026. **Đây là file kế hoạch duy nhất của dự án.** Việc còn lại, lỗi cần sửa, quyết định và nhật ký đều nằm ở đây. Kết quả kiểm tra board ở [báo cáo](report.md), thiết kế ở [đặc tả](../specs/2026-12-27-tach-relay-vao-trong-nha-design.md), chân ở [bảng chân](../ky-thuat/pinmap.md).
 
-**Tình hình:** Mạch và hộp đã vẽ xong, chưa đặt board được. Chưa có kit, màn và camera trong tay để đo. Đo xong dòng của kit mới đặt board, vì có thể phải đổi linh kiện nguồn. Trong lúc chờ hàng, làm firmware phần thử được trên máy tính.
+**Tình hình:** Chưa đặt board được. Giữ R24 12 kΩ và dùng cáp bốn lõi 1 m qua tường. U8 đã thay D3 trong `devkit/` và `fab/devkit/` ngày 01/01/2027, đạt luật JLCPCB. Còn phải đo tải và nhiệt của kit trước khi đặt. Trong lúc chờ hàng, làm firmware phần thử được trên máy tính.
 
 **Cách cập nhật**
 
@@ -22,10 +22,9 @@ Cập nhật 31/12/2026. Tổng hợp gần nhất: 31/12/2026. **Đây là file
 |---|---|---|---|
 | 1 | Mua kit, màn, hai cáp dẹt kèm một rào nối cao 2×13 (`MUA-1`, `MUA-3`, `MUA-4`) | Người dùng | Không |
 | 2 | Firmware phần thử được trên máy tính (`FW-1` đến `FW-3`, `FW-7`) | Claude | Không |
-| 3 | Xem và gộp [PR #3](https://github.com/thangbienhoa3/esp32s3-door/pull/3) vào `main` | Người dùng | Không |
-| 4 | Đo camera, đầu cáp, màn thật rồi in thử `thu-camera.stl` (`MUA-6`, `VO-7`) | Người dùng | Hàng về |
-| 5 | Đo dòng và điện áp của kit khi tải nặng (`MUA-8`, `MACH-3`, `MACH-4`, `MACH-6`) | Người dùng | Kit |
-| 6 | Đặt board | Người dùng | Việc 5, chốt cách nạp USB (`MACH-2`), xưởng xác nhận thông số (`MACH-12`) |
+| 3 | Đo camera, đầu cáp, màn thật rồi in thử `thu-camera.stl` (`MUA-6`, `VO-7`) | Người dùng | Hàng về |
+| 4 | Đo dòng và điện áp của kit khi tải nặng (`MUA-8`, `MACH-3`, `MACH-4`, `MACH-6`) | Người dùng | Kit |
+| 5 | Đặt board | Người dùng | Việc 4, chốt cách nạp USB (`MACH-2`), xưởng xác nhận thông số (`MACH-12`) |
 
 ## 2. Quyết định đã chốt
 
@@ -38,13 +37,15 @@ Cập nhật 31/12/2026. Tổng hợp gần nhất: 31/12/2026. **Đây là file
 | 30/12/2026 | Camera OV5647 bản 70° thường, không đèn hồng ngoại. Cửa không cần chạy trong tối hoàn toàn |
 | 30/12/2026 | Chống ảnh giả bằng phần mềm: quay đầu ngẫu nhiên (bắt buộc) và mô hình AI (thử nghiệm). Không mua cảm biến ToF hay module nhận diện rời |
 | 31/12/2026 | Màn đổi sang 4.0 inch MSP4031, thay MSP3526 3.5 inch. Chấp nhận mức 50 °C, không lắp nơi nắng (`MUA-9`) |
+| 01/01/2027 | Thử U8 [LM66200DRLR](https://www.ti.com/lit/ds/symlink/lm66200.pdf) thay D3 trên [board Cuprio hiện có](https://cuprio.dev/app/connect/ffdca114-6f15-44bf-8ae6-3356dfc95e7b) để giảm sụt áp. Giữ U5 ở 5,1 V. Cùng ngày đã đưa vào KiCad (`MACH-13`). |
+| 01/01/2027 | [Cáp J4 xuyên tường](../ky-thuat/pinmap.md#j4-cáp-ra-bộ-trong-nhà) dài khoảng 1 m, hai đầu lắp phích, không đổi chân PCB. |
 
 ## 3. Mua và đo
 
 - [ ] **MUA-1. Mua kit ESP32-P4-NANO.** *Cần bạn mua hoặc chốt.* Mua rời, không mua bộ KIT-A vì camera của bộ đó quá hẹp (ống kính 6 mm, phải đứng cách khoảng 0,9 m).
 - [ ] **MUA-3. Mua hai cáp dẹt 2×13.** *Cần bạn mua hoặc chốt.* Theo mô hình hộp, đo giữa hai đầu cáp: P1 khoảng 30 mm, P2 khoảng 85 mm. Đầu P1 cần thêm một rào nối cao 2×13 (8,5 mm) để vượt giắc loa. Đo đầu IDC: mô hình lấy 38 × 6,1 × 8,7 mm; nếu dài hơn 38 mm thì đầu P2 đè lên nút RESET.
 - [ ] **MUA-4. Mua màn MSP4031.** *Cần bạn mua hoặc chốt.* Đổi từ MSP3526 3.5 inch ngày 31/12/2026. Chọn đúng 4.0 inch, cảm ứng điện dung, có cổng cáp dẹt 14 chân; MSP4030 là bản không cảm ứng, MSP4021 là cảm ứng điện trở, đều không dùng. [Shopee](https://shopee.vn/product/972724310/27616112294) ghi chung 2.8/3.2/3.5 và "Mps4031" nên phải hỏi có đúng bản 4.0 inch không. Đo màn thật: bo 60,88 × 108 mm, lỗ 54,88 × 102 mm, thứ tự 14 chân so với J3.
-- [ ] **MUA-5. Đo phích và công tắc.** *Chờ hàng về để đo.* Phích J4, công tắc tamper, đường kính dây, jack và vỏ cầu chì.
+- [ ] **MUA-5. Đo phích và công tắc.** *Chờ hàng về để đo.* Lỗ cáp ở lưng hộp ngoài là 9,5 mm (`CABLE_HOLE`), phích bốn cực bước 3,81 mm rộng khoảng 15 mm, nên phích lắp sẵn không chui qua được. Phải để trần đầu phía ngoài, luồn xong mới siết phích, hoặc khoét lỗ rộng hơn. Cần chốt thêm chỗ để phần dây thừa của cáp 1 m. Đo phích J4, công tắc tamper, đường kính dây, jack và vỏ cầu chì.
 - [ ] **MUA-6. Đo kit và cáp thật.** *Chờ hàng về để đo.* Thứ tự chân và chiều rãnh của hai cáp dẹt, đầu IDC có vướng giắc loa ở P1 không, dòng tiêu thụ của kit, độ nét camera ở 50–70 cm. Với camera, xem thêm: tiêu cự khoảng 3,6 mm, có kính lọc hồng ngoại, bo khoảng 25 × 24 mm, cáp 15 chân, ảnh lúc thiếu sáng (thiếu thì thêm đèn trắng).
 - [ ] **MUA-8. Chạy thử màn, camera và nhận diện cùng lúc trên kit.** *Chờ hàng về để đo.* Phím dưới 100 ms, camera từ 10 hình/giây, nhận người trong 2 giây. Đo dòng 5 V của kit lúc đó.
   - Chỉ có đồng hồ vạn năng: đo ở lỗ 10 A, mắc nối tiếp dây 5 V, giữ Wi-Fi tắt. Đồng hồ chỉ cho dòng trung bình, không thấy đỉnh ngắn.
@@ -57,21 +58,27 @@ Cập nhật 31/12/2026. Tổng hợp gần nhất: 31/12/2026. **Đây là file
 
 ### Mạch
 
-- [ ] **MACH-2. Cắm USB vào kit khi chưa có 12 V.** *Cần bạn mua hoặc chốt.* Kit có điện, còn U6 và màn thì không, dòng có thể chạy ngược qua chân tín hiệu. Suy luận từ netlist, chưa đo. `logic.py` mô phỏng riêng ca chỉ cắm USB: dòng ngược về +5V 2,9 mA, +5V nổi 2,10 V. Tạm thời cấp 12 V trước, hoặc rút hai cáp dẹt ở phía PCB rồi mới nạp.
+- [ ] **MACH-2. Cắm USB vào kit khi chưa có 12 V.** *Cần bạn mua hoặc chốt.* Kit có điện, còn U6 và màn thì không, dòng có thể chạy ngược qua chân tín hiệu. Suy luận từ netlist, chưa đo. `logic.py` mô phỏng riêng ca chỉ cắm USB: dòng ngược về +5V 2,9 mA, +5V nổi 2,10 V. Tạm thời cấp 12 V trước, hoặc rút hai cáp dẹt ở phía PCB rồi mới nạp. **Thêm 01/01/2027:** thử riêng kit bằng USB, không nối cáp dẹt, thì không phải sửa mạch. Kit có Q2 và U13 chặn dòng từ 5 V về cổng USB (sơ đồ kit, khối POWER), nên cắm USB khi đã có 12 V không đẩy điện về máy tính. Ca nối cáp mà chỉ có USB vẫn chưa kết luận được: mô phỏng không có diode bảo vệ chân của U6 và màn.
+  - **Cuprio, bản xuất 25.** Khi ngắt 12 V và giữ `KIT_5V` ở 5 V, Cuprio tính dòng ngược qua U8 khoảng 1 µA. Kết quả này chỉ xét đường nguồn, chưa loại trừ dòng qua GPIO.
 - [ ] **MACH-3. 5 V tại kit có thể thấp.** *Chờ hàng về để đo.* U5 ra 5,1 V, D3 (SSL34) sụt tối đa 0,45 V ở 3 A nên kit nhận khoảng 4,65 V, thấp hơn nữa khi tải nhảy. IC nguồn trên kit cần ít nhất 4,5 V (MP1658 tr. 3). Mô phỏng Cuprio 30/12/2026 (ép điện áp ở `KIT_5V`): 4,71 V khi kit lấy 1,06 A, 4,67 V khi lấy 2,0 A, chưa tính cáp dẹt và lúc tải nhảy. Đo tại chân 5 V của kit khi tải nặng (CT-12 trong đặc tả). Tải nhảy từ 0,50 lên 1,80 A: `simulate.py` cho 4,784 V trước D3, trừ sụt áp D3 thì đầu cáp chỉ còn khoảng 4,41 V, **dưới mức 4,5 V**. Số này ghép hai mô hình, chưa tính cáp và tụ trên kit. **Mô phỏng 31/12/2026** (`tests/power_scenarios.py`, cáp 0,04 Ω giả định): kit còn từ 4,5 V khi tải nhảy từ 0,3 A lên tối đa 0,92 A với linh kiện xấu nhất, 1,78 A với linh kiện điển hình. Trần thiết kế là 1,7 A. Ca xấu nhất cộng dồn mọi dung sai và coi tải nhảy trong 2 µs, nên là cận dưới.
-- [ ] **MACH-4. Có thể không lên nguồn khi kit kéo tải nặng.** *Chờ hàng về để đo.* Một lần mô phỏng Cuprio với nguồn giới hạn 2 A và tải 2 A cho +5V chỉ 3,2 V; nguồn 3 A hoặc tải 1,7 A thì bình thường. Chạy lại cùng ngày: trạng thái sụp lặp lại khi tính tĩnh, nhưng mô phỏng bật nguồn từ 0 V thì +5V lên đủ 5,11 V, kể cả nguồn chỉ cho 1 A và tải 2 A. Vậy có hai trạng thái, và chỉ có thể rơi vào trạng thái sụp khi 12 V đang chạy mà tụt sâu. Ở đầu vào 9 V, giới hạn 1 A, tải 2 A thì không lên được, vì cần khoảng 1,25 A. `logic.py` cũng cho kết quả xấu khi yêu cầu 2 A: nguồn 9 V thì kit chỉ còn 3,68 V, nguồn 12 V thì dòng vào 0,989 A, vượt CT-07 (0,95 A). Mô hình không có việc U7 ngắt rồi thử lại. Vẫn phải thử trên board thật. **Sửa mô hình 31/12/2026:** `MODE` của U7 để hở nên U7 không ghì dòng ở 1 A như `logic.py` giả định. Quá ngưỡng cầu dao 4 ms thì nó ngắt hẳn, 540 ms sau thử lại (TPS2660 tr. 9, 22–23), nên biểu hiện thật có thể là kit khởi động lại liên tục. Ngưỡng cầu dao điển hình 0,97 A; mức thấp nhất khoảng 0,87 A là nội suy, datasheet không ghi cho 12 kΩ. Vì vậy mức 0,95 A của CT-07 chưa chắc an toàn. Dòng kit lớn nhất để U7 không ngắt: 1,02 A ở nguồn 9 V, 1,45 A ở 12 V, 1,91 A ở 15 V (chạy lại 31/12/2026 sau khi đổi FB1). Nguồn tụt còn 6 V trong 10 ms khi kit lấy 1,3 A thì U7 ngắt, sau đó bật lại được trong mô phỏng.
+  - **KiCad dùng U8, 01/01/2027.** `MP-TAI-NHAY` đạt: kit lấy tới 2,04 A vẫn còn từ 4,5 V. Cũng mô hình đó, tải nhảy 0,3 lên 1,7 A, nếu U8 nóng lên 107 mΩ thì kit còn 4,50 V, thêm tụ chỉ còn 40% thì 4,43 V. Datasheet chỉ cho điện trở tới 105 °C, nên vẫn phải đo.
+  - **Cuprio, bản xuất 25.** Ở nguồn 12 V, tải tăng từ 0,3 lên 1,7 A trong 2 µs, cáp 40 mΩ và U5 ở cận thấp, ngspice cho 4,35 V với D3 và 4,65 V với U8 giả định 60 mΩ. Tính thêm điện trở đường đồng và hai tụ mới, điện áp còn 4,59 V. Khi giả định U8 có điện trở 107 mΩ và tụ còn 40% điện dung danh định, điện áp xuống 4,44 V, dưới mức yêu cầu 4,5 V.
+- [ ] **MACH-4. U7 có thể ngắt khi kit tải nặng.** *Chờ hàng về để đo.* [Kết quả 01/01](report.md#mach-4). Giữ R24 12 kΩ. Với nguồn 12 V, cáp 1 m, kit 1,7 A và U3 0,3 A, ngspice cho 0,994 A ở KiCad D3 và 0,952 A ở bản U8. Cuprio cho 0,937 A ở U8. Chưa kết luận đạt CT-07. Ngưỡng thấp 0,87 A với 12 kΩ là nội suy. Cuprio không xác minh được ngắt sau 4 ms và tự thử lại sau 540 ms. Bắt đầu đo với kit 0,8 A quy đổi, kiểm tra J4, 5 V ngay tại kit và dòng qua U7 khi bật nguồn, đóng khoá và tăng tải.
 - [ ] **MACH-5. Nguồn yếu và tải nặng.** *Chờ hàng về để đo.* Đã thêm [bảng tải thử theo điện áp J4](../specs/2026-12-27-tach-relay-vao-trong-nha-design.md#tải-thử-trước-khi-có-số-đo-phần-cứng) và ca quá tải 9 V, 12 V. Giữ R24 ở 12 kΩ. Mức thử liên tục tối đa cho +5V: 1,30 A ở 9 đến dưới 12 V, 1,80 A ở 12 đến dưới 13 V, 2,00 A ở 13 đến 15 V. Chưa xác định tải thực của kit, cần đo đồng thời CT-07 và CT-12.
 - [ ] **MACH-6. Nhiệt nguồn.** *Chờ hàng về để đo.* Mô phỏng Cuprio 30/12/2026 trên board có đủ PCB, không khí 60 °C, +5V 2 A (gồm +3V3 0,3 A, kit 1,7 A qua D3): D3 124 °C; U5 109 °C (111 °C trên board nhập từ KiCad) và U3 104 °C, mức đặt ra 110 °C. **Đã đổi D3 từ SS34 (125 °C) sang SSL34 (150 °C)**, cùng vỏ, dư khoảng 26 °C ([datasheet](../datasheets/nguon/D3_SSL34_C382787.pdf) tr. 1). Datasheet tr. 2 còn giảm dòng cho phép khi vỏ trên 100 °C: ở 125 °C chỉ còn 1,5 A, nên phải đo nhiệt vỏ D3. Đã thử thêm đồng quanh D3: vẫn 107 °C ở mặt board, nên không thêm. Kit lấy 1,06 A thì D3 100 °C, U3 98 °C, U5 91 °C. +3V3 lên 0,5 A thì U3 121 °C. Số cũ tính từ sơ đồ (U3 111 và 144 °C, U5 84 °C, chưa có D3) bỏ. Nhiệt D3 khai tay 0,75 W (1,7 A × 0,44 V) vì Cuprio không tự tính dòng qua D3. CT-06 đã hạ từ 0,5 xuống 0,37 A; ở mức này U3 khoảng 111 °C, quá mức đặt ra 1 °C. U5 không còn dư ở 2 A. Ở mức thử 1,80 A với nguồn 12 V: D3 khoảng 117 °C, U3 và U5 khoảng 102 °C. Dòng tải vẫn là giả định: đo dòng thật của kit, màn, camera rồi so với CT-05 và CT-06 trong [đặc tả](../specs/2026-12-27-tach-relay-vao-trong-nha-design.md). **Thêm 31/12/2026:** kit 1,3 A (tổng +5V 1,6 A), không khí 60 °C: D3 104 °C, U3 100 °C, U5 96 °C, đều dưới 110 °C.
+  - **Cuprio bản 29, cáp 1 m.** Không khí 60 °C, U5 giả định hiệu suất 90%, kit 0,8 / 1,0 / 1,3 / 1,7 A và U3 0,3 A. Lõi U5 ước tính 98 / 104 / 114 / 127 °C. Hai mức cao vượt CT-02. Mặt board tại U8 đạt 79 / 82 / 89 / 98 °C. Chưa biết nhiệt độ lõi U8. Xem [báo cáo](report.md#mach-4).
 - [ ] **MACH-7. Tụ X5R ở vùng nóng.** *Chờ có board.* Các tụ Samsung mã `CL..A` là X5R, chỉ bảo đảm tới 85 °C. Ở ca nặng nhất (hộp 60 °C, +5V 2 A), mặt board quanh U5, L1 mô phỏng khoảng 99 đến 103 °C, nên C2, C4, C5, C27, C28, C29 có thể quá mức này. Có từ trước, không do đổi trở 30/12/2026. Đo nhiệt khi có board; nếu quá thì đổi sang X7R hoặc giảm tải.
 - [ ] **MACH-8. 12V_IN gần U7 (mức thấp).** *Chờ có board.* Mô phỏng 30/12/2026 trên board có đủ PCB: ở 12 V, 0,93 A, Cuprio báo 12V_IN dao động gấp 1,2 lần mức 5% ở khoảng 140 kHz, vì trước U7 chỉ có C26 1 µF. Cuprio coi U7 là tải, còn thật ra U7 chỉ cho dòng đi qua và C3 10 µF nằm ngay sau nó, nên có thể báo quá. Chưa sửa mạch; đo khi có board, hoặc thêm tụ 10 µF 50 V nếu còn sửa PCB. Lần chạy chỉ có sơ đồ không báo lỗi này vì chưa có dây đồng. Nhiễu dội về nguồn 12 V của U5 ở 2 A nằm đúng mức giới hạn (0 dB dư); Cuprio khuyên thêm 10 µF ở `VIN`.
 - [ ] **MACH-9. Tụ đầu ra U3.** *Chờ có board.* C25 ở đầu ra U3 là tụ gốm 22 µF, datasheet AMS1117 tr. 4 ghi tụ tantalum. Đo xem U3 có dao động không.
 - [ ] **MACH-10. Ghi tên hai công tắc tamper lên sơ đồ và PCB.** J6 là tamper sau (tường), J7 là tamper trước (nắp): đã ghi vào `pinmap.md`, chưa ghi lên sơ đồ và mặt in PCB. Tấm gá và chỗ gắn hai công tắc đã có trong hộp P4 (`VO-10`), chưa in thử.
-- [ ] **MACH-12. Xác nhận thông số với xưởng.** *Cần bạn mua hoặc chốt.* Via 0,6/0,3, lỗ tản nhiệt 0,2 mm dưới U7, dây và khe 0,2, dày 1,6 mm.
+- [ ] **MACH-12. Xác nhận thông số với xưởng.** *Cần bạn mua hoặc chốt.* Via 0,6/0,3, lỗ tản nhiệt 0,2 mm dưới U7, dây và khe 0,2, dày 1,6 mm, đồng 1 oz (35 µm).
+  - **KiCad 01/01/2027:** vành đồng 12 lỗ này là 0,20 mm, đạt mức 0,18 mm (`KIEM-9`). Dòng dưới chỉ đúng cho bản Cuprio.
+  - **Cuprio, bản xuất 25.** Cuprio báo 12 lỗ tản nhiệt U7 có vành đồng 0,15 mm. Nếu xưởng xếp chúng vào nhóm lỗ xuyên mạ trên board hai lớp, đồng 1 oz, mức tối thiểu của [JLCPCB](https://jlcpcb.com/capabilities/Capab) là 0,18 mm. Hỏi xưởng áp dụng quy định nào cho các lỗ này.
 
 ### Cách kiểm tra
 
 - [ ] **KIEM-2. Phép kiểm DRC đang tắt.** Bề rộng dây theo từng net nay do `tests/check_devkit.py` kiểm (DR-06), và DR-04 chặn việc tắt thêm phép kiểm DRC. Còn 9 phép DRC đang tắt, chưa xét từng phép có nên bật lại không, trước hết là luật courtyard. **Thử 31/12/2026** trên bản sao với mức luật mặc định của KiCad: bật lại luật courtyard sẽ báo 2 lỗi, U7 sát FB1 và J3 sát J4. Phải dời linh kiện hoặc chấp nhận có lý do; chưa sửa. MCP không có lệnh bật luật, phải bật trong Board Setup.
-- [ ] **KIEM-3. Phạm vi dùng Cuprio bản 8.** [Cuprio bản 8](https://cuprio.dev/app/connect/ffdca114-6f15-44bf-8ae6-3356dfc95e7b) dùng để mô phỏng điện. Bản này còn FB1 cũ, pad nhiệt U7 cũ và chữ in trước khi sửa. Dùng file KiCad và Gerber trong `fab/devkit/` để kiểm gia công. Không dùng gói sản xuất của Cuprio bản 8.
+- [ ] **KIEM-3. Phạm vi dùng Cuprio.** Board này nay ở bản 30, mạch giống bản 25 (có U8). Ghi chú dưới viết cho bản 8, chưa soát lại cho bản 25. [Cuprio bản 8](https://cuprio.dev/app/connect/ffdca114-6f15-44bf-8ae6-3356dfc95e7b) dùng để mô phỏng điện. Bản này còn FB1 cũ, pad nhiệt U7 cũ và chữ in trước khi sửa. Dùng file KiCad và Gerber trong `fab/devkit/` để kiểm gia công. Không dùng gói sản xuất của Cuprio bản 8.
 - [ ] **KIEM-4. Phần Cuprio không mô phỏng được.** *Chờ có board.* Cuprio vẽ được lúc bật nguồn (`scope: startup`) nhưng không có phần U7 giới hạn dòng, và không giả lập firmware bản này; điện áp các đường nguồn tính như không tải, trừ khi đặt `load: full`. Khai `loads` và `watts` thì phần nhiệt, sụt áp dây và tải tăng đột ngột tính được. Vẫn phải đo trên board thật.
 - [ ] **KIEM-5. Hai chỗ script chưa kiểm được.** *Cần bạn mua hoặc chốt.* Chập hai net chỉ dựa vào DRC; hình trong Gerber và file khoan chưa được `check_devkit.py` so với PCB. Chờ người dùng duyệt thành yêu cầu, xem "Đề xuất thêm" trong `yeu-cau-kiem-thu.md`. Đã so tay ngày 30/12/2026 (PCB lúc đó có SHA-256 `f933d056…`): 8 lớp Gerber khớp, 297/297 lỗ khớp vị trí và đường kính ([bước 5.4](../kiem-thu/2026-12-30-mach-p4-nano.html#gate56)). Sau đó đổi FB1 làm mã SHA-256 của PCB khác đi. So lần xuất 31/12/2026 với lần ngay trước đó thì Gerber và file khoan chỉ khác ngày giờ. Sửa mạch thì phải so lại. Từ 31/12/2026 `tests/electrical.py` tự tìm hai net chạm nhau trên cùng lớp: 72 net, không có cặp nào. Phần so hình Gerber vẫn chưa làm.
 - [ ] **KIEM-6. Soát cuối.** *Chờ việc trước xong.* Ghi kết quả, kích thước hộp mới và phần chưa thử vào `report.md` và đặc tả; soát toàn bộ thay đổi; hỏi người dùng trước khi commit.
@@ -80,7 +87,7 @@ Cập nhật 31/12/2026. Tổng hợp gần nhất: 31/12/2026. **Đây là file
 
 - [x] **MACH-11. Board ngoài không có bảo vệ quá dòng.** Xong 29/12/2026 trên sơ đồ và PCB, người dùng duyệt: U7 `TPS26600PWPR` (LCSC C544399; C202261 là bản `PWPT`, cùng chip khác cuộn), HTSSOP-16, thay cho D2, kèm C26 và R24. ERC 0, DRC 0 lỗi, 0 dây hở. Chưa đo trên board thật. Nguồn: TI SLVSDG2G.
   - Thứ tự: J4 → D4 → tụ 1 µF 50 V (`CL10A105KB8NNNC`, đã có trong BOM) → IC → 12V_P (C3, FB1 giữ nguyên).
-  - `ILIM`: 12 kΩ 1% xuống RTN, giới hạn 0,95–1,05 A (tr. 7).
+  - `ILIM`: 12 kΩ 1% xuống RTN. Khoảng 0,95–1,05 A ở tr. 7 là giới hạn dòng chủ động. Với MODE hở xem MACH-4.
   - `UVLO` nối vào IN. **Không nối RTN**: ngưỡng có sẵn là 14,25–15,75 V, board 12 V sẽ không lên điện (tr. 7, 19).
   - `OVP` nối RTN: ngắt ở 31–34 V, dưới mức làm việc 36 V của U5 (tr. 7).
   - `MODE` để hở: quá dòng 4 ms thì ngắt, thử lại sau 540 ms (tr. 21–23). `dVdT`, `IMON`, `FLT`, `SHDN` để hở. Datasheet không viết rõ việc để hở `SHDN`; suy từ hình 69 và áp tự có 2,7 V (tr. 7, 37).
@@ -182,7 +189,7 @@ Chưa làm được ngày 30/12, chờ có board và kit thật. Mục đích: p
 ## 9. Rủi ro khác
 
 - **Cáp dẹt cắm ngược hoặc đổi P1 với P2:** 5 V chạm GND, `LDO_VO4` hoặc vào thẳng GPIO32, có thể hỏng chip. Đầu trên PCB có rãnh chống ngược, đầu trên kit thì không. F1, F2 không bảo vệ chỗ này. Đo thông mạch trước khi cấp điện.
-- **5 V tại kit sát ngưỡng.** U5 thấp nhất 4,94 V, trừ D3 (SSL34) tối đa 0,45 V ở 3 A còn 4,49 V, chưa trừ cáp. IC nguồn 3,3 V của kit cần ít nhất 4,5 V (MP1658 tr. 3), ngưỡng bật tối đa 4,35 V (tr. 4). Dòng thật nhỏ hơn 3 A nên sụt ít hơn. Giữ D3, đo ở chân 5 V của kit khi tải nặng.
+- **5 V tại kit sát ngưỡng.** Ở bản KiCad dùng D3, U5 thấp nhất 4,94 V, trừ D3 (SSL34) tối đa 0,45 V ở 3 A còn 4,49 V, chưa trừ cáp. IC nguồn 3,3 V của kit cần ít nhất 4,5 V (MP1658 tr. 3), ngưỡng bật tối đa 4,35 V (tr. 4). Dòng thật nhỏ hơn 3 A nên sụt ít hơn. Bản Cuprio dùng U8 vẫn có thể xuống dưới 4,5 V (`MACH-3`). Đo ngay tại chân 5 V của kit khi tải tăng.
 - **Dòng của kit chưa biết.** Espressif yêu cầu nguồn 3,3 V ít nhất 380 mA cho riêng chip và bộ nhớ, chưa gồm ESP32-C6, mạng dây và camera.
 - **Đầu cáp IDC sẽ vướng giắc loa ở P1.** Theo file STEP, giắc loa chỉ cách hàng chân 0,7 mm và cao 4,7 mm, trong khi đầu IDC dài hơn hàng chân khoảng 2,3 mm mỗi bên (ước tính). Cách xử lý: cắm thêm rào nối cao 2×13 để nâng đầu cáp, hoặc dùng đầu DuPont 2×13. Hộp đã chừa thêm chiều sâu cho cách đầu. PCB không phải sửa.
 - **SPI của màn đi qua cáp dẹt.** Bắt đầu 20 MHz, cáp ngắn, rồi tăng dần.
@@ -201,6 +208,9 @@ Chưa làm được ngày 30/12, chờ có board và kit thật. Mục đích: p
   - Dự phòng khi hết hàng: [TAI-TECH HCB2012KF-121T30](https://jlcpcb.com/partdetail/C356987), 3 A, 120 Ω.
   - Đổi FB1 không sửa được `MACH-3` và `MACH-4`. Trên 85 °C phải giảm dòng theo đồ thị datasheet, nên đo thêm nhiệt FB1 cùng `MACH-6`.
 - [x] **KIEM-1. Khai loại chân U3, U6 trong KiCad.** Xong 31/12/2026: người dùng sửa thư viện `cuprio` và cập nhật sơ đồ. U5, U7 vốn đã đúng. ERC liền báo cờ `PWR_FLAG` `#FLG005` trên `+3V3` bị thừa vì U3 nay tự khai là nguồn, đã gỡ. ERC 0 vi phạm. So netlist: 52 linh kiện, 201 chân, không net, MPN hay LCSC nào đổi, chỉ 11 chân đổi loại. Đã xuất lại `fab/devkit/`; Gerber và file khoan không đổi ngoài ngày giờ.
+- [x] **MACH-13. Đưa U8 vào KiCad.** Xong 01/01/2027, người dùng yêu cầu. Bỏ D3, thêm U8 `LM66200DRLR` (LCSC C3235556), C30, C31, R27: 55 linh kiện, 213 chân. Chân đối chiếu datasheet TI tr. 3. ERC 0, DRC 0 lỗi, 0 cảnh báo, 0 dây hở; `check_devkit.py` 52/52; luật JLCPCB không có lỗi chặn.
+  - Khác bản Cuprio: C30 nằm bên trái U8, chân VIN1 và VOUT nối bằng mảng đồng. Dây 0,3 mm như Cuprio bị `KN-DAY-NHIET` báo nóng thêm 48 °C ở 2 A. Phép này không tính mảng đồng, nên vẫn đo nhiệt U8 khi có board.
+  - Lúc đặt hàn phải soát góc xoay của U8 trên hình xem trước JLCPCB: footprint KiCad ghi 0°, footprint EasyEDA của cùng linh kiện lệch 90°.
 - [x] **VO-1. Dựng khối thô kiểu dài và mỏng.** Người dùng cho vẽ chi tiết ngày 31/12/2026.
 - [x] **VO-2. Viết khối kiểm va chạm trước.** `check()` dùng số đo từ STEP của Waveshare và mô hình KiCad. Cài 8 lỗi (dời móc, hạ kit, dời màn, dời camera, bỏ rào nối, cáp ngắn, lệch lỗ kit, giảm chiều sâu) đều bị bắt. Kiểm thêm 400.000 điểm trên mô hình thật của kit và của PCB: chỉ chạm vỏ ở mặt trụ đỡ.
 - [x] **VO-3. Đặt kit xoay 90° ngược chiều kim đồng hồ.** P1 ở dưới, sát PCB. Cáp P1 đi dưới, cáp P2 vòng ở trên.
@@ -209,15 +219,32 @@ Chưa làm được ngày 30/12, chờ có board và kit thật. Mục đích: p
 - [x] **VO-8. Đường cáp màn.** Cáp 80 mm và cáp 100 mm đều xếp vừa khi đóng nắp. Cáp 80 mm chỉ cho hé nắp khoảng 17°, phải thò tay rút ở J3; cáp 100 mm ước tính 32°. Không dời J3.
 - [x] **VO-9. Chiều cao gắn hộp và góc nhìn.** Ghi trong [camera-placement.md](../ky-thuat/camera-placement.md): tâm ống kính cách mép trên hộp 30 mm, ngang hai lỗ vít trên của tấm gá.
 - [x] **VO-10. Dựng lại file in và xem ảnh.** `enclosure/`: `base.stl`, `lid.stl`, `plate.stl`, `thu-camera.stl`, 8 ảnh và `product.glb`. **Chưa in**: chờ đo hàng thật (`VO-7`, `MUA-3`, `MUA-5`).
-- [x] **VO-11. Đưa hộp chi tiết lên trang 3D.** Vỏ, vị trí vít và đường cáp trên trang lấy thẳng từ `enclosure/enclosure.py` qua `web/3d-san-pham/nguon/vo.py`; sửa hộp thì chạy lại `dung.sh`. Đã chụp lại ảnh, bấm thử ở 375, 1024 và 1440 px. Bản phác PDF giữ nguyên làm lịch sử. Đã đưa lên trang công khai ngày 31/12/2026 (phiên bản 13).
+- [x] **VO-11. Đưa hộp chi tiết lên trang 3D.** Vỏ, vị trí vít và đường cáp trên trang lấy thẳng từ `enclosure/enclosure.py` qua `web/product-3d/src/build_enclosure.py`; sửa hộp thì chạy lại `build.sh`. Đã chụp lại ảnh, bấm thử ở 375, 1024 và 1440 px. Bản phác PDF giữ nguyên làm lịch sử. Đã đưa lên trang công khai ngày 31/12/2026 (phiên bản 13).
 - [x] **Lỗi đã đóng (mã cũ, không có mã mới):** vành đồng U7.17, A1, A5, A6, A8, A12, B3, C1, C6, D1, D2, E6. Mục chỉ thuộc kit S3 đã bỏ: E1, E2, E3, E8, E11, E12, C7b.
 - [x] **KIEM-7. Đưa Hardware CI lên GitHub.** Xong 31/12/2026: lần chạy đầu đạt ở [PR #3](https://github.com/thangbienhoa3/esp32s3-door/pull/3), hết 5 phút 53 giây, kết quả giống trên máy: 47 mục đạt, 0 công cụ lỗi, 2 không đạt (`MACH-3`, `MACH-4`), 6 chưa xác minh vì thiếu số đo. Hai mục không đạt là lỗi đã biết nên không làm CI báo đỏ. Chạy trên máy bằng `python3 ci/run.py`, báo cáo ở `build/pr/report.html`. GitHub chỉ kiểm bản xuất đã commit trong `fab/`, không xuất lại từ KiCad.
+- [x] **KIEM-8. Tự kiểm board mỗi khi mạch đổi.** Xong 01/01/2027: hook cuối lượt của Claude Code (`.claude/hooks/check_board.py`) chạy `ci/run.py --profile board`, gồm kiểm file xuất, điện và ba bộ mô phỏng, khoảng 10 giây. Đã thử ba ca: đạt, không đổi, và có file lạ trong `devkit/` thì bị chặn. Sửa tay trong KiCad thì tới lượt Claude kế tiếp mới kiểm. Thêm `KN-DAY-NHIET`: độ tăng nhiệt của dây theo IPC-2221, cao nhất 9,6 °C ở `+5V` 2 A.
+- [x] **KIEM-9. Kiểm giới hạn gia công JLCPCB.** Xong 01/01/2027: `tests/jlcpcb.py` chạy cùng hook và CI, ngưỡng lấy từ trang thông số công bố của JLCPCB. Board hiện tại: 10 mã đạt, 1 cảnh báo `JLC-IN` (nét in 0,12 mm, dưới mức 0,15; chữ in sát pad J10, J12), không ảnh hưởng điện. Vẫn phải xem bản kiểm DFM và vị trí linh kiện trên trang JLCPCB lúc đặt.
 
 ### Trang 3D
 
 https://www.vuquangthang.xyz/3d-san-pham/ đã theo mạch P4 từ ngày 30/12/2026, chạy trên Worker Cloudflare `esp32s3-door-3d`. Vỏ hộp ngoài lấy từ bản vẽ in 3D (từ 31/12/2026); hộp trong nhà còn là bản phác. Cách dựng và kiểm ở [thiết kế trang](../specs/2026-12-30-trang-cua-3d-design.md). Sửa mạch hoặc hộp thì phải xuất lại hình rồi dựng lại, trang không tự cập nhật.
 
 ## 11. Nhật ký
+
+### 01/01/2027
+
+- **Xong:** trang 3D có thêm mục và tình huống "Nối dây xuyên tường" (7 bước), "Xuyên tường" chuyển sang mặt cắt tường. Dựng lại theo mạch U8, chụp lại ảnh. Kiểm thử tab đạt ở 375, 1024, 1440 px. Đã đưa lên web, phiên bản 14.
+- **Đổi:** mã nguồn trang 3D đổi tên sang tiếng Anh theo yêu cầu người dùng: `web/3d-san-pham/nguon/` thành `web/product-3d/src/`. Địa chỉ web giữ nguyên.
+- **Xong:** đưa U8 thay D3 vào KiCad và xuất lại `fab/devkit/` (`MACH-13`), người dùng yêu cầu. Kiểm lại luật JLCPCB: 10 mã đạt, 1 cảnh báo chữ in như cũ. `MP-TAI-NHAY` từ không đạt thành đạt (`MACH-3`), `MP-CAU-DAO` vẫn không đạt (`MACH-4`). Bảng yêu cầu, script và mã nguồn trang 3D đổi theo.
+- **Đổi:** hai hộp lắp qua một bức tường nên dùng cáp bốn lõi 1 m có phích sẵn, nguồn 22 AWG và đôi RS-485 120 Ω. Giữ R24 12 kΩ (`MACH-4`, `MACH-5`). CI kiểm `MP-J4-1M`. [Báo cáo](report.md#mach-4) có 80 ca ngspice, bốn mức tải và nhiệt Cuprio bản 29 (`MACH-3`, `MACH-6`). Bản 30 chỉ thêm ghi chú. CI release còn hai mục không đạt.
+
+- **Đổi:** thay D3 bằng U8 trên Cuprio để giảm sụt áp (`MACH-3`), thêm C30 và C31 mỗi tụ 1 µF, R27 100 kΩ. Bản xuất 25 có 153/153 kết nối, 55 linh kiện và 213 chân; `devkit/` vẫn là 52 linh kiện và 201 chân, chưa có U8 (`MACH-13`). Bản 26 chỉ thêm ghi chú. Đã chạy 60 ca so sánh và 24 ca kiểm tra độ nhạy. Vẫn chờ đo dòng và nhiệt (`MACH-4`, `MACH-6`).
+
+- **Đổi:** soát kế hoạch với Cuprio và KiCad: tách việc đưa U8 vào KiCad thành `MACH-13`, sửa số linh kiện của `devkit/`, ghi vành đồng U7 trong KiCad là 0,20 mm (`MACH-12`).
+- **Thêm:** người dùng muốn thử kit bằng USB trước. Thử riêng kit thì không phải sửa mạch (`MACH-2`).
+- **Xong:** chạy lại toàn bộ phép kiểm trên bản KiCad dùng D3: 47 đạt, 2 không đạt (`MACH-3`, `MACH-4`), 6 chưa xác minh. ERC 0, DRC 0, 0 dây hở. Xuất lại Gerber, file khoan và netlist thì khớp `fab/devkit/`, chỉ khác ngày giờ.
+- **Xong:** tự kiểm board mỗi khi mạch đổi và kiểm nhiệt dây theo IPC-2221 (`KIEM-8`), người dùng yêu cầu gộp các phép kiểm vào một công cụ. Thêm đồng 1 oz vào `MACH-12`.
+- **Xong:** thêm phép kiểm giới hạn gia công JLCPCB (`KIEM-9`), người dùng hỏi cách kiểm.
 
 ### 31/12/2026
 
@@ -228,6 +255,7 @@ https://www.vuquangthang.xyz/3d-san-pham/ đã theo mạch P4 từ ngày 30/12/2
 - **Đổi:** cách U7 bảo vệ quá dòng trong `MACH-4`: ngắt rồi thử lại, không ghì dòng ở 1 A.
 - **Thêm:** cách đo dòng kit bằng đồng hồ vạn năng và mốc tạm (`MUA-8`), vì không có máy hiện sóng.
 - **Xong:** CI chạy lần đầu trên GitHub, đạt (`KIEM-7`).
+- **Xong:** gộp [PR #3](https://github.com/thangbienhoa3/esp32s3-door/pull/3) vào `main` (`e82019c`), người dùng yêu cầu.
 - **Đổi:** tổng hợp ngày: đưa firmware lên việc thứ 2 vì không phải chờ hàng, chuyển việc xong sang mục 10, sửa các chỗ đã cũ ở `MACH-4`, `MACH-10`, `KIEM-5`, `KIEM-7`.
 
 ### 30/12/2026

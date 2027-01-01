@@ -993,6 +993,460 @@
 			)
 			(embedded_fonts no)
 		)
+		(symbol "LM66200DRLR"
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(property "Reference" "U"
+			(at 0 -1.27 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "LM66200DRLR"
+			(at 0 1.27 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "cuprio:SOT-583-8"
+			(at 0 0 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "https://www.ti.com/lit/ds/symlink/lm66200.pdf"
+			(at 0 0 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(symbol "LM66200DRLR_0_1"
+			(rectangle
+				(start -10.16 7.62)
+				(end 10.16 -7.62)
+				(stroke
+					(width 0.254)
+					(type default)
+				)
+				(fill
+					(type background)
+				)
+			)
+		)
+		(symbol "LM66200DRLR_1_1"
+			(pin power_in line
+				(at -12.7 5.08 0)
+				(length 2.54)
+				(name "VIN1"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "3"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin power_in line
+				(at -12.7 2.54 0)
+				(length 2.54)
+				(name "VIN2"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "6"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin input line
+				(at -12.7 -2.54 0)
+				(length 2.54)
+				(name "~{ON}"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "4"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin power_in line
+				(at -12.7 -5.08 0)
+				(length 2.54)
+				(name "GND"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "1"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin power_out line
+				(at 12.7 5.08 180)
+				(length 2.54)
+				(name "VOUT"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "2"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin passive line
+				(at 12.7 2.54 180)
+				(length 2.54)
+				(name "VOUT"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "7"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin open_collector line
+				(at 12.7 -2.54 180)
+				(length 2.54)
+				(name "ST"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "8"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin power_in line
+				(at 12.7 -5.08 180)
+				(length 2.54)
+				(name "GND"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "5"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+		)
+		(embedded_fonts no)
+	)
+		(symbol "CC0603KRX7R9BB104_2"
+		(pin_numbers
+			(hide yes)
+		)
+		(pin_names
+			(offset 0)
+			(hide yes)
+		)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(duplicate_pin_numbers_are_jumpers no)
+		(property "Reference" "C"
+			(at 2.54 1.27 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 0.8 0.8)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "CC0603KRX7R9BB104_2"
+			(at 2.54 -0.635 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 0.8 0.8)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" ""
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 0.8 0.8)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 0.8 0.8)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 0.8 0.8)
+				)
+			)
+		)
+		(symbol "CC0603KRX7R9BB104_2_0_1"
+			(polyline
+				(pts
+					(xy -2.032 0.762) (xy 2.032 0.762)
+				)
+				(stroke
+					(width 0.508)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(polyline
+				(pts
+					(xy -2.032 -0.762) (xy 2.032 -0.762)
+				)
+				(stroke
+					(width 0.508)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+		)
+		(symbol "CC0603KRX7R9BB104_2_1_1"
+			(pin passive line
+				(at 0 6.35 270)
+				(length 5.588)
+				(name "1"
+					(effects
+						(font
+							(size 0.8 0.8)
+						)
+					)
+				)
+				(number "1"
+					(effects
+						(font
+							(size 0.8 0.8)
+						)
+					)
+				)
+			)
+			(pin passive line
+				(at 0 -6.35 90)
+				(length 5.588)
+				(name "2"
+					(effects
+						(font
+							(size 0.8 0.8)
+						)
+					)
+				)
+				(number "2"
+					(effects
+						(font
+							(size 0.8 0.8)
+						)
+					)
+				)
+			)
+		)
+		(embedded_fonts no)
+	)
+		(symbol "0603WAF4701T5E"
+		(pin_numbers
+			(hide yes)
+		)
+		(pin_names
+			(offset 0)
+			(hide yes)
+		)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(duplicate_pin_numbers_are_jumpers no)
+		(property "Reference" "R"
+			(at 2.54 1.27 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 0.8 0.8)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "0603WAF4701T5E"
+			(at 2.54 -0.635 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 0.8 0.8)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" ""
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 0.8 0.8)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 0.8 0.8)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 0.8 0.8)
+				)
+			)
+		)
+		(symbol "0603WAF4701T5E_0_1"
+			(rectangle
+				(start -1.016 2.54)
+				(end 1.016 -2.54)
+				(stroke
+					(width 0.254)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+		)
+		(symbol "0603WAF4701T5E_1_1"
+			(pin passive line
+				(at 0 -6.35 90)
+				(length 3.81)
+				(name "1"
+					(effects
+						(font
+							(size 0.8 0.8)
+						)
+					)
+				)
+				(number "1"
+					(effects
+						(font
+							(size 0.8 0.8)
+						)
+					)
+				)
+			)
+			(pin passive line
+				(at 0 6.35 270)
+				(length 3.81)
+				(name "2"
+					(effects
+						(font
+							(size 0.8 0.8)
+						)
+					)
+				)
+				(number "2"
+					(effects
+						(font
+							(size 0.8 0.8)
+						)
+					)
+				)
+			)
+		)
+		(embedded_fonts no)
+	)
 	)
 	(no_connect
 		(at 172.72 55.88)
@@ -1358,50 +1812,6 @@
 		(uuid "76c4976b-d389-4bf3-8cbe-92bf4773d151")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
 			(at 71.12 60.96 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-	)
-	(global_label "KIT_5V"
-		(shape passive)
-		(at 76.2 104.14 90)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left)
-		)
-		(uuid "78f69501-a24e-4d45-93e7-cbd6e81425e6")
-		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 76.2 104.14 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-	)
-	(global_label "+5V"
-		(shape passive)
-		(at 76.2 116.84 270)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right)
-		)
-		(uuid "7a5bc861-ca4f-4517-ad0c-ad3128c705cc")
-		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 76.2 116.84 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -1786,107 +2196,159 @@
 			)
 		)
 	)
-	(symbol
-		(lib_name "SMBJ15CA")
-		(lib_id "cuprio:SMBJ15CA")
-		(at 76.2 110.49 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "01aa9588-dc46-432b-9ab2-33c6965e046c")
-		(property "Reference" "D3"
-			(at 76.2 106.68 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
+	(global_label "+5V"
+		(shape passive)
+		(at 63.5 105.41 180)
+		(effects
+			(font
+				(size 1.27 1.27)
 			)
+			(justify right)
 		)
-		(property "Value" "SSL34"
-			(at 76.2 114.3 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
+		(uuid "7fd517d2-1559-4844-85cf-071948400633")
+	)
+	(global_label "GND"
+		(shape passive)
+		(at 63.5 107.95 180)
+		(effects
+			(font
+				(size 1.27 1.27)
 			)
+			(justify right)
 		)
-		(property "Footprint" "cuprio:SMA_L4.3-W2.6-LS5.2-RD_D3"
-			(at 76.2 110.49 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
+		(uuid "15b69c78-7ace-4ee0-95c0-ed9f500d1f4d")
+	)
+	(global_label "GND"
+		(shape passive)
+		(at 63.5 113.03 180)
+		(effects
+			(font
+				(size 1.27 1.27)
 			)
+			(justify right)
 		)
-		(property "Datasheet" ""
-			(at 76.2 110.49 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
+		(uuid "1f117540-6b3a-4cb7-b921-c13b372c38cd")
+	)
+	(global_label "GND"
+		(shape passive)
+		(at 63.5 115.57 180)
+		(effects
+			(font
+				(size 1.27 1.27)
 			)
+			(justify right)
 		)
-		(property "Description" "+5V to kit, blocks back-feed from the kit USB"
-			(at 76.2 110.49 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
+		(uuid "0a4e9e07-81a8-403a-bf59-64466acfc324")
+	)
+	(global_label "KIT_5V"
+		(shape passive)
+		(at 88.9 105.41 0)
+		(effects
+			(font
+				(size 1.27 1.27)
 			)
+			(justify left)
 		)
-		(property "MPN" "SSL34"
-			(at 76.2 110.49 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
+		(uuid "2518e878-f3ca-4f3d-9657-37d439d6ad9f")
+	)
+	(global_label "KIT_5V"
+		(shape passive)
+		(at 88.9 107.95 0)
+		(effects
+			(font
+				(size 1.27 1.27)
 			)
+			(justify left)
 		)
-		(property "LCSC" "C382787"
-			(at 76.2 110.49 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
+		(uuid "1fc5cafa-4af7-4e02-b713-2921af641922")
+	)
+	(global_label "IDEAL_ST"
+		(shape passive)
+		(at 88.9 113.03 0)
+		(effects
+			(font
+				(size 1.27 1.27)
 			)
+			(justify left)
 		)
-		(pin "1"
-			(uuid "09fd66a5-f38b-4ad3-b880-d90b855b3582")
-		)
-		(pin "2"
-			(uuid "c35cfeb4-5c85-4603-adf0-ba6430bb33ee")
-		)
-		(instances
-			(project "Door_face_terminal"
-				(path "/9e22e299-5bbf-4a0a-8f8b-7523c1fed5d3/4c1a99ad-fde6-4ac2-865a-cd27dfcfb890"
-					(reference "D3")
-					(unit 1)
-				)
+		(uuid "6c8b33fc-49ae-42f5-aeba-4e93ab307d7f")
+	)
+	(global_label "GND"
+		(shape passive)
+		(at 88.9 115.57 0)
+		(effects
+			(font
+				(size 1.27 1.27)
 			)
+			(justify left)
 		)
+		(uuid "46825353-b5cc-44e9-a9c2-7c63359238fb")
+	)
+	(global_label "+5V"
+		(shape passive)
+		(at 40.64 104.14 90)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "a9a6ca9c-7f9e-4ded-a9c7-2a6b503c423a")
+	)
+	(global_label "GND"
+		(shape passive)
+		(at 40.64 116.84 270)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "a75f212f-ffdb-4fb4-9388-1b669a4f29ba")
+	)
+	(global_label "KIT_5V"
+		(shape passive)
+		(at 114.3 104.14 90)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "fcc65753-3ba6-4904-b1d9-c24b56e14b2b")
+	)
+	(global_label "GND"
+		(shape passive)
+		(at 114.3 116.84 270)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "94006586-c4e6-4b55-932c-35f02897f053")
+	)
+	(global_label "+5V"
+		(shape passive)
+		(at 139.7 104.14 90)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "dda34f1b-3f07-4819-ae0c-88eae9e689f3")
+	)
+	(global_label "IDEAL_ST"
+		(shape passive)
+		(at 139.7 116.84 270)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "7080c6ce-c505-4558-bf71-f8b37127b3ab")
 	)
 	(symbol
 		(lib_id "Connector_Generic:Conn_02x13_Odd_Even")
@@ -2232,6 +2694,374 @@
 			)
 		)
 	)
+	(symbol
+	(lib_name "LM66200DRLR")
+	(lib_id "cuprio:LM66200DRLR")
+	(at 76.2 110.49 0)
+	(unit 1)
+	(exclude_from_sim no)
+	(in_bom yes)
+	(on_board yes)
+	(dnp no)
+	(uuid "4ea09c82-a4ea-487e-b926-14169576f87b")
+	(property "Reference" "U8"
+		(at 76.2 106.68 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+		)
+	)
+	(property "Value" "LM66200DRLR"
+		(at 76.2 114.3 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+		)
+	)
+	(property "Footprint" "cuprio:SOT-583-8"
+		(at 76.2 110.49 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(hide yes)
+		)
+	)
+	(property "Datasheet" "~"
+		(at 76.2 110.49 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(hide yes)
+		)
+	)
+	(property "MPN" "LM66200DRLR"
+	(id 0)
+	(at 76.2 110.49 0)
+	(effects
+		(font
+			(size 1.27 1.27)
+		)
+		(hide yes)
+	)
+)
+	(property "LCSC" "C3235556"
+	(id 1)
+	(at 76.2 110.49 0)
+	(effects
+		(font
+			(size 1.27 1.27)
+		)
+		(hide yes)
+	)
+)
+	(property "Description" "+5V to kit, blocks back-feed from the kit USB"
+	(id 2)
+	(at 76.2 110.49 0)
+	(effects
+		(font
+			(size 1.27 1.27)
+		)
+		(hide yes)
+	)
+)
+	(pin "1"
+	(uuid "f120e7b8-a43f-4acf-9ff7-0290f82df76a")
+)
+	(pin "2"
+	(uuid "dda42399-7dde-4bb4-8bd5-85a573416af6")
+)
+	(pin "3"
+	(uuid "56f9051f-2c1b-4806-a929-384e2279a3f9")
+)
+	(pin "4"
+	(uuid "4299ec8e-e077-4454-8fee-b3640da2df35")
+)
+	(pin "5"
+	(uuid "8c44a2f2-ae3b-41ab-b43c-f8f9e53d85b0")
+)
+	(pin "6"
+	(uuid "483eff0b-39b2-41de-908b-9a1db0dc62f9")
+)
+	(pin "7"
+	(uuid "2e3ff711-2789-420d-80cb-3919fefd9c88")
+)
+	(pin "8"
+	(uuid "766df881-51c5-4f78-8bc3-7dc6f3c6a51f")
+)
+	(instances
+		(project "Door_face_terminal"
+			(path "/9e22e299-5bbf-4a0a-8f8b-7523c1fed5d3/4c1a99ad-fde6-4ac2-865a-cd27dfcfb890"
+				(reference "U8")
+				(unit 1)
+			)
+		)
+		(project "Door_face_terminal"
+			(path "/9e22e299-5bbf-4a0a-8f8b-7523c1fed5d3/4c1a99ad-fde6-4ac2-865a-cd27dfcfb890"
+				(reference "U8")
+				(unit 1)
+			)
+		)
+	)
+)
+	(symbol
+	(lib_name "CC0603KRX7R9BB104_2")
+	(lib_id "cuprio:CC0603KRX7R9BB104_2")
+	(at 40.64 110.49 0)
+	(unit 1)
+	(exclude_from_sim no)
+	(in_bom yes)
+	(on_board yes)
+	(dnp no)
+	(uuid "cf0db9d6-2571-48c7-8148-1e9b2d8d0a91")
+	(property "Reference" "C30"
+		(at 40.64 106.68 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+		)
+	)
+	(property "Value" "CL10A105KB8NNNC"
+		(at 40.64 114.3 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+		)
+	)
+	(property "Footprint" "cuprio:C0603_C13"
+		(at 40.64 110.49 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(hide yes)
+		)
+	)
+	(property "Datasheet" "~"
+		(at 40.64 110.49 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(hide yes)
+		)
+	)
+	(property "MPN" "CL10A105KB8NNNC"
+	(id 0)
+	(at 40.64 110.49 0)
+	(effects
+		(font
+			(size 1.27 1.27)
+		)
+		(hide yes)
+	)
+)
+	(property "LCSC" "C15849"
+	(id 1)
+	(at 40.64 110.49 0)
+	(effects
+		(font
+			(size 1.27 1.27)
+		)
+		(hide yes)
+	)
+)
+	(pin "1"
+	(uuid "7f0eb83f-0d89-4804-89ba-3f4bc701e071")
+)
+	(pin "2"
+	(uuid "556ea904-f457-4c6c-8fc8-7a8d475caf15")
+)
+	(instances
+		(project "Door_face_terminal"
+			(path "/9e22e299-5bbf-4a0a-8f8b-7523c1fed5d3/4c1a99ad-fde6-4ac2-865a-cd27dfcfb890"
+				(reference "C30")
+				(unit 1)
+			)
+		)
+		(project "Door_face_terminal"
+			(path "/9e22e299-5bbf-4a0a-8f8b-7523c1fed5d3/4c1a99ad-fde6-4ac2-865a-cd27dfcfb890"
+				(reference "C30")
+				(unit 1)
+			)
+		)
+	)
+)
+	(symbol
+	(lib_name "CC0603KRX7R9BB104_2")
+	(lib_id "cuprio:CC0603KRX7R9BB104_2")
+	(at 114.3 110.49 0)
+	(unit 1)
+	(exclude_from_sim no)
+	(in_bom yes)
+	(on_board yes)
+	(dnp no)
+	(uuid "230a3688-4629-475b-8f41-15d5070ef922")
+	(property "Reference" "C31"
+		(at 114.3 106.68 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+		)
+	)
+	(property "Value" "CL10A105KB8NNNC"
+		(at 114.3 114.3 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+		)
+	)
+	(property "Footprint" "cuprio:C0603_C13"
+		(at 114.3 110.49 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(hide yes)
+		)
+	)
+	(property "Datasheet" "~"
+		(at 114.3 110.49 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(hide yes)
+		)
+	)
+	(property "MPN" "CL10A105KB8NNNC"
+	(id 0)
+	(at 114.3 110.49 0)
+	(effects
+		(font
+			(size 1.27 1.27)
+		)
+		(hide yes)
+	)
+)
+	(property "LCSC" "C15849"
+	(id 1)
+	(at 114.3 110.49 0)
+	(effects
+		(font
+			(size 1.27 1.27)
+		)
+		(hide yes)
+	)
+)
+	(pin "1"
+	(uuid "cba408a7-dd2d-440a-b27c-0d16274d1e8a")
+)
+	(pin "2"
+	(uuid "1715bc7d-0cb7-4eef-b3f2-ce149ea2b460")
+)
+	(instances
+		(project "Door_face_terminal"
+			(path "/9e22e299-5bbf-4a0a-8f8b-7523c1fed5d3/4c1a99ad-fde6-4ac2-865a-cd27dfcfb890"
+				(reference "C31")
+				(unit 1)
+			)
+		)
+		(project "Door_face_terminal"
+			(path "/9e22e299-5bbf-4a0a-8f8b-7523c1fed5d3/4c1a99ad-fde6-4ac2-865a-cd27dfcfb890"
+				(reference "C31")
+				(unit 1)
+			)
+		)
+	)
+)
+	(symbol
+	(lib_name "0603WAF4701T5E")
+	(lib_id "cuprio:0603WAF4701T5E")
+	(at 139.7 110.49 0)
+	(unit 1)
+	(exclude_from_sim no)
+	(in_bom yes)
+	(on_board yes)
+	(dnp no)
+	(uuid "9380a483-b907-4d76-9d0b-9ffd05c81dd0")
+	(property "Reference" "R27"
+		(at 139.7 106.68 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+		)
+	)
+	(property "Value" "0603WAF1003T5E"
+		(at 139.7 114.3 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+		)
+	)
+	(property "Footprint" "cuprio:R0603_R10"
+		(at 139.7 110.49 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(hide yes)
+		)
+	)
+	(property "Datasheet" "~"
+		(at 139.7 110.49 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(hide yes)
+		)
+	)
+	(property "MPN" "0603WAF1003T5E"
+	(id 0)
+	(at 139.7 110.49 0)
+	(effects
+		(font
+			(size 1.27 1.27)
+		)
+		(hide yes)
+	)
+)
+	(property "LCSC" "C25803"
+	(id 1)
+	(at 139.7 110.49 0)
+	(effects
+		(font
+			(size 1.27 1.27)
+		)
+		(hide yes)
+	)
+)
+	(pin "1"
+	(uuid "fed29e56-821e-4100-8994-018d8cd69a06")
+)
+	(pin "2"
+	(uuid "92fab3b0-8bad-42eb-bb41-75e775b8eae7")
+)
+	(instances
+		(project "Door_face_terminal"
+			(path "/9e22e299-5bbf-4a0a-8f8b-7523c1fed5d3/4c1a99ad-fde6-4ac2-865a-cd27dfcfb890"
+				(reference "R27")
+				(unit 1)
+			)
+		)
+		(project "Door_face_terminal"
+			(path "/9e22e299-5bbf-4a0a-8f8b-7523c1fed5d3/4c1a99ad-fde6-4ac2-865a-cd27dfcfb890"
+				(reference "R27")
+				(unit 1)
+			)
+		)
+	)
+)
 	(sheet_instances
 		(path "/"
 			(page "1")

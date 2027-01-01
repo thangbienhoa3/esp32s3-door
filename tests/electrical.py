@@ -56,6 +56,23 @@ def check_copper(hinh, rong):
             result("KN-DAY-MANH", "WARN" if manh else "PASS", "; ".join(manh) or f"Không có dây dưới {DAY_MIN:g} mm")]
 
 
+def trace_rise(amps, width, thick):
+    """Độ tăng nhiệt (°C) của dây lớp ngoài theo IPC-2221: I = 0,048 × ΔT^0,44 × A^0,725, A tính bằng mil²."""
+    return (amps / (0.048 * (width * thick / 0.0254 ** 2) ** 0.725)) ** (1 / 0.44)
+
+
+def check_trace_heat(dm, rong):
+    """Lấy bề rộng mảnh nhất, kể cả đoạn thắt ngắn. Không tính via, mảng đồng và nhiệt từ linh kiện bên cạnh."""
+    d = dm["trace_currents"]
+    thieu = sorted(set(d["amps"]) - set(rong))
+    if thieu:
+        return [result("KN-DAY-NHIET", "FAIL", f"không có dây: {', '.join(thieu)}", source=d["nguon"])]
+    nong = {n: trace_rise(a, min(rong[n]), d["copper_mm"]) for n, a in d["amps"].items()}
+    qua = [n for n in nong if not nong[n] <= d["max_rise_c"]]
+    ke = lambda ns: "; ".join(f"{n} {d['amps'][n]:g} A, {min(rong[n]):g} mm: +{nong[n]:.1f} °C" for n in ns)
+    return [result("KN-DAY-NHIET", "FAIL" if qua else "PASS", f"{ke(qua or [max(nong, key=nong.get)])} (cho phép {d['max_rise_c']} °C)", source=d["nguon"])]
+
+
 def check_ratings(dm, mpn):
     ra = []
     for d in dm["ratings"]:
@@ -74,7 +91,8 @@ def check_ratings(dm, mpn):
 
 def run(root=GOC):
     dm, mpn, chan = load_design(root)
-    return check_pins(dm, chan) + check_copper(*copper.read_copper(ET.parse(root / f"{TEN}-ipc2581.xml").getroot())) + check_ratings(dm, mpn)
+    hinh, rong = copper.read_copper(ET.parse(root / f"{TEN}-ipc2581.xml").getroot())
+    return check_pins(dm, chan) + check_copper(hinh, rong) + check_trace_heat(dm, rong) + check_ratings(dm, mpn)
 
 
 if __name__ == "__main__":

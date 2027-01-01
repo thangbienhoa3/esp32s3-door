@@ -258,6 +258,30 @@
 			(value "MPZ2012S101AT000")
 			(footprint "cuprio:L0805_FB1")
 		)
+		(path "/9e22e299-5bbf-4a0a-8f8b-7523c1fed5d3/4c1a99ad-fde6-4ac2-865a-cd27dfcfb890/4ea09c82-a4ea-487e-b926-14169576f87b"
+			(reference "U8")
+			(unit 1)
+			(value "LM66200DRLR")
+			(footprint "cuprio:SOT-583-8")
+		)
+		(path "/9e22e299-5bbf-4a0a-8f8b-7523c1fed5d3/4c1a99ad-fde6-4ac2-865a-cd27dfcfb890/cf0db9d6-2571-48c7-8148-1e9b2d8d0a91"
+			(reference "C30")
+			(unit 1)
+			(value "CL10A105KB8NNNC")
+			(footprint "cuprio:C0603_C13")
+		)
+		(path "/9e22e299-5bbf-4a0a-8f8b-7523c1fed5d3/4c1a99ad-fde6-4ac2-865a-cd27dfcfb890/230a3688-4629-475b-8f41-15d5070ef922"
+			(reference "C31")
+			(unit 1)
+			(value "CL10A105KB8NNNC")
+			(footprint "cuprio:C0603_C13")
+		)
+		(path "/9e22e299-5bbf-4a0a-8f8b-7523c1fed5d3/4c1a99ad-fde6-4ac2-865a-cd27dfcfb890/9380a483-b907-4d76-9d0b-9ffd05c81dd0"
+			(reference "R27")
+			(unit 1)
+			(value "0603WAF1003T5E")
+			(footprint "cuprio:R0603_R10")
+		)
 )
 	(sheet_instances
 		(path "/"

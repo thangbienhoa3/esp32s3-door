@@ -116,6 +116,7 @@ Nguồn: [bản vẽ MSP4031](../datasheets/man-hinh/MSP4031_size.pdf), cùng th
 | U5 | 1=GND 2=VIN 3=VIN 4=- 5=FB_5V 6=VCC_5V 7=BST 8=SW 9=GND | LMR33630 bản DDA tr. 5. Chân 3 (EN) nối thẳng VIN, chân 4 (PG) để hở, chân 9 là tấm tản nhiệt, phải hàn xuống GND |
 | U6 | 1=RS485_RX 2=RS485_DE 3=RS485_DE 4=RS485_TX 5=GND 6=RS485_A 7=RS485_B 8=+3V3 | SP3485 tr. 4 |
 | U7 | 1=12V_IN 2=12V_IN 3=12V_IN 4=- 5=EF_RTN 6=- 7=- 8=EF_RTN 9=GND 10=- 11=EF_ILIM 12=- 13=- 14=- 15=12V_P 16=12V_P 17=EF_RTN | TPS26600 (TI SLVSDG2G) tr. 7, 19, 26, 37. Chân 17 là pad giữa. EF_RTN là đảo đồng riêng, **không được nối GND**: nối vào thì mất chống ngược cực |
+| U8 | 1=GND 2=KIT_5V 3=+5V 4=GND 5=GND 6=GND 7=KIT_5V 8=IDEAL_ST | LM66200 tr. 3. Chặn 5 V từ USB kit chạy ngược. Chân 4 (ON) nối GND là luôn bật, chân 6 (VIN2) không dùng nên nối GND |
 | D5 | 1=RS485_A 2=RS485_B 3=GND | SM712 tr. 1 |
 | J4 | 1=12V_IN 2=GND 3=RS485_A_IN 4=RS485_B_IN | Thiết kế, qua F1, F2 rồi mới tới RS485_A, RS485_B |
 | J5 | 1=GND 2=+3V3 3=KIT_SDA 4=KIT_SCL | Chừa cho cảm biến I2C, bus riêng của kit; trở kéo lên 2,2 kΩ có sẵn trên kit (R48, R50) |
@@ -129,7 +130,7 @@ Nguồn: [bản vẽ MSP4031](../datasheets/man-hinh/MSP4031_size.pdf), cùng th
 | GT-01 | MPN của từng linh kiện đúng như bảng dưới | Chặn |
 | GT-02 | Giải mã trị số ngay từ MPN của R, C (ví dụ `1002` là 10 kΩ, `106` là 10 µF), rồi so với cột Giá trị. Bắt được cả khi bảng ghi sai | Chặn |
 | GT-03 | Hai đầu một linh kiện hai chân không cùng net | Chặn |
-| GT-04 | Diode đúng chiều: D3 cực âm ở KIT_5V. Chân 1 là cực âm | Chặn |
+| GT-04 | U8 (diode lý tưởng) đúng chiều: VIN1 (chân 3) ở +5V, VOUT (chân 2, 7) ở KIT_5V | Chặn |
 | GT-05 | Net nối tới GPIO của kit không được có trở kéo lên nguồn trên 3,3 V. Script tự lần qua R, FB, L, D tới net nguồn, không dựa vào bảng. Net nguồn nhận theo tên có từ 4 V trở lên, hoặc VIN, VBUS, SW, BST, SNUB. Theo [datasheet ESP32-P4, tr. 89](https://documentation.espressif.com/esp32-p4_datasheet_en.pdf#page=89), VIH tối đa bằng VDD của miền GPIO tương ứng cộng 0,3 V | Chặn |
 | GT-06 | Linh kiện có mã LCSC thì cùng một MPN phải cùng một mã, và ngược lại | Chặn |
 
@@ -137,8 +138,10 @@ Nguồn: [bản vẽ MSP4031](../datasheets/man-hinh/MSP4031_size.pdf), cùng th
 |---|---|---|---|---|---|
 | D4 | SMBJ15CA | TVS 15 V hai chiều | 12V_IN | GND | Chống xung đầu vào, thiết kế |
 | C26 | CL10A105KB8NNNC | 1 µF | 12V_IN | GND | Tụ sát chân IN của U7, thiết kế |
-| R24 | 0603WAF1202T5E | 12 kΩ | EF_ILIM | EF_RTN | Giới hạn dòng 0,95–1,05 A: TPS26600 tr. 7 |
-| D3 | SSL34 | Schottky | KIT_5V | +5V | Chặn 5 V từ USB kit, thiết kế |
+| R24 | 0603WAF1202T5E | 12 kΩ | EF_ILIM | EF_RTN | MODE hở, cầu dao tự thử lại. TPS26600 tr. 7–9, 22–23 |
+| C30 | CL10A105KB8NNNC | 1 µF | +5V | GND | Tụ vào của U8: LM66200 tr. 13, 1 µF |
+| C31 | CL10A105KB8NNNC | 1 µF | KIT_5V | GND | Tụ ra của U8: LM66200 tr. 9, ít nhất 0,1 µF |
+| R27 | 0603WAF1003T5E | 100 kΩ | IDEAL_ST | +5V | Kéo lên chân ST cực máng hở: LM66200 tr. 3, 10 |
 | FB1 | MPZ2012S101AT000 | Hạt ferrite | 12V_P | VIN | Lọc nhiễu, thiết kế |
 | C1 | CL10B224KB8NNNC | 220 nF | VIN | GND | Lọc cao tần sát chân VIN: LMR33630 tr. 23, bắt buộc 220 nF 50 V X7R |
 | C2 | CL31A106KBHNNNE | 10 µF | VIN | GND | LMR33630 tr. 20: CIN 10 µF |
@@ -182,6 +185,7 @@ Nguồn: [bản vẽ MSP4031](../datasheets/man-hinh/MSP4031_size.pdf), cùng th
 | U5 | LMR33630ADDAR |
 | U6 | SP3485EN-L/TR |
 | U7 | TPS26600PWPR |
+| U8 | LM66200DRLR |
 | D5 | SM712 |
 | J3 | XF2M-1415-1A |
 | J4 | WJ15EDGRC-3.81-04P-14-00A |
@@ -215,6 +219,10 @@ Công tắc D2F-01L cần tối thiểu 1 mA ở 5 V (datasheet tr. 2). Đườn
 
 ### Thử tải nguồn P4
 
+Dùng [cáp bốn lõi 1 m](pinmap.md#j4-cáp-ra-bộ-trong-nhà). Kiểm tra hai phích có cùng thứ tự chân và lỗ luồn vừa đầu phích. Đo điện trở vòng, kể cả tiếp điểm. Trong `tests/simulate.py`, kiểm RS-485 ở 115200 baud với đôi xoắn 120 Ω, giả định mỗi lõi 24 AWG, trễ 5 ns/m. Điện áp vi sai giữa bit phải đúng dấu và có biên độ ít nhất 0,2 V.
+
+CI chạy `MP-J4-1M` trong `tests/power_scenarios.py`. Nguồn 12 V qua 0,1 Ω và hai lõi nguồn 22 AWG dài 1 m (cả vòng 0,106 Ω), kit 1 A quy đổi, U3 0,30 A, tải đều. Yêu cầu J4 luôn trong 9–15 V, dòng vào dưới 0,95 A, kit từ 4,5 V, +5V từ 4,70 V và không vượt ngưỡng ngắt ước tính liên tục 4 ms. Đọc riêng `MP-TAI-NHAY` và `MP-CAU-DAO` trước khi kết luận. Đo lại khi khởi động, khi khoá hút và trong hộp nóng. Xem [kết quả MACH-4](../tien-do/report.md#mach-4).
+
 Chạy `python3 tests/logic.py` với các điểm tải [CT-05 đến CT-08](../specs/2026-12-27-tach-relay-vao-trong-nha-design.md). Kiểm dòng vào dưới 0,95 A và điện áp ở cả ba chân cấp kit. Hai ca đối chứng yêu cầu 2 A kiểm khả năng phát hiện sụt áp ở 9 V và vượt dòng ở 12 V theo mô hình hiệu suất 90%. Khi hai ca này báo đạt, chương trình đã **phát hiện quá tải**. CT-12 vẫn phải đo tại kit sau cáp.
 
 ## 6. ESP32-P4
@@ -225,7 +233,7 @@ Ngày 30/12/2026 bổ sung kiểm tra tĩnh cho [25 quy tắc P4-NANO](quy-tac-e
 
 | Mã | Phần kiểm tự động | Tham số từ JSON | Phần còn phải xác minh |
 |---|---|---|---|
-| PWR-01 | D3 nối đúng chiều tới J10.2, J10.4 và J12.1 | KIT_5V → D3.1 J10.2 J10.4 J12.1<br>+5V → D3.2 | Dòng và áp thực tại kit |
+| PWR-01 | U8 nối đúng chiều tới J10.2, J10.4 và J12.1, ON nối GND nên luôn bật | KIT_5V → U8.2 U8.7 J10.2 J10.4 J12.1<br>+5V → U8.3<br>GND → U8.1 U8.4 U8.5 U8.6 | Dòng và áp thực tại kit |
 | PWR-02 | D4 và C26 1 µF trước U7, C3 10 µF sau U7 | 12V_IN → J4.1 D4.1 C26.1 U7.1 U7.2 U7.3<br>12V_P → U7.15 U7.16 C3.1<br>GND → J4.2 D4.2 C26.2 C3.2<br>C26 1 µF<br>C3 10 µF | Xung cắm nóng, nhiễu |
 | PWR-04 | Lần đường kéo lên như GT-05, kể cả vị trí dự phòng chưa lắp. Kiểm thêm tên nguồn trên 3,3 V (ví dụ +3V8), U3 đúng bản 3,3 V và điện áp cực đại của U3 không vượt 3,6 V với GPIO cấp 3,3 V. | U3 ≤ 3,6 V | Miền nguồn thực tế, cấp USB đơn lẻ, module ngoài |
 | BOOT-01 | J10.8, J10.10 và J10.26 để trống | Để trống J10.8 J10.10 J10.26 | Mức chân lúc reset và thời gian giữ |
@@ -269,6 +277,12 @@ KiCad kiểm riêng vành đồng của U7.17 bằng quy tắc `U7 thermal PTH a
 
 Net khác: tối thiểu 0,2 mm, không cho thắt.
 
+`tests/electrical.py` (mã `KN-DAY-NHIET`) tính độ tăng nhiệt của tám net trên theo IPC-2221 từ dòng trong `dinh-muc.json`, cho phép tối đa 20 °C. Giả định đồng 1 oz (35 µm), chưa tính via và nhiệt từ linh kiện bên cạnh.
+
+### Giới hạn gia công JLCPCB
+
+`tests/jlcpcb.py` (11 mã `JLC-*`) so file xuất với [thông số JLCPCB công bố](https://jlcpcb.com/capabilities/pcb-capabilities), đọc ngày 01/01/2027, cho FR-4 2 lớp, 1,6 mm, đồng 1 oz. Ngưỡng nằm ở mục `jlcpcb` của `dinh-muc.json`; xưởng đổi thông số thì sửa ở đó. Khe đồng lấy 0,15 mm (mức giữa hai pad SMD) cho mọi loại đồng, chặt hơn mức 0,10 mm giữa hai dây. Lỗ chân và via cạnh nhau lấy mức 0,20 mm của via, vì JLCPCB không ghi riêng trường hợp này. `JLC-GIA`, `JLC-MASK`, `JLC-IN` chỉ cảnh báo. Chưa kiểm: chiều cao chữ in (tối thiểu 1,0 mm), tồn kho linh kiện, chân 1 và góc xoay khi hàn.
+
 ## 8. File gửi xưởng
 
 | Mã | Yêu cầu | Mức |
@@ -292,7 +306,7 @@ Net khác: tối thiểu 0,2 mm, không cho thắt.
 | KC-01 | Bản đúng khác (bộ trở tamper 1 kΩ / 510 Ω / 330 Ω trong bản sao) không báo lỗi nào | Chặn |
 | KC-02 | Bản hiện tại phải có 0 lỗi và 0 cảnh báo, kể cả DR-03. Mọi thay đổi kết quả phải giải thích được | Chặn |
 | KC-03 | Mỗi mã tự động ở nhóm 1–8 có ít nhất một lỗi cài riêng, và lỗi đó phải làm **đúng mã ấy** báo đỏ | Chặn |
-| KC-04 | Bảy lỗi đã thử đều bị bắt: U3 thành bản 5 V; R14 lên +5V; D3 ngược; sơ đồ khác PCB; mất C17 trên PCB; U3 nối đầu ra vào +5V. Lỗi thứ bảy: dây +5V còn 0,2 mm (DR-06) | Chặn |
+| KC-04 | Bảy lỗi đã thử đều bị bắt: U3 thành bản 5 V; R14 lên +5V; U8 ngược; sơ đồ khác PCB; mất C17 trên PCB; U3 nối đầu ra vào +5V. Lỗi thứ bảy: dây +5V còn 0,2 mm (DR-06) | Chặn |
 | KC-05 | Thiếu file, file rỗng, XML hỏng: báo lỗi rõ tên file, mã thoát khác 0, không báo đạt | Chặn |
 | KC-06 | Cài lỗi trên bản sao trong thư mục tạm. Mã SHA-256 của `devkit/` và `fab/devkit/` không đổi sau khi chạy | Chặn |
 

@@ -4,11 +4,22 @@
     "U6": {"nguon": "SP3485 tr. 4", "1": "tri_state", "2": "input", "3": "input", "4": "input", "5": "power_in", "6": "bidirectional", "7": "bidirectional", "8": "power_in"}
   },
   "net_sources": {"12V_IN": "J4 chân 1", "GND": "J4 chân 2"},
+  "trace_currents": {
+    "nguon": "IPC-2221 lớp ngoài, đồng 35 µm (GIẢ ĐỊNH 1 oz, xưởng xác nhận ở MACH-12); dòng lấy từ CT-05, CT-06 và R24",
+    "max_rise_c": 20, "copper_mm": 0.035,
+    "amps": {"12V_IN": 1.05, "12V_P": 1.05, "VIN": 1.05, "SW": 2.0, "+5V": 2.0, "KIT_5V": 2.0, "+3V3": 0.37, "LCD_VCC": 0.37}
+  },
+  "jlcpcb": {
+    "nguon": "https://jlcpcb.com/capabilities/pcb-capabilities, đọc 01/01/2027, FR-4 2 lớp 1,6 mm đồng 1 oz",
+    "track": 0.10, "copper_gap": 0.15, "pth": [0.15, 6.3], "npth": [0.5, 6.3], "via_ring": 0.05, "pth_ring": 0.18,
+    "hole_to_hole": 0.2, "pth_to_pth": 0.45, "hole_to_copper": {"VIA": 0.2, "PLATED": 0.28, "NONPLATED": 0.2},
+    "edge": 0.2, "size": [3, 600, 670], "mask_gap": 0.10, "silk_width": 0.15, "silk_to_pad": 0.15
+  },
   "ratings": [
     {"id": "DM-FB1-DONG", "ref": "FB1", "mpn": "MPZ2012S101AT000", "metric": "Dòng liên tục khi thân dưới 85 °C", "unit": "A", "observed": 0.95, "limit": 4.0, "basis": "CT-07: board được phép lấy tới 0,95 A", "source": "FB1_MPZ2012S101AT000_C15957.pdf tr. 1"},
     {"id": "DM-L1-DONG", "ref": "L1", "mpn": "SWPA6045S4R7MT", "metric": "Dòng làm nóng thêm 40 °C", "unit": "A", "observed": 2.0, "limit": 3.3, "basis": "CT-05: trần 2,0 A trên +5V", "source": "L1_SWPA6045S4R7MT_C78804.pdf tr. 10"},
     {"id": "DM-L1-BAO-HOA", "ref": "L1", "mpn": "SWPA6045S4R7MT", "metric": "Dòng bão hoà", "unit": "A", "observed": 4.1, "limit": 4.97, "basis": "Giới hạn dòng đáy lớn nhất của U5 (LMR33630 tr. 7)", "source": "L1_SWPA6045S4R7MT_C78804.pdf tr. 10"},
-    {"id": "DM-D3-DONG", "ref": "D3", "mpn": "SSL34", "metric": "Dòng trung bình khi vỏ 125 °C", "unit": "A", "observed": null, "limit": 1.5, "basis": "Dòng thật của kit, đo ở MUA-8", "source": "D3_SSL34_C382787.pdf tr. 2, đọc đồ thị"},
+    {"id": "DM-U8-DONG", "ref": "U8", "mpn": "LM66200DRLR", "metric": "Dòng liên tục", "unit": "A", "observed": 1.7, "limit": 2.5, "basis": "CT-05: 2,0 A trên +5V trừ 0,3 A của U3; dòng thật đo ở MUA-8", "source": "U8_LM66200DRLR_C3235556.pdf tr. 1, 4"},
     {"id": "DM-U3-DONG", "ref": "U3", "mpn": "AMS1117-3.3", "metric": "Dòng ra", "unit": "A", "observed": 0.37, "limit": 0.8, "basis": "CT-06: tối đa 0,37 A", "source": "U3_AMS1117-3.3_C6186.pdf tr. 3, chú thích 4"},
     {"id": "DM-U5-DONG", "ref": "U5", "mpn": "LMR33630ADDAR", "metric": "Dòng ra", "unit": "A", "observed": 2.0, "limit": 3.0, "basis": "CT-05: trần 2,0 A trên +5V", "source": "U5_LMR33630ADDAR_C841384.pdf tr. 6"},
     {"id": "DM-J4-DONG", "ref": "J4", "mpn": "WJ15EDGRC-3.81-04P-14-00A", "metric": "Dòng mỗi chân", "unit": "A", "observed": 0.95, "limit": 7.0, "basis": "CT-07", "source": "J4_WJ15EDGRC-3.81-4P_C7245.pdf tr. 1, mức IEC"},
@@ -16,6 +27,6 @@
   ],
   "known": {
     "MP-CAU-DAO": {"mpn": {"U7": "TPS26600PWPR", "R24": "0603WAF1202T5E"}, "viec": "MACH-4"},
-    "MP-TAI-NHAY": {"mpn": {"D3": "SSL34", "U5": "LMR33630ADDAR"}, "viec": "MACH-3"}
+    "MP-TAI-NHAY": {"mpn": {"U8": "LM66200DRLR", "U5": "LMR33630ADDAR"}, "viec": "MACH-3"}
   }
 }

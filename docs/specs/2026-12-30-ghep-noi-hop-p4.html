@@ -41,10 +41,10 @@ td{padding:11px 14px 11px 0;border-bottom:1px solid var(--ke);vertical-align:top
  <div id="khung"><canvas id="c" aria-label="Mô hình 3D hộp khoá cửa, kéo để xoay"></canvas><p id="cho">Đang tải mô hình 3D…</p><div id="dau"></div><div id="zoom"><button id="gan" aria-label="Phóng to">+</button><button id="xa" aria-label="Thu nhỏ">−</button></div><div id="day" role="group" aria-label="Chọn một sợi dây để xem đường đi"></div></div>
  <aside><h1>Ghép nối hộp khoá cửa</h1><div id="noi" aria-live="polite"><p id="nhom"></p><h3 id="ten"></h3><div id="ta"></div></div><div id="thanh"></div><div class="hai"><button id="lui">Lùi</button><button id="toi">Bước tiếp</button></div></aside>
 </div>
-<section><h2>Thợ ở cửa chỉ đấu bốn dây, không mở nắp</h2>
-<p>Mọi cáp trong hộp cắm sẵn ở nhà. Từ J4 có một đuôi dây ngắn chui ra lưng hộp, cuối đuôi là phích xanh bốn cực. Thợ vặn bốn lõi cáp tường vào nửa phích còn lại rồi đẩy hai nửa vào nhau. Hai nửa phích dán cùng bảng màu này.</p>
+<section><h2>Cắm phích bốn cực ở lưng hộp</h2>
+<p>Mọi cáp trong hộp cắm sẵn ở nhà. Từ J4 có một đuôi dây ngắn chui ra lưng hộp, cuối đuôi là phích xanh bốn cực. Dùng cáp 1 m lắp phích sẵn, kiểm tra lỗ xuyên tường đủ rộng để luồn phích. Hai nửa phích dán cùng bảng màu này.</p>
 <div class="chan" id="chan"></div>
-<p class="phu">Màu lõi theo cáp mạng CAT5e là đề xuất. Hai đôi xanh lá và nâu không dùng: gập lại, bọc ống co nhiệt. Đo đúng 12 V và đúng cực ở phích trước khi nối vào hộp.</p></section>
+<p class="phu">Hai hộp lắp hai phía tường, nối bằng cáp bốn lõi dài khoảng 1 m tính cả phần dây chừa để thao tác. Lắp sẵn hai phích bốn cực tương thích, nối thẳng 1–1, 2–2, 3–3, 4–4. Hai lõi nguồn đồng 22 AWG đi vào chân 1 (+12 V, cam) và 2 (GND, trắng cam). Đôi xoắn RS-485 120 Ω dùng chân 3 (A, xanh dương) và 4 (B, trắng xanh dương). Màu dây chỉ để minh hoạ. Ngắt điện, kiểm thông mạch theo số chân và kiểm tra cực tính trước khi cắm vào hộp. Đo đúng 12 V và đúng cực ở phích trước khi nối vào hộp.</p></section>
 <section><h2>Mỗi sợi một tên, hai đầu dán cùng một nhãn</h2>
 <p>Người cắm chỉ cần tìm chỗ có cùng tên. Màu giúp nhìn nhanh, chữ mới là dấu chính. Trên cáp thật chỉ nhãn có màu; mô hình tô cả sợi cho dễ thấy.</p>
 <div class="scroll"><table class="stack"><thead><tr><th>Nhãn</th><th>Đầu này</th><th>Đầu kia</th><th>Loại dây</th><th>Đường đi và chỗ giữ</th></tr></thead><tbody id="bang"></tbody></table></div>
@@ -82,7 +82,7 @@ const BUOC=[
  {n:RA,t:'Cắm đuôi dây J4 ra lưng hộp',ta:['Phích xanh cắm vào J4, bốn dây chui qua lỗ lưng có gioăng cao su.','Siết dây rút vào cột giữ, để kéo cáp tường không kéo tới PCB.'],cam:[150,-60,190,5,-45]},
  {n:RA,t:'Nối camera, nối màn, đóng nắp',ta:['Móc nắp vào mép trên. Cắm cáp CAM trước.','Hé đáy nắp 15°, luồn tay từ dưới lên cắm cáp MÀN vào J3 rồi gạt khoá.','Đóng nắp, siết hai vít M3 ở cạnh dưới.','Muốn mở hẳn nắp thì phải rút cáp MÀN ở J3 trước.'],cam:[-260,-10,170,0,0]},
  {n:CUA,t:'Bắt tấm gá lên tường',ta:['Kéo cáp từ đế âm qua lỗ của tấm gá, để dư khoảng 15 cm.','Bắt vít tường, hai móc nằm phía trên.'],cam:[-150,60,300,0,0]},
- {n:CUA,t:'Đấu bốn dây vào phích xanh',ta:['Vặn bốn lõi theo bảng màu dán trên phích.','Đo 12 V ở phích rồi ngắt điện.','Đẩy phích vào đuôi dây ở lưng hộp. Không phải mở nắp.'],cam:[-330,60,95,0,-15,22]},
+ {n:CUA,t:'Cắm cáp 1 m',ta:['Ngắt nguồn. Kiểm tra thông mạch từng chân từ đầu này sang đầu kia.','Đo 12 V ở phích rồi ngắt điện.','Đẩy phích vào đuôi dây ở lưng hộp. Không phải mở nắp.'],cam:[-330,60,95,0,-15,22]},
  {n:CUA,t:'Treo hộp và siết hai vít',ta:['Nhét phích và dây dư vào đế âm.','Móc hộp vào hai móc trên, ngả đáy vào tường.','Siết hai vít M3 ở cạnh dưới, bật điện.'],cam:[-250,60,230,0,0]},
 ];
 const MAU_DAY=[['1','12 V','Cam','#e8760c'],['2','GND','Trắng cam','linear-gradient(90deg,#fff 0 25%,#e8760c 25% 50%,#fff 50% 75%,#e8760c 75%)'],['3','RS-485 A','Xanh dương','#1f5fc4'],['4','RS-485 B','Trắng xanh dương','linear-gradient(90deg,#fff 0 25%,#1f5fc4 25% 50%,#fff 50% 75%,#1f5fc4 75%)']];

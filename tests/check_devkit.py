@@ -43,7 +43,7 @@ DA_TAT = {"erc": {"single_global_label", "four_way_junction", "simulation_model_
                   "footprint_filters_mismatch", "pth_inside_courtyard", "npth_inside_courtyard", "footprint_type_mismatch"}}
 RONG_KHAC, THAT_MAX = 0.2, 2.0  # mm (DR-06)
 # Điện áp cao nhất của net có tụ (SX-05)
-AP_MAX = {"GND": 0, "12V_IN": 15, "12V_P": 15, "VIN": 15, "SNUB": 15, "+5V": 5.261, "+3V3": 3.399, "LCD_VCC": 3.399, "TAMPER": 3.399,
+AP_MAX = {"GND": 0, "12V_IN": 15, "12V_P": 15, "VIN": 15, "SNUB": 15, "+5V": 5.261, "KIT_5V": 5.5, "+3V3": 3.399, "LCD_VCC": 3.399, "TAMPER": 3.399,
           "VCC_5V": 5.5, "RS485_TERM": 15, "RS485_B": 15}  # VCC: LMR33630 tr. 6; RS485_*: đấu nhầm 12 V
 AP_BST = 6.0  # BST so với SW, LMR33630 tr. 6 cho tối đa 5,5 V
 AP_SAMSUNG = {"R": 4, "Q": 6.3, "P": 10, "O": 16, "A": 25, "L": 35, "B": 50, "C": 100}
@@ -52,7 +52,7 @@ AP_YAGEO = {"5": 6.3, "6": 10, "7": 16, "8": 25, "9": 50, "0": 100}
 KEP = {"SMBJ12CA": 19.9, "SMBJ13CA": 21.5, "SMBJ14CA": 23.2, "SMBJ15CA": 24.4, "SMBJ16CA": 26.0, "SMBJ17CA": 27.6, "SMBJ18CA": 29.2, "SMBJ19CA": 30.8, "SMBJ20CA": 32.4, "SMBJ22CA": 35.5}
 # (mẫu MPN, đầu tên footprint) (SX-07)
 CO = [(r"0603WA", "R0603"), (r"CL10|CC0603", "C0603"), (r"CL21", "C0805"), (r"CL31", "C1206"), (r"MPZ2012", "L0805"),
-      (r"SSL34$", "SMA_"), (r"SMBJ", "SMB_"), (r"SM712$", "SOT-23-3_"), (r"AMS1117-", "SOT-223-3_"),
+      (r"LM66200DRL", "SOT-583-8"), (r"SMBJ", "SMB_"), (r"SM712$", "SOT-23-3_"), (r"AMS1117-", "SOT-223-3_"),
       (r"LMR33630ADDA", "SOIC-8-1EP_3.9x4.9mm"), (r"SP3485EN-L", "SOIC-8_U"), (r"TPS26600PWP", "HTSSOP-16-1EP_4.4x5mm"), (r"SWPA6045S", "IND-SMD_L6.0-W6.0_SWPA6045S"),
       (r"XF2M-1415-1A", "FPC-SMD_14P-P0.50_XF2M-1415-1A"),
       (r"WJ15EDGRC-3\.81-04P", "CONN-TH_WJ15EDGRC-3.81-4P"), (r"B2B-PH-K-S", "CONN-TH_B2B-PH-K-S"), (r"B4B-PH-K-S", "JST_PH_B4B-PH-K_"),
@@ -421,9 +421,9 @@ def run_checks(root):
         cua[r].append(n)
     hai = {r: v for r, v in cua.items() if len(v) == 2}
     loi["GT-03"] += [f"{r}: hai đầu cùng net {v[0]}" for r, v in hai.items() if v[0] == v[1]]
-    for r, k, a in (("D3", "KIT_5V", "+5V"),):
-        if (n1.get((r, "1")), n1.get((r, "2"))) != (k, a):
-            loi["GT-04"].append(f"{r}: cực âm {n1.get((r, '1'))}, cực dương {n1.get((r, '2'))}; cần {k}, {a}")
+    for p, n in (("3", "+5V"), ("2", "KIT_5V"), ("7", "KIT_5V")):
+        if n1.get(("U8", p)) != n:
+            loi["GT-04"].append(f"U8.{p}: {n1.get(('U8', p))}, cần {n}")
     # Đi qua trở, hạt ferrite, cuộn cảm, diode; dừng ở đất và nguồn an toàn
     noi = defaultdict(list)
     for r, (a, b) in hai.items():

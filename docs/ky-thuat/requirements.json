@@ -7,12 +7,13 @@
     "design": {
       "note": "**Cần đo.** MP1658 trên kit tạo 3,3 V cho chip. Không lấy 380 mA làm dòng đầu vào 5 V của kit hoặc tải của U3 trên bo ngoài.",
       "pins": {
-        "KIT_5V": "D3.1 J10.2 J10.4 J12.1",
-        "+5V": "D3.2"
+        "KIT_5V": "U8.2 U8.7 J10.2 J10.4 J12.1",
+        "+5V": "U8.3",
+        "GND": "U8.1 U8.4 U8.5 U8.6"
       }
     },
     "verification": {
-      "static": "D3 nối đúng chiều tới J10.2, J10.4 và J12.1",
+      "static": "U8 nối đúng chiều tới J10.2, J10.4 và J12.1, ON nối GND nên luôn bật",
       "hardware": "Dòng và áp thực tại kit"
     }
   },
@@ -22,7 +23,7 @@
     "source": "SCH, Power Supply",
     "requirement": "Khuyến nghị tụ 10 µF tại mỗi đầu vào nguồn của thiết kế chip.",
     "design": {
-      "note": "**Cần đo.** J4 là đầu vào 12 V của hệ thống. D4 và C26 {C26} nằm trước U7, C3 {C3} nằm sau U7. Không tính C3 như tụ đặt ngay tại J4. Đo xung cắm nóng và nhiễu trước, sau U7.",
+      "note": "**Cần đo.** J4 là đầu vào 12 V của hệ thống. D4 và C26 {C26} nằm trước U7, C3 {C3} nằm sau U7. Không tính C3 như tụ đặt ngay tại J4. Đo xung cắm nóng và nhiễu trước, sau U7. Thử cáp xuyên tường 1 m, hai lõi nguồn đồng 22 AWG và một đôi xoắn RS-485 120 Ω. Kiểm CT-07 và CT-08 ngay tại J4 khi có tải.",
       "pins": {
         "12V_IN": "J4.1 D4.1 C26.1 U7.1 U7.2 U7.3",
         "12V_P": "U7.15 U7.16 C3.1",
@@ -500,7 +501,7 @@
   "GT-04": {
     "severity": "Chặn",
     "source": "Dự án, yêu cầu kiểm thử §4",
-    "requirement": "Diode đúng chiều: D3 cực âm ở KIT_5V. Chân 1 là cực âm",
+    "requirement": "U8 (diode lý tưởng) đúng chiều: VIN1 (chân 3) ở +5V, VOUT (chân 2, 7) ở KIT_5V",
     "verification": {
       "static": "tests/check_devkit.py"
     }
@@ -716,7 +717,7 @@
   "KC-04": {
     "severity": "Chặn",
     "source": "Dự án, yêu cầu kiểm thử §12",
-    "requirement": "Bảy lỗi đã thử đều bị bắt: U3 thành bản 5 V; R14 lên +5V; D3 ngược; sơ đồ khác PCB; mất C17 trên PCB; U3 nối đầu ra vào +5V. Lỗi thứ bảy: dây +5V còn 0,2 mm (DR-06)",
+    "requirement": "Bảy lỗi đã thử đều bị bắt: U3 thành bản 5 V; R14 lên +5V; U8 ngược; sơ đồ khác PCB; mất C17 trên PCB; U3 nối đầu ra vào +5V. Lỗi thứ bảy: dây +5V còn 0,2 mm (DR-06)",
     "verification": {
       "regression": "tests/test_checkers.py"
     }

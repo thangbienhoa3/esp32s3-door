@@ -84,9 +84,22 @@ def touches(a, b, sai=0.001):
     return any(segment_distance(*x, *y) <= r for x in gan(a, b) for y in gan(b, a))
 
 
+def standard_shapes(goc):
+    return {e.get("id"): e[0] for e in goc.iter() if local_tag(e) == "EntryStandard"}
+
+
+def pad_shape(x, chuan, lop):
+    con = {local_tag(y): y for y in x}
+    pts, r = shape_core(chuan[con["StandardPrimitiveRef"].get("id")])
+    goc_xoay = float(con["Xform"].get("rotation", 0)) if "Xform" in con else 0
+    noi = con["Location"]
+    chan = (con["PinRef"].get("componentRef"), con["PinRef"].get("pin")) if "PinRef" in con else None
+    return Shape({lop}, rotate(pts, goc_xoay, float(noi.get("x")), float(noi.get("y"))), r, chan)
+
+
 def read_copper(goc):
     """({net: [Hinh]}, {net: {bề rộng: tổng chiều dài}}) từ gốc cây IPC-2581. Đồng không thuộc net nào nằm ở KHONG_NET."""
-    chuan = {e.get("id"): e[0] for e in goc.iter() if local_tag(e) == "EntryStandard"}
+    chuan = standard_shapes(goc)
     hinh, rong = defaultdict(list), defaultdict(lambda: defaultdict(float))
     for lop in (e for e in goc.iter() if local_tag(e) == "LayerFeature"):
         ten = lop.get("layerRef", "")
@@ -109,12 +122,7 @@ def read_copper(goc):
                     elif local_tag(x) == "Polygon":
                         hinh[net].append(Shape({ten}, [(float(p.get("x")), float(p.get("y"))) for p in x if local_tag(p).startswith("Poly")], 0))
                     elif local_tag(x) == "Pad":
-                        con = {local_tag(y): y for y in x}
-                        pts, r = shape_core(chuan[con["StandardPrimitiveRef"].get("id")])
-                        goc_xoay = float(con["Xform"].get("rotation", 0)) if "Xform" in con else 0
-                        noi = con["Location"]
-                        chan = (con["PinRef"].get("componentRef"), con["PinRef"].get("pin")) if "PinRef" in con else None
-                        hinh[net].append(Shape({ten}, rotate(pts, goc_xoay, float(noi.get("x")), float(noi.get("y"))), r, chan))
+                        hinh[net].append(pad_shape(x, chuan, ten))
     return hinh, rong
 
 
@@ -140,15 +148,15 @@ def connected_groups(hs):
     return sorted(nhom.values(), key=len, reverse=True)
 
 
-def touching_nets(hinh):
-    """[(net a, net b, lớp, (x, y))] của các hình khác net chạm nhau trên cùng lớp; mỗi cặp net ghi một chỗ."""
+def touching_nets(hinh, khe=0):
+    """[(net a, net b, lớp, (x, y))] của các hình khác net cách nhau không quá `khe` trên cùng lớp; mỗi cặp net ghi một chỗ."""
     ds = sorted(((h, n) for n, hs in hinh.items() for h in hs), key=lambda x: x[0].hop[0])
     ra, mo = {}, []
     for h, n in ds:
-        mo = [x for x in mo if x[0].hop[2] >= h.hop[0]]
+        mo = [x for x in mo if x[0].hop[2] + khe >= h.hop[0]]
         for k, m in mo:
             cap = tuple(sorted((m, n)))
-            if m != n and cap not in ra and touches(k, h, 0):
+            if m != n and cap not in ra and touches(k, h, khe):
                 nho = min((k, h), key=lambda x: len(x.pts))
                 ra[cap] = (*cap, "/".join(sorted(k.lop & h.lop)), nho.pts[0])
         mo.append((h, n))

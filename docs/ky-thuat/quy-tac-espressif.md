@@ -25,7 +25,7 @@ Giữ mã cũ để tra lịch sử. **Khớp** chỉ xác nhận những gì đ
 | Mã | Hướng dẫn P4 | Đối chiếu với thiết kế | Nguồn |
 |---|---|---|---|
 | PWR-01 | Nếu dùng một nguồn, Espressif khuyên dùng 3,3 V. Chip cùng flash và PSRAM cần nguồn cấp tối thiểu 380 mA. Tính thêm ngoại vi. | **Cần đo.** MP1658 trên kit tạo 3,3 V cho chip. Không lấy 380 mA làm dòng đầu vào 5 V của kit hoặc tải của U3 trên bo ngoài. | SCH, Power Supply |
-| PWR-02 | Khuyến nghị tụ 10 µF tại mỗi đầu vào nguồn của thiết kế chip. | **Cần đo.** J4 là đầu vào 12 V của hệ thống. D4 và C26 1 µF nằm trước U7, C3 10 µF nằm sau U7. Không tính C3 như tụ đặt ngay tại J4. Đo xung cắm nóng và nhiễu trước, sau U7. | SCH, Power Supply |
+| PWR-02 | Khuyến nghị tụ 10 µF tại mỗi đầu vào nguồn của thiết kế chip. | **Cần đo.** J4 là đầu vào 12 V của hệ thống. D4 và C26 1 µF nằm trước U7, C3 10 µF nằm sau U7. Không tính C3 như tụ đặt ngay tại J4. Đo xung cắm nóng và nhiễu trước, sau U7. Thử cáp xuyên tường 1 m, hai lõi nguồn đồng 22 AWG và một đôi xoắn RS-485 120 Ω. Kiểm CT-07 và CT-08 ngay tại J4 khi có tải. | SCH, Power Supply |
 | PWR-03 | Chọn tụ theo từng miền nguồn. Ví dụ, đặt 0,1 µF gần mỗi chân VDD_HP và 10 µF ở nguồn chính của miền này. | **Trên kit.** Các tụ lọc ở U3 và màn không thay thế tụ sát chip P4. | SCH, Digital Power Supply |
 | PWR-04 | Giới hạn trên của điện áp đầu vào mức cao là VDD của miền GPIO tương ứng cộng 0,3 V. | **Khớp một phần.** GT-05 kiểm đường kéo lên trên bo. Cần đo khi chỉ cấp USB và khi một bên mất nguồn. Kiểm cả trở kéo trên màn và module J5. | DS, DC Characteristics, tr. 89 |
 | EN-01 | Không để CHIP_PU thả nổi. Giữ đường reset ngắn. | **Trên kit.** CHIP_PU không ra J10/J12. GPIO54 điều khiển ESP32-C6, không phải reset của P4. | SCH, Power-up and Reset Timing |

@@ -100,7 +100,7 @@ LOCK_Z, LOCK_Y = 5.0, (LOW + 126.5, LOW + 135.8)    # vít M3 khoá đế vào t
 WALL_HOLES = [(13.0, 30.0), (W - 13.0, 30.0), (13.0, LOW + 118.0), (W - 13.0, LOW + 118.0)]
 BOX_C, BOX_PITCH = LOW + 65.0, 83.5   # đế âm chữ nhật: tâm y, khoảng cách 2 lỗ vít (đo lại theo đế âm thật)
 CABLE = (sum(J4_X) / 2 - 119 + OFF_X, LOW + 108.0)    # cáp từ tường vào, thẳng dưới J4, trong lòng đế âm
-CABLE_HOLE = 9.5            # lỗ lắp gioăng cao su cho cáp CAT5e tròn khoảng 5.5 (đo lại theo cáp thật)
+CABLE_HOLE = 9.5            # lỗ lắp gioăng cao su cho đuôi cáp J4 bốn lõi khoảng 5.5 mm (đo lại theo cáp thật)
 
 # ---- Jack nguồn 12 V cho demo: XKB DC-022B-2.0 (LCSC C319097, docs/datasheets/nguon/DC-022B-2.0_C319097.pdf), lỗ tròn ở cạnh dưới ----
 JACK = (14.9, 22.0)         # tâm lỗ x, z: bên trái, cùng phía cầu chì để dây 12 V không đi ngang hai công tắc tamper; giữa vít khoá và vít nắp

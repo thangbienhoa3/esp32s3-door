@@ -59,19 +59,21 @@ export function createHouse({ HN, HT }) {
     const h = luoi(m, new THREE.PlaneGeometry(300, 188), new THREE.MeshBasicMaterial({ toneMapped: false, map: vaiAnh(300, 188, (c) => { c.fillStyle = "#f7f7f5"; c.fillRect(0, 0, 300, 188); c.fillStyle = "#161616"; c.fillRect(0, 0, 300, 24); c.fillStyle = "#fff"; chuVua(c, "Nhật ký ra vào", 14, 12.5, 200, 12, 600, "left"); [["07:42", "Mở bằng khuôn mặt và PIN"], ["11:55", "Cửa đóng"], ["12:03", "PIN sai"], ["17:30", "Mở bằng khuôn mặt và PIN"], ["18:10", "Mất điện, chạy pin"], ["18:26", "Có điện lại"]].forEach(([a, b], i) => { c.fillStyle = i % 2 ? "#efefec" : "#f7f7f5"; c.fillRect(0, 28 + i * 25, 300, 25); c.fillStyle = "#555"; chuVua(c, a, 14, 41 + i * 25, 60, 11, 500, "left"); c.fillStyle = "#161616"; chuVua(c, b, 66, 41 + i * 25, 220, 11, 500, "left"); }); }, 4) }), P(0, 103, -3.8)); h.rotation.y = Math.PI; h.castShadow = false; }
 
   // ---- Đặt hai hộp ----
-  HN.goc.position.set(0, YC, T + 24); HT.goc.rotation.y = Math.PI; HT.goc.position.set(-1.7, YC + 3, -T - 20); goc.add(HN.goc, HT.goc);
+  HN.goc.position.set(0, YC, T + 24); HT.goc.rotation.y = Math.PI; HT.goc.position.set(-6.7, YC + 3, -T - 20); goc.add(HN.goc, HT.goc);
 
   // ---- Dây trên tường ----
   const yb = YC - 82, CONG = {}, ong = (id, ps, r, m) => { const c = CONG[id] = dai(ps.map((p) => P(...p))); luoi(g("day." + id), new THREE.TubeGeometry(c, 220, r, 10), m); return c; };
   const kep = (cha, x, y, ngang) => bo(cha, x - (ngang ? 4 : 7), y - (ngang ? 7 : 4), -T - 14, x + (ngang ? 4 : 7), y + (ngang ? 7 : 4), -T, 1.5, TRANG), nk = g("tuong");
-  const xk = 44.8, xn = 61.8, xc = -9.7, xl = -59.7;   // cạnh dưới hộp trong, nhìn từ ngoài vào
-  ong("nguon", [[xn, yb, -66], [xn, yb - 80, -64], [xn, 900, -62], [xn, 790, -66], [xn, 748, -76]], 2.7, chat(0x2a2c30, 0.6)); ong("adapter", [[45, 642, -78], [45, 600, -66], [45, 520, -70], [45, 470, -80], [45, 448, -86]], 2.6, chat(0x17181a, 0.6));
-  ong("lan", [[xl, yb, -68], [xl, yb - 60, -64], [xl, 1000, -62], [xl - 14, 860, -66], [-130, 790, -90], [-190, 752, -110], [-226, 734, -150]], 2.8, chat(0x6b7078, 0.6));
-  ong("cambien", [[xc, yb, -66], [xc, yb - 34, -63], [xc - 14, yb - 52, -62], [-78, yb - 52, -62], [-92, yb - 38, -62], [-92, CY + 96, -62], [-78, CY + 112, -62], [CX0 + 780, CY + 112, -62], [CX0 + 804, CY + 98, -73], [CX0 + 810, CY + 24, -73]], 2, chat(0xe5e4de, 0.6));
-  for (const y of [900, 1100, 1300]) kep(nk, xn, y), kep(nk, xl, y); for (const y of [1500, 1750, 2000]) kep(nk, -92, y); for (const x of [80, 400, 650, 950]) kep(nk, x, CY + 112, 1);
-  for (const y of [1140, 1300]) kep(nk, xk, y);
+  const xk = 44.8, xn = 61.8, xc = -9.7, xl = -69.7;   // cạnh dưới hộp trong, nhìn từ ngoài vào
+  ong("nguon", [[xn, yb, -66], [xn, yb - 80, -64], [xn, 900, -62], [xn, 800, -62], [xn, 762, -62], [xn, 748, -70]], 2.7, chat(0x2a2c30, 0.6)); ong("adapter", [[45, 642, -78], [45, 630, -62], [45, 600, -62], [45, 490, -62], [45, 464, -62], [45, 448, -72]], 2.6, chat(0x17181a, 0.6));
+  const xs = -47.2, yt = CY + 112;   // dây cảm biến ra cạnh trên hộp
+  ong("lan", [[xl, yb, -68], [xl, yb - 60, -64], [xl, 1000, -62], [xl, 800, -62], [xl, 772, -66], [xl - 30, 752, -90], [-190, 744, -120], [-226, 734, -150]], 2.8, chat(0x6b7078, 0.6));
+  ong("cambien", [[xs, YC + 88, -66], [xs, YC + 110, -62], [xs, YC + 140, -62], [xs, yt - 40, -62], [xs, yt - 5, -62], [xs + 5, yt, -62], [xs + 40, yt, -62], [CX0 + 740, yt, -62], [CX0 + 780, yt, -62], [CX0 + 804, yt - 14, -73], [CX0 + 810, CY + 24, -73]], 2, chat(0xe5e4de, 0.6));
+  // Nẹp nhựa trắng che hết dây trên tường
+  const nepG = g("tuong"), nep = (x0, y0, x1, y1) => bo(nepG, x0, y0, -T - 16, x1, y1, -T, 1.5, TRANG);
+  nep(35, 752, 72, yb - 3); nep(35, KY - 10, CX0 - 100, KY + 10); nep(xl - 9, 790, xl + 9, yb - 3); nep(xs - 7, YC + 88, xs + 7, yt + 7); nep(xs - 7, yt - 7, CX0 + 784, yt + 7); nep(36, 458, 54, 636);
   // Dây khoá vòng chùng ở bản lề: dựng lại khi cánh cửa quay
-  const gKhoa = g("day.khoa"), mKhoa = chat(0x8c2620, 0.6), CT = [[xk, yb, -66], [xk, yb - 70, -63], [xk, KY + 60, -62], [62, KY + 8, -62], [CX0 - 115, KY, -62], [CX0 - 92, KY, -73], [CX0 - 30, KY, -74]], CC = [[24, KY - 6, -30], [50, KY, -8], [120, KY, -5], [600, KY, -5], [718, KY, -10]]; let oKhoa;
+  const gKhoa = g("day.khoa"), mKhoa = chat(0x5b3a22, 0.6), CT = [[xk, yb, -66], [xk, yb - 70, -63], [xk, KY + 14, -62], [56, KY, -62], [CX0 - 115, KY, -62], [CX0 - 92, KY, -73], [CX0 - 30, KY, -74]], CC = [[24, KY - 6, -30], [50, KY, -8], [120, KY, -5], [600, KY, -5], [718, KY, -10]]; let oKhoa;
   for (const x of [120, 330, 560]) bo(canh, x - 4, KY - 7, -13, x + 4, KY + 7, 0, 1.5, TRANG);
   function veKhoa() { const q = CC.map((p) => P(...p).applyAxisAngle(P(0, 1, 0), canh.rotation.y).add(canh.position)); CONG.khoa = dai([...CT.map((p) => P(...p)), ...q]); oKhoa?.geometry.dispose(); oKhoa?.removeFromParent(); oKhoa = luoi(gKhoa, new THREE.TubeGeometry(CONG.khoa, 260, 2.7, 10), mKhoa); }
   // Cáp bốn lõi xuyên tường, từ phích lưng hộp ngoài tới lỗ lưng hộp trong
@@ -87,13 +89,13 @@ export function createHouse({ HN, HT }) {
   { const m = vua(2 * T, 150, (c) => { c.fillStyle = "#c9c3b6"; c.fillRect(0, 0, 110, 150); for (const [y, x0] of [[5, 15], [80, -30]]) for (let x = x0; x < 95; x += 88) { const a = Math.max(15, x), b = Math.min(95, x + 80); c.fillStyle = "#a9674a"; c.fillRect(a, y, b - a, 65); } }, 4); m.map.wrapT = THREE.RepeatWrapping;
     for (const [y0, y1] of [[0, YC - 74], [YC - 50, 2420]]) { const q = new THREE.PlaneGeometry(2 * T, y1 - y0), u = q.attributes.uv; for (let i = 0; i < u.count; i++) u.setY(i, (u.getY(i) * (y1 - y0) + y0) / 150); luoi(lat, q, m, P(0, (y0 + y1) / 2, 0)).rotation.y = -Math.PI / 2; } }
   /** u = 1: tường nguyên; u = 0: cắt tới tâm lỗ cáp. */
-  function xuyen(u) { const x = XC - u * 700; dao.constant = -x; lat.position.x = x - 0.1; lat.visible = u < 1; if (u < 1) nk.visible = dCambien.visible = false; }
-  // ---- Cáp lúc đang luồn, chưa có hộp: đầu trong nhà còn phích, đầu ngoài để trần ----
+  function xuyen(u) { const x = XC - u * 700; dao.constant = -x; lat.position.x = x - 0.1; lat.visible = u < 1; if (u < 1) nk.visible = nepG.visible = dCambien.visible = false; }
+  // ---- Cáp lúc đang luồn, chưa có hộp: hai đầu để trần ----
   const capLap = g("day.tuong"), mCap = chat(0x5d7f9c, 0.6), yc = YC - 62; capLap.userData.giu = true; capLap.visible = false;
   const ong4 = luoi(capLap, new THREE.TubeGeometry(dai([P(XC, yc - 46, 112), P(XC, yc - 24, 107), P(XC, yc - 4, 84), P(XC, yc, 50), P(XC, yc, -50), P(XC, yc - 4, -84), P(XC, yc - 24, -107), P(XC, yc - 46, -112)]), 160, 2.8, 12), mCap), loi4 = new THREE.Group(); capLap.add(loi4);
   [0xe8760c, 0xf3d3b4, 0x1f5fc4, 0xb9cdec].forEach((m, i) => { const d = i - 1.5; luoi(loi4, new THREE.TubeGeometry(dai([P(XC + d * 1.2, yc - 44, 112), P(XC + d * 2, yc - 54, 112 + d * 3), P(XC + d * 3, yc - 66, 112 + d * 8)]), 20, 0.85, 8), chat(m, 0.55)); });
-  bo(capLap, XC - 8, yc - 60, -117.5, XC + 8, yc - 44, -106.5, 0.6, chat(0x2f9b48, 0.5));
+  { const q = loi4.clone(); q.position.z = 0; q.scale.z = -1; capLap.add(q); }
   /** v: 0 chưa luồn, 1 đầu dây đã ra tới ngoài. */
   function luon(v) { const n = ong4.geometry.index.count, a = Math.round((1 - v) * n / 72 * 0.62) * 72; ong4.geometry.setDrawRange(a, n - a); loi4.visible = v === 1; }
-  xuyen(1); dat(); return { goc, st, dat, CONG, xuyen, dao, luon, capLap, canh, khoa, chia, ups, ad, denAd, denUps, tuong, san, capT, YC, T };
+  xuyen(1); dat(); return { goc, st, dat, CONG, xuyen, dao, luon, capLap, canh, khoa, chia, ups, ad, denAd, denUps, tuong, san, capT, nep: nepG, YC, T };
 }

@@ -34,18 +34,19 @@ Khoá cửa chuyển sang hai board nối nhau bằng cáp 4 sợi. **Board ngo�
 | Phần | Bản đồ án | Bản lắp thật sau này |
 |---|---|---|
 | Board ngoài | PCB tự thiết kế, 2 lớp, theo đủ đặc tả này | Như bản đồ án |
-| Phần trong nhà | Kit ESP32-S3, module relay, RS-485, `W5500`, `DS3231`, hạ áp 12 V xuống 5 V, và cảm biến từ gắn cửa | PCB riêng theo mục Board trong |
+| Phần trong nhà | Bo Waveshare ESP32-S3-Relay-6CH (có sẵn relay, RS-485, hạ áp), module `W5500`, `DS3231`, và cảm biến từ gắn cửa | PCB riêng theo mục Board trong |
 | Cáp nối | 1 m, bốn lõi | 1 m qua tường |
 | EMI | Theo quy tắc layout, không thuê phòng thử | Đo ở phòng thử |
 | Secure Boot, Flash Encryption | Không bật | Bật |
 
-Module mua sẵn phải đạt các điều kiện sau:
+Đồ mua sẵn phải đạt các điều kiện sau:
 
-- Module relay kích ở mức cao và nhận được mức 3,3 V. Loại kích ở mức thấp có thể đóng relay lúc kit khởi động.
-- Module RS-485 chạy 3,3 V và có chân `DE`. Loại dùng `MAX485` chạy 5 V nên không dùng.
+- Bo Relay-6CH nhận 7–36 V, relay 10 A kích mức cao, mỗi kênh có 100 kΩ kéo xuống. Khoá dùng relay CH1. Không dùng CH5, CH6 vì nối vào chân strapping GPIO45, 46.
+- RS-485 trên bo tự chuyển chiều, không có chân `DE`. Để hở cầu nối 120 Ω, vì cắm vào thì mức lúc rảnh chỉ còn khoảng 0,06 V. Hộp ngoài đợi ít nhất 200 µs rồi mới trả lời.
+- Nối bo Relay-6CH với `W5500`, `DS3231`, cảm biến cửa, nút, LED và báo mất điện qua một PCB chuyển đổi có đầu JST XH, hai module cắm thẳng lên đó. Không kịp thì dùng cáp bấm sẵn và bo Pico-RTC-DS3231. Không dùng dây dupont rời trong bản lắp.
 - Module `DS3231` chạy 3,3 V, dùng pin `CR2032`. Nếu module có mạch sạc pin thì phải ngắt mạch đó, vì `CR2032` không sạc được.
-- Dây SPI từ kit tới module `W5500` dài tối đa 10 cm.
-- Gắn thêm trở 10k kéo xuống ở chân relay và chân `DE`, và một PTC 1,1 A ở nhánh 12 V ra cáp.
+- Dây SPI từ bo tới module `W5500` dài tối đa 10 cm.
+- Cầu chì tổng 3 A, và cầu chì 1 A riêng cho nhánh 12 V ra cáp.
 
 ## Kiến trúc
 
@@ -98,7 +99,7 @@ Board ngoài chỉ gửi yêu cầu. Board trong kiểm tra rồi mới đóng r
 | 3 | RS-485 A | Cặp xoắn với B |
 | 4 | RS-485 B | Cặp xoắn với A |
 
-Hai hộp lắp hai phía tường, nối bằng cáp bốn lõi dài khoảng 1 m tính cả phần dây chừa để thao tác. Lắp sẵn hai phích bốn cực tương thích, nối thẳng 1–1, 2–2, 3–3, 4–4. Hai lõi nguồn đồng 22 AWG đi vào chân 1 (+12 V, cam) và 2 (GND, trắng cam). Đôi xoắn RS-485 120 Ω dùng chân 3 (A, xanh dương) và 4 (B, trắng xanh dương). Màu dây chỉ để minh hoạ. Ngắt điện, kiểm thông mạch theo số chân và kiểm tra cực tính trước khi cắm vào hộp.
+Hai hộp lắp hai phía tường, nối bằng cáp bốn lõi dài khoảng 1 m tính cả phần dây chừa để thao tác. Đầu ngoài lắp phích bốn cực của J4. Đầu trong nhà ở bản đồ án nối thẳng: lõi 1 vào cầu chì 1 A, lõi 2 vào cút GND, lõi 3 và 4 vào cọc A+ và B−. Hai lõi nguồn đồng 22 AWG đi vào chân 1 (+12 V, cam) và 2 (GND, trắng cam). Đôi xoắn RS-485 120 Ω dùng chân 3 (A, xanh dương) và 4 (B, trắng xanh dương). Màu dây chỉ để minh hoạ. Ngắt điện, kiểm thông mạch theo số chân và kiểm tra cực tính trước khi cắm vào hộp.
 
 Giả định mỗi lõi nguồn 0,053 Ω/m. Cả vòng là 0,106 Ω, sụt 53 mV ở 0,5 A. Mô hình còn tính 0,1 Ω của nguồn, chưa tính PTC và tiếp điểm. Kiểm tra điện áp tại J4 khi khoá đóng và khi kit khởi động. Nguồn 12 V dự kiến ít nhất 3 A cho cả hai board, khoá tối đa 1 A và bộ sạc. Phải kiểm tra lại dự toán của kit cũ, cả PTC 1,1 A và bộ lưu điện.
 
@@ -187,7 +188,7 @@ Khi màn hình nghỉ, firmware phải dừng luồng camera để giảm nhiệ
 
 ## Board trong
 
-Bản đồ án dùng kit và module, giữ nguyên bảng gán chân bên dưới. PCB riêng cho bản lắp thật nằm ở `../esp32s3-door-indoor/`, phần module, USB-C, `RESET` và `BOOT` lấy theo mạch cũ trong lịch sử git (`d9c8edb`). Board 2 lớp, tối đa 80 × 100 mm.
+Bản đồ án dùng bo làm sẵn, chân ở mục [Chân trên bo Relay-6CH](#chân-trên-bo-relay-6ch). Các khối và bảng gán chân dưới đây dành cho PCB riêng của bản lắp thật. PCB riêng cho bản lắp thật nằm ở `../esp32s3-door-indoor/`, phần module, USB-C, `RESET` và `BOOT` lấy theo mạch cũ trong lịch sử git (`d9c8edb`). Board 2 lớp, tối đa 80 × 100 mm.
 
 | Khối | Yêu cầu |
 |---|---|
@@ -204,7 +205,7 @@ Bản đồ án dùng kit và module, giữ nguyên bảng gán chân bên dư�
 | Mạng dây | `W5500` và đầu RJ45 có biến áp cách ly |
 | Nút xác nhận | Một nút nhấn, dùng để tắt báo động, vào chế độ bảo trì và xác nhận đăng ký |
 
-![Sơ đồ đấu nối kit ESP32-S3 trong nhà với các module và số GPIO](hinh/dau-noi-trong-nha.svg)
+![Sơ đồ đấu nối bo Relay-6CH trong nhà với các module và số GPIO](hinh/dau-noi-trong-nha.svg)
 
 *Hình 4. Đấu nối phần trong nhà ở bản đồ án.*
 
@@ -229,6 +230,23 @@ Bản đồ án dùng kit và module, giữ nguyên bảng gán chân bên dư�
 | 43, 44 | UART0, để xem log |
 
 GPIO0, 3, 45 và 46 là chân strapping nên không gắn tải. GPIO35, 36, 37 để trống vì PSRAM octal dùng. Theo datasheet ESP32-S3 v2.2, GPIO21 không nằm trong danh sách chân có xung nhiễu khi bật nguồn, nên hợp với relay. Bảng này phải nằm trong `docs/pinmap.md` của dự án mới trước khi vẽ.
+
+### Chân trên bo Relay-6CH
+
+| GPIO | Chức năng ở bản đồ án |
+|---|---|
+| 1 | Relay CH1, khoá |
+| 4, 5 | I²C SDA, SCL của `DS3231` |
+| 7 | LED |
+| 8 | Cảm biến cửa, mức thấp là cửa đóng, kéo lên trong chip |
+| 9 | Báo mất điện, mức thấp là đang chạy pin |
+| 10, 11, 12, 13 | SPI CS, MOSI, SCLK, MISO của `W5500` |
+| 14, 15 | Ngắt và reset của `W5500` |
+| 16 | Nút xác nhận |
+| 17, 18 | RS-485 TX, RX, có sẵn trên bo |
+| 21 | Còi, có sẵn trên bo, loại thụ động nên phải phát xung |
+
+Theo [sơ đồ mạch của hãng](https://files.waveshare.com/wiki/ESP32-S3-Relay-6CH/ESP32-S3-Relay-6CH.pdf), chưa thử trên bo thật. GPIO2, 41, 42, 45 và 46 đã nối vào năm relay còn lại nên để trống.
 
 ### Khoá
 
@@ -762,7 +780,7 @@ Trước khi lắp trên lối thoát nạn, người lắp phải kiểm tra đ
 ## Thứ tự làm
 
 1. Mua kit ESP32-P4-NANO và camera `OV5647`, đo kích thước, cáp và dòng tiêu thụ. Mạch board ngoài đã vẽ xong ngày 30/12/2026.
-2. Ghép phần trong nhà từ kit và module, kiểm relay không đóng lúc khởi động.
+2. Ghép phần trong nhà từ bo Relay-6CH và hai module, kiểm relay không đóng lúc khởi động.
 3. Viết giao thức và test trên máy tính, rồi chạy thử giữa hai kit phát triển.
 4. Đo linh kiện thật, rồi xuất file sản xuất board ngoài khi bước 3 đạt.
 5. Làm nhật ký, trang giám sát và đăng ký từ laptop, chạy test ghi nhật ký và test phiên đăng ký trên máy tính trước.

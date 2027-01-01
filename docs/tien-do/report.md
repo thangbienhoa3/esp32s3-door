@@ -94,7 +94,6 @@ Cuprio ước tính theo giá JLCPCB ngày 30/12/2026, chưa gồm vận chuyể
 | Đổi R25, R26 sang loại basic (đã làm) | 82,47 USD | 16,49 USD |
 | Thêm: tự hàn J4, J5, J6, J7, J10, J12 | khoảng 57,7 USD, chưa gồm đầu cắm mua rời | khoảng 11,5 USD |
 
-- D3 giữ `SSL34`: loại basic `SS34`, `SS54` chỉ chịu 125 °C, D3 mô phỏng khoảng 124 °C.
 - C1 giữ `CL10B224KB8NNNC`: LMR33630 yêu cầu 220 nF X7R, không có loại basic cùng cỡ.
 - U5, U7, L1, F1, F2, J3 không có loại basic thay thẳng được. U7 đắt nhất (1,62 USD) nhưng giữ việc giới hạn dòng và chống ngược cực.
 

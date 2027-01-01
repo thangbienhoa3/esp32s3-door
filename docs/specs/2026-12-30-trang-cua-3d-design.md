@@ -27,7 +27,7 @@ Khi mở nắp hoặc tách lớp, cáp được vẽ dài hơn thật (cáp mà
 
 ## Kiểm tra
 
-`test_power.mjs` và `test_tamper.mjs` kiểm phần tính. `test_tabs.cjs` bấm qua mọi cách xem và mọi bước tình huống ở 375, 1024, 1440 px. Dựng lại: `sh build.sh <board.glb> <thư mục tạm> <kit.glb>`; hai file GLB để ở `.local/3d-san-pham/`, cách tạo ghi trong `build.sh`.
+`test_power.mjs` và `test_tamper.mjs` kiểm phần tính, `test_wires.mjs` kiểm chú thích từng sợi cáp dẹt khớp netlist. `test_tabs.cjs` bấm qua mọi cách xem và mọi bước tình huống ở 375, 1024, 1440 px. Dựng lại: `sh build.sh <board.glb> <thư mục tạm> <kit.glb>`; hai file GLB để ở `.local/3d-san-pham/`, cách tạo ghi trong `build.sh`.
 
 ## Ngoài phạm vi
 

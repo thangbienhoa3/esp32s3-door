@@ -199,11 +199,11 @@ Bản đồ án dùng bo làm sẵn, chân ở mục [Chân trên bo Relay-6CH](
 | Cầu đấu khoá | COM, NO, NC. Đường đồng 1,5 mm, chỉ dùng 12 V DC, chịu 2 A |
 | Báo mất điện | Chia áp 33 kΩ và 10 kΩ từ 12 V **trước** bộ lưu điện, thêm tụ 100 nF |
 | RS-485 | Như board ngoài, thêm hai trở phân cực 390 Ω để đường truyền có mức xác định khi rảnh |
-| Báo hiệu | Còi 5 V và một LED: sáng đều khi bình thường, nháy chậm khi chạy pin, nháy nhanh khi báo động |
+| Báo hiệu | Còi 5 V và một LED nằm trong nút xác nhận: sáng đều khi bình thường, nháy chậm khi chạy pin, nháy nhanh khi báo động |
 | Cảm biến cửa | Công tắc từ, cửa đóng thì tiếp điểm đóng. Kéo lên 10k, thêm tụ 100 nF |
 | Đồng hồ | `DS3231` có pin `CR2032`, giữ giờ khi hết điện |
 | Mạng dây | `W5500` và đầu RJ45 có biến áp cách ly |
-| Nút xác nhận | Một nút nhấn, dùng để tắt báo động, vào chế độ bảo trì và xác nhận đăng ký |
+| Nút xác nhận | Một nút nhấn nhả 16 mm có LED xanh lá bên trong, dùng để tắt báo động, vào chế độ bảo trì và xác nhận đăng ký. Chân nút và chân LED tách riêng; LED nối tiếp trở 220 Ω |
 
 ![Sơ đồ đấu nối bo Relay-6CH trong nhà với các module và số GPIO](hinh/dau-noi-trong-nha.svg)
 

@@ -87,7 +87,7 @@ export function gop(goc) {
   goc.updateMatrixWorld(true); const m4 = new THREE.Matrix4(), nhom = new Map();
   (function duyet(o, chu) {
     if (o.userData.giu) return; if (o.userData.phan) chu = o;
-    if (o.isMesh && !o.isInstancedMesh) { const k = [chu.id, o.material.uuid, o.castShadow, o.renderOrder].join(); nhom.has(k) || nhom.set(k, { chu, ds: [] }); nhom.get(k).ds.push(o); }
+    if (o.isMesh && !o.isInstancedMesh) { const k = [chu.id, o.material.uuid, o.castShadow, o.renderOrder, o.userData.day].join(); nhom.has(k) || nhom.set(k, { chu, ds: [] }); nhom.get(k).ds.push(o); }
     for (const c of o.children) duyet(c, chu);
   })(goc, goc);
   for (const { chu, ds } of nhom.values()) {
@@ -99,6 +99,6 @@ export function gop(goc) {
       if (m4.determinant() < 0) for (const a of Object.values(h.attributes)) for (let i = 0; i < a.count; i += 3) for (let j = 0; j < a.itemSize; j++) { const x = a.getComponent(i, j); a.setComponent(i, j, a.getComponent(i + 2, j)); a.setComponent(i + 2, j, x); }
       return h;
     }));
-    const h = new THREE.Mesh(g, ds[0].material); h.castShadow = ds[0].castShadow; h.receiveShadow = true; h.renderOrder = ds[0].renderOrder; for (const o of ds) { o.removeFromParent(); o.geometry.dispose(); } chu.add(h);
+    const h = new THREE.Mesh(g, ds[0].material); h.castShadow = ds[0].castShadow; h.receiveShadow = true; h.renderOrder = ds[0].renderOrder; h.userData.day = ds[0].userData.day; for (const o of ds) { o.removeFromParent(); o.geometry.dispose(); } chu.add(h);
   }
 }

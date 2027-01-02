@@ -51,8 +51,8 @@ def circuit(net, nguon=12, gpio={}, cong_tac=(1, 1), trong_nha=None, kit_a=1.5, 
     m += [f"Vg{g} g{g} 0 {3.3 * v}\nRg{g} g{g} {p(*GPIO[g])} 40" for g, v in gpio.items()]
     m += [f"Vusb usb 0 5\nRusb usb {k5} 0.05"] if usb else []
     m += [f"Rj{j} {p(j, '1', '2')} 0.5" for j, s in zip(("J6", "J7"), cong_tac) if s]
-    # Bộ trong nhà: nguồn, hai trở phân cực 390, trở cuối 120, bộ thu phát cùng loại
-    m += [f"Vj s 0 PWL(0 0 100u {nguon})\nRs s {p('J4', '1')} {SOURCE_OHM}\nRgj {p('J4', '2')} 0 0.001", "Vtn vtn 0 3.3", f"Rb1 vtn {p('J4', '3')} 390\nRb2 {p('J4', '4')} 0 390\nRb3 {p('J4', '3')} {p('J4', '4')} 120",
+    # Bộ trong nhà là bo Waveshare Relay-1CH: hai trở phân cực 4,7k có sẵn, cầu nối 120 ohm để hở. Bo cách ly RS-485, ở đây coi như chung GND
+    m += [f"Vj s 0 PWL(0 0 100u {nguon})\nRs s {p('J4', '1')} {SOURCE_OHM}\nRgj {p('J4', '2')} 0 0.001", "Vtn vtn 0 3.3", f"Rb1 vtn {p('J4', '3')} 4.7k\nRb2 {p('J4', '4')} 0 4.7k",
           f"Vtd tnde 0 {0 if trong_nha is None else 3.3}\nVti tndi 0 {3.3 * (trong_nha or 0)}", transceiver("n", "tnro", "tnde", "tnde", "tndi", *p("J4", "3", "4").split(), "vtn")]
     r = run_spice("\n".join(m), "tran 20u 12m uic")
     return lambda ref, pin: r[f"v({p(ref, pin)})"][-1] if p(ref, pin) != "0" else 0.0, lambda n: r[f"v({n})"][-1]

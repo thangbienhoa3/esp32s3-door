@@ -80,11 +80,13 @@ OV5647 tiêu cự 3,6 mm, bo 25 × 24 mm, cáp 15 chân cắm thẳng cổng CSI
 
 Hai hộp lắp hai phía tường, nối bằng cáp bốn lõi dài khoảng 1 m tính cả phần dây chừa để thao tác. Lắp sẵn hai phích bốn cực tương thích, nối thẳng 1–1, 2–2, 3–3, 4–4. Hai lõi nguồn đồng 22 AWG đi vào chân 1 (+12 V, cam) và 2 (GND, trắng cam). Đôi xoắn RS-485 120 Ω dùng chân 3 (A, xanh dương) và 4 (B, trắng xanh dương). Màu dây chỉ để minh hoạ. Ngắt điện, kiểm thông mạch theo số chân và kiểm tra cực tính trước khi cắm vào hộp.
 
+Ở bản đồ án, đầu trong nhà của đôi xoắn bắt vào cọc A+ (J4 chân 3) và B− (J4 chân 4) của bo Waveshare ESP32-S3-Relay-1CH. Để hở cầu nối 120 Ω trên bo đó. Chân GPIO của bo nằm ở [đặc tả](../specs/2026-12-27-tach-relay-vao-trong-nha-design.md#chân-trên-bo-relay-1ch).
+
 1 = 12V_IN, 2 = GND, 3 = RS485_A_IN, 4 = RS485_B_IN. Hai dây RS-485 qua cầu chì tự phục hồi F1, F2 rồi mới tới D5 và U6 (net `RS485_A`, `RS485_B`). Trở cuối R11 nối tiếp C24 1 nF để không nóng khi đấu nhầm 12 V.
 
 ## J5: cảm biến I2C
 
-JST PH 4 chân, `B4B-PH-K-S`: 1 GND, 2 +3V3, 3 KIT_SDA (GPIO7), 4 KIT_SCL (GPIO8). Trở kéo lên 2,2 kΩ có sẵn trên kit. Chỉ cắm module chạy 3,3 V và không kéo I2C lên 5 V. Bus này dùng chung với chip âm thanh trên kit; cảm ứng nằm ở bus khác.
+**Bản đầu không hàn J5** (DNP, người dùng chốt 01/01/2027); lỗ và dây vẫn còn trên PCB, cần thì hàn thêm. JST PH 4 chân, `B4B-PH-K-S`: 1 GND, 2 +3V3, 3 KIT_SDA (GPIO7), 4 KIT_SCL (GPIO8). Trở kéo lên 2,2 kΩ có sẵn trên kit. Chỉ cắm module chạy 3,3 V và không kéo I2C lên 5 V. Bus này dùng chung với chip âm thanh trên kit; cảm ứng nằm ở bus khác.
 
 ## J6, J7: tamper
 

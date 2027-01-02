@@ -2,7 +2,7 @@
 <export version="E">
   <design>
     <source>/Users/vuquangthang/pcb/esp32s3-door/devkit/Door_face_terminal.kicad_sch</source>
-    <date>2027-01-01T14:20:00</date>
+    <date>2027-01-01T23:50:04</date>
     <tool>Eeschema 10.0.8</tool>
     <sheet number="1" name="/" tstamps="/">
       <title_block>
@@ -442,6 +442,33 @@
       <property name="Sheetfile" value="12_v_input_and_5_v.kicad_sch"/>
       <sheetpath names="/12 V input and 5 V/" tstamps="/e458cf3d-26ce-49c2-919b-cd87ee00576e/"/>
       <tstamps>2e80b09a-8cdc-4dc9-b525-d39aff59bc94</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="C32">
+      <value>CL31A106KBHNNNE</value>
+      <footprint>cuprio:C1206_C2</footprint>
+      <datasheet>~</datasheet>
+      <fields>
+        <field name="MPN">CL31A106KBHNNNE</field>
+        <field name="LCSC">C13585</field>
+        <field name="Footprint">cuprio:C1206_C2</field>
+        <field name="Datasheet">~</field>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="cuprio" part="CC0603KRX7R9BB104_2" description=""/>
+      <property name="MPN" value="CL31A106KBHNNNE"/>
+      <property name="LCSC" value="C13585"/>
+      <property name="Sheetname" value="12 V input and 5 V"/>
+      <property name="Sheetfile" value="12_v_input_and_5_v.kicad_sch"/>
+      <sheetpath names="/12 V input and 5 V/" tstamps="/e458cf3d-26ce-49c2-919b-cd87ee00576e/"/>
+      <tstamps>d370918b-4cb2-49eb-97eb-68dc5cf3fa74</tstamps>
       <units>
         <unit name="A">
           <pins>
@@ -1361,6 +1388,7 @@
       <property name="LCSC" value="C131334"/>
       <property name="Sheetname" value="Screen and touch"/>
       <property name="Sheetfile" value="screen_and_touch.kicad_sch"/>
+      <property name="dnp"/>
       <property name="ki_keywords" value="connector"/>
       <property name="ki_fp_filters" value="Connector*:*_1x??_*"/>
       <sheetpath names="/Screen and touch/" tstamps="/2531acea-7e4c-453a-9443-5470a5ad13e6/"/>
@@ -2141,6 +2169,7 @@
       <node ref="C3" pin="2" pinfunction="2_2" pintype="passive"/>
       <node ref="C30" pin="2" pinfunction="2_2" pintype="passive"/>
       <node ref="C31" pin="2" pinfunction="2_2" pintype="passive"/>
+      <node ref="C32" pin="2" pinfunction="2_2" pintype="passive"/>
       <node ref="C4" pin="2" pinfunction="2_2" pintype="passive"/>
       <node ref="C5" pin="2" pinfunction="2_2" pintype="passive"/>
       <node ref="C7" pin="2" pinfunction="2_2" pintype="passive"/>
@@ -2325,6 +2354,7 @@
     <net code="41" name="VIN" class="Connect VIN">
       <node ref="C1" pin="1" pinfunction="1_1" pintype="passive"/>
       <node ref="C2" pin="1" pinfunction="1_1" pintype="passive"/>
+      <node ref="C32" pin="1" pinfunction="1_1" pintype="passive"/>
       <node ref="FB1" pin="2" pinfunction="2_2" pintype="passive"/>
       <node ref="U5" pin="2" pinfunction="VIN_2" pintype="power_in"/>
       <node ref="U5" pin="3" pinfunction="EN_3" pintype="input"/>

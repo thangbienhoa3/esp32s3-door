@@ -2,22 +2,15 @@
 ' uml: state
 state LINK_WAIT
 state NORMAL
-state PIN_LOCKED
 state ALARM
 state MAINTENANCE
 state BOOT <<choice>>
-state READY <<choice>>
 [*] --> BOOT
 BOOT --> ALARM : [còn cờ báo động]
 BOOT --> LINK_WAIT : [else]
-LINK_WAIT --> READY : REPLY hợp lệ, không tamper
-READY --> PIN_LOCKED : [đủ 5 lần sai]
-READY --> NORMAL : [else]
+LINK_WAIT --> NORMAL : REPLY hợp lệ, không tamper
 LINK_WAIT --> ALARM : tamper hoặc quá 30 giây
-NORMAL --> PIN_LOCKED : sai PIN lần thứ 5
-PIN_LOCKED --> NORMAL : hết 5 phút
 NORMAL --> ALARM : tamper hoặc mất liên lạc
-PIN_LOCKED --> ALARM : tamper hoặc mất liên lạc
 ALARM --> LINK_WAIT : giữ nút 3 giây [tamper đóng, có liên lạc]
 NORMAL --> MAINTENANCE : giữ nút 3 giây
 MAINTENANCE --> LINK_WAIT : giữ nút 3 giây hoặc hết 15 phút

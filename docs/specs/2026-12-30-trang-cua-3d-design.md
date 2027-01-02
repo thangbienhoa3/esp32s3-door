@@ -18,9 +18,10 @@ Ngày 30/12/2026. Người dùng đã duyệt. Trang giữ khung cũ bốn tab; 
 | Mạch in | Mô hình xuất từ KiCad. U5, R22, C23 vẽ bù vì thư viện không có mô hình |
 | Kit P4-NANO | File STEP của Waveshare, đã giảm chi tiết |
 | Màn, camera, công tắc | Vẽ theo kích thước của hãng, chưa đo hàng thật |
-| Module trong nhà | Vẽ theo kích thước thường gặp, chưa đo |
+| Bo relay trong nhà | Cỡ ngoài, nhãn mặt trước và vị trí linh kiện theo ảnh của Waveshare ESP32-S3-Relay-1CH. Chiều cao linh kiện là ước lượng, chưa đo. |
+| Hạ áp trong nhà | Cỡ theo datasheet WG-12S0503; vị trí bốn dây ước theo ảnh |
 | Vỏ hộp ngoài, đường cáp, vị trí vít | `enclosure/enclosure.py` qua `build_enclosure.py`, chưa in thử |
-| Vỏ hộp trong nhà | Bản phác 30/12/2026, chưa in thử |
+| Vỏ hộp trong nhà | Bản phác 02/01/2027, chưa in thử |
 | Tường, cửa, khoá, bộ lưu điện | Minh hoạ |
 
 Khi mở nắp hoặc tách lớp, cáp được vẽ dài hơn thật (cáp màn thật dài 80 mm). Trang có ghi điều này.

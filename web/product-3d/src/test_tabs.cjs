@@ -36,14 +36,14 @@ const { chromium } = require(process.argv[2] || process.env.HOME + "/IoT/tools/k
           await p.click("#ve"); await p.click('#bang [data-p="ngoai.mach"]'); await p.click('#bang [data-lk="U5"]'); assert.match(await p.textContent("#bang h1"), /^U5/); await p.locator("#bang tr[data-i]").first().click();
           assert.equal(await p.locator('#bang tr[aria-selected=true]').count(), 1);
           await nut("n-dien"); await p.click("#d-cam"); assert.equal(await p.textContent("#d-V5"), "5,1 V");
-          await nut("sau"); await p.click('#bang [data-p="trong"]'); await p.click('#bang [data-p="trong.relay"]'); await dang("t", "t-bo");
-          await p.click("#ve"); await p.click('#bang [data-p="trong.day.mang"]'); assert.equal(await p.locator('#bang [data-p="trong.day.mang"][aria-current=true]').count(), 1); await p.click('#bang [data-p="trong.day.gio"]'); await p.waitForTimeout(250); assert.equal(await p.locator('#bang [data-p="trong.day.mang"]').evaluate((o) => getComputedStyle(o).backgroundColor), "rgb(236, 236, 236)"); await p.click("#ve"); await dang("t", "t-bo");
+          await nut("sau"); await p.click('#bang [data-p="trong"]'); await p.click('#bang [data-p="trong.relay"]'); await dang("t", "t-mo");
+          await p.click("#ve"); await p.click('#bang [data-p="trong.day.sh1"]'); assert.equal(await p.locator('#bang [data-p="trong.day.sh1"][aria-current=true]').count(), 1); await p.click('#bang [data-p="trong.day.nut"]'); await p.waitForTimeout(250); assert.equal(await p.locator('#bang [data-p="trong.day.sh1"]').evaluate((o) => getComputedStyle(o).backgroundColor), "rgb(236, 236, 236)"); await p.click("#ve"); await dang("t", "t-mo");
           // Nút "Tên dây": hiện ở chỗ có dây, bấm nhãn thì mở đúng dây, đổi góc nhìn vẫn giữ
           await p.click("#ten-day");
-          for (const [key, n] of [["t-mo", 11], ["t-bo", 11]]) { await nut(key); assert.equal(await p.locator("#chu .day").count(), n); }
-          await p.locator('#chu [data-k="trong.day.cua"]').evaluate((o) => o.click()); assert.equal(await p.textContent("#bang h1"), "Cáp CỬA");
+          for (const [key, n] of [["t-mo", 9]]) { await nut(key); assert.equal(await p.locator("#chu .day").count(), n); }
+          await p.locator('#chu [data-k="trong.day.nut"]').evaluate((o) => o.click()); assert.equal(await p.textContent("#bang h1"), "Cáp nút và đèn");
           await nut("t-dong"); assert(await p.locator("#ten-day").isHidden());
-          await nut("sau"); assert.equal(await p.locator("#chu .day").count(), 5); await p.click("#ten-day"); assert.equal(await p.locator("#chu .day").count(), 0);
+          await nut("sau"); assert.equal(await p.locator("#chu .day").count(), 3); await p.click("#ten-day"); assert.equal(await p.locator("#chu .day").count(), 0);
           await nut("truoc");
           for (const [k, n] of [["day", 7], ["mo", 8], ["matDien", 5], ["cay", 5], ["cat", 4]]) {
             await p.click(`#bang [data-th="${k}"]`); assert.equal(await p.locator("#bang [data-b]").count(), n);

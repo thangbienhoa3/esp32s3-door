@@ -5,7 +5,7 @@ participant "Hệ thống quản trị" as L
 participant "Board trong" as I
 participant "Board ngoài" as O
 actor "Người trong nhà" as H
-U -> L : tên, 5 ảnh webcam, PIN hai lần
+U -> L : tên, 5 ảnh webcam
 L -> I : yêu cầu đăng ký (HTTPS)
 H ->> I : nhấn nút trong 60 giây
 I -> O : POLL(lệnh đăng ký, mã người dùng)
@@ -17,7 +17,7 @@ end
 alt đủ 5 mẫu đạt
   O -> O : ghi 5 mẫu trong một lần
   O -->> I : REPLY(đã lưu)
-  I -> I : lưu PIN, bật quyền
+  I -> I : bật quyền
   I -->> L : hoàn tất
 else trùng người khác, hết giờ hoặc lỗi
   O -> O : bỏ mọi mẫu của phiên

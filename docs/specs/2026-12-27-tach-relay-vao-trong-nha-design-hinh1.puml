@@ -10,7 +10,7 @@ node "Ngoài cửa" as OUT {
 node "Trong nhà" as INN {
   component "Board trong ESP32-S3" as C3
   component "Cảm biến cửa" as DOOR
-  component "Cổng mạng dây W5500" as ETH
+  component "Wi-Fi trong nhà" as WIFI
   component "Relay" as RELAY
   component "Khoá điện" as LOCK
   component "Cần gạt tay" as LEVER
@@ -25,5 +25,5 @@ KEY ..> LOCK
 LEVER ..> LOCK
 C3 ..> UPS
 C3 ..> DOOR
-C3 ..> ETH
+C3 ..> WIFI
 @enduml

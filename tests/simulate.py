@@ -149,23 +149,24 @@ Il o 0 {I}""", "tran 0.5n 30u 0 0.5n uic")
 
 
 def rs485_idle(n=2000):
-    """Đường dây rảnh, chỉ còn hai trở phân cực 390 ohm ±1% ở board trong; C24 chặn dòng một chiều qua R11. Đo tại U6. Cáp 0,084 ohm/m; nguồn board trong 3,3 V ±3% (GIẢ ĐỊNH)."""
+    """Đường dây rảnh: bo Relay-1CH (phân cực 4,7k, cầu nối 120 ohm hở hoặc cắm) và PCB riêng (390 ohm, có trở cuối 120 ohm), trở ±1%; C24 chặn dòng một chiều qua R11. Đo tại U6. Cáp 0,084 ohm/m; nguồn board trong 3,3 V ±3% (GIẢ ĐỊNH)."""
     U, ra = random.Random(2912).uniform, {}
-    for rb in (390, 330, 270):
+    for rb, rt in ((4700, 1e9), (4700, 120), (390, 120)):
         m = []
         for i in range(n):
             s = lambda x: x * U(0.99, 1.01)
             d = RS485_OHM_PER_M * J4_METRES
-            m += [f"V{i} p{i} 0 {3.3 * U(0.97, 1.03)}", f"R1{i} p{i} x{i} {s(rb)}", f"R2{i} y{i} 0 {s(rb)}", f"R3{i} x{i} y{i} {s(120)}", f"R4{i} x{i} a{i} {d}", f"R5{i} y{i} b{i} {d}",
+            m += [f"V{i} p{i} 0 {3.3 * U(0.97, 1.03)}", f"R1{i} p{i} x{i} {s(rb)}", f"R2{i} y{i} 0 {s(rb)}", f"R3{i} x{i} y{i} {s(rt)}", f"R4{i} x{i} a{i} {d}", f"R5{i} y{i} b{i} {d}",
                   f"R6{i} a{i} z{i} {s(resistance('R11'))}", f"C6{i} z{i} b{i} {capacitance('C24')}", f"R7{i} a{i} 0 12k", f"R8{i} b{i} 0 12k", f"R9{i} x{i} 0 12k", f"R0{i} y{i} 0 12k"]
         r = run_spice("\n".join(m))
         v = [r[f"v(a{i})"][0] - r[f"v(b{i})"][0] for i in range(n)]
-        ra[rb] = {"min": min(v), "max": max(v), "duoi": sum(x < 0.2 for x in v) / n}
+        ra[f"{rb} ohm, trở cuối {'hở' if rt > 1e6 else rt}"] = {"min": min(v), "max": max(v), "duoi": sum(x < 0.2 for x in v) / n}
     return ra
 
 
-def rs485_transmit(m):
-    """115200 baud, bộ phát yếu nhất (1,5 V trên 54 ohm, nguồn 3,135 V, SP3485 tr. 2), sườn 5 ns, cáp 120 ohm 5 ns/m, D5 75 pF mỗi chân ở hai đầu."""
+def rs485_transmit(a):
+    """a = (chiều dài cáp, trở cuối phía trong nhà). 115200 baud, bộ phát yếu nhất (1,5 V trên 54 ohm, nguồn 3,135 V, SP3485 tr. 2), sườn 5 ns, cáp 120 ohm 5 ns/m, D5 75 pF mỗi chân ở hai đầu."""
+    m, rt = a
     bit, b = 8.68e-6, "0110100111"
     ro, e = 54 * (3.135 / 1.5 - 1), 3.135
     w = [(0, -e)] + [q for i, (x, y) in enumerate(zip(b, b[1:]), 1) if x != y for q in ((i * bit, e if x == "1" else -e), (i * bit + 5e-9, e if y == "1" else -e))]
@@ -176,7 +177,7 @@ C24 z 0 {capacitance('C24')}
 C1 a 0 37.5p
 T1 a 0 k 0 Z0=120 TD={5e-9 * m}
 Rc k f {2 * RS485_OHM_PER_M * m}
-R2 f 0 120
+R2 f 0 {rt}
 C2 f 0 37.5p
 R3 f 0 24k""", f"tran 1n {bit * len(b)} 0 1n")
     giua = [v if b[int(t / bit)] == "1" else -v for t, v in zip(r["time"], r["v(f)"]) if 0.25 < (t / bit) % 1 < 0.75]
@@ -188,7 +189,7 @@ R3 f 0 24k""", f"tran 1n {bit * len(b)} 0 1n")
             s = 1 if y == "1" else -1
             xau = [t - i * bit for t, v in zip(r["time"], r["v(f)"]) if i * bit <= t < (i + 1) * bit and s * v < 0.2]
             tre = max(tre, max(xau))
-    return {"m": m, "min": min(giua), "tre_ns": tre * 1e9}
+    return {"m": m, "tro_cuoi": rt, "min": min(giua), "tre_ns": tre * 1e9}
 
 
 def resistor_power():
@@ -220,7 +221,7 @@ def main():
         "load_step_5v": (load_step_5v, [(fc, C_5V * k, 0.5, i1) for fc in (25e3, FC_U5) for k in (0.4, 0.6, 0.9) for i1 in (1.1, 1.3, 1.8, 2.0, 2.1)]),
         "switch_node": (switch_node, [(t, c, v) for v in (12, 12.6) for t, c in (("Không lắp", 0), ("1 nF", capacitance("C23")), ("470 pF", 470e-12), ("330 pF", 330e-12))]),
         "rs485_idle": (rs485_idle, [{}]),
-        "rs485_transmit": (rs485_transmit, [J4_METRES]),
+        "rs485_transmit": (rs485_transmit, [(J4_METRES, 1e9), (J4_METRES, 120)]),
         "resistor_power": (resistor_power, [{}]),
     }
     with ThreadPoolExecutor(6) as p:

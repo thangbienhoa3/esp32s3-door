@@ -645,7 +645,7 @@
   "SX-04": {
     "severity": "Chặn",
     "source": "Dự án, yêu cầu kiểm thử §8",
-    "requirement": "Linh kiện không lắp đúng là R22, C23",
+    "requirement": "Linh kiện không lắp đúng là R22, C23, J5",
     "verification": {
       "static": "tests/check_devkit.py"
     }

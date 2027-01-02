@@ -4,16 +4,15 @@ actor "Người dùng" as U
 participant "Board ngoài" as O
 participant "Board trong" as I
 participant "Relay" as R
-U -> O : khuôn mặt, PIN 6 số
-O -> O : nhận diện ra mã người dùng
+U -> O : đứng trước camera
+O -> O : chặn mặt giả, nhận diện ra mã người dùng
 I -> O : POLL(thách thức)
-O -->> I : REPLY(UNLOCK_REQ, mã người dùng, PIN)
-I -> I : kiểm khung, trạng thái, PIN
-alt PIN đúng và trạng thái NORMAL
+O -->> I : REPLY(UNLOCK_REQ, mã người dùng)
+I -> I : kiểm khung, trạng thái, quyền
+alt có quyền và trạng thái NORMAL
   I ->> R : đóng 3 giây
   I -> O : POLL(kết quả: mở)
-else PIN sai, trạng thái NORMAL
-  I -> I : tăng số lần sai
+else không có quyền, trạng thái NORMAL
   I -> O : POLL(kết quả: từ chối)
 else trạng thái khác NORMAL
   I -> O : POLL(kết quả: từ chối, trạng thái)

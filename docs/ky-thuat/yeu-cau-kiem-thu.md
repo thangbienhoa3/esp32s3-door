@@ -119,7 +119,7 @@ Nguồn: [bản vẽ MSP4031](../datasheets/man-hinh/MSP4031_size.pdf), cùng th
 | U8 | 1=GND 2=KIT_5V 3=+5V 4=GND 5=GND 6=GND 7=KIT_5V 8=IDEAL_ST | LM66200 tr. 3. Chặn 5 V từ USB kit chạy ngược. Chân 4 (ON) nối GND là luôn bật, chân 6 (VIN2) không dùng nên nối GND |
 | D5 | 1=RS485_A 2=RS485_B 3=GND | SM712 tr. 1 |
 | J4 | 1=12V_IN 2=GND 3=RS485_A_IN 4=RS485_B_IN | Thiết kế, qua F1, F2 rồi mới tới RS485_A, RS485_B |
-| J5 | 1=GND 2=+3V3 3=KIT_SDA 4=KIT_SCL | Chừa cho cảm biến I2C, bus riêng của kit; trở kéo lên 2,2 kΩ có sẵn trên kit (R48, R50) |
+| J5 | 1=GND 2=+3V3 3=KIT_SDA 4=KIT_SCL | Chừa cho cảm biến I2C, không hàn (người dùng chốt 01/01/2027), bus riêng của kit; trở kéo lên 2,2 kΩ có sẵn trên kit (R48, R50) |
 | J6 | 1=GND 2=TSW1 | Tamper sau (tường), người dùng chốt |
 | J7 | 1=GND 2=TSW2 | Tamper trước (nắp), người dùng chốt |
 
@@ -145,6 +145,7 @@ Nguồn: [bản vẽ MSP4031](../datasheets/man-hinh/MSP4031_size.pdf), cùng th
 | FB1 | MPZ2012S101AT000 | Hạt ferrite | 12V_P | VIN | Lọc nhiễu, thiết kế |
 | C1 | CL10B224KB8NNNC | 220 nF | VIN | GND | Lọc cao tần sát chân VIN: LMR33630 tr. 23, bắt buộc 220 nF 50 V X7R |
 | C2 | CL31A106KBHNNNE | 10 µF | VIN | GND | LMR33630 tr. 20: CIN 10 µF |
+| C32 | CL31A106KBHNNNE | 10 µF | VIN | GND | Giảm nhiễu dội về nguồn 12 V, thiết kế. Cùng mã với C2, C3 |
 | C3 | CL31A106KBHNNNE | 10 µF | 12V_P | GND | Đầu vào nguồn, thiết kế |
 | C6 | CC0603KRX7R9BB104 | 100 nF | BST | SW | LMR33630 tr. 5: CBOOT 100 nF |
 | L1 | SWPA6045S4R7MT | 4,7 µH | SW | +5V | LMR33630 tr. 22 công thức 5: ít nhất 3,5 µH. Dòng bão hoà 4,97 A, trên mức giới hạn dòng 4,1 A của U5 |
@@ -290,7 +291,7 @@ Net khác: tối thiểu 0,2 mm, không cho thắt.
 | SX-01 | BOM khớp sơ đồ từng linh kiện: MPN, footprint, số lượng, có lắp hay không | Chặn |
 | SX-02 | File vị trí có đúng các linh kiện cần lắp, mỗi linh kiện một dòng, đúng MPN và footprint | Chặn |
 | SX-03 | Toạ độ, góc xoay và mặt trong file vị trí khớp PCB. Mọi linh kiện nằm mặt trên | Chặn |
-| SX-04 | Linh kiện không lắp đúng là R22, C23 | Chặn |
+| SX-04 | Linh kiện không lắp đúng là R22, C23, J5 | Chặn |
 | SX-05 | Điện áp chịu của mỗi tụ ít nhất gấp đôi điện áp cao nhất đặt lên nó. Mã điện áp: Samsung CL tr. 4, Yageo tr. 2 | Chặn |
 | SX-06 | D4 kẹp ở tối đa 35 V, dưới mức làm việc cao nhất 36 V của U5. Nguồn: SMBJ tr. 2, LMR33630 tr. 6 | Chặn |
 | SX-07 | Cỡ footprint khớp MPN, ví dụ `CL21` phải là 0805 | Chặn |

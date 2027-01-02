@@ -36,7 +36,7 @@ CHAN_CAM = {("J10", p): g for p, g in (("1", "3V3"), ("8", "GPIO37"), ("10", "GP
 CHAN_CAM.update({("J12", p): g for p, g in (("2", "LDO_VO4"), ("5", "3V3"), ("6", "GPIO0"), ("8", "GPIO1"), ("12", "GPIO6"), ("13", "GPIO54"), ("15", "GPIO47"), ("16", "GPIO48"),
                                            ("17", "GPIO46"), ("19", "GPIO45"), ("20", "C6_U0RXD"), ("21", "C6_IO12"), ("22", "C6_U0TXD"), ("23", "C6_IO13"), ("24", "C6_IO9"))})
 GPIO_KIT = [("J10", p) for p in ("3", "5", "7", "11", "12", "13", "15", "16", "21", "22", "23", "24")] + [("J12", p) for p in ("9", "11", "14")]
-KHONG_LAP = {"R22", "C23"}
+KHONG_LAP = {"R22", "C23", "J5"}
 # Phép kiểm đang tắt ngày 28/12/2026; tắt thêm là lỗi (DR-04)
 DA_TAT = {"erc": {"single_global_label", "four_way_junction", "simulation_model_issue", "footprint_filter"},
           "drc": {"courtyards_overlap", "missing_courtyard", "malformed_courtyard", "track_not_centered_on_via", "tuning_profile_track_geometries",

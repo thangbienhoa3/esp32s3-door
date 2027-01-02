@@ -35,7 +35,7 @@ Ngspice dùng cáp dẹt 40 mΩ, U3 lấy 0,30 A, hiệu suất U5 90%, tải ki
 
 ### Dữ liệu RS-485
 
-Ở 115200 baud, đôi xoắn 1 m có trở kháng giả định 120 Ω, điện trở 0,084 Ω mỗi lõi và trễ đường dây 5 ns. Với hai trở phân cực 390 Ω, điện áp vi sai lúc nghỉ nằm trong khoảng 0,417–0,455 V qua 2.000 mẫu. Với chuỗi 10 bit thử, điện áp giữa bit đúng cực tính và có biên độ thấp nhất 2,098 V. Mẫu cuối chưa qua ngưỡng 0,2 V nằm cách cạnh phát khoảng 11,5 ns. Bước tính là 1 ns. Vẫn cần thử nhiễu khi khoá đóng và chạy liên tục 24 giờ.
+Ở 115200 baud, đôi xoắn 1 m có trở kháng giả định 120 Ω, điện trở 0,084 Ω mỗi lõi và trễ đường dây 5 ns. Bo trong nhà ESP32-S3-Relay-1CH có hai trở phân cực 4,7 kΩ. Để hở cầu nối 120 Ω trên bo thì điện áp vi sai lúc nghỉ nằm trong khoảng 1,79–1,91 V qua 2.000 mẫu; cắm cầu nối thì chỉ còn 0,04 V, dưới ngưỡng 0,2 V. Với chuỗi 10 bit thử và cầu nối hở, điện áp giữa bit đúng cực tính và có biên độ thấp nhất 3,127 V. Mẫu cuối chưa qua ngưỡng 0,2 V nằm cách cạnh phát khoảng 12,1 ns. Mô hình coi hai đầu chung GND, trong khi RS-485 trên bo cách ly. Bước tính là 1 ns. Vẫn cần thử nhiễu khi khoá đóng và chạy liên tục 24 giờ.
 
 ### Điều kiện ngắt của U7
 
@@ -46,6 +46,14 @@ Với MODE hở, [TPS2660 tr. 7–9, 22–23](../datasheets/nguon/TPS2660_eFuse-
 [Board Cuprio](https://cuprio.dev/app/connect/ffdca114-6f15-44bf-8ae6-3356dfc95e7b) bản 29 dùng U8. [Bốn mức tải và nhiệt](../kiem-thu/2027-01-01-j4-1m-cuprio.csv) được thử bằng cách điều chỉnh điện áp cấp cho tới khi J4 khớp 12 V − 0,206 Ω × dòng vào trong phạm vi 6 mV. Mô hình nguồn Cuprio đã có khoảng 0,05 Ω, nên chỉ trừ thêm 0,156 Ω × dòng vào ở mỗi lượt. Cách này chỉ mô phỏng tải đều. Ngspice mô phỏng trực tiếp điện trở dây khi tải thay đổi.
 
 Ở mức đặt 1,7 A, Cuprio cho J4 11,81 V và dòng vào 0,937 A. Ngspice cho 11,804 V và 0,952 A. Hai giá trị dòng nằm hai phía giới hạn CT-07. Hai mô hình dùng tải và hiệu suất khác nhau. Chưa thể kết luận đạt. Cuprio chưa kiểm chứng được thời điểm ngắt và tự thử lại của U7.
+
+**Bản 31, J5 không hàn, 01/01/2027.** Chạy lại bốn mức tải: điện áp tại kit và nhiệt độ U5, U3, U7, U8 trùng bảng cũ, dòng vào thấp hơn 3 mA (0,501 / 0,595 / 0,739 / 0,934 A). Bộ phép thử mặc định cho kết quả giống hệt bản 30, nên chênh 3 mA không do J5; chưa rõ nguyên nhân. Tám phép thử ở tải đầy không chạy được vì Cuprio hết giờ. Cuprio cảnh báo đấu ngược J4 vì mô hình không tính phần chống ngược cực có sẵn trong U7; phải thử trên board thật.
+
+**Bản 33, sửa layout chống nhiễu, 01/01/2027.** Thêm C32 10 µF ở `VIN`, dời `LCD_SCL_R`, thêm 10 via GND cho khớp KiCad. 155/155 kết nối, 0 lỗi chặn, vẫn hai cảnh báo cũ. Ở tải nhẹ, nhiễu dội về nguồn 12 V tại 400 kHz giảm từ 12,3 còn 6,3 dBµV. Phát xạ của U5 qua cáp vẫn thấp hơn giới hạn Class B khoảng 29 dB; mô hình không báo riêng xung nhịp màn. Các phép thử ở tải đầy vẫn không chạy được vì Cuprio hết giờ. Nhiệt ở ca nặng nhất (kit 1,7 A, hộp 60 °C, hiệu suất U5 90%) không đổi: U5 127 °C, U3 99 °C. Đồ thị của TI cho U5 khoảng 94–95% ở 25 °C; tính 93% thì U5 còn khoảng 109 °C (chạy ở bản 31).
+
+**Bản 34, soát lỗi, 01/01/2027.** Chỉ sửa bản sao Cuprio cho khớp KiCad: pad lỗ tản nhiệt U7 từ 0,5 lên 0,6 mm (vành 0,20 mm), đặt tên chân D5 theo datasheet SM712 (chân 1, 2 là hai dây, chân 3 là chung). 155/155 kết nối, 0 lỗi, JLCPCB và PCBWay không báo lỗi gia công. Khai dòng đầy tải (12 V 0,95 A, `+5V` 2 A, `KIT_5V` 1,7 A, `+3V3` 0,37 A): dây nóng thêm tối đa 4 °C, sụt áp tối đa 37 mV, via mang nhiều nhất 2,0 A so với giới hạn 3,0 A. Các phép thử ở tải đầy vẫn không chạy được vì Cuprio hết giờ.
+
+**Bản 39, vát góc dây, 01/01/2027.** Vát 45° mọi góc dây từ 90° trở xuống mà Cuprio báo (26 góc, rồi 4 góc nữa ở `KIT_5V`, `EF_RTN` và `+5V`), làm trong KiCad trước rồi làm y hệt trên Cuprio. Chỗ thường vát 0,5 mm, chỗ chật vát ngắn hơn. Kết nối và bề rộng dây giữ nguyên. Kết quả: KiCad ERC 0, DRC 0, 0 dây hở; Cuprio 155/155 kết nối, 0 lỗi, 0 cảnh báo, JLCPCB và PCBWay không báo lỗi gia công. Trong `fab/devkit/` chỉ hai lớp đồng đổi.
 
 Đối chiếu với phương án cũ trong [612 ca ngspice](../kiem-thu/2027-01-01-mach4-ngspice.csv) và [24 ca Cuprio](../kiem-thu/2027-01-01-mach4-cuprio.csv). Các phép thử cũ dùng cáp CAT5e hoặc đặt điện áp trực tiếp tại nguồn.
 

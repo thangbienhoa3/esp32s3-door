@@ -1,7 +1,7 @@
 """Kiểm chính check_devkit.py bằng cách cài lỗi vào bản sao (nhóm 12, docs/ky-thuat/yeu-cau-kiem-thu.md).
 
 Chạy: python3 tests/test_checkers.py"""
-import contextlib, csv, json, os, pathlib, re, shutil, subprocess, sys, tempfile, unittest
+import contextlib, copy, csv, json, os, pathlib, re, shutil, subprocess, sys, tempfile, unittest
 from concurrent.futures import ProcessPoolExecutor
 from unittest import mock
 import xml.etree.ElementTree as ET
@@ -119,8 +119,13 @@ class DesignCopy:
 
     @staticmethod
     def set_pcb_mpn(r, ref, moi):
-        k = next(b for b in r.iter() if c.local_tag(b) == "BomItem" and any(c.local_tag(x) == "RefDes" and x.get("name") == ref for x in b))
-        for x in k.iter():
+        cha, k = next((a, b) for a in r.iter() for b in a if c.local_tag(b) == "BomItem" and any(c.local_tag(x) == "RefDes" and x.get("name") == ref for x in b))
+        rieng = copy.deepcopy(k)  # C2, C32 chung một mục: tách ra để chỉ đổi `ref`
+        for muc, giu in ((k, False), (rieng, True)):
+            for x in [x for x in muc if c.local_tag(x) == "RefDes" and (x.get("name") == ref) != giu]:
+                muc.remove(x)
+        cha.append(rieng)
+        for x in rieng.iter():
             if x.get("textualCharacteristicName") in ("MPN", "Value"):
                 x.set("textualCharacteristicValue", moi)
 

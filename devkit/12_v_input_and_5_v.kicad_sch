@@ -9376,4 +9376,213 @@
 			)
 		)
 	)
+	(symbol
+	(lib_name "cuprio:CC0603KRX7R9BB104_2")
+	(lib_id "cuprio:CC0603KRX7R9BB104_2")
+	(at 148.59 147.32 0)
+	(unit 1)
+	(exclude_from_sim no)
+	(in_bom yes)
+	(on_board yes)
+	(dnp no)
+	(uuid "d370918b-4cb2-49eb-97eb-68dc5cf3fa74")
+	(property "Reference" "C32"
+		(at 148.59 143.51 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+		)
+	)
+	(property "Value" "CL31A106KBHNNNE"
+		(at 148.59 151.13 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+		)
+	)
+	(property "Footprint" "cuprio:C1206_C2"
+		(at 148.59 147.32 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(hide yes)
+		)
+	)
+	(property "Datasheet" "~"
+		(at 148.59 147.32 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(hide yes)
+		)
+	)
+	(property "MPN" "CL31A106KBHNNNE"
+	(id 0)
+	(at 148.59 147.32 0)
+	(effects
+		(font
+			(size 1.27 1.27)
+		)
+		(hide yes)
+	)
+)
+	(property "LCSC" "C13585"
+	(id 1)
+	(at 148.59 147.32 0)
+	(effects
+		(font
+			(size 1.27 1.27)
+		)
+		(hide yes)
+	)
+)
+	(pin "1"
+	(uuid "c79c4f57-3587-4558-8e46-a460dd2da109")
+)
+	(pin "2"
+	(uuid "bebd6d22-610e-492b-bc21-2731b738f655")
+)
+	(instances
+		(project "Door_face_terminal"
+			(path "/9e22e299-5bbf-4a0a-8f8b-7523c1fed5d3/e458cf3d-26ce-49c2-919b-cd87ee00576e"
+				(reference "C32")
+				(unit 1)
+			)
+		)
+		(project "Door_face_terminal"
+			(path "/9e22e299-5bbf-4a0a-8f8b-7523c1fed5d3/e458cf3d-26ce-49c2-919b-cd87ee00576e"
+				(reference "C32")
+				(unit 1)
+			)
+		)
+	)
+)
+	(symbol
+	(lib_name "cuprio:PWR_VIN_up")
+	(lib_id "cuprio:PWR_VIN_up")
+	(at 148.59 140.97 0)
+	(unit 1)
+	(exclude_from_sim no)
+	(in_bom yes)
+	(on_board yes)
+	(dnp no)
+	(uuid "cc8c4243-2320-4f0c-8ad4-a5a0cdacfa52")
+	(property "Reference" "#PWR107"
+		(at 148.59 137.16 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+		)
+	)
+	(property "Value" "VIN"
+		(at 148.59 144.78 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+		)
+	)
+	(property "Footprint" ""
+		(at 148.59 140.97 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(hide yes)
+		)
+	)
+	(property "Datasheet" "~"
+		(at 148.59 140.97 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(hide yes)
+		)
+	)
+	(pin "1"
+	(uuid "d82344d9-ffb2-4520-86ab-16b9192d4ea5")
+)
+	(instances
+		(project "Door_face_terminal"
+			(path "/9e22e299-5bbf-4a0a-8f8b-7523c1fed5d3/e458cf3d-26ce-49c2-919b-cd87ee00576e"
+				(reference "#PWR107")
+				(unit 1)
+			)
+		)
+		(project "Door_face_terminal"
+			(path "/9e22e299-5bbf-4a0a-8f8b-7523c1fed5d3/e458cf3d-26ce-49c2-919b-cd87ee00576e"
+				(reference "#PWR107")
+				(unit 1)
+			)
+		)
+	)
+)
+	(symbol
+	(lib_name "cuprio:GND_GND_down")
+	(lib_id "cuprio:GND_GND_down")
+	(at 148.59 153.67 0)
+	(unit 1)
+	(exclude_from_sim no)
+	(in_bom yes)
+	(on_board yes)
+	(dnp no)
+	(uuid "843bf6ec-8f2f-402e-abd2-c9d4d7d0890f")
+	(property "Reference" "#PWR108"
+		(at 148.59 149.86 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+		)
+	)
+	(property "Value" "GND"
+		(at 148.59 157.48 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+		)
+	)
+	(property "Footprint" ""
+		(at 148.59 153.67 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(hide yes)
+		)
+	)
+	(property "Datasheet" "~"
+		(at 148.59 153.67 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(hide yes)
+		)
+	)
+	(pin "1"
+	(uuid "be1dc80b-3727-49dd-a864-4f941189e43c")
+)
+	(instances
+		(project "Door_face_terminal"
+			(path "/9e22e299-5bbf-4a0a-8f8b-7523c1fed5d3/e458cf3d-26ce-49c2-919b-cd87ee00576e"
+				(reference "#PWR108")
+				(unit 1)
+			)
+		)
+		(project "Door_face_terminal"
+			(path "/9e22e299-5bbf-4a0a-8f8b-7523c1fed5d3/e458cf3d-26ce-49c2-919b-cd87ee00576e"
+				(reference "#PWR108")
+				(unit 1)
+			)
+		)
+	)
+)
 )

@@ -22,6 +22,15 @@ export function chuVua(c, chu, x, y, rong, co, dam = 600, can = "center") {   //
   c.textAlign = can; c.textBaseline = "middle"; do { c.font = `${dam} ${co}px Inter, system-ui, sans-serif`; co *= 0.93; } while (c.measureText(chu).width > rong && co > 0.4); c.fillText(chu, x, y);
 }
 export const dai = (ps) => new THREE.CatmullRomCurve3(ps, false, "centripetal");
+/** Hai sợi xoắn quanh đường giữa c. dau, cuoi: độ lệch của sợi thứ nhất ở hai đầu (sợi kia ngược lại); go: chiều dài phần gỡ xoắn ở hai đầu. Số vòng làm tròn để sợi về đúng chỗ ở cuối. */
+export function xoan(c, r, buoc, dau, cuoi, go = [4, 4]) {
+  const N = 400, L = c.getLength(), f = c.computeFrenetFrames(N), goc = (v, i) => Math.atan2(v.dot(f.binormals[i]), v.dot(f.normals[i])), mem = (x) => { x = Math.min(1, Math.max(0, x)); return x * x * (3 - 2 * x); };
+  const a0 = goc(dau, 0), vong = L - go[0] - go[1], a1 = goc(cuoi, N), xoay = a1 - a0 + 2 * Math.PI * Math.round(vong / buoc - (a1 - a0) / 2 / Math.PI);
+  const huong = (a, i) => f.normals[i].clone().multiplyScalar(Math.cos(a)).addScaledVector(f.binormals[i], Math.sin(a)), du = (v, a, i) => v.clone().addScaledVector(huong(a, i), -v.length()), d0 = du(dau, a0, 0), d1 = du(cuoi, a1, N);
+  return [1, -1].map((dauSo) => Object.assign(new THREE.Curve(), { getPoint: (u, ra = new THREE.Vector3()) => {
+    const s = u * L, i = Math.min(N, Math.max(0, Math.round(u * N))), w0 = mem(s / go[0]), w1 = mem((L - s) / go[1]), R = r + (dau.length() - r) * (1 - w0) + (cuoi.length() - r) * (1 - w1);
+    return ra.copy(c.getPointAt(u)).addScaledVector(huong(a0 + xoay * Math.min(1, Math.max(0, (s - go[0]) / vong)), i).multiplyScalar(R).addScaledVector(d0, 1 - w0).addScaledVector(d1, 1 - w1), dauSo); } }));
+}
 
 export function createShapeKit(cha0, W, L) {
   const V = (x, y, z) => new THREE.Vector3(x - W / 2, L / 2 - y, z - 20);

@@ -4,7 +4,7 @@
 import * as THREE from "three";
 import { toCreasedNormals } from "three/examples/jsm/utils/BufferGeometryUtils.js";
 import VO from "enclosure";
-import { createShapeKit, chat, gop, vaiAnh, dai, KIM, VANG, DEN, IC, TRANG, NHUADEN } from "./shapes.js";
+import { createShapeKit, chat, gop, vaiAnh, dai, xoan, KIM, VANG, DEN, IC, TRANG, NHUADEN } from "./shapes.js";
 import { createScreen } from "./screen.js";
 
 export const { W, L, H } = VO;
@@ -87,7 +87,7 @@ export function createOutdoorBox({ board, kitGlb }) {
   }
   function day(khoa, a, b, ps, w, r, mau, an = () => false) {   // khoa: "phần/sợi", chú thích ở wires.js
     const g = nhom(khoa.split("/")[0]); g.userData.giu = true; g.userData.day = khoa; let h; const o = {};
-    caps.push(() => { h?.geometry.dispose(); h?.removeFromParent(); o.cong = dai(ps.map((p, i) => noi(a, V(...p)).lerp(noi(b, V(...p)), w[i]))); const c = an() ? Object.assign(new THREE.Curve(), { getPoint: (t) => o.cong.getPoint(t * 0.5) }) : o.cong; h = v.them(g, new THREE.TubeGeometry(c, 70, r, 9), mau); });
+    caps.push(() => { h?.geometry.dispose(); h?.removeFromParent(); o.cong = dai(ps.map((p, i) => noi(a, V(...p)).lerp(noi(b, V(...p)), w[i]))); const c = an() ? Object.assign(new THREE.Curve(), { getPoint: (t) => o.cong.getPoint(t * 0.5) }) : o.cong; h = v.them(g, new THREE.TubeGeometry(c, Math.max(70, ps.length * 3), r, 9), mau); });
     return o;
   }
   const idc = (cha, x, y, z0, z1, id) => { bo(cha, x - 19, y - 3.05, z0, x + 19, y + 3.05, z1 - 2.2, 0.4, NHUADEN); bo(cha, x - 18.6, y - 2.6, z1 - 1.5, x + 18.6, y + 2.6, z1, 0.5, NHUADEN); nhan(cha, id, x, y, z1 + 0.05, 9, 4.4, "#f2c230", "#111"); };
@@ -107,7 +107,11 @@ export function createOutdoorBox({ board, kitGlb }) {
     const p = nhom("ngoai.tamper", pcb); bo(p, 57, y - 2.8, 12, 61.4, y + 2.8, 16.8, 0.3, TRANG); nhan(p, id, 49.5, y, 9.2, 5, 3.4, "#f2c230"); }
   // J4: phích, bốn lõi, siết vào cột, ra lưng hộp
   const M4 = [0xe8760c, 0xf3d3b4, 0x1f5fc4, 0xb9cdec].map((c) => chat(c, 0.55)), pX = (i) => 53.5 + (i - 1.5) * 3.81, p4 = nhom("ngoai.day", pcb); coc(p4, 45.6, 137.8, 61.4, 148.2, 9.6, 8.6, 4);
-  const [CTX, CTY] = VO.capTuong, LOI = M4.map((m, i) => day(`ngoai.day/${i + 1}`, "mach", "tuong", [[pX(i), 148.2, 13], [CTX + (i - 1.5) * 2.6, 150.8, 17.5], [CTX + (i - 1.5) * 1.6, 154, 21.6], [CTX + (i - 1.5) * 1.2, CTY, 19], [CTX + (i - 1.5) * 1.2, CTY, 0], [CTX + (i - 1.5) * 1.2, CTY, -12], [CTX + (i - 1.5) * 1.2, CTY, -20]], [0, 0, 0.3, 0.6, 0.9, 1, 1], 0.8, m));
+  const [CTX, CTY] = VO.capTuong, WL = [0, 0, 0.3, 0.6, 0.9, 1, 1], duong = (x0, x1, x2, x3) => [[x0, 148.2, 13], [CTX + x1, 150.8, 17.5], [CTX + x2, 154, 21.6], [CTX + x3, CTY, 19], [CTX + x3, CTY, 0], [CTX + x3, CTY, -12], [CTX + x3, CTY, -20]];
+  // Chân 3, 4 là A, B của RS-485: xoắn đôi tới sát phích. Tính một lần ở tư thế đóng hộp, rồi day() kéo theo hộp như sợi thường
+  const giua = dai(duong(pX(2.5), 2.6, 2, 1.05).map((p) => new THREE.Vector3(...p))), DX = Array.from({ length: 81 }, (_, i) => i / 80), WX = DX.map((u) => { const k = giua.getUtoTmapping(u) * 6, j = Math.min(5, Math.floor(k)); return WL[j] + (WL[j + 1] - WL[j]) * (k - j); });
+  const doi = xoan(giua, 0.82, 6, new THREE.Vector3(-1.905, 0, 0), new THREE.Vector3(-0.6, 0, 0), [3.5, 20]).map((c) => DX.map((u) => c.getPoint(u).toArray()));
+  const LOI = M4.map((m, i) => day(`ngoai.day/${i + 1}`, "mach", "tuong", i < 2 ? duong(pX(i), (i - 1.5) * 2.6, (i - 1.5) * 1.6, (i - 1.5) * 1.2) : doi[i - 2], i < 2 ? WL : WX, 0.8, m));
   const giu = nhom("ngoai.day", de); tru(giu, CTX, CTY, -4, 18.6, 5.5, chat(0x5d7f9c, 0.6)).userData.day = "ngoai.day/vo"; v.them(giu, new THREE.TorusGeometry(3.9, 1.3, 10, 28), DEN, V(CTX, CTY, 1)); khoi(giu, CTX - 4.6, CTY - 3.4, 13.7, CTX + 4.6, CTY - 2.7, 16.3, TRANG);   // vỏ cáp siết vào cột bằng dây rút
   // Đường tín hiệu, dòng điện bên trong hộp, để cho hạt chạy
   function dat() {

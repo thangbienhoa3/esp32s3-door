@@ -42,7 +42,7 @@ Vm in m 0
 Bu7 m p I=max(0,min({FASTRIP},(min(V(in),V(d))-V(p))/0.15))
 C3 p 0 {capacitance('C3') * 0.6}
 Rfb p vin {FB1_OHM}
-C2 vin 0 {capacitance('C2') * 0.6}
+C2 vin 0 {(capacitance('C2') + capacitance('C32')) * 0.6}
 Vr r 0 {ref}
 Be e 0 V=max(-0.5,min(0.5,V(r)-V(o)))
 Bi 0 n I={6.2832 * fc / 5}*V(e)*((V(e)>0 && V(n)>{3.5 / g}) || (V(e)<0 && V(n)<-0.2) ? 0 : 1)

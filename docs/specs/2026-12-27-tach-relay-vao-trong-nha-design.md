@@ -1,8 +1,8 @@
-# Khoá cửa bằng khuôn mặt và PIN: đặc tả hệ thống hai board
+# Khoá cửa bằng khuôn mặt: đặc tả hệ thống hai board
 
-Ngày 27/12/2026. Trạng thái: đã duyệt ngày 27/12/2026. Phần đăng ký người dùng thêm và duyệt ngày 28/12/2026. Phần chỉ tiêu kỹ thuật thêm ngày 29/12/2026, các mức nhiệt và dòng còn phải đo trên board thật. Ngày 30/12/2026 đổi board ngoài sang kit ESP32-P4-NANO, camera `OV5647` và nguồn `LMR33630`, theo các quyết định đã chốt ngày 29 và 30/12/2026.
+Ngày 27/12/2026. Trạng thái: đã duyệt ngày 27/12/2026. Phần đăng ký người dùng thêm và duyệt ngày 28/12/2026. Phần chỉ tiêu kỹ thuật thêm ngày 29/12/2026, các mức nhiệt và dòng còn phải đo trên board thật. Ngày 30/12/2026 đổi board ngoài sang kit ESP32-P4-NANO, camera `OV5647` và nguồn `LMR33630`, theo các quyết định đã chốt ngày 29 và 30/12/2026. Ngày 02/01/2027 đổi phần trong nhà của bản đồ án sang bo Waveshare `ESP32-S3-Relay-1CH`, rồi bỏ mạng dây `W5500` và dùng Wi-Fi có sẵn trên bo, bỏ còi trong nhà và gửi cảnh báo về điện thoại. Cùng ngày bỏ PIN, dùng mô hình AI chặn ảnh giả, và bản demo không gắn cảm biến cửa.
 
-Khoá cửa chuyển sang hai board nối nhau bằng cáp 4 sợi. **Board ngoài** (kit ESP32-P4-NANO) giữ camera, màn hình và hai công tắc tamper. **Board trong** (kit ESP32-S3) giữ relay, danh sách PIN, quyền quyết định mở cửa và nhật ký ra vào. Lý do: ai cạy hộp ngoài cửa cũng không còn chạm được vào dây khoá, và lệnh mở phải qua xác thực. Cửa chỉ mở khi đúng cả khuôn mặt lẫn PIN. Camera là `OV5647` tiêu cự 3,6 mm, thấy trọn mặt khi đứng cách từ khoảng 54 cm; độ nét ở khoảng cách này chưa thử. Khi mất điện, bộ lưu điện nuôi hệ thống chạy tiếp. Khi hết pin, chốt vẫn khoá: bên ngoài mở bằng chìa, bên trong gạt tay là ra. Chủ nhà xem trạng thái và nhật ký qua cổng mạng dây trong nhà, không dùng Wi-Fi. Người mới đăng ký khuôn mặt trước webcam của laptop trong nhà, không phải ra cửa. Bản đầu tiên làm cho đồ án tốt nghiệp, nên phần trong nhà ghép từ kit có sẵn. Không còn điểm nào chờ duyệt.
+Khoá cửa chuyển sang hai board nối nhau bằng cáp 4 sợi. **Board ngoài** (kit ESP32-P4-NANO) giữ camera, màn hình và hai công tắc tamper. **Board trong** (bo Waveshare `ESP32-S3-Relay-1CH` ở bản đồ án) giữ relay, danh sách người có quyền, quyền quyết định mở cửa và nhật ký ra vào. Lý do: ai cạy hộp ngoài cửa cũng không còn chạm được vào dây khoá, và lệnh mở phải qua xác thực. Cửa mở khi đúng khuôn mặt, người đó đang có quyền và mô hình AI không thấy ảnh hay video giả. Không có PIN. Camera là `OV5647` tiêu cự 3,6 mm, thấy trọn mặt khi đứng cách từ khoảng 54 cm; độ nét ở khoảng cách này chưa thử. Khi mất điện, bộ lưu điện nuôi hệ thống chạy tiếp. Khi hết pin, chốt vẫn khoá: bên ngoài mở bằng chìa, bên trong gạt tay là ra. Chủ nhà xem trạng thái và nhật ký qua Wi-Fi trong nhà; mất Wi-Fi thì cửa vẫn mở được. Người mới đăng ký khuôn mặt trước webcam của laptop trong nhà, không phải ra cửa. Bản đầu tiên làm cho đồ án tốt nghiệp, nên phần trong nhà dùng bo làm sẵn, không vẽ PCB riêng. Không còn điểm nào chờ duyệt.
 
 ![Hộp ngoài nhìn từ trước, mở nắp 40° thấy cáp màn, bỏ nắp và màn nhìn thẳng vào thấy cả hai cáp](hinh/vo-hop.jpg)
 
@@ -11,22 +11,22 @@ Khoá cửa chuyển sang hai board nối nhau bằng cáp 4 sợi. **Board ngo�
 ## Mục tiêu
 
 - Chập, cắt hoặc nghe lén dây ngoài cửa phải không mở được khoá.
-- Board trong phải báo động trong 500 ms khi có tamper và trong 2,5 giây khi mất liên lạc.
+- Board trong phải báo động trong 500 ms khi có tamper và trong 2,5 giây khi mất liên lạc: vào trạng thái `ALARM`, nháy đèn, ghi nhật ký. Có mạng thì gửi cảnh báo về điện thoại.
 - Người ở trong phải ra được bằng cần gạt tay, kể cả khi mất điện hoặc firmware treo.
 - Mất điện không được làm cửa tự mở. Người ở ngoài phải mở được bằng chìa.
 - Bộ lưu điện phải nuôi hệ thống ít nhất 2 giờ khi màn hình luôn bật.
-- Mọi lần cửa mở phải có trong nhật ký, kể cả mở bằng chìa hoặc cần gạt.
+- Mọi lần cửa mở phải có trong nhật ký, kể cả mở bằng chìa hoặc cần gạt. Bản đồ án không gắn cảm biến cửa nên chỉ ghi được lần mở bằng khuôn mặt.
 - Không trang web nào mở được cửa. Trang giám sát chỉ để xem, hệ thống quản trị chỉ sửa danh sách người dùng.
 - PCB ngoài phải giữ viền 60 × 80 mm, ba lỗ vít H1 đến H3 và vị trí J3 đến J7.
 
 ## Ngoài phạm vi
 
 - Hình dạng tấm gá tường và phần in lại vỏ. Phần này có đặc tả riêng, trừ các ràng buộc ở mục [Ảnh hưởng tới vỏ hộp](#vo-hop).
-- Truy cập từ Internet, ứng dụng điện thoại, gửi thông báo ra ngoài.
+- Xem nhật ký hoặc điều khiển cửa từ Internet. Chỉ có cảnh báo được gửi ra điện thoại, và ứng dụng nhận cảnh báo làm riêng.
 - Lưu ảnh hoặc video người ra vào.
 - Tự ghép pin lithium. Bộ lưu điện là loại bán sẵn, có mạch bảo vệ pin.
 - Nhận biết ai dùng chìa hoặc cần gạt. Nhật ký chỉ ghi được giờ cửa mở.
-- Thuật toán nhận diện khuôn mặt và chống giả bằng ảnh.
+- Cách huấn luyện mô hình nhận diện khuôn mặt và mô hình chống ảnh giả. Hai mô hình này phải có và phải đạt bài thử ở mục Kiểm thử.
 - Đấu nối với hệ thống báo cháy.
 
 ## Bản đồ án
@@ -34,25 +34,26 @@ Khoá cửa chuyển sang hai board nối nhau bằng cáp 4 sợi. **Board ngo�
 | Phần | Bản đồ án | Bản lắp thật sau này |
 |---|---|---|
 | Board ngoài | PCB tự thiết kế, 2 lớp, theo đủ đặc tả này | Như bản đồ án |
-| Phần trong nhà | Bo Waveshare ESP32-S3-Relay-6CH (có sẵn relay, RS-485, hạ áp), module `W5500`, `DS3231`, và cảm biến từ gắn cửa | PCB riêng theo mục Board trong |
+| Phần trong nhà | Bo Waveshare `ESP32-S3-Relay-1CH` có sẵn relay, RS-485, đồng hồ, Wi-Fi; thêm module hạ áp 12 V sang 5 V, nút có đèn. Không gắn cảm biến cửa | PCB riêng theo mục Board trong |
 | Cáp nối | 1 m, bốn lõi | 1 m qua tường |
 | EMI | Theo quy tắc layout, không thuê phòng thử | Đo ở phòng thử |
 | Secure Boot, Flash Encryption | Không bật | Bật |
 
 Đồ mua sẵn phải đạt các điều kiện sau:
 
-- Bo Relay-6CH nhận 7–36 V, relay 10 A kích mức cao, mỗi kênh có 100 kΩ kéo xuống. Khoá dùng relay CH1. Không dùng CH5, CH6 vì nối vào chân strapping GPIO45, 46.
-- RS-485 trên bo tự chuyển chiều, không có chân `DE`. Để hở cầu nối 120 Ω, vì cắm vào thì mức lúc rảnh chỉ còn khoảng 0,06 V. Hộp ngoài đợi ít nhất 200 µs rồi mới trả lời.
-- Nối bo Relay-6CH với `W5500`, `DS3231`, cảm biến cửa, nút, LED và báo mất điện qua một PCB chuyển đổi có đầu JST XH, hai module cắm thẳng lên đó. Không kịp thì dùng cáp bấm sẵn và bo Pico-RTC-DS3231. Không dùng dây dupont rời trong bản lắp.
-- Module `DS3231` chạy 3,3 V, dùng pin `CR2032`. Nếu module có mạch sạc pin thì phải ngắt mạch đó, vì `CR2032` không sạc được.
-- Dây SPI từ bo tới module `W5500` dài tối đa 10 cm.
+- Bo relay phải đúng mã `ESP32-S3-Relay-1CH`. Bo chỉ nhận 5 V, cấp thẳng 12 V thì hỏng. Relay kích mức cao, có trở 100 kΩ kéo xuống, chỉ có cọc COM và NO.
+- RS-485 trên bo cách ly, có sẵn hai trở phân cực 4,7 kΩ. Phải để hở cầu nối 120 Ω: mô phỏng cho mức lúc rảnh 1,79–1,91 V khi hở, chỉ 0,04 V khi cắm, trong khi ngưỡng nhận là 0,200 V. Cọc vít không có chân GND cách ly, nên phải đo lỗi truyền trên cáp thật.
+- Module hạ áp là bắt buộc: nhận 12 V, ra 5 V cố định, ít nhất 2 A, loại đúc kín có sẵn dây để khỏi hàn. Phải đo đúng 5 V trước khi nối bo. Theo sơ đồ của hãng, USB và cọc 5 V của bo nối qua hai diode nên dòng không chạy ngược vào nhau; chưa thử trên bo thật.
+- Dây tín hiệu chỉ lấy ở đầu SH1.0 4 chân ngoài vỏ bo. Không dùng đầu `P1` trong vỏ, nên không phải mở hay khoét vỏ. Không dùng dây dupont rời trong bản lắp; đầu cắm từng chỗ ở mục Dây và đầu cắm trong hộp.
+- Đồng hồ `PCF85063` có sẵn trên bo. Bo nối đầu cắm pin với 3,3 V qua một diode, nên chỉ được dùng pin 3 V sạc được, không dùng `CR2032`.
+- Ăng-ten Wi-Fi nằm trên bo, trong vỏ nhựa. Không để bó dây, ốc hay tấm kim loại sát ăng-ten.
 - Cầu chì tổng 3 A, và cầu chì 1 A riêng cho nhánh 12 V ra cáp.
 
 ## Kiến trúc
 
 ![Mặt bằng cửa nhìn từ trên xuống: hộp ngoài gắn ở tường phía ngoài, board trong, bộ lưu điện và máy tính ở phía trong, khoá gắn trên cánh cửa](hinh/vi-tri-lap.svg)
 
-*Hình 2. Vị trí lắp, nhìn từ trên xuống, không theo tỉ lệ. Chỉ cáp 4 sợi đi ra ngoài. Đoạn dây khoá qua bản lề phải dùng dây mềm và để chùng.*
+*Hình 2. Vị trí lắp, nhìn từ trên xuống, không theo tỉ lệ. Chỉ cáp 4 sợi đi ra ngoài. Đoạn dây khoá qua bản lề phải dùng dây mềm và để chùng. Cảm biến cửa và bộ lưu điện chỉ có ở bản lắp thật.*
 
 **Hình 3**
 
@@ -69,7 +70,7 @@ node "Ngoài cửa" as OUT {
 node "Trong nhà" as INN {
   component "Board trong ESP32-S3" as C3
   component "Cảm biến cửa" as DOOR
-  component "Cổng mạng dây W5500" as ETH
+  component "Wi-Fi trong nhà" as WIFI
   component "Relay" as RELAY
   component "Khoá điện" as LOCK
   component "Cần gạt tay" as LEVER
@@ -84,7 +85,7 @@ KEY ..> LOCK
 LEVER ..> LOCK
 C3 ..> UPS
 C3 ..> DOOR
-C3 ..> ETH
+C3 ..> WIFI
 @enduml
 ```
 
@@ -94,7 +95,7 @@ Board ngoài chỉ gửi yêu cầu. Board trong kiểm tra rồi mới đóng r
 
 | Sợi | Tín hiệu | Ghi chú |
 |---|---|---|
-| 1 | +12 V | Đi qua PTC (cầu chì tự phục hồi) ở board trong |
+| 1 | +12 V | Đi qua cầu chì 1 A trong hộp trong nhà ở bản đồ án, qua PTC (cầu chì tự phục hồi) ở bản lắp thật |
 | 2 | GND | Đi cặp với +12 V |
 | 3 | RS-485 A | Cặp xoắn với B |
 | 4 | RS-485 B | Cặp xoắn với A |
@@ -120,7 +121,7 @@ Bo kit ESP32-P4-NANO gắn trên trụ đỡ trong vỏ hộp, không cắm th�
 | Cấp nguồn cho kit | Diode lý tưởng `LM66200DRLR` (`U8`) từ `+5V` sang `KIT_5V` | Cắm USB vào kit không đẩy dòng ngược về `+5V` |
 | RS-485 | `SP3485` (`U6`), TVS `SM712`, trở cuối 120 Ω nối tiếp tụ 1 nF, cầu chì tự phục hồi `F1`, `F2` | `DE` và `/RE` nối chung, kéo xuống 10k để không phát lúc khởi động |
 | Màn hình, `J3` | Đầu cáp dẹt 14 chân 0,5 mm `XF2M-1415-1A` | Chỉ cấp 3,3 V |
-| Cảm biến thêm, `J5` | JST PH 4 chân, I²C của kit | Chỉ cắm module 3,3 V |
+| Cảm biến thêm, `J5` | JST PH 4 chân, I²C của kit | Bản đầu không hàn, chừa chỗ trên PCB. Chỉ cắm module 3,3 V |
 | Tamper, `J6` và `J7` | Hai đầu cắm 2 chân | `J6` là công tắc phía tường, `J7` là công tắc trên nắp |
 
 Màn `MSP4031` 4.0 inch nhận hình qua SPI, cảm ứng qua I²C. Màn phải dùng 3,3 V, vì điện trở trên màn kéo I²C lên đúng điện áp nguồn: cấp 5 V thì chân kit chịu khoảng 3,8 V, vượt mức 3,6 V. Trước khi cấp điện, phải đo thông mạch chân 1 và chân 2 giữa `J3` và màn.
@@ -188,7 +189,7 @@ Khi màn hình nghỉ, firmware phải dừng luồng camera để giảm nhiệ
 
 ## Board trong
 
-Bản đồ án dùng bo làm sẵn, chân ở mục [Chân trên bo Relay-6CH](#chân-trên-bo-relay-6ch). Các khối và bảng gán chân dưới đây dành cho PCB riêng của bản lắp thật. PCB riêng cho bản lắp thật nằm ở `../esp32s3-door-indoor/`, phần module, USB-C, `RESET` và `BOOT` lấy theo mạch cũ trong lịch sử git (`d9c8edb`). Board 2 lớp, tối đa 80 × 100 mm.
+Bản đồ án dùng bo làm sẵn, chân ở mục [Chân trên bo Relay-1CH](#chân-trên-bo-relay-1ch). Các khối và bảng gán chân dưới đây dành cho PCB riêng của bản lắp thật. PCB riêng cho bản lắp thật nằm ở `../esp32s3-door-indoor/`, phần module, USB-C, `RESET` và `BOOT` lấy theo mạch cũ trong lịch sử git (`d9c8edb`). Board 2 lớp, tối đa 80 × 100 mm.
 
 | Khối | Yêu cầu |
 |---|---|
@@ -199,30 +200,26 @@ Bản đồ án dùng bo làm sẵn, chân ở mục [Chân trên bo Relay-6CH](
 | Cầu đấu khoá | COM, NO, NC. Đường đồng 1,5 mm, chỉ dùng 12 V DC, chịu 2 A |
 | Báo mất điện | Chia áp 33 kΩ và 10 kΩ từ 12 V **trước** bộ lưu điện, thêm tụ 100 nF |
 | RS-485 | Như board ngoài, thêm hai trở phân cực 390 Ω để đường truyền có mức xác định khi rảnh |
-| Báo hiệu | Còi 5 V và một LED nằm trong nút xác nhận: sáng đều khi bình thường, nháy chậm khi chạy pin, nháy nhanh khi báo động |
+| Báo hiệu | Một LED nằm trong nút xác nhận: sáng đều khi bình thường, nháy chậm khi chạy pin, nháy đôi khi chờ nhấn nút, nháy nhanh khi báo động. Không có còi |
 | Cảm biến cửa | Công tắc từ, cửa đóng thì tiếp điểm đóng. Kéo lên 10k, thêm tụ 100 nF |
 | Đồng hồ | `DS3231` có pin `CR2032`, giữ giờ khi hết điện |
-| Mạng dây | `W5500` và đầu RJ45 có biến áp cách ly |
+| Mạng | Wi-Fi 2,4 GHz có sẵn trong module ESP32-S3. Ăng-ten chìa ra mép board |
 | Nút xác nhận | Một nút nhấn nhả 16 mm có LED xanh lá bên trong, dùng để tắt báo động, vào chế độ bảo trì và xác nhận đăng ký. Chân nút và chân LED tách riêng; LED nối tiếp trở 220 Ω |
 
-![Sơ đồ đấu nối bo Relay-6CH trong nhà với các module và số GPIO](hinh/dau-noi-trong-nha.svg)
+![Sơ đồ đấu nối bo ESP32-S3-Relay-1CH trong nhà với các module và số GPIO](hinh/dau-noi-trong-nha.svg)
 
 *Hình 4. Đấu nối phần trong nhà ở bản đồ án.*
 
-### Gán chân board trong
+### Gán chân PCB riêng, bản lắp thật
 
 | GPIO | Chức năng |
 |---|---|
 | 1 | Cảm biến cửa, mức thấp là cửa đóng |
-| 2 | Reset `W5500` |
 | 4 | `RS485_TX` |
 | 5 | `RS485_RX` |
 | 6 | `RS485_DE`, kéo xuống 10k |
 | 7 | LED |
 | 8, 9 | I²C SDA, SCL của `DS3231` |
-| 10, 11, 12, 13 | SPI CS, MOSI, SCLK, MISO của `W5500` |
-| 14 | Ngắt của `W5500` |
-| 15 | Còi |
 | 16 | Nút xác nhận |
 | 17 | Báo mất điện, mức thấp là đang chạy pin |
 | 19, 20 | USB D−, D+ |
@@ -231,22 +228,38 @@ Bản đồ án dùng bo làm sẵn, chân ở mục [Chân trên bo Relay-6CH](
 
 GPIO0, 3, 45 và 46 là chân strapping nên không gắn tải. GPIO35, 36, 37 để trống vì PSRAM octal dùng. Theo datasheet ESP32-S3 v2.2, GPIO21 không nằm trong danh sách chân có xung nhiễu khi bật nguồn, nên hợp với relay. Bảng này phải nằm trong `docs/pinmap.md` của dự án mới trước khi vẽ.
 
-### Chân trên bo Relay-6CH
+### Chân trên bo Relay-1CH
 
-| GPIO | Chức năng ở bản đồ án |
-|---|---|
-| 1 | Relay CH1, khoá |
-| 4, 5 | I²C SDA, SCL của `DS3231` |
-| 7 | LED |
-| 8 | Cảm biến cửa, mức thấp là cửa đóng, kéo lên trong chip |
-| 9 | Báo mất điện, mức thấp là đang chạy pin |
-| 10, 11, 12, 13 | SPI CS, MOSI, SCLK, MISO của `W5500` |
-| 14, 15 | Ngắt và reset của `W5500` |
-| 16 | Nút xác nhận |
-| 17, 18 | RS-485 TX, RX, có sẵn trên bo |
-| 21 | Còi, có sẵn trên bo, loại thụ động nên phải phát xung |
+| GPIO | Chức năng ở bản đồ án | Lấy ở đâu |
+|---|---|---|
+| 1 | Nút xác nhận, kéo lên trong chip, nhấn là mức thấp | Đầu SH1.0, IO1 |
+| 2 | LED trong nút, nối tiếp 220 Ω | Đầu SH1.0, IO2 |
+| 17, 18, 21 | RS-485 TX, RX, chọn chiều phát | Có sẵn trên bo |
+| 38, 39, 40 | Đồng hồ `PCF85063`: SCL, SDA, ngắt | Có sẵn trên bo |
+| 47 | Relay khoá, mức cao là đóng | Có sẵn trên bo |
 
-Theo [sơ đồ mạch của hãng](https://files.waveshare.com/wiki/ESP32-S3-Relay-6CH/ESP32-S3-Relay-6CH.pdf), chưa thử trên bo thật. GPIO2, 41, 42, 45 và 46 đã nối vào năm relay còn lại nên để trống.
+Sợi 3V3 của cáp SH1.0 không dùng, cắt và bọc đầu. Nút và đèn dùng chung GND. Bo chỉ lộ hai GPIO ở đầu này, nên bản đồ án không có chân báo mất điện và không có chân cho cảm biến cửa.
+
+### Dây và đầu cắm trong hộp
+
+Mỗi mối nối trong hộp dùng một kiểu đầu cắm cố định, không dùng dây dupont rời. Người dùng yêu cầu ngày 02/01/2027.
+
+| Chỗ nối | Dây | Đầu cắm |
+|---|---|---|
+| 12 V vào hạ áp | Dây 20 AWG có sẵn trên module | Cắm thẳng vào cút cần gạt |
+| 5 V từ hạ áp vào bo | Dây 20 AWG có sẵn trên module | Đầu cos pin rỗng 0,5 mm², vặn vào cọc vít |
+| Relay, cầu chì, cáp nguồn và khoá | 0,75 mm² hoặc 18 AWG | Cút cần gạt để trần đầu dây; cọc vít dùng cos 0,75 mm² |
+| RS-485 A, B | Đôi xoắn 24 AWG của cáp xuyên tường | Đầu cos 0,25 mm², vặn vào cọc vít |
+| Đầu SH1.0 của bo | Cáp bốn sợi kèm theo bo, dài khoảng 15 cm | SH1.0 ở bo, chỉ cắm được một chiều. Đầu kia nối sang dây của nút, bọc ống co nhiệt |
+| Nút và đèn | Nhánh ba sợi từ mối nối | Đầu cos ghim 2,8 mm bọc nhựa |
+
+Không nới lỏng hai chỗ này: đầu dây nhiều sợi vào cọc vít phải bấm cos, không tráng thiếc; cáp SH1.0 phải dò thông mạch từng sợi trước khi cấp điện, vì màu dây có thể khác nhãn trên bo.
+
+Mối nối ba sợi và trở 220 Ω của đèn là chỗ duy nhất phải hàn; nhờ nơi bấm dây hàn sẵn rồi bọc ống co nhiệt.
+
+Firmware phải đặt GPIO47 và GPIO21 mức thấp ngay khi khởi động. GPIO47 mức thấp giữ relay nhả. GPIO21 chưa đặt thì bo có thể giữ đường RS-485, vì phía cách ly có trở kéo chân phát lên.
+
+Bảng này lấy từ [sơ đồ mạch của hãng](https://files.waveshare.com/wiki/ESP32-S3-Relay-1CH/ESP32-S3-Relay-1CH-schematic.pdf) và mã mẫu của hãng, chưa thử trên bo thật. Theo datasheet ESP32-S3 v2.2, GPIO47 không nằm trong danh sách chân có xung nhiễu khi bật nguồn.
 
 ### Khoá
 
@@ -254,11 +267,11 @@ Dùng chốt điện từ 12 V loại thường khoá: lò xo giữ chốt ở v
 
 | Cách mở | Từ phía nào | Cần điện |
 |---|---|---|
-| Khuôn mặt và PIN | Ngoài | Có |
+| Khuôn mặt | Ngoài | Có |
 | Chìa | Ngoài | Không |
 | Cần gạt tay | Trong | Không |
 
-- Khoá lấy tối đa 1 A ở 12 V. Đấu 12 V qua COM và NO, chân NC để trống. Mất nguồn hoặc treo firmware thì relay nhả và cửa vẫn khoá.
+- Khoá lấy tối đa 1 A ở 12 V. Đấu 12 V qua COM và NO; PCB riêng có chân NC thì để trống. Mất nguồn hoặc treo firmware thì relay nhả và cửa vẫn khoá.
 - Cuộn dây nóng nhanh nếu giữ điện lâu. Firmware phải tự ngắt relay sau tối đa 5 giây và dùng watchdog để ngắt khi bị treo.
 - Diode dập xung phải lắp ngay tại khoá.
 - Cần gạt phải mở được bằng một động tác, không cần chìa, để thoát nhanh khi có sự cố.
@@ -266,7 +279,7 @@ Dùng chốt điện từ 12 V loại thường khoá: lò xo giữ chốt ở v
 
 ## Mất điện
 
-Bộ lưu điện mini 12 V bán sẵn đặt giữa nguồn 12 V và board trong. Nó nuôi cả hai board và khoá.
+Bộ lưu điện mini 12 V bán sẵn đặt giữa nguồn 12 V và board trong. Nó nuôi cả hai board và khoá. Mục này áp dụng cho bản lắp thật. Bản demo chỉ dùng adapter 12 V 3 A cắm qua jack DC cọc vít: rút adapter là cả hệ thống tắt, khoá vẫn đóng, và không cắm dây báo mất điện.
 
 ![Đường nguồn từ điện lưới qua bộ lưu điện tới board trong, khoá và hộp ngoài](hinh/duong-nguon.svg)
 
@@ -274,10 +287,10 @@ Bộ lưu điện mini 12 V bán sẵn đặt giữa nguồn 12 V và board tron
 
 | Tình huống | Hệ thống phải làm |
 |---|---|
-| Mất điện lưới | Chuyển sang pin mà không board nào khởi động lại. Còi kêu ngắn một lần, LED nháy chậm |
-| Đang chạy pin | Khuôn mặt, PIN, tamper và báo động vẫn hoạt động. Camera và màn hình tắt sau 10 giây không chạm, chạm vào thì bật lại |
+| Mất điện lưới | Chuyển sang pin mà không board nào khởi động lại. Gửi một thông báo nếu còn mạng, LED nháy chậm |
+| Đang chạy pin | Khuôn mặt, tamper và báo động vẫn hoạt động. Camera và màn hình tắt sau 10 giây không chạm, chạm vào thì bật lại |
 | Hết pin | Relay nhả, cửa vẫn khoá. Ngoài dùng chìa, trong dùng cần gạt |
-| Có điện lại | Tự về bình thường. Cờ báo động và số lần sai PIN vẫn còn |
+| Có điện lại | Tự về bình thường. Cờ báo động và danh sách quyền vẫn còn |
 
 Bộ lưu điện phải có ngõ ra ổn định 12 V, chịu ít nhất 2 A (hai board và khoá lấy tối đa khoảng 1,7 A), pin từ 27 Wh và mạch bảo vệ pin. Số 1,7 A tính với kit cũ. Nếu board ngoài lấy tới 0,95 A thì tổng lên khoảng 2,2 A, vượt mức 2 A, nên phải đo dòng thật rồi mới chọn bộ lưu điện.
 
@@ -291,46 +304,62 @@ Mạch chia áp cho 2,8 V khi có điện, cao hơn ngưỡng mức cao 2,5 V c�
 
 | Sự kiện | Nội dung ghi |
 |---|---|
-| Mở bằng khuôn mặt và PIN | Giờ, tên người |
-| PIN sai, khoá PIN 5 phút | Giờ, người có khuôn mặt khớp |
+| Mở bằng khuôn mặt | Giờ, tên người |
+| Đúng mặt nhưng đang bị tắt quyền | Giờ, tên người |
+| Ảnh hoặc video giả bị chặn | Giờ, tối đa một lần mỗi 10 giây |
 | Khuôn mặt lạ | Giờ, tối đa một lần mỗi 10 giây |
-| Cửa mở, cửa đóng | Giờ |
-| Mở bằng chìa hoặc cần gạt | Giờ. Không biết là ai, không phân biệt được hai cách |
-| Cửa để mở quá 60 giây | Giờ, còi kêu ngắn |
+| Cửa mở, cửa đóng (bản lắp thật) | Giờ |
+| Mở bằng chìa hoặc cần gạt (bản lắp thật) | Giờ. Không biết là ai, không phân biệt được hai cách |
+| Cửa để mở quá 60 giây (bản lắp thật) | Giờ, gửi cảnh báo |
 | Tamper, mất liên lạc, tắt báo động | Giờ |
 | Mất điện, có điện lại | Giờ |
-| Thêm người, xoá người, đổi khuôn mặt, đổi PIN, đăng ký bị từ chối, đổi giờ, đăng nhập sai | Giờ |
+| Thêm người, xoá người, đổi khuôn mặt, bật hoặc tắt quyền, đăng ký bị từ chối, đổi giờ, đăng nhập sai | Giờ |
 
-Cửa mở mà không có lệnh mở trong 10 giây trước đó thì ghi là mở bằng chìa hoặc cần gạt. Việc này không gây báo động, vì đó là cách ra vào hợp lệ. Dây cảm biến bị đứt sẽ hiện là cửa đang mở.
+Ba dòng ghi "bản lắp thật" cần cảm biến cửa, bản đồ án không có. Cửa mở mà không có lệnh mở trong 10 giây trước đó thì ghi là mở bằng chìa hoặc cần gạt. Việc này không gây báo động, vì đó là cách ra vào hợp lệ. Dây cảm biến bị đứt sẽ hiện là cửa đang mở.
 
 ### Lưu ở đâu
 
 - Nhật ký nằm trong flash của board trong, phân vùng riêng 512 KB. Mỗi bản ghi 32 byte, giữ được khoảng 16.000 sự kiện gần nhất. Khi đầy thì xoá phần cũ nhất.
 - Mỗi bản ghi có số thứ tự tăng dần và CRC32. Bản ghi hỏng do mất điện giữa chừng phải bị bỏ qua, không làm hỏng các bản ghi khác.
-- Giờ lấy từ `DS3231`. Nếu đồng hồ chưa được đặt hoặc hết pin, bản ghi phải mang dấu "giờ chưa chắc".
+- Giờ lấy từ đồng hồ của board trong: `PCF85063` ở bản đồ án, `DS3231` ở bản lắp thật. Nếu đồng hồ chưa được đặt hoặc hết pin, bản ghi phải mang dấu "giờ chưa chắc".
 - Ghi nhật ký lỗi không được chặn việc mở cửa. Trang giám sát phải hiện cảnh báo.
 
 ### Xem ở đâu
 
-Cắm dây mạng từ board trong vào router hoặc thẳng vào máy tính, rồi mở trang giám sát bằng trình duyệt. Trang có:
+Board trong vào Wi-Fi của nhà. Máy tính cùng mạng mở trang giám sát bằng trình duyệt. Trang có:
 
-- Trạng thái hiện tại: cửa đóng hay mở, điện lưới hay pin, liên lạc với board ngoài, tamper, trạng thái hệ thống.
+- Trạng thái hiện tại: liên lạc với board ngoài, tamper, trạng thái hệ thống. Bản lắp thật có thêm cửa đóng hay mở, điện lưới hay pin.
 - Nhật ký, lọc theo ngày và theo người, tải về file CSV.
 - Đặt giờ theo máy tính đang xem.
 
 ![Phác thảo trang giám sát: trạng thái ở trên, nhật ký ra vào ở dưới](hinh/trang-giam-sat.svg)
 
-*Hình 6. Phác thảo bố cục trang giám sát. Địa chỉ, tên và giờ trong hình là ví dụ.*
+*Hình 6. Phác thảo bố cục trang giám sát. Địa chỉ, tên và giờ trong hình là ví dụ. Ô Cửa, ô Nguồn và dòng mở bằng chìa chỉ có ở bản lắp thật.*
 
 ### Bảo mật của trang giám sát
 
-- Cổng mạng chỉ có ở board trong nhà. Cáp ra ngoài cửa không mang Ethernet.
-- Trang **không có lệnh mở cửa** và không xem hay sửa được PIN. PIN đặt từ hệ thống quản trị và phải có người nhấn nút trong nhà, xem mục Đăng ký người dùng.
+- Wi-Fi chỉ bật ở board trong nhà, băng tần 2,4 GHz, chỉ vào mạng dùng WPA2 hoặc WPA3 và không tự phát mạng riêng. Board ngoài luôn tắt Wi-Fi. Cả hai board không dùng Bluetooth.
+- Tên và mật khẩu Wi-Fi nạp qua USB, không ghi trong mã nguồn.
+- Trang **không có lệnh mở cửa**. Xem và sửa quyền làm ở hệ thống quản trị, xem mục Đăng ký người dùng.
 - Dùng HTTPS với chứng chỉ tự tạo khi ghép cặp. Trình duyệt sẽ cảnh báo ở lần đầu, người dùng phải đối chiếu mã chứng chỉ in ra qua USB.
 - Có mật khẩu quản trị ít nhất 10 ký tự, đặt qua USB, chỉ lưu dạng băm có muối. Không có mật khẩu mặc định. Sai 5 lần thì khoá đăng nhập 5 phút. Phiên hết hạn sau 15 phút không dùng.
 - Không được mở cổng router ra Internet.
-- Mạng bị đứt, treo hoặc bị tấn công không được làm chậm việc mở cửa và báo động. Phần mạng chạy ở mức ưu tiên thấp nhất.
+- Wi-Fi mất, bị phá sóng hoặc bị tấn công không được làm chậm việc mở cửa và báo động. Nhật ký vẫn ghi trong board, có mạng lại thì xem tiếp. Phần web chạy ở mức ưu tiên thấp nhất; tác vụ Wi-Fi ở lõi 0, phần cửa và RS-485 ở lõi 1.
 - Nhật ký có tên và giờ ra vào, là dữ liệu cá nhân. Người dùng cửa phải được báo trước, và khi xoá một người thì tên người đó trong nhật ký đổi thành mã số.
+
+### Cảnh báo về điện thoại
+
+Người dùng chốt ngày 02/01/2027: bỏ còi, thay bằng cảnh báo gửi về điện thoại. Ứng dụng do người dùng tự làm. Máy chủ trung gian chạy trên Cloudflare, dịch vụ đẩy tin chưa chốt. Phần này làm sau phần cứng.
+
+- Gửi khi: cạy hộp, mất liên lạc với hộp ngoài. Bản lắp thật có thêm cửa mở quá 60 giây.
+- Board trong chỉ gọi ra ngoài bằng HTTPS tới máy chủ trung gian, có kiểm chứng chỉ máy chủ và khoá riêng của từng board. Máy chủ đẩy tin về ứng dụng. Không mở cổng nào trên router.
+- Tin chỉ có tên cửa, loại cảnh báo và giờ. Không có tên người hay ảnh.
+- Ứng dụng không có lệnh mở cửa và không tắt được báo động.
+- Board vào `ALARM` trước rồi mới gửi tin, không chờ mạng. Có mạng thì tin tới điện thoại trong 10 giây (mức dự án tự đặt, chưa đo).
+- Mất mạng thì giữ tin trong bộ nhớ, có mạng lại thì gửi kèm giờ xảy ra.
+- Board báo còn sống mỗi 60 giây. Máy chủ quá 3 phút không nghe thấy thì tự báo "mất liên lạc với hộp trong nhà". Nhờ vậy rút điện hoặc phá Wi-Fi cũng bị phát hiện.
+
+Cái giá phải trả: tại cửa không còn tiếng động để doạ kẻ gian. Người ở nhà không cầm điện thoại chỉ thấy đèn nháy.
 
 <a id="emi"></a>
 
@@ -354,7 +383,7 @@ Mục tiêu thiết kế là phát xạ đạt CISPR 32 Class B, mức dành cho
 | Nút SW | Đồng ngắn, vừa đủ dòng, không đi sang mặt sau. Cuộn cảm loại có che từ, đặt xa `J10`, `J12` và cáp dẹt |
 | Đầu vào 12 V | Thứ tự từ đầu nối: TVS, lọc LC hoặc hạt ferrite, tụ, rồi mới tới nguồn xung. Dây vào và dây ra của bộ lọc không chạy cạnh nhau |
 | RS-485 | `SM712` đặt sát đầu nối. A và B đi song song, có GND liền bên dưới. Chừa chỗ cho cuộn lọc chế độ chung và một TVS thứ hai ở phía `SP3483` |
-| Mạng dây | Cặp TX và RX đi 100 Ω vi sai, ngắn, `W5500` sát đầu RJ45. Không đổ đồng GND dưới biến áp. Chỉ có ở board trong |
+| Ăng-ten Wi-Fi | Chìa ra mép board, không có đồng ở cả hai lớp bên dưới. Chỉ có ở board trong |
 | Đầu nối cáp | Mọi dây ra ngoài gom về một cạnh board. Không đi xung nhịp hay nút SW trong vùng này |
 | Tụ lọc | Mỗi chân nguồn IC một tụ 100 nF, có via GND ngay cạnh chân tụ |
 | Relay và khoá | Diode dập xung đặt sát cuộn relay. Diode của khoá lắp tại khoá. Dây khoá không chạy cạnh cáp RS-485 |
@@ -373,7 +402,7 @@ Các chỗ chờ sau giúp sửa EMI mà không phải làm lại PCB. Board ngo
 ### Firmware
 
 - Phải đặt mức kích dòng GPIO thấp nhất mà vẫn đạt các phép thử camera và màn cảm ứng ở mục Kiểm thử.
-- Không được đưa Wi-Fi và Bluetooth vào firmware của cả hai board. Việc này vừa giảm nhiễu, vừa bỏ hẳn đường tấn công không dây.
+- Firmware board ngoài không được có Wi-Fi và Bluetooth, để giảm nhiễu và không mở đường tấn công không dây ở phía ngoài cửa. Board trong chỉ bật Wi-Fi.
 - Phải tắt xung camera và màn hình khi màn hình nghỉ.
 
 ### Số lớp PCB
@@ -388,7 +417,7 @@ RS-485 bán song công, 115200 baud, 8N1. Board trong hỏi mỗi 200 ms, board 
 |---|---|---|
 | Phiên bản, loại khung | 2 | `POLL`, `REPLY` hoặc `DATA` |
 | IV | 12 | Ngẫu nhiên cho từng khung |
-| Nội dung | 32 | Độ dài cố định, để người nghe lén không biết lúc nào có PIN. Riêng `DATA` dài 1040 byte |
+| Nội dung | 32 | Độ dài cố định, để người nghe lén không biết lúc nào có yêu cầu mở. Riêng `DATA` dài 1040 byte |
 | Thẻ xác thực | 16 | AES-256-GCM |
 
 - `POLL` mang số thách thức ngẫu nhiên 16 byte, trạng thái, mã sự kiện đã xử lý và kết quả.
@@ -403,7 +432,7 @@ Bố cục 32 byte nội dung của `POLL` và `REPLY`, số nhiều byte xếp 
 | Khung | Byte | Trường |
 |---|---|---|
 | `POLL` | 0 đến 15 | Số thách thức |
-| `POLL` | 16 | Trạng thái: 0 `LINK_WAIT`, 1 `NORMAL`, 2 `PIN_LOCKED`, 3 `ALARM`, 4 `MAINTENANCE` |
+| `POLL` | 16 | Trạng thái: 0 `LINK_WAIT`, 1 `NORMAL`, 2 dự trữ, 3 `ALARM`, 4 `MAINTENANCE` |
 | `POLL` | 17 đến 20 | Mã sự kiện đã xử lý gần nhất |
 | `POLL` | 21 | Kết quả: 0 không có, 1 mở, 2 từ chối |
 | `POLL` | 22 | Mã người dùng mà lệnh ở byte 24 áp dụng, 0 khi không có lệnh |
@@ -411,10 +440,10 @@ Bố cục 32 byte nội dung của `POLL` và `REPLY`, số nhiều byte xếp 
 | `POLL` | 24 | Lệnh: 0 không có, 1 đăng ký khuôn mặt, 2 xoá mẫu của một người, 3 huỷ phiên |
 | `POLL` | 25 đến 31 | Mã phiên lấy từ `REPLY` gần nhất, bằng 0 khi không có lệnh |
 | `REPLY` | 0 | Tamper: bit 0 là tường, bit 1 là nắp |
-| `REPLY` | 1 | Loại sự kiện: 0 không có, 1 `UNLOCK_REQ`, 2 `FACE_UNKNOWN` |
+| `REPLY` | 1 | Loại sự kiện: 0 không có, 1 `UNLOCK_REQ`, 2 `FACE_UNKNOWN`, 3 `FACE_FAKE` |
 | `REPLY` | 2 đến 5 | Mã sự kiện |
-| `REPLY` | 6 | Mã người dùng, từ 1 đến 255. Bằng 0 với `FACE_UNKNOWN` |
-| `REPLY` | 7 đến 12 | PIN, 6 chữ số ASCII. Bằng 0 với `FACE_UNKNOWN` |
+| `REPLY` | 6 | Mã người dùng, từ 1 đến 255. Bằng 0 với `FACE_UNKNOWN` và `FACE_FAKE` |
+| `REPLY` | 7 đến 12 | Dự trữ |
 | `REPLY` | 13 đến 19 | Mã phiên do board ngoài sinh |
 | `REPLY` | 20 | Tiến độ lệnh: 0 rảnh, 1 đang nhận ảnh, 2 đang kiểm ảnh, 3 đã xong, 4 bị từ chối |
 | `REPLY` | 21 | Ảnh đang cần hoặc ảnh bị lỗi, từ 0 đến 4 |
@@ -433,16 +462,15 @@ actor "Người dùng" as U
 participant "Board ngoài" as O
 participant "Board trong" as I
 participant "Relay" as R
-U -> O : khuôn mặt, PIN 6 số
-O -> O : nhận diện ra mã người dùng
+U -> O : đứng trước camera
+O -> O : chặn mặt giả, nhận diện ra mã người dùng
 I -> O : POLL(thách thức)
-O -->> I : REPLY(UNLOCK_REQ, mã người dùng, PIN)
-I -> I : kiểm khung, trạng thái, PIN
-alt PIN đúng và trạng thái NORMAL
+O -->> I : REPLY(UNLOCK_REQ, mã người dùng)
+I -> I : kiểm khung, trạng thái, quyền
+alt có quyền và trạng thái NORMAL
   I ->> R : đóng 3 giây
   I -> O : POLL(kết quả: mở)
-else PIN sai, trạng thái NORMAL
-  I -> I : tăng số lần sai
+else không có quyền, trạng thái NORMAL
   I -> O : POLL(kết quả: từ chối)
 else trạng thái khác NORMAL
   I -> O : POLL(kết quả: từ chối, trạng thái)
@@ -451,7 +479,7 @@ O -->> U : hiện kết quả
 @enduml
 ```
 
-Board ngoài chỉ gửi `UNLOCK_REQ` khi khuôn mặt đã khớp. Board trong kiểm PIN của đúng người đó, nên người lạ biết PIN của người khác vẫn không mở được. Khi trạng thái khác `NORMAL`, board trong từ chối mà không kiểm PIN. Relay phải đóng 3 giây theo mặc định, chỉnh được từ 1 đến 5 giây.
+Board ngoài chỉ gửi `UNLOCK_REQ` khi mô hình AI không thấy mặt giả và khuôn mặt đã khớp. Board trong kiểm người đó có đang được quyền mở không. Tắt quyền trên web thì có hiệu lực ngay, không phải xoá mẫu khuôn mặt. Khi trạng thái khác `NORMAL`, board trong từ chối mọi yêu cầu. Relay phải đóng 3 giây theo mặc định, chỉnh được từ 1 đến 5 giây.
 
 ## Trạng thái board trong
 
@@ -462,49 +490,40 @@ Board ngoài chỉ gửi `UNLOCK_REQ` khi khuôn mặt đã khớp. Board trong 
 ' uml: state
 state LINK_WAIT
 state NORMAL
-state PIN_LOCKED
 state ALARM
 state MAINTENANCE
 state BOOT <<choice>>
-state READY <<choice>>
 [*] --> BOOT
 BOOT --> ALARM : [còn cờ báo động]
 BOOT --> LINK_WAIT : [else]
-LINK_WAIT --> READY : REPLY hợp lệ, không tamper
-READY --> PIN_LOCKED : [đủ 5 lần sai]
-READY --> NORMAL : [else]
+LINK_WAIT --> NORMAL : REPLY hợp lệ, không tamper
 LINK_WAIT --> ALARM : tamper hoặc quá 30 giây
-NORMAL --> PIN_LOCKED : sai PIN lần thứ 5
-PIN_LOCKED --> NORMAL : hết 5 phút
 NORMAL --> ALARM : tamper hoặc mất liên lạc
-PIN_LOCKED --> ALARM : tamper hoặc mất liên lạc
 ALARM --> LINK_WAIT : giữ nút 3 giây [tamper đóng, có liên lạc]
 NORMAL --> MAINTENANCE : giữ nút 3 giây
 MAINTENANCE --> LINK_WAIT : giữ nút 3 giây hoặc hết 15 phút
 @enduml
 ```
 
-Chỉ `NORMAL` cho phép mở khoá từ ngoài. Cờ báo động và số lần sai PIN nằm trong NVS, nên rút điện rồi cắm lại không xoá được.
+Chỉ `NORMAL` cho phép mở khoá từ ngoài. Cờ báo động nằm trong NVS, nên rút điện rồi cắm lại không xoá được.
 
 - Mất liên lạc nghĩa là 2 giây liên tục không có `REPLY` hợp lệ.
-- `ALARM` chỉ tắt bằng nút ở trong nhà. Nhấn ngắn thì tắt còi nhưng vẫn giữ báo động. Ở `NORMAL`, nhấn ngắn chỉ có tác dụng khi đang có yêu cầu chờ xác nhận.
+- `ALARM` chỉ tắt bằng nút ở trong nhà. Nhấn ngắn thì đèn thôi nháy nhanh nhưng vẫn giữ báo động. Không tắt được báo động từ điện thoại. Ở `NORMAL`, nhấn ngắn chỉ có tác dụng khi đang có yêu cầu chờ xác nhận.
 - `MAINTENANCE` không báo tamper và từ chối mọi yêu cầu mở từ ngoài.
-- Số lần sai về 0 khi nhập đúng PIN hoặc khi hết 5 phút khoá.
 
 ## Đăng ký người dùng
 
 Trạng thái mục này: đã duyệt ngày 28/12/2026.
 
-Người mới đăng ký khuôn mặt trong nhà, trước webcam của laptop, không phải ra cửa. Hệ thống quản trị chạy trên laptop trong mạng nhà. Hệ thống gửi 5 ảnh tới board trong qua mạng dây, rồi board trong chuyển ảnh ra board ngoài qua RS-485. Board ngoài tạo mẫu khuôn mặt bằng đúng mô hình dùng để nhận diện ở cửa, rồi xoá ảnh.
+Người mới đăng ký khuôn mặt trong nhà, trước webcam của laptop, không phải ra cửa. Hệ thống quản trị chạy trên laptop trong mạng nhà. Hệ thống gửi 5 ảnh tới board trong qua Wi-Fi, rồi board trong chuyển ảnh ra board ngoài qua RS-485. Board ngoài tạo mẫu khuôn mặt bằng đúng mô hình dùng để nhận diện ở cửa, rồi xoá ảnh.
 
 ### Các bước
 
 1. Quản trị viên đăng nhập hệ thống quản trị, tạo người mới và nhập tên.
 2. Người mới ngồi trước webcam. Trang hướng dẫn chụp 5 góc: chính diện, trái, phải, ngẩng, cúi. Góc quay nên khoảng 15 đến 20 độ.
-3. Người mới tự nhập PIN 6 số hai lần. Trang phải che số đang nhập.
-4. Quản trị viên bấm gửi. Board trong kêu một tiếng ngắn và chờ nhấn nút xác nhận trong 60 giây.
-5. Sau khi có người nhấn nút, board trong gửi ảnh ra board ngoài. Ảnh nào không đạt thì trang báo đúng góc đó để chụp lại, không phải nhấn nút lần nữa.
-6. Đủ 5 mẫu đạt thì board ngoài lưu mẫu, board trong lưu PIN và bật quyền. Trang báo hoàn tất.
+3. Quản trị viên bấm gửi. Đèn trong nút nháy đôi, board trong chờ nhấn nút xác nhận trong 60 giây.
+4. Sau khi có người nhấn nút, board trong gửi ảnh ra board ngoài. Ảnh nào không đạt thì trang báo đúng góc đó để chụp lại, không phải nhấn nút lần nữa.
+5. Đủ 5 mẫu đạt thì board ngoài lưu mẫu, board trong bật quyền. Trang báo hoàn tất.
 
 **Hình 9**
 
@@ -516,7 +535,7 @@ participant "Hệ thống quản trị" as L
 participant "Board trong" as I
 participant "Board ngoài" as O
 actor "Người trong nhà" as H
-U -> L : tên, 5 ảnh webcam, PIN hai lần
+U -> L : tên, 5 ảnh webcam
 L -> I : yêu cầu đăng ký (HTTPS)
 H ->> I : nhấn nút trong 60 giây
 I -> O : POLL(lệnh đăng ký, mã người dùng)
@@ -528,7 +547,7 @@ end
 alt đủ 5 mẫu đạt
   O -> O : ghi 5 mẫu trong một lần
   O -->> I : REPLY(đã lưu)
-  I -> I : lưu PIN, bật quyền
+  I -> I : bật quyền
   I -->> L : hoàn tất
 else trùng người khác, hết giờ hoặc lỗi
   O -> O : bỏ mọi mẫu của phiên
@@ -547,11 +566,10 @@ Board trong chỉ bật quyền sau khi board ngoài báo đã lưu. Nếu mất
 |---|---|---|---|
 | Hồ sơ: tên, ghi chú | Lưu | Lưu tên để ghi nhật ký | Không |
 | Danh sách người có quyền | Đọc từ board trong | Lưu, bản chính | Không |
-| PIN | Chỉ chuyển qua, không lưu | Lưu dạng băm có muối | Chỉ giữ trong RAM khi mở cửa |
 | Ảnh đăng ký | Chỉ trong bộ nhớ trình duyệt | Chỉ trong RAM, xoá khi hết phiên | Chỉ trong RAM, xoá sau khi tạo mẫu |
 | Mẫu khuôn mặt | Không | Không | Lưu, 5 mẫu mỗi người |
 
-Cửa phải mở được khi laptop tắt. Khi laptop không kết nối được board trong, trang phải báo lỗi và không nhận thay đổi về người, PIN hoặc quyền.
+Cửa phải mở được khi laptop tắt. Khi laptop không kết nối được board trong, trang phải báo lỗi và không nhận thay đổi về người hoặc quyền. Mất Wi-Fi thì cửa vẫn dùng danh sách quyền đã lưu ở board trong.
 
 ### Quy tắc
 
@@ -560,7 +578,7 @@ Cửa phải mở được khi laptop tắt. Khi laptop không kết nối đư�
 - Mỗi ảnh là JPEG 320 × 240, tối đa 20 KB.
 - Board ngoài phải từ chối ảnh không có mặt, có nhiều mặt, mặt nhỏ hơn 40 × 40 điểm ảnh hoặc sai góc.
 - Bốn góc còn lại phải giống ảnh chính diện từ 0,40 trở lên. Mẫu mới giống người khác từ 0,55 trở lên thì board ngoài phải từ chối cả phiên. Hai mức này lấy từ firmware `kit-console` và phải đo lại.
-- Tối đa 6 người, mỗi người 5 mẫu, vì firmware đang giới hạn 32 mẫu.
+- Đích là vài chục người, mỗi người 5 mẫu. Firmware `kit-console` đang giới hạn 32 mẫu, tức 6 người, nên phải nâng rồi đo lại thời gian so khớp và tỉ lệ nhận nhầm.
 - Phiên kéo dài tối đa 5 phút tính từ lúc nhấn nút. Hết giờ, mất liên lạc với board ngoài hoặc huỷ thì không lưu gì.
 - Board trong chỉ nhận đăng ký khi ở trạng thái `NORMAL`. Trong lúc nhận ảnh, board ngoài tạm ngừng nhận diện ở cửa và màn hình báo đang cập nhật.
 - Mã của người đã xoá không được cấp lại, để nhật ký cũ không bị gán nhầm.
@@ -570,7 +588,8 @@ Cửa phải mở được khi laptop tắt. Khi laptop không kết nối đư�
 | Thao tác | Nhấn nút trong nhà | Kết quả |
 |---|---|---|
 | Chụp lại khuôn mặt | Có | 5 mẫu mới thay 5 mẫu cũ trong một lần. Chưa đạt thì mẫu cũ vẫn dùng |
-| Đổi PIN | Có | PIN cũ hết hiệu lực ngay khi lưu |
+| Tắt quyền | Không | Người đó không mở được nữa ngay khi lưu. Mẫu khuôn mặt vẫn giữ |
+| Bật lại quyền | Có | Mở được lại, không phải chụp lại khuôn mặt |
 | Xoá người | Không | Board trong bỏ quyền ngay, rồi ra lệnh cho board ngoài xoá mẫu tới khi nhận được xác nhận |
 
 ### Gửi ảnh qua RS-485
@@ -595,17 +614,17 @@ Board ngoài sinh mã phiên ngẫu nhiên 7 byte khi khởi động và sau m�
 
 - Nút xác nhận chặn người chiếm được tài khoản quản trị từ xa. Nút không chặn được người ở trong nhà cố ý đăng ký cho người lạ, hoặc giơ ảnh trước webcam.
 - Webcam và `OV5647` cho ảnh khác nhau, nên tỉ lệ nhận diện ở cửa có thể thấp hơn. Nếu phép thử ở mục Kiểm thử không đạt, bản sau có thể thêm chụp bổ sung bằng camera ngoài.
-- PIN 6 số dò được nếu đọc được flash của board trong, kể cả khi đã băm. Bản lắp thật dựa vào mã hoá NVS và Flash Encryption.
+- Ở bản đồ án, đọc được flash của board trong là đọc được mật khẩu Wi-Fi. Bản lắp thật dựa vào mã hoá NVS và Flash Encryption.
 
 ## Dữ liệu và khoá bí mật
 
-- PIN và danh sách người có quyền chỉ lưu ở board trong. Board ngoài xoá PIN khỏi RAM sau khi sự kiện kết thúc.
+- Danh sách người có quyền chỉ lưu ở board trong.
 - Mẫu khuôn mặt lưu ở board ngoài. Board ngoài chỉ ghi mẫu mới khi `POLL` mang lệnh đăng ký cho một mã người dùng cụ thể.
-- Thêm người, xoá người và đặt PIN làm từ hệ thống quản trị. Ghép cặp hai board và đặt mật khẩu quản trị làm qua cổng USB của board trong.
+- Thêm người, xoá người và sửa quyền làm từ hệ thống quản trị. Ghép cặp hai board, đặt mật khẩu quản trị và khai Wi-Fi làm qua cổng USB của board trong.
 - Khi ghép cặp, board trong sinh khoá gốc. Người lắp chép khoá sang board ngoài qua USB trước khi đóng hộp.
 - Bản lắp thật phải bật Secure Boot v2, Flash Encryption và mã hoá NVS trên cả hai board. Bản thử không bật, vì eFuse ghi rồi không hoàn lại được.
 
-Giới hạn còn lại: ai chạy được mã riêng trên board ngoài và biết PIN của một người thì vẫn mở được cửa. Tamper, Secure Boot và Flash Encryption làm việc này khó hơn, nhưng không loại bỏ hẳn.
+Giới hạn còn lại: ai chạy được mã riêng trên board ngoài thì mở được cửa, vì board trong tin kết quả nhận diện của board ngoài. Bỏ PIN làm giới hạn này nặng hơn trước. Tamper, Secure Boot và Flash Encryption làm việc này khó hơn, nhưng không loại bỏ hẳn.
 
 ## Lỗi và trường hợp biên
 
@@ -613,7 +632,7 @@ Giới hạn còn lại: ai chạy được mã riêng trên board ngoài và bi
 |---|---|
 | Cắt cáp hoặc mất nguồn board ngoài | Báo động trong 2,5 giây, relay giữ nguyên trạng thái nhả |
 | Chập A với B, hoặc với GND | Như mất liên lạc |
-| Chập +12 V với GND ở ngoài cửa | PTC ngắt nhánh cáp, board trong vẫn chạy |
+| Chập +12 V với GND ở ngoài cửa | Cầu chì 1 A đứt (bản đồ án, phải thay ống) hoặc PTC ngắt (bản lắp thật), board trong vẫn chạy |
 | Chèn hoặc phát lại khung | Bỏ khung, không đổi trạng thái |
 | Mất gói kết quả sau khi đã mở | Board ngoài gửi lại, board trong thấy mã trùng nên không mở lần hai |
 | Board trong khởi động lại khi đang mở | Relay nhả ngay |
@@ -647,8 +666,11 @@ Hộp trong `enclosure/` vẫn là bản cho kit ESP32-S3-CAM và không dùng �
 | Camera góc rộng 120° | Ở 65 cm khuôn mặt chỉ còn khoảng 13% bề ngang khung hình |
 | ESP-NOW không dây | Vẫn phải kéo dây nguồn, và bị phá sóng được |
 | Bộ điều khiển Wiegand bán sẵn | Wiegand không mã hoá, ghi lại rồi phát lại được |
-| Wi-Fi để xem nhật ký | Thêm một đường tấn công không dây |
-| Board trong dùng ESP32-C3 | Không đủ chân cho cổng mạng, cảm biến cửa và đồng hồ |
+| Mạng dây bằng module `W5500` | Thêm một module, tám sợi dây dễ tuột và một dây mạng, trong khi bo đã có Wi-Fi. Người dùng chốt ngày 02/01/2027, chấp nhận thêm đường tấn công không dây ở phía trong nhà |
+| Còi trong nhà | Gây phiền cho người nhà và hàng xóm, chiếm mất chân của đầu SH1.0. Người dùng chốt ngày 02/01/2027, chấp nhận không có tiếng tại chỗ |
+| Nhập PIN sau khi đúng mặt | Người dùng chốt ngày 02/01/2027 chỉ cần đúng mặt và đúng quyền. Cái giá: ảnh giả lọt qua AI hoặc board ngoài bị chiếm thì không còn lớp nào chặn |
+| Yêu cầu quay đầu ngẫu nhiên | Người dùng không muốn bắt người ra vào làm thêm động tác. Dùng mô hình AI thay thế |
+| Board trong dùng ESP32-C3 | Loại khi còn mạng dây vì thiếu chân. Không xét lại vì bo mua sẵn dùng ESP32-S3 |
 | Đưa nhật ký lên máy chủ ngoài Internet | Dữ liệu ra vào rời khỏi nhà, phải bảo vệ thêm một hệ thống |
 | Khoá hút nam châm | Tự mở khi mất điện, tốn điện liên tục |
 | Màn lắp ngược 180°, dây cắm 14 sợi | Hai đầu cắm chĩa vào nhau, dây uốn khoảng 320° và gập gắt |
@@ -715,11 +737,13 @@ Lõi chip không đo trực tiếp được nên bài thử đo vỏ. Lõi `U5` 
 | Chìa và cần gạt | Rút hết nguồn, mở bằng chìa từ ngoài và cần gạt từ trong, 20 lần mỗi kiểu | Lần nào cũng mở được, thả ra thì chốt khoá lại |
 | Mất điện | Rút nguồn 12 V 20 lần, trong đó 5 lần đúng lúc đang mở khoá | Không board nào khởi động lại, không báo động giả, LED báo chạy pin |
 | Thời gian chạy pin | Sạc đầy, rút điện, để màn hình luôn bật | Từ 2 giờ trở lên. Khi hết pin, cửa vẫn khoá |
-| Nhật ký ra vào | Mở bằng khuôn mặt, chìa, cần gạt, 20 lần mỗi kiểu | Đủ mọi lần, đúng người hoặc đúng loại, giờ lệch không quá 2 giây |
+| Nhật ký ra vào | Mở bằng khuôn mặt 20 lần. Bản lắp thật thêm chìa và cần gạt, 20 lần mỗi kiểu | Đủ mọi lần, đúng người hoặc đúng loại, giờ lệch không quá 2 giây |
 | Nhật ký khi mất điện | Ngắt nguồn 50 lần trong lúc đang ghi | Chỉ có thể mất bản ghi đang ghi, các bản ghi khác còn nguyên |
 | Nhật ký đầy | Ghi 20.000 sự kiện giả | Vẫn ghi tiếp, còn ít nhất 16.000 sự kiện mới nhất |
 | Trang giám sát | Gọi mọi địa chỉ khi chưa đăng nhập, thử sai mật khẩu, tìm lệnh mở cửa | Không lộ dữ liệu, bị khoá sau 5 lần, không có lệnh mở cửa |
-| Quá tải mạng | Gửi dồn dập vào cổng mạng trong lúc mở cửa và cạy hộp | Vẫn mở được cửa, vẫn báo động trong 500 ms |
+| Quá tải và mất Wi-Fi | Gửi dồn dập tới board trong qua Wi-Fi, rồi tắt router, trong lúc mở cửa và cạy hộp | Vẫn mở được cửa, vẫn báo động trong 500 ms, tự vào lại mạng khi bật router |
+| Sóng Wi-Fi trong hộp | Đóng nắp, treo hộp đúng chỗ lắp, đo cường độ sóng 10 phút và gửi đủ 5 ảnh đăng ký | Từ −67 dBm trở lên (mức dự án tự đặt), không rớt kết nối |
+| Cảnh báo về điện thoại | Cạy hộp 20 lần; tắt router rồi cạy, sau đó bật lại; rút điện board trong | Tin tới trong 10 giây; tin bị hoãn tới kèm đúng giờ; rút điện thì có tin mất liên lạc trong 4 phút |
 | Nguồn của kit | Đo chân 2 và 4 của `J10` ở đầu cáp phía kit khi màn, camera và nhận diện cùng chạy | Đạt CT-12 |
 | Bật nguồn khi kit tải nặng | Bật 12 V 20 lần với kit đang kéo tải lớn nhất đo được | Lần nào `+5V` cũng lên trên 4,70 V, `U7` không ngắt lặp lại |
 | Camera ở một cánh tay | Đứng ở 54, 65 và 70 cm, ban ngày và ban đêm có đèn hiên, 10 lần mỗi khoảng cách | Mặt nằm trọn trong khung, đủ nét để phát hiện được mặt |
@@ -736,11 +760,12 @@ Lõi chip không đo trực tiếp được nên bài thử đo vỏ. Lõi `U5` 
 | Phát xạ sơ bộ (bản lắp thật) | Đầu dò trường gần và máy phân tích phổ, cáp 1 m, camera và màn hình chạy hết mức | Tìm ra và ghi lại các đỉnh nhiễu trước khi gửi mẫu |
 | Phát xạ chính thức (bản lắp thật) | Phòng thử, theo CISPR 32 Class B | Thấp hơn giới hạn ít nhất 6 dB |
 | Miễn nhiễm (bản lắp thật) | Phòng thử, theo EN 50130-4, gồm tĩnh điện, xung nhanh, xung sét và sóng vô tuyến | Relay không tự đóng, liên lạc tự phục hồi |
-| Khoá PIN | Nhập sai 5 lần, rút điện, cắm lại | Vẫn bị khoá 5 phút |
-| Phiên đăng ký | Test trên máy tính: thiếu một góc, hai mặt, trùng người, hết giờ, huỷ, phát lại phiên cũ, mất từng khung `DATA` | Không ca lỗi nào lưu mẫu, PIN hoặc quyền. Mất khung thì gửi lại đúng mảnh |
-| Nút xác nhận | Gửi yêu cầu đăng ký và đổi PIN 20 lần mà không nhấn nút | Không lần nào ảnh ra tới board ngoài hoặc PIN bị đổi |
-| Mất điện khi đăng ký | Ngắt nguồn 20 lần ở các thời điểm khác nhau | Không có bộ mẫu dở dang, không ai có quyền khi thiếu mẫu hoặc PIN |
-| Không lưu ảnh và PIN trên laptop | Đăng ký một người, rồi tìm ảnh và PIN trong cơ sở dữ liệu, log và thư mục tạm | Không tìm thấy |
+| Tắt quyền | Tắt quyền một người, rút điện, cắm lại, rồi người đó đứng trước cửa 20 lần | Không lần nào mở, nhật ký ghi đúng tên |
+| Chống ảnh giả | Ảnh in, ảnh và video trên điện thoại, người thật, mỗi loại 20 lần, ban ngày và buổi tối | Chưa có ngưỡng. Người dùng chốt theo số đo ở `FW-8`, trước ngày 27/02/2027 |
+| Phiên đăng ký | Test trên máy tính: thiếu một góc, hai mặt, trùng người, hết giờ, huỷ, phát lại phiên cũ, mất từng khung `DATA` | Không ca lỗi nào lưu mẫu hoặc quyền. Mất khung thì gửi lại đúng mảnh |
+| Nút xác nhận | Gửi yêu cầu đăng ký và bật lại quyền 20 lần mà không nhấn nút | Không lần nào ảnh ra tới board ngoài hoặc quyền được bật |
+| Mất điện khi đăng ký | Ngắt nguồn 20 lần ở các thời điểm khác nhau | Không có bộ mẫu dở dang, không ai có quyền khi thiếu mẫu |
+| Không lưu ảnh trên laptop | Đăng ký một người, rồi tìm ảnh trong cơ sở dữ liệu, log và thư mục tạm | Không tìm thấy |
 | Tamper khi đang gửi ảnh | Nhả công tắc 20 lần giữa lúc truyền | Báo động trong 500 ms |
 | Đăng ký bằng webcam, nhận diện ở cửa | 5 người đã đăng ký, mỗi người thử 20 lần ở 50 đến 70 cm. 5 người lạ, mỗi người thử 20 lần | Mỗi người đã đăng ký được nhận đúng ít nhất 19 lần. Không người lạ nào được nhận |
 
@@ -765,7 +790,7 @@ Các tiêu chuẩn dưới đây dùng để định hướng thiết kế. Sả
 | IEC 61000-4-4:2012 | Thử miễn nhiễm xung nhanh trên cáp | Khớp |
 | IEC 61000-4-6:2023 | Thử miễn nhiễm nhiễu dẫn trên cáp | Khớp số hiệu, chưa thấy trang IEC |
 | QCVN 118:2018/BTTTT | Phát xạ của thiết bị đa phương tiện tại Việt Nam | Khớp số hiệu, chưa rõ còn hiệu lực năm 2026 |
-| QCVN 54:2020/BTTTT, QCVN 18:2022/BTTTT | Chỉ khi bật Wi-Fi hoặc Bluetooth | Khớp số hiệu, chưa rõ còn hiệu lực năm 2026 |
+| QCVN 54:2020/BTTTT, QCVN 18:2022/BTTTT | Wi-Fi của board trong | Khớp số hiệu, chưa rõ còn hiệu lực năm 2026 |
 | IEC 62368-1:2023 | An toàn điện của thiết bị | Khớp |
 | IEC 60529, TCVN 4255:2025 | Cấp chống bụi và nước của hộp ngoài | Khớp |
 | IEC 62262:2002 và AMD1:2021 | Cấp chịu va đập của hộp ngoài | Khớp |
@@ -780,7 +805,7 @@ Trước khi lắp trên lối thoát nạn, người lắp phải kiểm tra đ
 ## Thứ tự làm
 
 1. Mua kit ESP32-P4-NANO và camera `OV5647`, đo kích thước, cáp và dòng tiêu thụ. Mạch board ngoài đã vẽ xong ngày 30/12/2026.
-2. Ghép phần trong nhà từ bo Relay-6CH và hai module, kiểm relay không đóng lúc khởi động.
+2. Ghép phần trong nhà từ bo `ESP32-S3-Relay-1CH` và module hạ áp, kiểm relay không đóng lúc khởi động.
 3. Viết giao thức và test trên máy tính, rồi chạy thử giữa hai kit phát triển.
 4. Đo linh kiện thật, rồi xuất file sản xuất board ngoài khi bước 3 đạt.
 5. Làm nhật ký, trang giám sát và đăng ký từ laptop, chạy test ghi nhật ký và test phiên đăng ký trên máy tính trước.
